@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早餐去旅行</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #2e9d5b; }
+.body svg { display: block; margin: 0 auto; }
+.org { transition: opacity .4s, stroke .4s, fill .4s; }
+.body.focus .org { opacity: .25; }
+.body.focus .org.on { opacity: 1; }
+.food { transition: transform 1s ease-in-out; }
+.tour { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.tour .body { flex: 0 0 auto; }
+.tour .info { flex: 1 1 220px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; font-size: 17px; font-weight: 900; color: #9e9e9e; }
+.dots span.on { color: #2e9d5b; }
+.name { font-size: clamp(26px, 7vw, 34px); font-weight: 900; color: #2e9d5b; animation: pop .45s ease-out; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.desc { min-height: 4.4em; text-align: center; font-size: clamp(19px, 5vw, 22px); font-weight: 900; color: #3a4a2a; line-height: 1.5; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.ctrl button { min-width: 120px; min-height: 56px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #dff3e6; box-shadow: 0 4px 0 #8fd0a8; color: #1b6b3c; cursor: pointer; }
+.ctrl button:active { transform: translateY(2px); }
+.slots { display: flex; gap: 4px; justify-content: center; align-items: center; flex-wrap: wrap; width: 100%; font-size: 20px; font-weight: 900; color: #9e9e9e; }
+.slots div { min-width: 64px; min-height: 52px; padding: 4px 6px; border: 3px dashed #a5d6b5; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #2e9d5b; }
+.slots div.fill { border-style: solid; background: #e9f8ee; animation: pop .4s ease-out; }
+.pick { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.pick button { min-width: 100px; min-height: 64px; padding: 4px 12px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 21px; font-weight: 900; color: #3a4a2a; cursor: pointer; }
+.pick button.used { visibility: hidden; }
+.pick button.no { animation: shake .4s; background: #ffe1e1; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.msg { min-height: 1.6em; width: 100%; text-align: center; font-size: clamp(19px, 5vw, 23px); font-weight: 900; color: #3a4a2a; }
+.habits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
+.habits .card { min-width: 0; min-height: 140px; justify-content: center; font-size: 19px; font-weight: 900; color: #3a4a2a; }
+.habits .card .e { font-size: 50px; }
+.habits .card .why { display: none; font-size: 17px; color: #2e9d5b; }
+.habits .card.open { background: #e9f8ee; box-shadow: 0 4px 0 #8fd0a8; }
+.habits .card.open .why { display: block; animation: pop .4s ease-out; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容：每一頁一個 section.step ===== -->
+<section class="step" data-auto="早上吃下去的飯糰，跑到哪裡去了呢？原來食物在我們的身體裡，要走一段長長的旅行！">
+    <h1>🍙 早餐去旅行</h1>
+    <div class="stage"><div class="body" id="b0"></div></div>
+    <p class="big">吃下去的早餐，<br>去了哪裡呢？</p>
+    <p class="center"><button class="say" id="replay">▶️ 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="跟著飯糰一站一站走。按下一站，看看每個地方在做什麼。">
+    <h1>🚂 一站一站走</h1>
+    <div class="stage">
+      <div class="tour">
+        <div class="body focus" id="b1"></div>
+        <div class="info">
+          <div class="dots" id="tdots"></div>
+          <div class="name" id="tname"></div>
+          <div class="desc" id="tdesc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl"><button id="tnext">👉 下一站</button></div>
+  </section>
+
+  <section class="step" data-auto="排排看！食物在身體裡，先到哪裡，再到哪裡？照順序點下面的按鈕。">
+    <h1>🧩 排排看</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="slots" id="slots"></div>
+      <div class="msg" id="om">第 1 站是哪裡？</div>
+      <div class="pick" id="pick"></div>
+    </div>
+    <p class="center"><button class="say" id="oreset">🔄 再排一次</button></p>
+  </section>
+
+  <section class="step" data-auto="怎麼樣讓食物的旅行更順利呢？點一點卡片看看。">
+    <h1>💪 好習慣</h1>
+    <div class="habits" id="habits">
+      <button class="card" data-say="細嚼慢嚥。慢慢咬，把食物咬碎一點，胃就比較輕鬆。"><span class="e">😋</span>細嚼慢嚥<span class="why">咬碎一點，胃比較輕鬆</span></button>
+      <button class="card" data-say="多吃蔬菜水果，可以幫助大便比較順利。"><span class="e">🥦</span>多吃蔬菜水果<span class="why">幫助大便順順的</span></button>
+      <button class="card" data-say="多喝水，身體需要水，大便也不會太硬。"><span class="e">💧</span>多喝水<span class="why">大便不會太硬</span></button>
+      <button class="card" data-say="每天吃早餐，給身體能量，上課才有精神。"><span class="e">🍳</span>每天吃早餐<span class="why">給身體能量，上課有精神</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！食物吞下去以後，先經過哪裡，才會到胃？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">食物吞下去以後，<br>先經過哪裡，才會到胃？</p>
+    <div class="quiz" data-why="食道是一條長長的管子，連接嘴巴和胃，會把食物往下推到胃裡。">
+      <button>大腸</button><button data-right>食道</button><button>小腸</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！食物裡的養分，主要在哪裡被吸收，送到全身？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">食物裡的養分，<br>主要在哪裡被吸收？</p>
+    <div class="quiz" data-why="小腸很長很長，食物裡的養分主要在小腸被吸收，再送到全身。大腸吸收的是剩下的水分。">
+      <button>嘴巴</button><button>大腸</button><button data-right>小腸</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function bodySvg(p) {
+  return '<svg width="230" height="345" viewBox="0 0 200 300">' +
+    '<rect x="40" y="96" width="120" height="200" rx="44" fill="#ffe3c8" stroke="#e8b48a" stroke-width="3"/>' +
+    '<rect x="86" y="80" width="28" height="24" fill="#ffe3c8"/>' +
+    '<circle cx="100" cy="48" r="38" fill="#ffe3c8" stroke="#e8b48a" stroke-width="3"/>' +
+    '<circle cx="86" cy="40" r="4" fill="#5a4632"/><circle cx="114" cy="40" r="4" fill="#5a4632"/>' +
+    '<path class="org" id="' + p + 'o0" d="M86 62 Q100 76 114 62 Z" fill="#e57373" stroke="#c62828" stroke-width="2"/>' +
+    '<path class="org" id="' + p + 'o1" d="M100 74 L100 146 Q100 154 110 154" fill="none" stroke="#ef9a9a" stroke-width="9" stroke-linecap="round"/>' +
+    '<path class="org" id="' + p + 'o2" d="M108 146 C146 132 156 186 124 196 C104 202 100 184 114 180 C126 177 124 162 110 160 Z" fill="#f48fb1" stroke="#ad1457" stroke-width="2"/>' +
+    '<path class="org" id="' + p + 'o3" d="M118 196 Q120 212 110 218 L88 218 Q81 224 88 230 L122 230 Q129 236 122 242 L88 242 Q81 248 88 254 L122 254 Q129 260 122 266 L82 266" fill="none" stroke="#f6b26b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path class="org" id="' + p + 'o4" d="M72 268 L72 214 Q72 206 80 206 L132 206 Q140 206 140 214 L140 268 Q140 280 104 282 L104 292" fill="none" stroke="#a1887f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>' +
+    '<g class="food" id="' + p + 'f"><text x="0" y="0" font-size="26" text-anchor="middle" dominant-baseline="middle">🍙</text></g>' +
+    '</svg>';
+}
+var POS = [[100, 64], [100, 118], [126, 172], [106, 242], [140, 238], [104, 290]];
+var STOPS = [
+  ['① 嘴巴', '牙齒把食物咬碎，口水讓食物變得濕濕軟軟，比較好吞下去。'],
+  ['② 食道', '一條長長的管子，會把食物往下推，送到胃裡。'],
+  ['③ 胃', '像一個會動的袋子，把食物攪一攪，變成糊糊的。'],
+  ['④ 小腸', '很長很長、彎來彎去。食物裡的養分主要在這裡被吸收，送到全身。'],
+  ['⑤ 大腸', '吸收剩下的水分，沒有用的渣渣變成大便，最後從肛門排出去。']
+];
+document.getElementById('b0').innerHTML = bodySvg('a');
+document.getElementById('b1').innerHTML = bodySvg('b');
+function moveFood(p, k) {
+  var f = document.getElementById(p + 'f');
+  f.style.transform = 'translate(' + POS[k][0] + 'px,' + POS[k][1] + 'px)';
+}
+
+// 第 1 頁：飯糰旅行動畫
+var aT = [];
+function travel() {
+  aT.forEach(clearTimeout); aT = [];
+  var f = document.getElementById('af');
+  f.style.transition = 'none'; f.style.transform = 'translate(100px,-20px)'; void f.getBoundingClientRect();
+  f.style.transition = '';
+  for (var k = 0; k < POS.length; k++) (function (k) { aT.push(setTimeout(function () { moveFood('a', k); }, 300 + k * 1100)); })(k);
+}
+document.getElementById('replay').onclick = function () { travel(); say('食物在身體裡，要走一段長長的旅行！'); };
+
+// 第 2 頁：一站一站
+var tI = 0;
+function showStop(speak) {
+  for (var k = 0; k < 5; k++) document.getElementById('bo' + k).classList.toggle('on', k === tI);
+  moveFood('b', tI);
+  var n = document.getElementById('tname'); n.textContent = STOPS[tI][0]; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = '';
+  document.getElementById('tdesc').textContent = STOPS[tI][1];
+  document.getElementById('tdots').innerHTML = ['嘴巴', '食道', '胃', '小腸', '大腸'].map(function (s, i) { return '<span class="' + (i <= tI ? 'on' : '') + '">' + s + '</span>'; }).join('→');
+  document.getElementById('tnext').textContent = tI === 4 ? '🔄 從頭再走一次' : '👉 下一站';
+  if (speak) say(STOPS[tI][0].slice(2) + '。' + STOPS[tI][1]);
+}
+document.getElementById('tnext').onclick = function () { tI = (tI + 1) % 5; showStop(true); };
+
+// 第 3 頁：排順序
+var ORDER = ['嘴巴', '食道', '胃', '小腸', '大腸'], oI = 0;
+function startOrder() {
+  oI = 0;
+  document.getElementById('slots').innerHTML = ORDER.map(function () { return '<div>？</div>'; }).join('→');
+  document.getElementById('pick').innerHTML = [3, 0, 4, 2, 1].map(function (i) { return '<button data-i="' + i + '">' + ORDER[i] + '</button>'; }).join('');
+  document.getElementById('om').textContent = '第 1 站是哪裡？';
+}
+document.getElementById('pick').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || oI >= 5) return;
+  var i = +b.dataset.i;
+  if (i === oI) {
+    var s = document.getElementById('slots').querySelectorAll('div')[oI];
+    s.textContent = ORDER[i]; s.classList.add('fill'); b.classList.add('used'); oI++;
+    if (oI === 5) { document.getElementById('om').textContent = '🎉 排對了！嘴巴→食道→胃→小腸→大腸'; say('排對了！嘴巴、食道、胃、小腸、大腸。'); }
+    else { document.getElementById('om').textContent = '對！第 ' + (oI + 1) + ' 站是哪裡？'; say('對！' + ORDER[i] + '。下一站是哪裡？'); }
+  } else {
+    b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+    document.getElementById('om').textContent = '還不是這裡喔，再想想！'; say('還不是這裡喔，再想想');
+  }
+});
+document.getElementById('oreset').onclick = function () { startOrder(); say('再排一次！'); };
+
+// 第 4 頁：好習慣
+document.getElementById('habits').addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) c.classList.add('open'); });
+
+window.onStep = function (i) {
+  if (i === 0) travel();
+  if (i === 1) { tI = 0; showStop(false); }
+  if (i === 2) startOrder();
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

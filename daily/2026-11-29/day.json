@@ -400,5 +400,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "形近字：包、抱、跑、泡、飽",
+      "summary": "右邊都是「包」，看左邊的偏旁（扌、足、氵、飠）就知道字的意思，還有組字遊戲。",
+      "file": "daily/2026-11-29/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Breakfast Time!",
+      "summary": "學早餐的食物和飲料單字，用 I usually eat… 和 I like to drink… 說出自己的早餐。",
+      "file": "daily/2026-11-29/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "容量比較：用同樣的杯子量",
+      "summary": "高的不一定裝得多！用一樣大的杯子倒水、數杯數，比較誰裝得多、多幾杯。",
+      "file": "daily/2026-11-29/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "早餐去旅行：消化器官",
+      "summary": "跟著飯糰從嘴巴、食道、胃、小腸走到大腸，認識食物在身體裡的旅行。",
+      "file": "daily/2026-11-29/lessons/science.html"
+    }
+  ]
 }

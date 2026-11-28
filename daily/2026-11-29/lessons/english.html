@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast Time</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #3f6fe0; }
+.morning { position: relative; width: 100%; height: 220px; border-radius: 18px; background: linear-gradient(#ffe7b8, #fff6e0 60%, #d9a066 60%, #c78a4f); overflow: hidden; }
+.morning .sun { position: absolute; left: 50%; top: 130px; margin-left: -34px; font-size: 68px; animation: rise 2.4s ease-out forwards; }
+@keyframes rise { to { top: 8px; } }
+.morning .plate { position: absolute; bottom: 14px; font-size: 52px; opacity: 0; animation: drop .6s ease-out forwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-80px); } to { opacity: 1; transform: none; } }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; width: 100%; }
+.words .card { min-width: 0; }
+.words .e { font-size: 50px; }
+.words .en { font-size: 22px; font-weight: 900; color: #3f6fe0; }
+.words .zh { font-size: 17px; font-weight: 700; color: #6a5536; }
+.tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 4px; }
+.tabs button { min-height: 52px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e8eefc; box-shadow: 0 3px 0 #a9bdf2; color: #23408f; cursor: pointer; }
+.tabs button.on { background: #3f6fe0; box-shadow: 0 3px 0 #23408f; color: #fff; }
+.table { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dish { font-size: 84px; min-height: 100px; animation: pop .45s ease-out; }
+@keyframes pop { from { transform: scale(.2); opacity: 0; } }
+.line { min-height: 2.6em; text-align: center; font-size: clamp(22px, 6vw, 30px); font-weight: 900; color: #23408f; line-height: 1.3; }
+.line small { display: block; font-size: 18px; color: #6a5536; }
+.line b { color: #e0702f; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.choices button small { font-size: 16px; font-weight: 900; color: #5a4632; }
+.choices button { display: flex; flex-direction: column; align-items: center; min-width: 80px; min-height: 64px; padding: 4px 8px; border: 0; border-radius: 16px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 34px; cursor: pointer; }
+.qa { display: grid; gap: 10px; width: 100%; }
+.qa .card { min-width: 0; align-items: stretch; text-align: left; }
+.qa .q { font-size: clamp(20px, 5.2vw, 25px); font-weight: 900; color: #3f6fe0; }
+.qa .a { display: none; margin-top: 6px; font-size: clamp(19px, 5vw, 23px); font-weight: 900; color: #0e6b2e; }
+.qa .zh { font-size: 17px; font-weight: 700; color: #6a5536; }
+.qa .card.open .a { display: block; animation: pop .4s ease-out; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容：每一頁一個 section.step ===== -->
+<section class="step" data-lang="en-US" data-auto="Good morning! The sun is up. It's breakfast time!">
+    <h1>🍳 Breakfast Time!</h1>
+    <div class="stage"><div class="morning" id="morning"></div></div>
+    <p class="big">Good morning!<br>It's breakfast time!</p>
+    <p class="small">早安！早餐時間到了！</p>
+    <p class="center"><button class="say" id="mplay" data-lang="en-US">▶️ 再看一次</button></p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Let's learn breakfast words. Tap a card to hear it.">
+    <h1>🥪 早餐單字</h1>
+    <p class="small">點卡片聽英文怎麼說</p>
+    <div class="words">
+      <button class="card" data-say="eggs" data-lang="en-US"><span class="e">🍳</span><span class="en">eggs</span><span class="zh">蛋</span></button>
+      <button class="card" data-say="toast" data-lang="en-US"><span class="e">🍞</span><span class="en">toast</span><span class="zh">吐司</span></button>
+      <button class="card" data-say="a rice ball" data-lang="en-US"><span class="e">🍙</span><span class="en">a rice ball</span><span class="zh">飯糰</span></button>
+      <button class="card" data-say="a sandwich" data-lang="en-US"><span class="e">🥪</span><span class="en">a sandwich</span><span class="zh">三明治</span></button>
+      <button class="card" data-say="steamed buns" data-lang="en-US"><span class="e">🥟</span><span class="en">steamed buns</span><span class="zh">包子</span></button>
+      <button class="card" data-say="cereal" data-lang="en-US"><span class="e">🥣</span><span class="en">cereal</span><span class="zh">麥片</span></button>
+      <button class="card" data-say="milk" data-lang="en-US"><span class="e">🥛</span><span class="en">milk</span><span class="zh">牛奶</span></button>
+      <button class="card" data-say="soy milk" data-lang="en-US"><span class="e">🫘</span><span class="en">soy milk</span><span class="zh">豆漿</span></button>
+      <button class="card" data-say="juice" data-lang="en-US"><span class="e">🧃</span><span class="en">juice</span><span class="zh">果汁</span></button>
+      <button class="card" data-say="water" data-lang="en-US"><span class="e">💧</span><span class="en">water</span><span class="zh">水</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Make your breakfast! Tap the food and drinks, and say the sentence.">
+    <h1>🍽️ 做我的早餐</h1>
+    <div class="tabs"><button id="teat" class="on">🍙 I eat…</button><button id="tdrink">🥛 I drink…</button></div>
+    <div class="stage" style="flex-direction:column">
+      <div class="table"><div class="dish" id="dish">🍽️</div><div class="line" id="bline">Tap the food below!<small>點下面的食物</small></div></div>
+      <div class="choices" id="bch"></div>
+    </div>
+    <p class="small">吃的用 <b>eat</b>，喝的用 <b>drink</b>！</p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Let's practice! Tap a question to see an answer.">
+    <h1>💬 問答練習</h1>
+    <div class="qa" id="qa">
+      <button class="card" data-q="What do you usually eat for breakfast?" data-ans="I usually eat a rice ball."><span class="q">🔊 What do you usually eat for breakfast?</span><span class="zh">你早餐通常吃什麼？</span><span class="a">👉 I usually eat a rice ball.<br><span class="zh">我通常吃飯糰。</span></span></button>
+      <button class="card" data-q="What do you like to drink in the morning?" data-ans="I like to drink soy milk."><span class="q">🔊 What do you like to drink in the morning?</span><span class="zh">你早上喜歡喝什麼？</span><span class="a">👉 I like to drink soy milk.<br><span class="zh">我喜歡喝豆漿。</span></span></button>
+      <button class="card" data-q="Where do you eat breakfast?" data-ans="I eat breakfast at home."><span class="q">🔊 Where do you eat breakfast?</span><span class="zh">你在哪裡吃早餐？</span><span class="a">👉 I eat breakfast at home.<br><span class="zh">我在家吃早餐。</span></span></button>
+      <button class="card" data-q="Do you eat breakfast every day?" data-ans="Yes, I eat breakfast every day."><span class="q">🔊 Do you eat breakfast every day?</span><span class="zh">你每天都吃早餐嗎？</span><span class="a">👉 Yes, I eat breakfast every day.<br><span class="zh">是的，我每天都吃早餐。</span></span></button>
+    </div>
+    <p class="small">先點一次聽問題，再點一次聽回答。</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！我喜歡喝豆漿，英文怎麼說？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">「我喜歡喝豆漿。」<br>英文怎麼說？</p>
+    <div class="quiz" data-why="喝東西用 drink，豆漿是 soy milk，所以是 I like to drink soy milk.">
+      <button>I like to eat soy milk.</button><button data-right>I like to drink soy milk.</button><button>I like to drink a rice ball.</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Where do you eat breakfast?">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big" data-say="Where do you eat breakfast?" data-lang="en-US">🔊 Where do you eat breakfast?</p>
+    <p class="small">哪一個是正確的回答？</p>
+    <div class="quiz" data-why="Where 問的是在哪裡，所以要回答地方：at home 在家。">
+      <button>I usually eat eggs.</button><button>Yes, I do.</button><button data-right>I eat breakfast at home.</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+// 第 1 頁：太陽升起、早餐上桌
+var mT = [];
+function morning() {
+  mT.forEach(clearTimeout); mT = [];
+  var m = document.getElementById('morning');
+  m.innerHTML = '<span class="sun">🌞</span>';
+  ['🍳', '🍞', '🥛', '🍙'].forEach(function (e, i) {
+    mT.push(setTimeout(function () { var s = document.createElement('span'); s.className = 'plate'; s.style.left = (10 + i * 22) + '%'; s.textContent = e; m.appendChild(s); }, 1800 + i * 500));
+  });
+}
+document.getElementById('mplay').onclick = function () { morning(); say("Good morning! It's breakfast time!", 'en-US'); };
+
+// 第 3 頁：做早餐
+var EAT = [['🍳🍞', 'eggs and toast', '蛋和吐司'], ['🍙', 'a rice ball', '飯糰'], ['🥪', 'a sandwich', '三明治'], ['🥟', 'steamed buns', '包子'], ['🥣', 'cereal', '麥片']];
+var DRINK = [['🥛', 'milk', '牛奶'], ['🫘', 'soy milk', '豆漿'], ['🧃', 'juice', '果汁'], ['💧', 'water', '水']];
+var mode = 'eat';
+function setMode(m) {
+  mode = m;
+  document.getElementById('teat').classList.toggle('on', m === 'eat');
+  document.getElementById('tdrink').classList.toggle('on', m === 'drink');
+  var list = m === 'eat' ? EAT : DRINK;
+  document.getElementById('bch').innerHTML = list.map(function (f, i) { return '<button data-i="' + i + '">' + f[0] + '<small>' + f[2] + '</small></button>'; }).join('');
+  document.getElementById('dish').textContent = m === 'eat' ? '🍽️' : '🥤';
+  document.getElementById('bline').innerHTML = (m === 'eat' ? 'I usually eat ___.' : 'I like to drink ___.') + '<small>點下面的' + (m === 'eat' ? '食物' : '飲料') + '</small>';
+}
+document.getElementById('teat').onclick = function () { setMode('eat'); say('I usually eat...', 'en-US'); };
+document.getElementById('tdrink').onclick = function () { setMode('drink'); say('I like to drink...', 'en-US'); };
+document.getElementById('bch').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var f = (mode === 'eat' ? EAT : DRINK)[+b.dataset.i];
+  var d = document.getElementById('dish'); d.textContent = f[0]; d.style.animation = 'none'; void d.offsetWidth; d.style.animation = '';
+  var en = mode === 'eat' ? 'I usually eat ' + f[1] + '.' : 'I like to drink ' + f[1] + '.';
+  var zh = mode === 'eat' ? '我通常吃' + f[2] + '。' : '我喜歡喝' + f[2] + '。';
+  document.getElementById('bline').innerHTML = en.replace(f[1], '<b>' + f[1] + '</b>') + '<small>' + zh + '</small>';
+  say(en, 'en-US');
+});
+
+// 第 4 頁：問答
+document.getElementById('qa').addEventListener('click', function (e) {
+  var c = e.target.closest('.card'); if (!c) return;
+  if (!c.classList.contains('open')) { c.classList.add('open'); say(c.dataset.q, 'en-US'); }
+  else say(c.dataset.ans, 'en-US');
+});
+
+window.onStep = function (i) {
+  if (i === 0) morning();
+  if (i === 2) setMode('eat');
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
