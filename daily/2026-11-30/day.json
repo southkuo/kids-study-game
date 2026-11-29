@@ -419,5 +419,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "雨字頭和竹字頭",
+      "summary": "認識雨字頭（雪、雲、雷）和竹字頭（筆、筷、笑），分清楚竹字頭和草字頭，再玩部首分一分。",
+      "file": "daily/2026-11-30/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Rainy Days",
+      "summary": "學天氣說法和 Is it raining now? 的回答，幫小朋友穿雨具（an umbrella、a raincoat），說說下雨天在家做什麼。",
+      "file": "daily/2026-11-30/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "三角形和四邊形",
+      "summary": "一起數邊和角，當形狀小偵探分辨三角形、四邊形，剪一刀看正方形變三角形，再用乘法算一共幾條邊。",
+      "file": "daily/2026-11-30/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "下雨天的小客人：蝸牛",
+      "summary": "認識蝸牛的殼、大小觸角和腹足，看看牠為什麼喜歡下雨天、怎麼爬，以及觀察蝸牛的好習慣。",
+      "file": "daily/2026-11-30/lessons/science.html"
+    }
+  ]
 }

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角形和四邊形</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #2f8fd8; }
+.fly { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.fly svg { animation: flyin .8s ease-out both; }
+.fly svg:nth-child(2) { animation-delay: .4s; }
+.fly svg:nth-child(3) { animation-delay: .8s; }
+@keyframes flyin { from { transform: translateY(-120px) rotate(-90deg); opacity: 0; } }
+.spin { animation: wob 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes wob { 50% { transform: rotate(8deg) scale(1.05); } }
+.side { stroke: #2b4a66; stroke-width: 6; stroke-linecap: round; transition: stroke .3s; }
+.side.hi { stroke: #e0702f; stroke-width: 10; }
+.dot { fill: transparent; transition: fill .3s; }
+.dot.hi { fill: #e0702f; }
+.num { font-size: 24px; font-weight: 900; fill: #e0702f; opacity: 0; transition: opacity .3s; }
+.num.hi { opacity: 1; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.ctrl button { min-width: 110px; min-height: 56px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e1effb; box-shadow: 0 4px 0 #8cc0ea; color: #1b5a8f; cursor: pointer; }
+.ctrl button:active { transform: translateY(2px); }
+.ctrl button.on { background: #2f8fd8; color: #fff; box-shadow: 0 4px 0 #1b5a8f; }
+.ctrl button:disabled { opacity: .4; }
+.msg { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(19px, 5vw, 23px); font-weight: 900; color: #2b4a66; line-height: 1.45; }
+.msg b { color: #e0702f; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.grid3 .card { min-width: 0; min-height: 110px; justify-content: center; padding: 8px 4px; font-size: 17px; font-weight: 900; color: #2b4a66; }
+.grid3 .card.t { background: #fff1d6; box-shadow: 0 4px 0 #f0b44a; }
+.grid3 .card.q { background: #dcecfb; box-shadow: 0 4px 0 #6aa9e0; }
+.grid3 .card.x { background: #eee; box-shadow: 0 4px 0 #bbb; }
+.cut { transition: transform .8s ease-in-out; }
+.many { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 70px; width: 100%; }
+.many svg { animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.2); opacity: 0; } }
+.quiz svg { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容：每一頁一個 section.step ===== -->
+  <section class="step" data-auto="形狀外星人來了！有三角形，有四邊形。今天要學會看形狀的邊和角。">
+    <h1>🔺 三角形和四邊形 🟦</h1>
+    <div class="stage">
+      <div class="fly">
+        <svg width="120" height="110" viewBox="0 0 120 110"><polygon class="spin" points="60,8 112,100 8,100" fill="#f59e0b" stroke="#333" stroke-width="4"/></svg>
+        <svg width="70" height="70" viewBox="0 0 70 70"><text x="35" y="52" font-size="50" text-anchor="middle">👾</text></svg>
+        <svg width="120" height="110" viewBox="0 0 120 110"><rect class="spin" x="12" y="14" width="96" height="84" fill="#3b82f6" stroke="#333" stroke-width="4"/></svg>
+      </div>
+    </div>
+    <p class="big">看形狀，要看它的<br><b style="color:#e0702f">邊</b>和<b style="color:#e0702f">角</b>！</p>
+    <p class="center"><button class="say" data-say="看形狀，要看它的邊和角！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="直直的線是邊，兩條邊碰在一起的尖尖地方是角。按數邊或數角，一起數一數。">
+    <h1>✋ 數一數邊和角</h1>
+    <div class="stage" style="flex-direction:column">
+      <svg id="shapeSvg" width="240" height="190" viewBox="0 0 240 190"></svg>
+      <div class="msg" id="cm">選一個形狀，再按「數邊」或「數角」。</div>
+    </div>
+    <div class="ctrl" id="pick"><button data-s="tri" class="on">🔺 三角形</button><button data-s="quad">🟦 四邊形</button></div>
+    <div class="ctrl"><button id="cSide">📏 數邊</button><button id="cAng">📐 數角</button></div>
+  </section>
+
+  <section class="step" data-auto="形狀小偵探！點一點每個形狀，看看它是三角形、四邊形，還是都不是。">
+    <h1>🕵️ 形狀小偵探</h1>
+    <div class="grid3" id="det">
+      <button class="card" data-k="t" data-m="3 條邊、3 個角，是<b>三角形</b>。" data-v="3條邊、3個角，是三角形。"><svg width="80" height="70" viewBox="0 0 80 70"><polygon points="8,8 8,64 74,64" fill="#f59e0b" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="q" data-m="4 條邊、4 個角，是<b>四邊形</b>。" data-v="4條邊、4個角，是四邊形。"><svg width="80" height="70" viewBox="0 0 80 70"><polygon points="22,8 76,8 58,62 4,62" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="x" data-m="邊沒有圍起來，有一個開口，<b>不是三角形</b>。" data-v="邊沒有圍起來，有一個開口，不是三角形。"><svg width="80" height="70" viewBox="0 0 80 70"><polyline points="34,14 6,64 74,64 46,14" fill="none" stroke="#333" stroke-width="4"/></svg></button>
+      <button class="card" data-k="q" data-m="正方形有 4 條邊、4 個角，也是<b>四邊形</b>。" data-v="正方形有4條邊、4個角，也是四邊形。"><svg width="80" height="70" viewBox="0 0 80 70"><rect x="12" y="4" width="60" height="60" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="x" data-m="圓形沒有直直的邊，也沒有角，<b>都不是</b>。" data-v="圓形沒有直直的邊，也沒有角，都不是。"><svg width="80" height="70" viewBox="0 0 80 70"><circle cx="40" cy="35" r="30" fill="#22c55e" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="t" data-m="倒過來也一樣：3 條邊、3 個角，是<b>三角形</b>。" data-v="倒過來也一樣，3條邊、3個角，是三角形。"><svg width="80" height="70" viewBox="0 0 80 70"><polygon points="6,6 74,6 40,66" fill="#f59e0b" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="q" data-m="4 條邊、4 個角，是<b>四邊形</b>。邊不一樣長也可以！" data-v="4條邊、4個角，是四邊形。邊不一樣長也可以！"><svg width="80" height="70" viewBox="0 0 80 70"><polygon points="24,8 56,8 76,64 4,64" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="x" data-m="有一條邊是彎彎的，<b>都不是</b>。" data-v="有一條邊是彎彎的，都不是。"><svg width="80" height="70" viewBox="0 0 80 70"><path d="M6,60 L74,60 A34,34 0 0 0 6,60 Z" fill="#a78bfa" stroke="#333" stroke-width="3"/></svg></button>
+      <button class="card" data-k="q" data-m="長方形有 4 條邊、4 個角，是<b>四邊形</b>。" data-v="長方形有4條邊、4個角，是四邊形。"><svg width="80" height="70" viewBox="0 0 80 70"><rect x="4" y="16" width="72" height="40" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></button>
+    </div>
+    <div class="msg" id="dm" style="margin-top:12px">邊要<b>直直的</b>，還要<b>圍起來</b>喔！</div>
+  </section>
+
+  <section class="step" data-auto="一張正方形的紙，從一個角剪到對面的角，會變成什麼？按剪一刀看看。">
+    <h1>✂️ 剪一刀</h1>
+    <div class="stage" style="flex-direction:column">
+      <svg width="220" height="170" viewBox="0 0 220 170">
+        <polygon id="cutA" class="cut" points="50,20 170,20 50,140" fill="#fde68a" stroke="#333" stroke-width="3"/>
+        <polygon id="cutB" class="cut" points="170,20 170,140 50,140" fill="#fcd34d" stroke="#333" stroke-width="3"/>
+        <line id="cutL" x1="50" y1="140" x2="170" y2="20" stroke="#dc2626" stroke-width="3" stroke-dasharray="7,5"/>
+      </svg>
+      <div class="msg" id="xm">沿著紅色虛線剪下去……</div>
+    </div>
+    <div class="ctrl"><button id="doCut">✂️ 剪一刀</button><button id="unCut">🔄 拼回去</button></div>
+  </section>
+
+  <section class="step" data-auto="形狀越來越多！每個三角形有3條邊，每個四邊形有4條邊。按加一個，算算一共有幾條邊。">
+    <h1>➕ 一共幾條邊？</h1>
+    <div class="ctrl" id="kind"><button data-k="3" class="on">🔺 三角形</button><button data-k="4">🟦 四邊形</button></div>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="many" id="many"></div>
+      <div class="msg" id="mm"></div>
+    </div>
+    <div class="ctrl"><button id="addOne">➕ 加一個</button><button id="clrMany">🔄 重來</button></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！四邊形有幾條邊？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">四邊形有幾條邊？</p>
+    <div class="quiz" data-why="四邊形，名字裡就有「四」，有4條邊、4個角。">
+      <button>3 條</button><button data-right>4 條</button><button>5 條</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！下面哪一個是三角形？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">哪一個是<b style="color:#e0702f">三角形</b>？</p>
+    <div class="quiz" data-why="三角形要有3條直直的邊，而且要圍起來。有開口的不算，正方形有4條邊。">
+      <button><svg width="90" height="70" viewBox="0 0 90 70"><polyline points="38,10 8,64 82,64 52,10" fill="none" stroke="#333" stroke-width="4"/></svg></button>
+      <button data-right><svg width="90" height="70" viewBox="0 0 90 70"><polygon points="12,10 84,40 12,64" fill="#f59e0b" stroke="#333" stroke-width="3"/></svg></button>
+      <button><svg width="90" height="70" viewBox="0 0 90 70"><rect x="17" y="5" width="58" height="58" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！2個四邊形，一共有幾個角？">
+    <h1>✏️ 小測驗 3</h1>
+    <p class="big">2 個四邊形，一共有幾個角？</p>
+    <p class="center"><svg width="170" height="70" viewBox="0 0 170 70"><rect x="8" y="8" width="66" height="54" fill="#3b82f6" stroke="#333" stroke-width="3"/><rect x="96" y="8" width="66" height="54" fill="#3b82f6" stroke="#333" stroke-width="3"/></svg></p>
+    <div class="quiz" data-why="每個四邊形有4個角，2個就是2個4：4乘2等於8，四二得八。">
+      <button>6 個</button><button data-right>8 個</button><button>4 個</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+// 第 2 頁：數邊和角
+var SH = {
+  tri: { name: '三角形', pts: [[120, 28], [200, 160], [40, 160]] },
+  quad: { name: '四邊形', pts: [[50, 32], [190, 32], [190, 158], [50, 158]] }
+};
+var curS = 'tri', cT = [];
+function drawShape() {
+  cT.forEach(clearTimeout); cT = [];
+  var p = SH[curS].pts, n = p.length, h = '<polygon points="' + p.map(function (a) { return a.join(','); }).join(' ') + '" fill="' + (curS === 'tri' ? '#fde3b0' : '#cfe3fa') + '"/>';
+  var cx = 0, cy = 0; p.forEach(function (a) { cx += a[0] / n; cy += a[1] / n; });
+  for (var i = 0; i < n; i++) {
+    var a = p[i], b = p[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    h += '<line class="side" id="s' + i + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+    var dx = mx - cx, dy = my - cy, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+    h += '<text class="num" id="sn' + i + '" x="' + (mx + dx / dl * 22) + '" y="' + (my + dy / dl * 22 + 8) + '" text-anchor="middle">' + (i + 1) + '</text>';
+  }
+  for (var j = 0; j < n; j++) h += '<circle class="dot" id="d' + j + '" cx="' + p[j][0] + '" cy="' + p[j][1] + '" r="11"/>';
+  document.getElementById('shapeSvg').innerHTML = h;
+  document.getElementById('cm').textContent = '這是' + SH[curS].name + '。按「數邊」或「數角」。';
+}
+var ZH = ['一', '二', '三', '四'];
+function countIt(kind) {
+  drawShape();
+  var n = SH[curS].pts.length, word = kind === 'side' ? '條邊' : '個角';
+  for (var i = 0; i < n; i++) (function (i) {
+    cT.push(setTimeout(function () {
+      if (kind === 'side') { document.getElementById('s' + i).classList.add('hi'); document.getElementById('sn' + i).classList.add('hi'); }
+      else document.getElementById('d' + i).classList.add('hi');
+      say(ZH[i]);
+    }, 700 * i));
+  })(i);
+  cT.push(setTimeout(function () {
+    document.getElementById('cm').innerHTML = SH[curS].name + '有 <b>' + n + '</b> ' + word + '！';
+    say(SH[curS].name + '有' + n + word + '！');
+  }, 700 * n));
+}
+document.getElementById('pick').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  curS = b.dataset.s;
+  [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+  drawShape(); say(SH[curS].name);
+});
+document.getElementById('cSide').onclick = function () { countIt('side'); };
+document.getElementById('cAng').onclick = function () { countIt('ang'); };
+
+// 第 3 頁：形狀小偵探
+document.getElementById('det').addEventListener('click', function (e) {
+  var c = e.target.closest('.card'); if (!c) return;
+  c.classList.add(c.dataset.k);
+  document.getElementById('dm').innerHTML = c.dataset.m;
+  say(c.dataset.v);
+});
+function resetDet() {
+  [].forEach.call(document.querySelectorAll('#det .card'), function (c) { c.classList.remove('t', 'q', 'x'); });
+  document.getElementById('dm').innerHTML = '邊要<b>直直的</b>，還要<b>圍起來</b>喔！';
+}
+
+// 第 4 頁：剪一刀
+function resetCut() {
+  document.getElementById('cutA').style.transform = '';
+  document.getElementById('cutB').style.transform = '';
+  document.getElementById('cutL').style.opacity = 1;
+  document.getElementById('xm').textContent = '沿著紅色虛線剪下去……';
+}
+document.getElementById('doCut').onclick = function () {
+  document.getElementById('cutL').style.opacity = 0;
+  document.getElementById('cutA').style.transform = 'translate(-22px,-12px)';
+  document.getElementById('cutB').style.transform = 'translate(22px,12px)';
+  document.getElementById('xm').innerHTML = '變成 <b>2 個三角形</b>！<br>每一塊都有 3 條邊、3 個角。';
+  say('變成2個三角形！每一塊都有3條邊、3個角。');
+};
+document.getElementById('unCut').onclick = function () { resetCut(); say('拼回去，又是一個正方形。'); };
+
+// 第 5 頁：一共幾條邊（口訣：每個形狀的邊數在前）
+var KOU = {
+  3: ['三一得三', '三二得六', '三三得九', '三四十二', '三五十五'],
+  4: ['四一得四', '四二得八', '四三十二', '四四十六', '四五二十']
+};
+var kind = 3, cnt = 0;
+var TRI = '<svg width="54" height="50" viewBox="0 0 54 50"><polygon points="27,4 50,46 4,46" fill="#f59e0b" stroke="#333" stroke-width="2.5"/></svg>';
+var QUA = '<svg width="54" height="50" viewBox="0 0 54 50"><rect x="5" y="5" width="44" height="40" fill="#3b82f6" stroke="#333" stroke-width="2.5"/></svg>';
+function resetMany() {
+  cnt = 0;
+  document.getElementById('many').innerHTML = '';
+  document.getElementById('mm').textContent = '按「加一個」開始！';
+  document.getElementById('addOne').disabled = false;
+}
+document.getElementById('kind').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  kind = +b.dataset.k;
+  [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+  resetMany(); say(kind === 3 ? '三角形，每個有3條邊' : '四邊形，每個有4條邊');
+});
+document.getElementById('addOne').onclick = function () {
+  if (cnt >= 5) return;
+  cnt++;
+  document.getElementById('many').insertAdjacentHTML('beforeend', kind === 3 ? TRI : QUA);
+  var total = kind * cnt, k = KOU[kind][cnt - 1], nm = kind === 3 ? '三角形' : '四邊形';
+  document.getElementById('mm').innerHTML = cnt + ' 個' + nm + '：' + cnt + ' 個 ' + kind + '<br>' + kind + ' × ' + cnt + ' = <b>' + total + '</b> 條邊（' + k + '）';
+  say(cnt + '個' + nm + '，' + k + '，一共' + total + '條邊');
+  if (cnt >= 5) this.disabled = true;
+};
+document.getElementById('clrMany').onclick = function () { resetMany(); say('重來！'); };
+
+window.onStep = function (i) {
+  if (i === 1) drawShape();
+  if (i === 2) resetDet();
+  if (i === 3) resetCut();
+  if (i === 4) resetMany();
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
