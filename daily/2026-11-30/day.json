@@ -1,0 +1,423 @@
+{
+  "date": "2026-11-30",
+  "theme": "下雨天的形狀",
+  "homework": {
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Rainy days 下雨天",
+      "questionAudio": "daily/2026-11-30/audio/",
+      "items": [
+        {
+          "q": "What day is today?",
+          "zh": "今天星期幾？",
+          "lines": [
+            {
+              "en": "Today is {today}.",
+              "zh": "今天是{todayZh}。"
+            }
+          ]
+        },
+        {
+          "q": "Is it raining now?",
+          "zh": "現在在下雨嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌧️ 有下雨",
+                  "en": "Yes, it is. It is raining now.",
+                  "zh": "有，現在正在下雨。"
+                },
+                {
+                  "pick": "☀️ 晴天",
+                  "en": "No, it isn't. It is sunny now.",
+                  "zh": "沒有，現在是晴天。"
+                },
+                {
+                  "pick": "☁️ 陰天",
+                  "en": "No, it isn't. It is cloudy now.",
+                  "zh": "沒有，現在是陰天。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you need on a rainy day?",
+          "zh": "下雨天你需要什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "☂️ 雨傘",
+                  "en": "I need an umbrella.",
+                  "zh": "我需要一把雨傘。"
+                },
+                {
+                  "pick": "🧥 雨衣",
+                  "en": "I need a raincoat.",
+                  "zh": "我需要一件雨衣。"
+                },
+                {
+                  "pick": "👢 雨鞋",
+                  "en": "I need rain boots.",
+                  "zh": "我需要雨鞋。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you like to do at home on a rainy day?",
+          "zh": "下雨天你喜歡在家做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "📚 看書",
+                  "en": "I like to read books at home.",
+                  "zh": "我喜歡在家看書。"
+                },
+                {
+                  "pick": "🖍️ 畫畫",
+                  "en": "I like to draw pictures at home.",
+                  "zh": "我喜歡在家畫畫。"
+                },
+                {
+                  "pick": "🧸 玩玩具",
+                  "en": "I like to play with my toys at home.",
+                  "zh": "我喜歡在家玩玩具。"
+                },
+                {
+                  "pick": "🧩 拼拼圖",
+                  "en": "I like to do puzzles at home.",
+                  "zh": "我喜歡在家拼拼圖。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you like rainy days?",
+          "zh": "你喜歡下雨天嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👍 喜歡",
+                  "en": "Yes, I do. I like the sound of the rain.",
+                  "zh": "喜歡，我喜歡聽下雨的聲音。"
+                },
+                {
+                  "pick": "👎 不喜歡",
+                  "en": "No, I don't. I can't play outside on rainy days.",
+                  "zh": "不喜歡，下雨天我不能去外面玩。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：雨字頭和竹字頭",
+      "battle": {
+        "theme": "sky",
+        "fx": "arrow",
+        "foe": {
+          "name": "老鷹",
+          "icon": "svg:eagle"
+        },
+        "foeMoves": [
+          [
+            "暴雨亂打",
+            "🌧️"
+          ],
+          [
+            "打雷轟轟",
+            "⚡"
+          ],
+          [
+            "翅膀強風",
+            "🌪️"
+          ]
+        ],
+        "moves": [
+          [
+            "竹箭",
+            "🎋"
+          ],
+          [
+            "雨點箭",
+            "💧"
+          ],
+          [
+            "神射一箭",
+            "🏹"
+          ]
+        ],
+        "special": [
+          "三支竹箭齊發",
+          "🏹"
+        ]
+      },
+      "questions": [
+        {
+          "text": "「雪」的部首是什麼？",
+          "options": [
+            "雨",
+            "山",
+            "日"
+          ],
+          "answer": "雨",
+          "say": "下雪的雪，部首是什麼",
+          "visual": "<div style=\"font-size:56px\">雪</div>",
+          "explain": "「雪」上面是「雨」，叫做<b>雨字頭</b>。雪是從天上掉下來的，和下雨一樣，所以用雨字頭。"
+        },
+        {
+          "text": "哪一個字是雨字頭？",
+          "options": [
+            "雷",
+            "田",
+            "畫",
+            "苗"
+          ],
+          "answer": "雷",
+          "say": "哪一個字是雨字頭",
+          "explain": "「雷」上面是「雨」，下面是「田」，部首是雨。「田」「畫」的部首是田，「苗」上面是草字頭。"
+        },
+        {
+          "text": "哪一組字的部首都是「雨」？",
+          "options": [
+            "雪、雲、電",
+            "雪、雲、書",
+            "雪、草、電"
+          ],
+          "answer": "雪、雲、電",
+          "say": "哪一組字的部首都是雨",
+          "explain": "雪、雲、電上面都有「雨」。雲在天上，打雷閃電常常在下雨天，所以都和天氣有關。「書」「草」沒有雨字頭。"
+        },
+        {
+          "text": "「筆」的部首是什麼？",
+          "options": [
+            "竹",
+            "艹",
+            "木"
+          ],
+          "answer": "竹",
+          "say": "鉛筆的筆，部首是什麼",
+          "visual": "<div style=\"font-size:56px\">筆</div>",
+          "explain": "「筆」上面是兩個小小的「竹」，叫做<b>竹字頭</b>（⺮）。以前的毛筆，筆桿是用竹子做的。"
+        },
+        {
+          "text": "哪一個字是竹字頭？",
+          "options": [
+            "草",
+            "等",
+            "花",
+            "苦"
+          ],
+          "answer": "等",
+          "say": "哪一個字是竹字頭",
+          "explain": "竹字頭（⺮）看起來像兩個小小的「竹」；草字頭（艹）像小草長出來。「等」上面是竹字頭，「草」「花」「苦」都是草字頭。"
+        },
+        {
+          "text": "哪一個字的部首是草字頭（艹）？",
+          "options": [
+            "笑",
+            "答",
+            "茶",
+            "算"
+          ],
+          "answer": "茶",
+          "say": "哪一個字的部首是草字頭",
+          "explain": "「茶」是用茶樹的葉子泡的，是植物，所以用草字頭。「笑」「答」「算」上面都是竹字頭。"
+        },
+        {
+          "text": "吃飯用的（　）子，是竹字頭的字。",
+          "options": [
+            "筷",
+            "快",
+            "塊"
+          ],
+          "answer": "筷",
+          "say": "吃飯用的什麼子，是竹字頭的字",
+          "explain": "「筷子」的「筷」是竹字頭，因為筷子常常是用竹子做的。「快」是豎心旁，「塊」是土字旁。"
+        },
+        {
+          "text": "下雨天，天上轟隆隆的，在打（　）。",
+          "options": [
+            "雷",
+            "雪",
+            "霜"
+          ],
+          "answer": "雷",
+          "say": "下雨天，天上轟隆隆的，在打什麼",
+          "explain": "「轟隆隆」是打雷的聲音，所以是「打雷」。雪和霜不會發出轟隆隆的聲音。"
+        },
+        {
+          "text": "小安考了一百分，開心得（　）哈哈。",
+          "options": [
+            "笑",
+            "等",
+            "答"
+          ],
+          "answer": "笑",
+          "say": "小安考了一百分，開心得什麼哈哈",
+          "explain": "開心的時候會「笑哈哈」。「笑」也是竹字頭的字喔！「等」「答」放進句子裡意思不通。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "平面圖形：三角形和四邊形（邊和角）",
+      "battle": {
+        "theme": "space",
+        "foe": {
+          "name": "形狀外星人",
+          "icon": "👾"
+        },
+        "foeMoves": [
+          [
+            "三角光線",
+            "🔺"
+          ],
+          [
+            "方塊炸彈",
+            "🟦"
+          ],
+          [
+            "轉圈圈飛碟",
+            "🛸"
+          ]
+        ],
+        "moves": [
+          [
+            "雷射光",
+            "🔦"
+          ],
+          [
+            "三角飛彈",
+            "🔺"
+          ],
+          [
+            "方塊砲",
+            "🟧"
+          ]
+        ],
+        "special": [
+          "形狀大合體",
+          "💥"
+        ]
+      },
+      "questions": [
+        {
+          "text": "這是什麼形狀？",
+          "options": [
+            "三角形",
+            "四邊形",
+            "圓形"
+          ],
+          "answer": "三角形",
+          "visual": "<div style=\"text-align:center\"><svg width=\"120\" height=\"100\" viewBox=\"0 0 120 100\"><polygon points=\"60,8 112,92 8,92\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"3\"/></svg></div>",
+          "explain": "它有 3 條直直的邊、3 個角，所以是<b>三角形</b>。"
+        },
+        {
+          "text": "三角形有幾條邊？",
+          "options": [
+            "3",
+            "4",
+            "2"
+          ],
+          "answer": "3",
+          "visual": "<div style=\"text-align:center\"><svg width=\"120\" height=\"100\" viewBox=\"0 0 120 100\"><polygon points=\"60,8 112,92 8,92\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"3\"/></svg></div>",
+          "explain": "沿著三角形的邊用手指走一圈：1、2、3，一共 3 條邊。「三」角形就是有 3 條邊、3 個角。"
+        },
+        {
+          "text": "四邊形有幾個角？",
+          "options": [
+            "4",
+            "3",
+            "5"
+          ],
+          "answer": "4",
+          "visual": "<div style=\"text-align:center\"><svg width=\"120\" height=\"100\" viewBox=\"0 0 120 100\"><rect x=\"15\" y=\"12\" width=\"90\" height=\"76\" fill=\"#3b82f6\" stroke=\"#333\" stroke-width=\"3\"/></svg></div>",
+          "explain": "四邊形有 4 條邊，兩條邊碰在一起的地方就是一個角，數一數四個角落：1、2、3、4，一共 4 個角。"
+        },
+        {
+          "text": "數一數，下面有幾個三角形？",
+          "options": [
+            "3",
+            "2",
+            "5",
+            "8"
+          ],
+          "answer": "3",
+          "visual": "<div style=\"text-align:center\"><svg width=\"250\" height=\"110\" viewBox=\"0 0 250 110\"><polygon points=\"30,5 55,49 5,49\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"70\" y=\"6\" width=\"42\" height=\"42\" fill=\"#3b82f6\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"27\" r=\"21\" fill=\"#22c55e\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"215,5 240,49 190,49\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"10\" y=\"60\" width=\"42\" height=\"42\" fill=\"#3b82f6\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"100,58 125,102 75,102\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"80\" r=\"21\" fill=\"#22c55e\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"195\" y=\"60\" width=\"42\" height=\"42\" fill=\"#3b82f6\" stroke=\"#333\" stroke-width=\"2\"/></svg></div>",
+          "say": "數一數，下面有幾個三角形",
+          "explain": "只數有 3 條邊的形狀：橘色的三角形有 3 個。藍色的是四邊形，綠色的是圓形，都不算。"
+        },
+        {
+          "text": "下面哪一個是四邊形？",
+          "options": [
+            "長方形",
+            "圓形",
+            "三角形"
+          ],
+          "answer": "長方形",
+          "explain": "長方形有 4 條邊、4 個角，所以是四邊形。圓形沒有直直的邊，三角形只有 3 條邊。"
+        },
+        {
+          "text": "3 個三角形，一共有幾條邊？",
+          "options": [
+            "9",
+            "6",
+            "12",
+            "3"
+          ],
+          "answer": "9",
+          "visual": "<div style=\"text-align:center\"><svg width=\"180\" height=\"70\" viewBox=\"0 0 180 70\"><polygon points=\"30,20 55,64 5,64\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"90,20 115,64 65,64\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"150,20 175,64 125,64\" fill=\"#f59e0b\" stroke=\"#333\" stroke-width=\"2\"/></svg></div>",
+          "explain": "每個三角形有 3 條邊，3 個三角形就是 3 個 3：3 × 3 = 9（三三得九）。"
+        },
+        {
+          "text": "5 個四邊形，一共有幾個角？",
+          "options": [
+            "20",
+            "9",
+            "25",
+            "16"
+          ],
+          "answer": "20",
+          "explain": "每個四邊形有 4 個角，5 個就是 5 個 4：4 × 5 = 20（四五二十）。"
+        },
+        {
+          "text": "小樂用牙籤排形狀，排了 2 個三角形和 1 個四邊形，每條邊用 1 根牙籤，牙籤都不共用。一共用了幾根牙籤？",
+          "options": [
+            "10",
+            "7",
+            "9",
+            "11"
+          ],
+          "answer": "10",
+          "say": "小樂用牙籤排形狀，排了2個三角形和1個四邊形，每條邊用1根牙籤，牙籤都不共用，一共用了幾根牙籤",
+          "explain": "2 個三角形：3 × 2 = 6 根（三二得六）。<br>1 個四邊形：4 根。<br>6 + 4 = 10，一共 10 根。"
+        },
+        {
+          "text": "一張正方形的紙，沿著紅色虛線剪一刀，會變成 2 個什麼形狀？",
+          "options": [
+            "三角形",
+            "四邊形",
+            "圓形"
+          ],
+          "answer": "三角形",
+          "visual": "<div style=\"text-align:center\"><svg width=\"130\" height=\"100\" viewBox=\"0 0 130 100\"><rect x=\"15\" y=\"10\" width=\"80\" height=\"80\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"15\" y1=\"10\" x2=\"95\" y2=\"90\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"100\" y=\"60\" font-size=\"22\">✂️</text></svg></div>",
+          "say": "一張正方形的紙，沿著紅色虛線剪一刀，會變成2個什麼形狀",
+          "explain": "紅線從一個角連到對面的角。剪開以後，每一塊都只有 3 條邊、3 個角，所以是 2 個三角形。"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
