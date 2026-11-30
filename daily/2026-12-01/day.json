@@ -424,5 +424,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "句型好朋友：先再、越越、如果就、不但而且",
+      "summary": "用排順序、吹氣球、選天氣、點本領，認識四組要一起出現的句型好朋友。",
+      "file": "daily/2026-12-01/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Let's Play with Toys!",
+      "summary": "點卡片學玩具和遊戲的英文，說出最喜歡的玩具，再看泰迪熊學 in、on、under。",
+      "file": "daily/2026-12-01/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "分分看：平分",
+      "summary": "一人一顆輪流發糖果，看懂什麼是平分、會不會剩下，再用乘法口訣想一想。",
+      "file": "daily/2026-12-01/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "推和拉：讓玩具動起來",
+      "summary": "推一推、拉一拉玩具車，發現力氣大小和地面光不光滑，會讓車子跑得不一樣遠。",
+      "file": "daily/2026-12-01/lessons/science.html"
+    }
+  ]
 }

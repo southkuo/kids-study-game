@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>句型好朋友</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #c0573b; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.pair { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 64px; border-radius: 18px; background: #fdf0ea; box-shadow: 0 4px 0 #e8b9a6; font-size: clamp(20px, 5.4vw, 27px); font-weight: 900; color: #8a3520; }
+.pair span { display: inline-block; padding: 4px 10px; border-radius: 12px; background: #fff; animation: snapL .9s ease-out both; }
+.pair span + span { animation-name: snapR; }
+.pair:nth-child(2) span { animation-delay: .4s; } .pair:nth-child(3) span { animation-delay: .8s; } .pair:nth-child(4) span { animation-delay: 1.2s; }
+@keyframes snapL { from { transform: translateX(-80px); opacity: 0; } }
+@keyframes snapR { from { transform: translateX(80px); opacity: 0; } }
+.sent { width: 100%; text-align: center; font-size: clamp(21px, 5.6vw, 28px); font-weight: 900; line-height: 1.6; color: #3b2a20; }
+.sent b { color: #c0573b; background: #fde3d8; padding: 0 4px; border-radius: 8px; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.ctrl button { min-width: 120px; min-height: 56px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #fdebe4; box-shadow: 0 4px 0 #e0a48c; color: #8a3520; cursor: pointer; }
+.ctrl button:active { transform: translateY(2px); }
+.ctrl button.on { background: #c0573b; color: #fff; box-shadow: 0 4px 0 #7d3020; }
+.row { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 130px; height: 130px; border-radius: 22px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font-size: 54px; opacity: .25; transition: opacity .4s, transform .4s; }
+.box small { font-size: 18px; font-weight: 900; color: #6a3b28; }
+.box.lit { opacity: 1; transform: scale(1.06); }
+.tag { font-size: 18px; font-weight: 900; color: #fff; background: #c0573b; border-radius: 999px; padding: 2px 12px; margin-bottom: 4px; }
+.arrow { font-size: 40px; color: #c0573b; opacity: .25; transition: opacity .4s; }
+.arrow.lit { opacity: 1; }
+#balloon { font-size: 40px; transition: font-size .35s ease-out; line-height: 1; height: 150px; display: flex; align-items: flex-end; }
+.ladder { display: flex; gap: 6px; align-items: flex-end; height: 40px; }
+.ladder i { width: 18px; border-radius: 4px; background: #f3c9b8; }
+.ladder i.on { background: #c0573b; }
+#weather { font-size: 80px; transition: transform .4s; }
+#plan { font-size: 64px; transition: transform .4s; }
+.pop { animation: pop .45s ease-out; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.skill { display: flex; flex-direction: column; align-items: center; min-width: 120px; min-height: 120px; justify-content: center; padding: 10px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 50px; cursor: pointer; }
+.skill small { font-size: 19px; font-weight: 900; color: #6a3b28; }
+.skill.on { background: #fde3d8; box-shadow: 0 4px 0 #c0573b; }
+.plus { font-size: 40px; font-weight: 900; color: #c0573b; }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+.qbox .big { margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容：每一頁一個 section.step ===== -->
+  <section class="step" data-auto="句子裡有一些詞是好朋友，一定要一起出現。先和再，越和越，如果和就，不但和而且。今天來認識它們！">
+    <h1>🤝 句型好朋友</h1>
+    <div class="stage">
+      <div class="pairs">
+        <div class="pair"><span>先</span>……<span>再</span></div>
+        <div class="pair"><span>越</span>……<span>越</span></div>
+        <div class="pair"><span>如果</span>……<span>就</span></div>
+        <div class="pair"><span>不但</span>……<span>而且</span></div>
+      </div>
+    </div>
+    <p class="big">這些詞是好朋友，<br>要<b style="color:#c0573b">一起出現</b>喔！</p>
+    <p class="center"><button class="say" data-say="先、再。越、越。如果、就。不但、而且。這些詞是好朋友，要一起出現喔！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="先，再，用來說事情的順序。先做第一件事，再做第二件事。按下一件事，看看小安做了什麼。">
+    <h1>1️⃣ 先……再……</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="row">
+        <div class="box" id="b1"><span class="tag">先</span>🧼<small>洗手</small></div>
+        <div class="arrow" id="ar">➡️</div>
+        <div class="box" id="b2"><span class="tag">再</span>🍚<small>吃飯</small></div>
+      </div>
+      <div class="sent" id="s1">小安要做兩件事……</div>
+    </div>
+    <div class="ctrl"><button id="nextThing">👉 下一件事</button><button id="resetThing">🔄 重來</button></div>
+    <p class="small">「先」後面是<b>第一件</b>，「再」後面是<b>第二件</b>。</p>
+  </section>
+
+  <section class="step" data-auto="越，越，表示一件事一直在變。按吹氣，看看氣球怎麼了。">
+    <h1>🎈 越……越……</h1>
+    <div class="stage" style="flex-direction:column">
+      <div id="balloon">🎈</div>
+      <div class="ladder" id="ladder"><i style="height:8px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:40px"></i></div>
+      <div class="sent" id="s2">按「吹氣」看看！</div>
+    </div>
+    <div class="ctrl"><button id="blow">💨 吹氣</button><button id="deflate">🔄 放氣</button></div>
+    <p class="small">一直變大、一直變多，就用「越……越……」。</p>
+  </section>
+
+  <section class="step" data-auto="如果，就，是說假如這樣，會怎麼做。選一選明天的天氣，看看小樂要做什麼。">
+    <h1>🤔 如果……就……</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="row"><div id="weather">❓</div><div class="arrow lit">➡️</div><div id="plan">❓</div></div>
+      <div class="sent" id="s3">明天的天氣還不知道……</div>
+    </div>
+    <div class="ctrl" id="wpick"><button data-w="rain">🌧️ 下雨</button><button data-w="sun">☀️ 天氣好</button><button data-w="cold">🥶 很冷</button></div>
+    <p class="small">還沒發生、只是「假如」，就用「如果……就……」。</p>
+  </section>
+
+  <section class="step" data-auto="不但，而且，是說已經有一個，再加上一個。點一點小米的本領。">
+    <h1>➕ 不但……而且……</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="row">
+        <button class="skill" id="k1">🎤<small>會唱歌</small></button>
+        <span class="plus">＋</span>
+        <button class="skill" id="k2">💃<small>會跳舞</small></button>
+      </div>
+      <div class="sent" id="s4">點一點小米的兩個本領！</div>
+    </div>
+    <p class="small">兩件事都是<b>好的</b>，再加一個，就用「不但……而且……」。</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！選出正確的句型好朋友。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">我（　）刷牙，（　）洗臉。</p>
+      <p class="center"><button class="say" data-say="我，什麼刷牙，什麼洗臉。">🔊 念題目</button></p>
+      <div class="quiz" data-why="刷牙和洗臉有順序，要用「先……再……」：我先刷牙，再洗臉。">
+        <button data-right>先……再……</button><button>越……越……</button><button>不但……而且……</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">（　）你累了，（　）休息一下吧。</p>
+      <p class="center"><button class="say" data-say="什麼你累了，什麼休息一下吧。">🔊 念題目</button></p>
+      <div class="quiz" data-why="「你累了」是假如的事，要用「如果……就……」：如果你累了，就休息一下吧。">
+        <button>先……再……</button><button data-right>如果……就……</button><button>越……越……</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">風箏越飛越（　），<br>變得好小好小。</p>
+      <p class="center"><button class="say" data-say="風箏越飛越什麼，變得好小好小。">🔊 念題目</button></p>
+      <div class="quiz" data-why="風箏一直往天上飛，越來越高，看起來就變得好小，所以是「越飛越高」。">
+        <button data-right>高</button><button>低</button><button>近</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // 先再
+  var n1 = 0;
+  function show1() {
+    $('b1').classList.toggle('lit', n1 >= 1);
+    $('ar').classList.toggle('lit', n1 >= 2);
+    $('b2').classList.toggle('lit', n1 >= 2);
+    var t = ['小安要做兩件事……', '第一件：<b>先</b>洗手。', '小安<b>先</b>洗手，<b>再</b>吃飯。'][n1];
+    $('s1').innerHTML = t;
+    if (n1 === 1) say('第一件，先洗手。');
+    if (n1 === 2) say('小安先洗手，再吃飯。');
+  }
+  $('nextThing').onclick = function () { if (n1 < 2) { n1++; show1(); } else say('小安先洗手，再吃飯。'); };
+  $('resetThing').onclick = function () { n1 = 0; show1(); };
+  // 越越
+  var n2 = 0;
+  function show2() {
+    $('balloon').style.fontSize = (40 + n2 * 22) + 'px';
+    [].forEach.call($('ladder').children, function (b, i) { b.classList.toggle('on', i < n2); });
+    if (n2 === 0) $('s2').innerHTML = '按「吹氣」看看！';
+    else if (n2 < 3) $('s2').innerHTML = '吹一口……氣球變大了！';
+    else { $('s2').innerHTML = '氣球<b>越</b>吹<b>越</b>大！'; }
+  }
+  $('blow').onclick = function () {
+    if (n2 < 5) n2++;
+    show2();
+    say(n2 >= 3 ? '氣球越吹越大！' : '呼！');
+  };
+  $('deflate').onclick = function () { n2 = 0; show2(); };
+  // 如果就
+  var W = {
+    rain: ['🌧️', '☂️', '<b>如果</b>明天下雨，小樂<b>就</b>帶雨傘。', '如果明天下雨，小樂就帶雨傘。'],
+    sun: ['☀️', '🪁', '<b>如果</b>明天天氣好，小樂<b>就</b>去放風箏。', '如果明天天氣好，小樂就去放風箏。'],
+    cold: ['🥶', '🧥', '<b>如果</b>明天很冷，小樂<b>就</b>穿外套。', '如果明天很冷，小樂就穿外套。']
+  };
+  [].forEach.call(document.querySelectorAll('#wpick button'), function (b) {
+    b.onclick = function () {
+      var w = W[b.dataset.w];
+      [].forEach.call(document.querySelectorAll('#wpick button'), function (x) { x.classList.toggle('on', x === b); });
+      $('weather').textContent = w[0]; $('plan').textContent = w[1];
+      $('weather').classList.remove('pop'); $('plan').classList.remove('pop');
+      void $('plan').offsetWidth;
+      $('weather').classList.add('pop'); $('plan').classList.add('pop');
+      $('s3').innerHTML = w[2]; say(w[3]);
+    };
+  });
+  // 不但而且
+  var k = {};
+  function show4() {
+    $('k1').classList.toggle('on', !!k.k1); $('k2').classList.toggle('on', !!k.k2);
+    if (k.k1 && k.k2) { $('s4').innerHTML = '小米<b>不但</b>會唱歌，<b>而且</b>會跳舞。'; say('小米不但會唱歌，而且會跳舞。'); }
+    else if (k.k1) { $('s4').innerHTML = '小米會唱歌。還有呢？'; say('小米會唱歌。還有呢？'); }
+    else if (k.k2) { $('s4').innerHTML = '小米會跳舞。還有呢？'; say('小米會跳舞。還有呢？'); }
+  }
+  $('k1').onclick = function () { k.k1 = 1; show4(); };
+  $('k2').onclick = function () { k.k2 = 1; show4(); };
+  window.onStep = function (i) {
+    if (i === 1) { n1 = 0; show1(); }
+    if (i === 2) { n2 = 0; show2(); }
+    if (i === 4) { k = {}; $('k1').classList.remove('on'); $('k2').classList.remove('on'); $('s4').innerHTML = '點一點小米的兩個本領！'; }
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
