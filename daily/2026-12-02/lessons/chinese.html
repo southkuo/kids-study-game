@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火字旁和金字旁</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #c0573b; }
+.zi { font-size: clamp(90px, 24vw, 130px); font-weight: 900; line-height: 1; font-family: "PingFang TC", "Noto Serif TC", "Microsoft JhengHei", serif; }
+.build { display: flex; align-items: center; justify-content: center; gap: 0; min-height: 150px; }
+.build .l { display: inline-block; color: #e0702f; transition: transform .9s ease, color .9s; }
+.build .r { display: inline-block; color: #2b2112; opacity: 0; transform: translateX(40px); transition: opacity .8s .8s, transform .8s .8s; }
+.build.go .l { transform: scaleX(.55); color: #c0573b; margin-right: -.18em; }
+.build.go .r { opacity: 1; transform: none; }
+.emo { font-size: 64px; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px) scale(1.06); } }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; width: 100%; }
+.card .w { font-size: 52px; font-weight: 900; line-height: 1.1; }
+.card .rad { font-size: 17px; font-weight: 900; color: #c0573b; }
+.card .rad.gold { color: #9a7000; }
+.card .e { font-size: 30px; }
+.card .t { font-size: 18px; font-weight: 900; color: #6a5536; }
+.card.pop { animation: pop .4s ease-out; }
+@keyframes pop { 50% { transform: scale(1.12); } }
+.note { margin: 10px 0; padding: 12px 14px; border-radius: 18px; background: #fff3e6; font-size: 18px; font-weight: 800; line-height: 1.6; text-align: center; color: #6a3a20; }
+.note b { color: #c0573b; font-size: 24px; }
+.sortq { width: 100%; text-align: center; }
+.sortq .now { display: inline-block; min-width: 130px; padding: 6px 18px; border-radius: 24px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font-size: 84px; font-weight: 900; line-height: 1.15; }
+.sortq .now.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.bins { display: flex; gap: 12px; justify-content: center; width: 100%; margin-top: 12px; }
+.bin { flex: 1; max-width: 220px; min-height: 120px; padding: 10px; border: 0; border-radius: 22px; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; }
+.bin:active { transform: translateY(3px); }
+.bin.fire { background: #ffe6d6; box-shadow: 0 5px 0 #f0a47a; color: #a23d12; }
+.bin.gold { background: #fff4c8; box-shadow: 0 5px 0 #e2c255; color: #7a5a00; }
+.bin .got { display: block; min-height: 34px; margin-top: 6px; font-size: 26px; letter-spacing: 2px; }
+.msg { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(18px, 5vw, 22px); font-weight: 900; line-height: 1.45; color: #6a3a20; }
+.msg b { color: #c0573b; }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+.qbox .big { margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <section class="step" data-auto="火，走到左邊，變得瘦瘦的，再加上登山的登，就變成電燈的燈！這個瘦瘦的火，叫做火字旁。">
+    <h1>🔥 火字旁和金字旁</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="emo" id="emo0">🔥</div>
+      <div class="build zi" id="b0"><span class="l" id="l0">火</span><span class="r" id="r0">登</span></div>
+      <div class="msg" id="m0">火走到左邊……</div>
+    </div>
+    <p class="center"><button class="say" id="again0">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="火字旁的字，常常和火、熱、光有關係。點點看每一張卡片，聽聽它怎麼念。">
+    <h1>🔥 火字旁</h1>
+    <p class="big">火在<b style="color:#c0573b">左邊</b>，變得瘦瘦的<br>常常和「火、熱、光」有關</p>
+    <div class="cards">
+      <button class="card" data-say="燈，電燈的燈。"><span class="e">💡</span><span class="w">燈</span><span class="rad">左邊：火</span><span class="t">電燈</span></button>
+      <button class="card" data-say="炒，炒菜的炒。"><span class="e">🍳</span><span class="w">炒</span><span class="rad">左邊：火</span><span class="t">炒菜</span></button>
+      <button class="card" data-say="烤，烤肉的烤。"><span class="e">🍢</span><span class="w">烤</span><span class="rad">左邊：火</span><span class="t">烤肉</span></button>
+      <button class="card" data-say="炸，炸雞的炸。"><span class="e">🍗</span><span class="w">炸</span><span class="rad">左邊：火</span><span class="t">炸雞</span></button>
+      <button class="card" data-say="煙，冒煙的煙。"><span class="e">💨</span><span class="w">煙</span><span class="rad">左邊：火</span><span class="t">冒煙</span></button>
+      <button class="card" data-say="燒，燒開水的燒。"><span class="e">🫖</span><span class="w">燒</span><span class="rad">左邊：火</span><span class="t">燒開水</span></button>
+    </div>
+    <div class="note">⚠️ 「熱」「煮」下面的四個點「灬」也是火，<br>但是在<b>下面</b>，<b>不是</b>火字旁喔！</div>
+    <p class="center"><button class="say" data-say="熱和煮，下面的四個點也是火，但是在下面，不是火字旁喔！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="金字旁的字，常常和金屬有關係，像錢、時鐘、鍋子，以前都是用金屬做的。點點看每一張卡片。">
+    <h1>🪙 金字旁</h1>
+    <p class="big">金在<b style="color:#b8860b">左邊</b>，變得瘦瘦的<br>常常和「金屬」有關</p>
+    <div class="cards">
+      <button class="card" data-say="錢，零錢的錢。"><span class="e">🪙</span><span class="w">錢</span><span class="rad gold">左邊：金</span><span class="t">零錢</span></button>
+      <button class="card" data-say="鐘，時鐘的鐘。"><span class="e">⏰</span><span class="w">鐘</span><span class="rad gold">左邊：金</span><span class="t">時鐘</span></button>
+      <button class="card" data-say="鍋，鍋子的鍋。"><span class="e">🍲</span><span class="w">鍋</span><span class="rad gold">左邊：金</span><span class="t">鍋子</span></button>
+      <button class="card" data-say="針，打針的針。"><span class="e">🪡</span><span class="w">針</span><span class="rad gold">左邊：金</span><span class="t">針線</span></button>
+      <button class="card" data-say="鉛，鉛筆的鉛。"><span class="e">✏️</span><span class="w">鉛</span><span class="rad gold">左邊：金</span><span class="t">鉛筆</span></button>
+      <button class="card" data-say="鏡，鏡子的鏡。"><span class="e">🪞</span><span class="w">鏡</span><span class="rad gold">左邊：金</span><span class="t">鏡子</span></button>
+    </div>
+    <div class="note">小祕訣：先看字的<b>左邊</b>，<br>左邊是瘦瘦的「金」，就是金字旁！</div>
+  </section>
+
+  <section class="step" data-auto="分類遊戲！看看中間的字，是火字旁，就按火的籃子；是金字旁，就按金的籃子。">
+    <h1>🧺 分分看</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="sortq"><span class="now" id="now">燈</span></div>
+      <div class="bins">
+        <button class="bin fire" data-k="火">🔥 火字旁<span class="got" id="gF"></span></button>
+        <button class="bin gold" data-k="金">🪙 金字旁<span class="got" id="gJ"></span></button>
+      </div>
+      <div class="msg" id="m3">這個字是哪一種？</div>
+    </div>
+    <p class="center"><button class="say" id="redo3">🔄 重來</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，再按答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">爸爸在院子裡（　）肉。</p>
+      <p class="center"><button class="say" data-say="爸爸在院子裡，什麼肉？">🔊 念題目</button></p>
+      <div class="quiz" data-why="烤肉要用火，所以是火字旁的烤。考是考試的考。">
+        <button>考</button><button data-right>烤</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">（　）聲響了，下課囉！</p>
+      <p class="center"><button class="say" data-say="什麼聲響了，下課囉！">🔊 念題目</button></p>
+      <div class="quiz" data-why="學校的鐘是金屬做的，所以是金字旁的鐘。種是種花的種，中是中間的中。">
+        <button>種</button><button>中</button><button data-right>鐘</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">哪一個字是<b style="color:#c0573b">火字旁</b>？</p>
+      <p class="center"><button class="say" data-say="哪一個字是火字旁？">🔊 念題目</button></p>
+      <div class="quiz" data-why="炸的左邊是瘦瘦的火，是火字旁。熱和照的火在下面，是四個點，不是火字旁。">
+        <button>熱</button><button data-right>炸</button><button>照</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">哪一個字是<b style="color:#b8860b">金字旁</b>？</p>
+      <p class="center"><button class="say" data-say="哪一個字是金字旁？">🔊 念題目</button></p>
+      <div class="quiz" data-why="鈴鐺的鈴，左邊是金，是金字旁。冷的左邊是兩點水，領的部首是右邊的頁。">
+        <button data-right>鈴</button><button>冷</button><button>領</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var t1 = null, t2 = null;
+  var DEMO = [['🔥', '火', '登', '電燈的燈'], ['⏰', '金', '童', '時鐘的鐘']];
+  function intro() {
+    clearTimeout(t1); clearTimeout(t2);
+    play(0);
+  }
+  function play(k) {
+    var d = DEMO[k];
+    $('emo0').textContent = d[0]; $('l0').textContent = d[1]; $('r0').textContent = d[2];
+    $('b0').classList.remove('go'); void $('b0').offsetWidth;
+    $('m0').innerHTML = d[1] + '走到左邊……';
+    t1 = setTimeout(function () {
+      $('b0').classList.add('go');
+      $('m0').innerHTML = '變成「<b>' + d[1] + d[2] + '</b>」→ ' + d[3] + '<br>瘦瘦的' + d[1] + '叫做<b>' + d[1] + '字旁</b>';
+      if (k === 0) t2 = setTimeout(function () { say('金，走到左邊，加上兒童的童，就變成時鐘的鐘！這叫做金字旁。'); play(1); }, 4200);
+    }, 900);
+  }
+  $('again0').onclick = function () { say(steps[0].dataset.auto); intro(); };
+  document.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } });
+
+  var WORDS = [['燈', '火', '電燈'], ['錢', '金', '零錢'], ['炒', '火', '炒菜'], ['鐘', '金', '時鐘'], ['鍋', '金', '鍋子'], ['烤', '火', '烤肉'], ['針', '金', '打針'], ['炸', '火', '炸雞'], ['鈴', '金', '鈴鐺'], ['燒', '火', '燒開水']];
+  var idx = 0;
+  function reset3() { idx = 0; $('gF').textContent = ''; $('gJ').textContent = ''; $('now').textContent = WORDS[0][0]; $('m3').innerHTML = '這個字是哪一種？'; }
+  [].forEach.call(document.querySelectorAll('.bin'), function (b) {
+    b.onclick = function () {
+      if (idx >= WORDS.length) return;
+      var w = WORDS[idx], k = b.dataset.k;
+      if (k === w[1]) {
+        $(k === '火' ? 'gF' : 'gJ').textContent += w[0];
+        $('m3').innerHTML = '答對！「<b>' + w[0] + '</b>」左邊是' + w[1] + '，' + w[2] + '的' + w[0] + '。';
+        say('答對！' + w[2] + '的' + w[0] + '，是' + w[1] + '字旁。');
+        idx++;
+        if (idx >= WORDS.length) { $('now').textContent = '🎉'; $('m3').innerHTML = '全部分好了！<b>好厲害！</b>'; say('全部分好了！好厲害！'); }
+        else $('now').textContent = WORDS[idx][0];
+      } else {
+        var n = $('now'); n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake');
+        $('m3').innerHTML = '再看看左邊，是瘦瘦的「<b>' + w[1] + '</b>」喔！';
+        say('再看看左邊，是' + w[1] + '喔！');
+      }
+    };
+  });
+  $('redo3').onclick = reset3;
+  reset3();
+  window.onStep = function (i) {
+    clearTimeout(t1); clearTimeout(t2);
+    if (i === 0) intro();
+    if (i === 3) reset3();
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

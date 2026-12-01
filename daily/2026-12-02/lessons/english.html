@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Neighborhood</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #3f6fe0; }
+.street { position: relative; width: 100%; height: 230px; border-radius: 18px; background: linear-gradient(180deg, #cfe8ff 0 62%, #9ad17a 62% 70%, #7d8794 70% 100%); overflow: hidden; }
+.street .b { position: absolute; bottom: 30%; font-size: 52px; opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .5s; }
+.street .b.on { opacity: 1; transform: none; }
+.street .sun { position: absolute; top: 10px; right: 18px; font-size: 40px; animation: bob 3s ease-in-out infinite; }
+.street .mover { position: absolute; bottom: 6%; left: -70px; font-size: 44px; }
+.street .mover.go { animation: drive 5s linear infinite; }
+.street .mover.m2 { bottom: 14%; animation-delay: 2.3s; }
+@keyframes drive { from { left: -70px; } to { left: 105%; } }
+.street .line { position: absolute; left: 0; right: 0; bottom: 15%; height: 4px; background: repeating-linear-gradient(90deg, #fff 0 26px, transparent 26px 50px); }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.en { font-size: clamp(24px, 6.4vw, 34px); font-weight: 900; text-align: center; color: #1f3f8f; line-height: 1.35; }
+.zh { font-size: 18px; font-weight: 800; text-align: center; color: #6a5536; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.card .e { font-size: 50px; }
+.card .w { font-size: 21px; font-weight: 900; color: #1f3f8f; }
+.card .t { font-size: 17px; font-weight: 800; color: #6a5536; }
+.card.on { background: #e5edff; box-shadow: 0 4px 0 #8fa9ee; }
+.slot { display: inline-block; min-width: 5em; padding: 0 8px; border-bottom: 4px dashed #3f6fe0; color: #e0702f; }
+.pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.pick button { min-height: 56px; padding: 6px 16px; border: 0; border-radius: 999px; background: #e5edff; box-shadow: 0 4px 0 #8fa9ee; font: inherit; font-size: 19px; font-weight: 900; color: #1f3f8f; cursor: pointer; }
+.pick button.on { background: #3f6fe0; color: #fff; box-shadow: 0 4px 0 #23459e; }
+.pick button:active { transform: translateY(2px); }
+.bigemo { font-size: 90px; line-height: 1; animation: pop .45s ease-out; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.window { position: relative; width: 100%; min-height: 150px; padding: 12px; border: 10px solid #b07a4a; border-radius: 14px; background: #dff1ff; display: flex; flex-wrap: wrap; gap: 6px; align-content: center; justify-content: center; font-size: 42px; }
+.window span { animation: pop .4s ease-out; }
+.meter { width: 100%; margin-top: 10px; }
+.meter .bar { height: 22px; border-radius: 999px; background: #e6e6ef; overflow: hidden; }
+.meter .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #6cc788, #ffc93c, #f06a4a); transition: width .4s; }
+.meter .lab { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: #6a5536; margin-top: 4px; }
+.msg { width: 100%; min-height: 2.6em; text-align: center; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: #1f3f8f; line-height: 1.4; }
+.msg small { display: block; font-size: 17px; color: #6a5536; }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+.qbox .big { margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <section class="step" data-lang="en-US" data-auto="This is my neighborhood. Let's take a walk!">
+    <h1>🏘️ My Neighborhood</h1>
+    <div class="stage" style="padding:8px">
+      <div class="street" id="street">
+        <span class="sun">☀️</span>
+        <span class="b" style="left:4%">🏠</span>
+        <span class="b" style="left:22%">🌳</span>
+        <span class="b" style="left:40%">🏫</span>
+        <span class="b" style="left:58%">🏪</span>
+        <span class="b" style="left:77%">🏮</span>
+        <div class="line"></div>
+        <span class="mover" id="car">🚗</span>
+        <span class="mover m2" id="scooter">🛵</span>
+      </div>
+    </div>
+    <p class="en">This is my neighborhood.</p>
+    <p class="zh">這是我家附近（我住的地方）。</p>
+    <p class="center"><button class="say" data-lang="en-US" data-say="This is my neighborhood.">🔊 This is my neighborhood.</button><button class="say" data-lang="en-US" data-say="neighborhood">🔊 neighborhood</button></p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="What is near your home? Tap a card.">
+    <h1>📍 Places 地方</h1>
+    <p class="small">點卡片聽英文</p>
+    <div class="cards">
+      <button class="card" data-lang="en-US" data-say="park"><span class="e">🌳</span><span class="w">park</span><span class="t">公園</span></button>
+      <button class="card" data-lang="en-US" data-say="school"><span class="e">🏫</span><span class="w">school</span><span class="t">學校</span></button>
+      <button class="card" data-lang="en-US" data-say="convenience store"><span class="e">🏪</span><span class="w">convenience store</span><span class="t">便利商店</span></button>
+      <button class="card" data-lang="en-US" data-say="night market"><span class="e">🏮</span><span class="w">night market</span><span class="t">夜市</span></button>
+      <button class="card" data-lang="en-US" data-say="library"><span class="e">📚</span><span class="w">library</span><span class="t">圖書館</span></button>
+      <button class="card" data-lang="en-US" data-say="bus stop"><span class="e">🚏</span><span class="w">bus stop</span><span class="t">公車站</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="There is a park near my home. Pick a place and make your sentence.">
+    <h1>🧩 造句子</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="bigemo" id="pe">🌳</div>
+      <p class="en">There is a <span class="slot" id="slot">park</span><br>near my home.</p>
+      <p class="zh" id="pz">我家附近有一座公園。</p>
+    </div>
+    <div class="pick" id="placePick">
+      <button class="on" data-w="park" data-e="🌳" data-z="我家附近有一座公園。">🌳 park</button>
+      <button data-w="school" data-e="🏫" data-z="我家附近有一所學校。">🏫 school</button>
+      <button data-w="convenience store" data-e="🏪" data-z="我家附近有一家便利商店。">🏪 store</button>
+      <button data-w="night market" data-e="🏮" data-z="我家附近有一個夜市。">🏮 night market</button>
+      <button data-w="library" data-e="📚" data-z="我家附近有一間圖書館。">📚 library</button>
+      <button data-w="bus stop" data-e="🚏" data-z="我家附近有一個公車站。">🚏 bus stop</button>
+    </div>
+    <p class="small">There is a… ＝ 有一個……　near my home ＝ 在我家附近</p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="What can you hear outside your window? Tap the buttons.">
+    <h1>👂 What can you hear?</h1>
+    <div class="window" id="win"></div>
+    <div class="meter"><div class="bar"><div class="fill" id="fill"></div></div><div class="lab"><span>🤫 quiet 安靜</span><span>📢 noisy 吵鬧</span></div></div>
+    <div class="msg" id="m3">Tap a sound! <small>點下面的按鈕，把聲音放進窗戶</small></div>
+    <div class="pick" id="soundPick">
+      <button data-e="🐦" data-s="I can hear birds singing." data-z="我聽到小鳥在唱歌。">🐦 birds</button>
+      <button data-e="🚗" data-s="I can hear cars." data-z="我聽到汽車的聲音。">🚗 cars</button>
+      <button data-e="🛵" data-s="I can hear scooters." data-z="我聽到機車的聲音。">🛵 scooters</button>
+      <button data-e="🗣️" data-s="I can hear people talking." data-z="我聽到人們在說話。">🗣️ people</button>
+      <button data-e="🐶" data-s="I can hear dogs barking." data-z="我聽到狗在叫。">🐶 dogs</button>
+      <button id="clear3">🔄 reset</button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！先按喇叭聽一聽，再選答案。">
+    <h1>✏️ Quiz 小測驗</h1>
+    <div class="qbox">
+      <p class="center" style="font-size:64px;margin:0">📚</p>
+      <p class="big">Where can you read books?</p>
+      <p class="center"><button class="say" data-lang="en-US" data-say="Where can you read books?">🔊 Listen</button></p>
+      <div class="quiz" data-why="library 是圖書館，可以借書、看書。park 是公園，bus stop 是公車站。">
+        <button>park</button><button data-right>library</button><button>bus stop</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">There is a school ______ my home.</p>
+      <p class="center"><button class="say" data-lang="en-US" data-say="There is a school, blank, my home.">🔊 Listen</button></p>
+      <div class="quiz" data-why="near my home 是在我家附近。There is a school near my home. 我家附近有一所學校。">
+        <button data-right>near</button><button>eat</button><button>happy</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="center" style="font-size:44px;margin:0">🚗🛵🚗📢🐶</p>
+      <p class="big">Is it quiet or noisy?</p>
+      <p class="center"><button class="say" data-lang="en-US" data-say="Is it quiet or noisy?">🔊 Listen</button></p>
+      <div class="quiz" data-why="有好多車子、機車和狗叫聲，很吵，所以是 noisy。It is noisy.">
+        <button>It is quiet.</button><button data-right>It is noisy.</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="center" style="font-size:64px;margin:0">🐦🐦</p>
+      <p class="big">What can you hear?</p>
+      <p class="center"><button class="say" data-lang="en-US" data-say="What can you hear?">🔊 Listen</button></p>
+      <div class="quiz" data-why="圖裡是小鳥，要用完整句子回答：I can hear birds. 我聽得到小鳥的聲音。">
+        <button data-right>I can hear birds.</button><button>I can see a bus.</button><button>I like cats.</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var timers = [];
+  function intro() {
+    timers.forEach(clearTimeout); timers = [];
+    var bs = document.querySelectorAll('#street .b');
+    [].forEach.call(bs, function (b, i) { b.classList.remove('on'); timers.push(setTimeout(function () { b.classList.add('on'); }, 400 + i * 450)); });
+    $('car').classList.add('go'); $('scooter').classList.add('go');
+  }
+  // 造句子
+  [].forEach.call(document.querySelectorAll('#placePick button'), function (b) {
+    b.onclick = function () {
+      [].forEach.call(document.querySelectorAll('#placePick button'), function (x) { x.classList.toggle('on', x === b); });
+      $('slot').textContent = b.dataset.w; $('pz').textContent = b.dataset.z;
+      var e = $('pe'); e.textContent = b.dataset.e; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = '';
+      say('There is a ' + b.dataset.w + ' near my home.', 'en-US');
+    };
+  });
+  // 聲音窗戶
+  var n = 0;
+  function reset3() { n = 0; $('win').innerHTML = '<span style="font-size:20px;font-weight:900;color:#6a8bb5">🪟 窗戶外面……</span>'; $('fill').style.width = '0'; $('m3').innerHTML = 'Tap a sound! <small>點下面的按鈕，把聲音放進窗戶</small>'; }
+  [].forEach.call(document.querySelectorAll('#soundPick button[data-e]'), function (b) {
+    b.onclick = function () {
+      if (n === 0) $('win').innerHTML = '';
+      if (n < 10) { n++; $('win').insertAdjacentHTML('beforeend', '<span>' + b.dataset.e + '</span>'); }
+      var pct = Math.min(100, n * 12); $('fill').style.width = pct + '%';
+      var level = n <= 2 ? 'My neighborhood is quiet.' : n <= 5 ? 'My neighborhood is a little noisy.' : 'My neighborhood is noisy.';
+      var levelZh = n <= 2 ? '我家附近很安靜。' : n <= 5 ? '我家附近有一點吵。' : '我家附近很吵鬧。';
+      $('m3').innerHTML = b.dataset.s + '<small>' + b.dataset.z + '</small>' + level + '<small>' + levelZh + '</small>';
+      say(b.dataset.s + ' ' + level, 'en-US');
+    };
+  });
+  $('clear3').onclick = reset3;
+  reset3();
+  window.onStep = function (i) {
+    timers.forEach(clearTimeout);
+    if (i === 0) intro();
+    if (i === 3) reset3();
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

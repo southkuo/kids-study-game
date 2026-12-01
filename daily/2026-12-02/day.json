@@ -422,5 +422,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "火字旁和金字旁",
+      "summary": "看火和金走到字的左邊變瘦，認識燈、炒、錢、鐘這些字，玩分類遊戲分清楚火字旁和金字旁。",
+      "file": "daily/2026-12-02/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "My Neighborhood",
+      "summary": "認識 park、library、night market 等地方，用 There is a … near my home. 造句，再說說窗外聽到什麼聲音。",
+      "file": "daily/2026-12-02/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "錢幣計算：數錢、付錢和找錢",
+      "summary": "認識 1、5、10、50 元硬幣和 100 元紙鈔，練習先數大的再數小的、剛好付錢，用往上數的方法算找錢。",
+      "file": "daily/2026-12-02/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "冬天怎麼保暖？",
+      "summary": "身體會自己產生熱，衣服藏住空氣把熱留住；幫豆豆一層一層穿衣服，看冰塊穿毛衣的小實驗。",
+      "file": "daily/2026-12-02/lessons/science.html"
+    }
+  ]
 }
