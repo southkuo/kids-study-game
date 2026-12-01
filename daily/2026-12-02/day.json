@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-02",
+  "theme": "熱鬧的街坊市場",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：火字旁和金字旁",
+      "battle": {
+        "theme": "forest",
+        "foe": {
+          "name": "千年樹妖",
+          "icon": "svg:tree-demon"
+        },
+        "moves": [
+          [
+            "火焰拳",
+            "🔥"
+          ],
+          [
+            "鐵斧頭",
+            "🪓"
+          ],
+          [
+            "燈籠光",
+            "🏮"
+          ]
+        ],
+        "special": [
+          "烈焰大爆發",
+          "🔥"
+        ],
+        "foeMoves": [
+          [
+            "樹根纏繞",
+            "🌿"
+          ],
+          [
+            "落葉飛刀",
+            "🍂"
+          ],
+          [
+            "迷霧森林",
+            "🌫️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「燈」的部首是什麼？",
+          "options": [
+            "火",
+            "金",
+            "木",
+            "日"
+          ],
+          "answer": "火",
+          "say": "電燈的燈，部首是什麼",
+          "explain": "「燈」的左邊是「火」，叫做<b>火字旁</b>。以前的燈要點火才會亮，所以有火。"
+        },
+        {
+          "text": "「鍋」的部首是什麼？",
+          "options": [
+            "金",
+            "火",
+            "口",
+            "木"
+          ],
+          "answer": "金",
+          "say": "鍋子的鍋，部首是什麼",
+          "explain": "「鍋」的左邊是「金」，叫做<b>金字旁</b>。鍋子是用金屬做的，所以有金。<br>右邊雖然有「口」，但部首是左邊的金。"
+        },
+        {
+          "text": "下面哪一個字是「火字旁」？",
+          "options": [
+            "炒",
+            "熱",
+            "林",
+            "話"
+          ],
+          "answer": "炒",
+          "say": "下面哪一個字是火字旁",
+          "explain": "火字旁要在字的<b>左邊</b>寫成「火」：炒。<br>「熱」下面的四個點「灬」也是火的意思，但在下面，<b>不是</b>火字旁。「林」是木字旁，「話」是言字旁。"
+        },
+        {
+          "text": "下面哪一個字是「金字旁」？",
+          "options": [
+            "針",
+            "計",
+            "什",
+            "汁"
+          ],
+          "answer": "針",
+          "say": "下面哪一個字是金字旁",
+          "explain": "這四個字右邊都是「十」，要看左邊：<br>針（金字旁）、計（言字旁）、什（單人旁）、汁（三點水）。<br>縫衣服的針是金屬做的，所以是<b>金字旁</b>。"
+        },
+        {
+          "text": "媽媽用鍋子（　）菜。",
+          "options": [
+            "炒",
+            "吵",
+            "抄",
+            "秒"
+          ],
+          "answer": "炒",
+          "say": "媽媽用鍋子，什麼菜？",
+          "explain": "煮菜要用火，所以是火字旁的「<b>炒</b>」。<br>「吵」有口，是吵鬧；「抄」有手，是抄寫；「秒」是一秒鐘。"
+        },
+        {
+          "text": "天黑了，我打開電（　）。",
+          "options": [
+            "燈",
+            "登",
+            "凳"
+          ],
+          "answer": "燈",
+          "say": "天黑了，我打開電什麼？",
+          "explain": "會發光的是電<b>燈</b>，和火有關，所以要寫火字旁。<br>「登」是登山，「凳」是椅凳。"
+        },
+        {
+          "text": "去市場買東西，要記得帶（　）。",
+          "options": [
+            "錢",
+            "線",
+            "淺",
+            "前"
+          ],
+          "answer": "錢",
+          "say": "去市場買東西，要記得帶什麼？",
+          "explain": "買東西要用<b>錢</b>。以前的錢是金屬做的，所以是金字旁。<br>「線」是糸字旁（毛線），「淺」是三點水（水很淺），「前」是前面。"
+        },
+        {
+          "text": "哪一組字的部首<b>都是</b>「金」？",
+          "options": [
+            "鉛、鐘、鏡",
+            "鉛、船、鏡",
+            "錢、線、鐵",
+            "鈴、領、鐘"
+          ],
+          "answer": "鉛、鐘、鏡",
+          "say": "哪一組字的部首都是金",
+          "explain": "鉛筆的鉛、時鐘的鐘、鏡子的鏡，左邊都是<b>金</b>。<br>「船」的左邊是舟，「線」的左邊是糸，「領」的左邊是令，所以那些組都不對。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "My neighborhood 我家附近",
+      "questionAudio": "daily/2026-12-02/audio/",
+      "items": [
+        {
+          "q": "What day is today?",
+          "zh": "今天星期幾？",
+          "lines": [
+            {
+              "en": "Today is {today}.",
+              "zh": "今天是{todayZh}。"
+            }
+          ]
+        },
+        {
+          "q": "What is near your home?",
+          "zh": "你家附近有什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌳 公園",
+                  "en": "There is a park near my home.",
+                  "zh": "我家附近有一座公園。"
+                },
+                {
+                  "pick": "🏪 便利商店",
+                  "en": "There is a convenience store near my home.",
+                  "zh": "我家附近有一家便利商店。"
+                },
+                {
+                  "pick": "🏫 學校",
+                  "en": "There is a school near my home.",
+                  "zh": "我家附近有一所學校。"
+                },
+                {
+                  "pick": "🏮 夜市",
+                  "en": "There is a night market near my home.",
+                  "zh": "我家附近有一個夜市。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Is your neighborhood quiet or noisy?",
+          "zh": "你家附近安靜還是吵鬧？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🤫 安靜",
+                  "en": "My neighborhood is quiet.",
+                  "zh": "我家附近很安靜。"
+                },
+                {
+                  "pick": "📢 吵鬧",
+                  "en": "My neighborhood is noisy.",
+                  "zh": "我家附近很吵鬧。"
+                },
+                {
+                  "pick": "🙂 有一點吵",
+                  "en": "My neighborhood is a little noisy.",
+                  "zh": "我家附近有一點吵。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What can you hear outside your window?",
+          "zh": "你在窗戶外面可以聽到什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🚗 汽車",
+                  "en": "I can hear cars.",
+                  "zh": "我可以聽到汽車的聲音。"
+                },
+                {
+                  "pick": "🛵 機車",
+                  "en": "I can hear scooters.",
+                  "zh": "我可以聽到機車的聲音。"
+                },
+                {
+                  "pick": "🐦 小鳥",
+                  "en": "I can hear birds singing.",
+                  "zh": "我可以聽到小鳥在唱歌。"
+                },
+                {
+                  "pick": "🗣️ 人說話",
+                  "en": "I can hear people talking.",
+                  "zh": "我可以聽到人們在說話。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you like to do in your neighborhood?",
+          "zh": "你喜歡在家附近做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🚲 騎腳踏車",
+                  "en": "I like to ride my bike.",
+                  "zh": "我喜歡騎腳踏車。"
+                },
+                {
+                  "pick": "🛝 去公園玩",
+                  "en": "I like to play in the park.",
+                  "zh": "我喜歡在公園玩。"
+                },
+                {
+                  "pick": "🚶 散步",
+                  "en": "I like to take a walk with my family.",
+                  "zh": "我喜歡和家人一起散步。"
+                },
+                {
+                  "pick": "🐶 遛狗",
+                  "en": "I like to walk my dog.",
+                  "zh": "我喜歡遛狗。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "錢幣計算：數錢、付錢和找錢",
+      "battle": {
+        "theme": "arctic",
+        "foe": {
+          "name": "北極熊王",
+          "icon": "svg:polar-bear-king"
+        },
+        "moves": [
+          [
+            "暖暖火球",
+            "🔥"
+          ],
+          [
+            "金幣飛鏢",
+            "🪙"
+          ],
+          [
+            "火焰旋風",
+            "🌪️"
+          ]
+        ],
+        "special": [
+          "零錢大風暴",
+          "🪙"
+        ],
+        "foeMoves": [
+          [
+            "冰晶風暴",
+            "❄️"
+          ],
+          [
+            "冰柱雨",
+            "🧊"
+          ],
+          [
+            "雪人重擊",
+            "⛄"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "數數看，一共是幾元？",
+          "options": [
+            "32 元",
+            "23 元",
+            "302 元",
+            "5 元"
+          ],
+          "answer": "32 元",
+          "say": "數數看，一共是幾元",
+          "visual": "<div><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#d9d9d9;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">1</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#d9d9d9;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">1</span></div>",
+          "explain": "3 個 10 元是 10、20、30，就是 30 元；再加 2 個 1 元：31、32。<br>所以一共是 <b>32 元</b>。"
+        },
+        {
+          "text": "1 個 50 元硬幣，可以換幾個 10 元硬幣？",
+          "options": [
+            "5 個",
+            "10 個",
+            "50 個"
+          ],
+          "answer": "5 個",
+          "say": "一個五十元硬幣，可以換幾個十元硬幣",
+          "visual": "<div><span style=\"display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">50</span></div>",
+          "explain": "10 元一個一個數：10、20、30、40、50，數了 5 次。<br>5 個 10 元就是 50 元，所以可以換 <b>5 個</b>。"
+        },
+        {
+          "text": "先數大的硬幣，再數小的，一共是幾元？",
+          "options": [
+            "75 元",
+            "70 元",
+            "65 元",
+            "80 元"
+          ],
+          "answer": "75 元",
+          "say": "先數大的硬幣，再數小的，一共是幾元",
+          "visual": "<div><span style=\"display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">50</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">5</span></div>",
+          "explain": "先數大的：50 元，再數 2 個 10 元：60、70，最後加 5 元：75。<br>所以一共是 <b>75 元</b>。"
+        },
+        {
+          "text": "一顆高麗菜 45 元，哪一組錢<b>剛好</b>是 45 元？",
+          "options": [
+            "4 個 10 元、1 個 5 元",
+            "4 個 10 元、1 個 1 元",
+            "5 個 10 元、1 個 5 元",
+            "4 個 5 元、1 個 10 元"
+          ],
+          "answer": "4 個 10 元、1 個 5 元",
+          "say": "一顆高麗菜四十五元，哪一組錢剛好是四十五元",
+          "visual": "<div style=\"font-size:30px\">🥬</div>",
+          "explain": "4 個 10 元是 40 元，再加 1 個 5 元，40 + 5 = <b>45 元</b>，剛好。<br>4 個 10 元和 1 個 1 元只有 41 元；5 個 10 元和 1 個 5 元是 55 元，太多了；4 個 5 元和 1 個 10 元是 20 + 10 = 30 元，不夠。"
+        },
+        {
+          "text": "豆腐 25 元，青菜 30 元，一共要付幾元？",
+          "options": [
+            "55 元",
+            "50 元",
+            "45 元",
+            "5 元"
+          ],
+          "answer": "55 元",
+          "say": "豆腐二十五元，青菜三十元，一共要付幾元",
+          "visual": "<div style=\"font-size:30px\">🧈 🥬</div>",
+          "explain": "「一共」就是把兩樣的錢加起來：25 + 30 = <b>55 元</b>。<br>個位 5 + 0 = 5，十位 2 + 3 = 5。"
+        },
+        {
+          "text": "一盒雞蛋 38 元，阿寶付了 1 個 50 元，要找回幾元？",
+          "options": [
+            "12 元",
+            "22 元",
+            "18 元",
+            "88 元"
+          ],
+          "answer": "12 元",
+          "say": "一盒雞蛋三十八元，阿寶付了一個五十元，要找回幾元",
+          "visual": "<div><span style=\"font-size:30px\">🥚 </span><span style=\"display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">50</span></div>",
+          "explain": "找錢就是「付的錢 − 東西的價錢」：50 − 38。<br>個位 0 不夠減 8，向十位借 1：10 − 8 = 2；十位剩 4，4 − 3 = 1。所以找回 <b>12 元</b>。<br>檢查：38 + 12 = 50 ✔"
+        },
+        {
+          "text": "一瓶醬油 63 元，媽媽付了 100 元，要找回幾元？",
+          "options": [
+            "37 元",
+            "47 元",
+            "43 元",
+            "33 元"
+          ],
+          "answer": "37 元",
+          "say": "一瓶醬油六十三元，媽媽付了一百元，要找回幾元",
+          "visual": "<div style=\"font-size:30px\">🍶 💵</div>",
+          "explain": "100 − 63：個位 0 不夠減 3，要一路向十位、百位借，個位變成 10 − 3 = 7，十位變成 9 − 6 = 3。<br>所以找回 <b>37 元</b>。檢查：63 + 37 = 100 ✔<br>47 是忘了借位的十位多算了 1。"
+        },
+        {
+          "text": "小樂有 3 個 10 元和 4 個 5 元，想買一個 45 元的鍋鏟，錢夠不夠？",
+          "options": [
+            "夠，還剩 5 元",
+            "不夠，還差 5 元",
+            "剛好用完"
+          ],
+          "answer": "夠，還剩 5 元",
+          "say": "小樂有三個十元和四個五元，想買一個四十五元的鍋鏟，錢夠不夠",
+          "visual": "<div><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">10</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">5</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">5</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">5</span><span style=\"display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;color:#333;font-weight:bold;font-size:15px;text-align:center;margin:2px\">5</span></div>",
+          "explain": "先算小樂有多少錢：3 個 10 元是 30 元，4 個 5 元是 20 元（口訣「五四二十」），30 + 20 = 50 元。<br>50 比 45 多，所以<b>夠</b>，還剩 50 − 45 = <b>5 元</b>。"
+        }
+      ]
+    }
+  }
+}
