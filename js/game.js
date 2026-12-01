@@ -425,6 +425,53 @@
       + '<path d="M18 31 L30 29 M40 29 L52 31" stroke="#3e2723" stroke-width="1.8" stroke-linecap="round"/>'
       + '<path d="M12 47 Q22 52 32 46" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 47 L30 50 L31 46.5" fill="#fff" stroke="#9e9e9e" stroke-width=".6"/>'
       + '<path d="M24 14 L27 4 L32 11 L36 2 L40 11 L45 4 L48 14 Z" fill="#ffca28" stroke="#c77800" stroke-width="1.5" stroke-linejoin="round"/><circle cx="36" cy="10" r="1.8" fill="#8e24aa"/></svg>',
+    'cerberus': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M84 66 Q98 58 96 44 Q94 38 98 34" stroke="#6d4c41" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<g fill="#8d6e63" stroke="#3e2723" stroke-width="2"><rect x="44" y="72" width="10" height="20" rx="4"/><rect x="58" y="74" width="10" height="18" rx="4"/><rect x="74" y="72" width="10" height="20" rx="4"/></g>'
+      + '<ellipse cx="66" cy="64" rx="24" ry="15" fill="#a1887f" stroke="#3e2723" stroke-width="2"/>'
+      + '<g fill="#b71c1c" stroke="#4a0000" stroke-width="1.4"><rect x="34" y="44" width="20" height="6" rx="3" transform="rotate(-30 44 47)"/><rect x="40" y="58" width="20" height="6" rx="3"/><rect x="38" y="70" width="18" height="6" rx="3" transform="rotate(25 47 73)"/></g>'
+      + '<g class="dhead h1" transform="translate(30 22) scale(1)">'
+      + '<path d="M2 -14 L6 -26 L12 -12 Z M14 -12 L22 -24 L22 -8 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<ellipse cx="10" cy="0" rx="14" ry="12" fill="#8d6e63" stroke="#3e2723" stroke-width="1.8"/>'
+      + '<path d="M-2 -2 Q-14 -2 -16 6 Q-10 12 2 10 Z" fill="#a1887f" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<circle cx="-15" cy="4" r="2.4" fill="#111"/>'
+      + '<path d="M-14 8 Q-6 12 2 9" stroke="#3e2723" stroke-width="1.4" fill="#b71c1c"/><path d="M-11 9 L-10 12 L-8 9.6 M-4 10.4 L-3 13 L-2 10" stroke="#fff" stroke-width="1.1" fill="#fff"/>'
+      + '<path d="M0 -6 L8 -4" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>'
+      + '<circle class="glow" cx="4" cy="-1" r="2.6" fill="#ff1744"/>'
+      + '</g>'
+      + '<g class="dhead h2" transform="translate(18 50) scale(1.08)">'
+      + '<path d="M2 -14 L6 -26 L12 -12 Z M14 -12 L22 -24 L22 -8 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<ellipse cx="10" cy="0" rx="14" ry="12" fill="#8d6e63" stroke="#3e2723" stroke-width="1.8"/>'
+      + '<path d="M-2 -2 Q-14 -2 -16 6 Q-10 12 2 10 Z" fill="#a1887f" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<circle cx="-15" cy="4" r="2.4" fill="#111"/>'
+      + '<path d="M-14 8 Q-6 12 2 9" stroke="#3e2723" stroke-width="1.4" fill="#b71c1c"/><path d="M-11 9 L-10 12 L-8 9.6 M-4 10.4 L-3 13 L-2 10" stroke="#fff" stroke-width="1.1" fill="#fff"/>'
+      + '<path d="M0 -6 L8 -4" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>'
+      + '<circle class="glow" cx="4" cy="-1" r="2.6" fill="#ff1744"/>'
+      + '</g>'
+      + '<g class="dhead h3" transform="translate(30 79) scale(.95)">'
+      + '<path d="M2 -14 L6 -26 L12 -12 Z M14 -12 L22 -24 L22 -8 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<ellipse cx="10" cy="0" rx="14" ry="12" fill="#8d6e63" stroke="#3e2723" stroke-width="1.8"/>'
+      + '<path d="M-2 -2 Q-14 -2 -16 6 Q-10 12 2 10 Z" fill="#a1887f" stroke="#3e2723" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<circle cx="-15" cy="4" r="2.4" fill="#111"/>'
+      + '<path d="M-14 8 Q-6 12 2 9" stroke="#3e2723" stroke-width="1.4" fill="#b71c1c"/><path d="M-11 9 L-10 12 L-8 9.6 M-4 10.4 L-3 13 L-2 10" stroke="#fff" stroke-width="1.1" fill="#fff"/>'
+      + '<path d="M0 -6 L8 -4" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>'
+      + '<circle class="glow" cx="4" cy="-1" r="2.6" fill="#ff1744"/>'
+      + '</g>'
+      + '</svg>',
+    'polar-bear-king': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<ellipse cx="62" cy="64" rx="30" ry="20" fill="#fafafa" stroke="#90a4ae" stroke-width="2"/>'
+      + '<g fill="#fafafa" stroke="#90a4ae" stroke-width="2"><rect x="38" y="72" width="14" height="20" rx="6"/><rect x="56" y="74" width="13" height="18" rx="6"/><rect x="74" y="72" width="14" height="20" rx="6"/></g>'
+      + '<g fill="#546e7a"><ellipse cx="45" cy="92" rx="6" ry="2"/><ellipse cx="81" cy="92" rx="6" ry="2"/></g>'
+      + '<path d="M44 50 Q30 48 22 40" stroke="#fafafa" stroke-width="18" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="24" cy="18" r="6" fill="#fafafa" stroke="#90a4ae" stroke-width="1.8"/><circle cx="44" cy="20" r="6" fill="#fafafa" stroke="#90a4ae" stroke-width="1.8"/>'
+      + '<ellipse cx="32" cy="34" rx="18" ry="16" fill="#fafafa" stroke="#90a4ae" stroke-width="2"/>'
+      + '<ellipse cx="18" cy="40" rx="10" ry="8" fill="#f5f5f5" stroke="#90a4ae" stroke-width="1.6"/>'
+      + '<ellipse cx="10" cy="38" rx="3.6" ry="3" fill="#263238"/>'
+      + '<path d="M10 44 Q16 48 22 45" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="28" cy="30" r="2.6" fill="#263238"/><circle cx="27.2" cy="29.2" r=".9" fill="#fff"/><path d="M23 25 L32 27" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<path d="M20 20 L22 6 L27 14 L32 2 L37 14 L42 6 L44 20 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<path class="shine" d="M26 16 L28 10 M36 16 L34 10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="16" r="2" fill="#4fc3f7"/>'
+      + '<path d="M78 48 Q88 46 92 54" stroke="#cfd8dc" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   };
   const artHTML = (icon) => (String(icon).startsWith('svg:') ? (BATTLE_ART[icon.slice(4)] || '❓') : esc(icon));
   // 太空主題：主角坐在太空飛行船裡
@@ -480,6 +527,7 @@
     storm: { moves: [['大地之錘', '🔨'], ['旋風斬', '🌪️'], ['避雷神劍', '🗡️']], special: ['雷霆萬鈞斬', '⚡'], foeMoves: [['閃電爪', '⚡'], ['雷光衝刺', '💨'], ['雷電吼', '🌩️']] },
     savanna: { moves: [['破甲重錘', '🔨'], ['穿甲長槍', '🔱'], ['雷霆一擊', '⚡']], special: ['鋼鐵粉碎拳', '💥'], foeMoves: [['犀角衝撞', '💢'], ['鐵甲頂撞', '🛡️'], ['塵土狂奔', '💨']] },
     autumn: {},
+    arctic: { moves: [['烈焰劍', '🔥'], ['火球術', '☄️'], ['太陽光束', '☀️']], special: ['極光烈焰斬', '🔥'], foeMoves: [['冰爪拍擊', '🐾'], ['暴風雪', '🌨️'], ['冰山壓頂', '🧊']] },
     swamp: { moves: [['蘆葦飛鏢', '🎯'], ['荷葉盾擊', '🍃'], ['泥巴炸彈', '💣']], special: ['沼澤大漩渦', '🌀'], foeMoves: [['鱷魚大咬', '🦷'], ['甩尾水花', '🌊'], ['死亡翻滾', '🌀']] },
     prehistoric: { moves: [['飛石彈弓', '🪨'], ['巨木衝撞', '🪵'], ['藤蔓纏繞', '🌿']], special: ['遠古大隕石', '☄️'], foeMoves: [['恐龍大咬', '🦷'], ['甩尾重擊', '💢'], ['震地大吼', '📢']] },
     river: { moves: [['激流水砲', '💦'], ['漩渦旋轉', '🌀'], ['浪花飛刀', '🌊']], special: ['大河奔流', '🌊'], foeMoves: [['蛟龍吐水', '💧'], ['龍尾掃浪', '🌊'], ['龍捲水柱', '🌪️']], boat: true },
