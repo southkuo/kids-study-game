@@ -65,7 +65,19 @@ function CHECK_REST(where, hw) {
 function checkEnglish(where, dir, hw) {
   if (!Array.isArray(hw.items)) return err(where, 'items 必須是陣列');
   // 家長指定：2026-11-10 起每天英文口說固定 5 題（之前的日子不受影響）
-  if (path.basename(dir) >= '2026-11-10') { if (hw.items.length !== 5) err(where, `題數 ${hw.items.length}，英文口說作業固定 5 題`); }
+  const day = path.basename(dir);
+  if (day >= '2026-12-03') {
+    // 家長指定（2026-12-03 起）：口說 2 題、不錄音、每天不同；另外 5 題其他題型（questions）
+    if (hw.items.length !== 2) err(where, `口說題 ${hw.items.length} 題，從 2026-12-03 起固定 2 題`);
+    if (hw.record !== false) err(where, '從 2026-12-03 起口說不錄音，要寫 "record": false');
+    if (!Array.isArray(hw.questions) || hw.questions.length !== 5) err(where, '從 2026-12-03 起要有 5 題其他題型（questions）');
+    else checkQuestions(`${where}（其他題型）`, Object.assign({ title: hw.quizTitle || '英文作業' }, hw));
+    const used = new Map();
+    fs.readdirSync(path.join(ROOT, 'daily')).filter((d) => DATE_RE.test(d) && d < day).forEach((d) => {
+      try { (JSON.parse(fs.readFileSync(path.join(ROOT, 'daily', d, 'day.json'), 'utf8')).homework.english.items || []).forEach((it) => used.set(it.q.trim().toLowerCase(), d)); } catch (e) { /* 那天沒有英文 */ }
+    });
+    hw.items.forEach((it, i) => { const k = String(it.q || '').trim().toLowerCase(); if (used.has(k)) err(`${where} Q${i + 1}`, `「${it.q}」${used.get(k)} 已經出過了，口說題每天要不同`); });
+  } else if (day >= '2026-11-10') { if (hw.items.length !== 5) err(where, `題數 ${hw.items.length}，英文口說作業固定 5 題`); }
   else if (hw.items.length < 5 || hw.items.length > 15) err(where, `題數 ${hw.items.length}，應該在 5～15 題之間`);
   hw.items.forEach((it, i) => {
     const w = `${where} Q${i + 1}`;
@@ -84,7 +96,7 @@ function checkEnglish(where, dir, hw) {
     const rel = hw.questionAudio.replace(/\/?$/, '/');
     if (!rel.startsWith(`daily/${path.basename(dir)}/`)) err(where, `questionAudio 應該是 daily/${path.basename(dir)}/audio/`);
     hw.items.forEach((_, i) => { if (!fs.existsSync(path.join(ROOT, rel, `q${i + 1}.m4a`))) err(where, `找不到題目語音 ${rel}q${i + 1}.m4a`); });
-  } else warn(where, '沒有 questionAudio（合併錄音時只能用爸媽錄的題目）');
+  } else if (hw.record !== false) warn(where, '沒有 questionAudio（合併錄音時只能用爸媽錄的題目）');
 }
 
 function checkLesson(where, dir, ls) {

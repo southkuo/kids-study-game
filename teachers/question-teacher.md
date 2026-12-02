@@ -11,7 +11,7 @@
 3. 看最近 14 天的 `daily/*/day.json`，列出做過的 `topic`，照 [ivan.md](ivan.md) 的進度選今天三科的主題，不重複。
 4. 寫 `daily/今天/day.json` 的 `homework`（檔案不存在就新建；已存在就只改 `homework`、`theme`，保留 `lessons`）。
    - 頂層：`"date": "今天"`、`"theme": "今天的主題名稱"`（例如「動物好朋友」）。
-5. 產生英文題目語音：`bash tools/make_question_audio.sh 今天`（會自動安裝 espeak-ng；如果安裝失敗，就把 `questionAudio` 拿掉，並在回報裡說明）。
+5. 英文口說不錄音，**不用**產生題目語音（2026-12-03 起）。
 6. 把今天加進 `daily/index.json` 的 `days`（不要重複）。
 7. 跑 `node tools/check_daily.js 今天`，再跑 `node tools/check_daily.js`。有錯就修到通過。
 8. 自己再逐題看一遍（見下方「交件前自我檢查」）。
@@ -19,30 +19,51 @@
 
 ## 三科格式
 
-### 英文口說作業 `homework.english`
+### 英文作業 `homework.english`（家長指定，2026-12-03 起）
 
-照學校老師的風格：問日常生活，學生用**完整句子**回答。
+英文分兩部分，放在同一個 `homework.english` 裡：
+
+1. **口說 2 題**（`items`）：照學校老師的風格問日常生活，學生用**完整句子**回答。
+   - **固定 2 題，每天都要不同**：出題前把以前所有 `daily/*/day.json` 的英文 `items[].q` 列出來，不能重複任何一題（`check_daily.js` 會擋）。也不要每天都問 `What day is today?`。
+   - **不錄音**：一定要寫 `"record": false`。不需要產生題目語音，**不用**跑 `make_question_audio.sh`，也不要寫 `questionAudio`。
+   - `lines` 是示範答案；可以讓 Ivan 選自己答案的就用 `options`（2～5 個，`pick` 是按鈕上的短字）。
+2. **其他題型 5 題**（`questions`）：選擇題，在遊戲裡是一場戰鬥（格式和國文、數學一樣，也可以加 `battle`）。程度可以到國一（Ivan 英文比較好）。**5 題要用不同題型**，從下面輪流挑：
+   - 單字意思（英翻中、中翻英）
+   - 看圖選單字（`visual` 放大 emoji，例如 `<div style=\"font-size:64px\">🦒</div>`）
+   - 文法填空（be 動詞、三單、過去式、比較級、介係詞…）
+   - 句子重組（選出順序正確的句子）
+   - 聽力：`"say": "要念的英文", "lang": "en", "visual": "<button class=\"listen\">🔊 再聽一次</button>"`，題目寫「聽聽看，你聽到的是哪一句？」，題目會自動念出來
+   - 短文閱讀（2～4 句英文短文放在 `visual` 的 `<div class=\"passage en\">…</div>`，再問問題）
+   - 題目或選項是英文時加 `"lang": "en"`，🔊 才會用英文語音。
 
 ```json
 "english": {
   "title": "英文口說作業",
   "note": "請用完整句子回答唷！",
-  "topic": "My family 我的家人",
-  "questionAudio": "daily/今天/audio/",
+  "topic": "My favorite animals 我喜歡的動物",
+  "record": false,
   "items": [
-    { "q": "How many people are there in your family?", "zh": "你家有幾個人？",
+    { "q": "Which animal do you want to see at the zoo?", "zh": "你想在動物園看到哪種動物？",
       "lines": [{ "options": [
-        { "pick": "3 人", "en": "There are three people in my family.", "zh": "我家有三個人。" },
-        { "pick": "4 人", "en": "There are four people in my family.", "zh": "我家有四個人。" }
+        { "pick": "🐼 panda", "en": "I want to see the pandas.", "zh": "我想看熊貓。" },
+        { "pick": "🦁 lion", "en": "I want to see the lions.", "zh": "我想看獅子。" }
+      ] }] },
+    { "q": "Why do you want to see them?", "zh": "你為什麼想看牠們？",
+      "lines": [{ "options": [
+        { "pick": "很可愛", "en": "Because they are cute.", "zh": "因為牠們很可愛。" },
+        { "pick": "很強壯", "en": "Because they are strong.", "zh": "因為牠們很強壯。" }
       ] }] }
+  ],
+  "quizTitle": "英文作業",
+  "questions": [
+    { "text": "「giraffe」是什麼意思？", "options": ["長頸鹿", "斑馬", "大象", "河馬"], "answer": "長頸鹿", "say": "giraffe", "lang": "en",
+      "explain": "giraffe 是長頸鹿，脖子很長的動物。" },
+    { "text": "聽聽看，你聽到的是哪一句？", "options": ["The cat is on the bed.", "The cat is under the bed.", "The dog is on the bed."], "answer": "The cat is on the bed.",
+      "say": "The cat is on the bed.", "lang": "en", "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+      "explain": "你聽到的是 The cat is on the bed.（貓在床上）。on 是「在上面」，under 是「在下面」。" }
   ]
 }
 ```
-
-- **固定 5 題**（家長指定，不要多也不要少）。第 1 題可以固定用 `What day is today?`，答案寫 `Today is {today}.`（遊戲會自動換成星期幾）。
-- `lines` 是示範答案；可以讓 Ivan 選的就用 `options`（2～5 個，`pick` 是按鈕上的短字，可以加 emoji）。一題問好幾件事（例如 hot / cold / rainy）就寫好幾個 line。
-- 示範答案一定是完整、文法正確的句子，用詞簡單（小學程度），中文翻譯要自然。
-- 題目 `q` 裡如果有斜線（hot / cold），語音會念成「hot, cold, or …」。
 
 ### 國文、數學作業 `homework.chinese`、`homework.math`
 

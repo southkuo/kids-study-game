@@ -206,6 +206,7 @@
   const DAILY_FOES = {
     chinese: { foe: { name: '作業墨水怪', icon: '🦑' }, region: 'zh-word', subject: 'zh' },
     math: { foe: { name: '作業數字怪', icon: '👾' }, region: 'add', subject: 'math' },
+    english: { foe: { name: '英文亂碼怪', icon: '👾' }, region: 'en-word', subject: 'en' },
   };
   const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const WK = '日一二三四五六';
@@ -537,9 +538,11 @@
     const hw = DAY.data.homework[subject], cfg = DAILY_FOES[subject], sb = SUBJECTS.find((x) => x.id === cfg.subject);
     setSub(cfg.subject);
     const base = sb.story.regions[cfg.region];
+    // 英文的 homework.english 同時有口說題（items）和選擇題（questions），選擇題的標題用 quizTitle
+    const title = subject === 'english' ? (hw.quizTitle || '英文作業') : (hw.title || `${SUBJ[subject].name}作業`);
     startLevel(null, 0, {
-      date: DAY.date, subject, title: hw.title || `${SUBJ[subject].name}作業`, questions: hw.questions,
-      r: { id: `daily-${DAY.date}-${subject}`, name: hw.title, icon: SUBJ[subject].hw, color: SUBJ[subject].color, levels: [`${hw.title || SUBJ[subject].name + '作業'}・${dateLabel(DAY.date)}`] },
+      date: DAY.date, subject, title, questions: hw.questions,
+      r: { id: `daily-${DAY.date}-${subject}`, name: title, icon: subject === 'english' ? '🔤' : SUBJ[subject].hw, color: SUBJ[subject].color, levels: [`${title}・${dateLabel(DAY.date)}`] },
       ...battleSetup(hw.battle, base, cfg.foe),
     });
   }
@@ -568,7 +571,11 @@
     if (!DAY) return dailyErr ? `<div class="today"><p class="note">${dailyErr}</p></div>` : '<div class="today"><p class="note">📅 今日任務載入中…</p></div>';
     const d = DAY.data, st = dailyState(DAY.date), hw = d.homework || {}, isToday = DAY.date === todayStr();
     const tasks = [];
-    if (hw.english) { const n = hw.english.items.length, done = hwDone(window.HOMEWORK); tasks.push(`<button class="task ${done >= n ? 'ok' : ''}" data-t="english" style="--c:${SUBJ.english.color}"><span>${SUBJ.english.hw}</span><b>英文口說</b><small>${done >= n ? '✅ 完成' : `${done}/${n} 題`}</small></button>`); }
+    if (hw.english) {
+      const n = hw.english.items.length, done = hwDone(window.HOMEWORK);
+      tasks.push(`<button class="task ${done >= n ? 'ok' : ''}" data-t="english" style="--c:${SUBJ.english.color}"><span>${SUBJ.english.hw}</span><b>英文口說</b><small>${done >= n ? '✅ 完成' : `${done}/${n} 題`}</small></button>`);
+      if (hw.english.questions && hw.english.questions.length) tasks.push(`<button class="task ${st.english ? 'ok' : ''}" data-t="english-quiz" style="--c:${SUBJ.english.color}"><span>🔤</span><b>${esc(hw.english.quizTitle || '英文作業')}</b><small>${st.english ? '★'.repeat(st.english) + '☆'.repeat(3 - st.english) : `${hw.english.questions.length} 題`}</small></button>`);
+    }
     ['chinese', 'math'].forEach((k) => { if (hw[k]) tasks.push(`<button class="task ${st[k] ? 'ok' : ''}" data-t="${k}" style="--c:${SUBJ[k].color}"><span>${SUBJ[k].hw}</span><b>${SUBJ[k].name}作業</b><small>${st[k] ? '★'.repeat(st[k]) + '☆'.repeat(3 - st[k]) : `${hw[k].questions.length} 題`}</small></button>`); });
     const lessons = (d.lessons || []).map((ls, j) => { const sj = SUBJ[ls.subject] || SUBJ.science; return `<button class="lessonbtn ${st.lessons[ls.subject] ? 'ok' : ''}" data-l="${j}" style="--c:${sj.color}"><span>${sj.icon}</span><b>${sj.name}</b><small>${esc(ls.title)}</small>${st.lessons[ls.subject] ? '<i>✅</i>' : ''}</button>`; }).join('');
     return `<div class="today">
@@ -578,7 +585,7 @@
     </div>`;
   }
   function bindTodayPanel() {
-    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') { setSub('en'); showHomework(0); } else startDailyHomework(b.dataset.t); });
+    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') { setSub('en'); showHomework(0); } else startDailyHomework(b.dataset.t === 'english-quiz' ? 'english' : b.dataset.t); });
     $app.querySelectorAll('.lessonbtn').forEach((b) => b.onclick = () => { beep('tap'); showLesson(DAY.data.lessons[+b.dataset.l]); });
     const dy = $app.querySelector('#days');
     if (dy) dy.onclick = () => {
@@ -985,7 +992,7 @@
         <div class="hwbtns"><button class="hb" data-say="${li}">🔊 聽</button><button class="hb" data-slow="${li}">🐢 慢慢念</button></div>
       </div>`;
     }).join('');
-    const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.indexedDB);
+    const canRec = HW.record !== false && !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.indexedDB);
     $app.innerHTML = `
       <section class="hw" style="--c:#ff7043">
         <header class="ptop"><button class="icon" id="hwx" title="回地圖">✕</button><span class="pt">📝 ${HW.title}</span><span class="cnt">${k + 1}/${n}</span></header>
@@ -997,7 +1004,7 @@
           <div class="zh">${esc(it.zh)}</div>
           <button class="listen" id="hwq">🔊 聽問題</button>
         </div>
-        ${canRec ? `<div class="rec" id="rec"><div class="hwlbl">🎤 錄下我的回答（會自動保存）</div><button class="btn recb" id="recb">🎤 開始錄音</button><div id="recp"></div>
+        ${HW.record === false ? '' : canRec ? `<div class="rec" id="rec"><div class="hwlbl">🎤 錄下我的回答（會自動保存）</div><button class="btn recb" id="recb">🎤 開始錄音</button><div id="recp"></div>
           <details class="qv"><summary>👨‍👩‍👦 合併用的題目聲音（爸爸媽媽可以自己錄）</summary>
             <p class="tip">合併錄音時，每題會先放題目，再放 Ivan 的回答。可以用內建的電腦語音，也可以由爸爸媽媽念題目錄下來（會優先使用）。</p>
             <div id="qvp"></div></details></div>` : '<p class="note">這個瀏覽器不能錄音，請用 iPad 的 Safari 打開。</p>'}
@@ -1101,6 +1108,27 @@
   async function showHomeworkDone() {
     const HW = window.HOMEWORK, st = hwState(HW);
     beep('win'); confetti(36);
+    if (HW.record === false) { // 不錄音的日子：只顯示完成和問答清單
+      const list = HW.items.map((it, k) => `<li><div class="lq">${k + 1}. ${esc(it.q)}</div><div class="ans">${it.lines.map((line, li) => {
+        const opts = line.options || [line], o = opts[Math.min(st.pick[`${k}-${li}`] || 0, opts.length - 1)];
+        return `<div class="la">→ ${esc(hwFill(o.en))}</div>`;
+      }).join('')}</div></li>`).join('');
+      const quiz = DAY && DAY.data.homework && DAY.data.homework.english && DAY.data.homework.english.questions && !dailyState(DAY.date).english;
+      $app.innerHTML = `
+        <section class="result hwdone" style="--c:#ff7043">
+          <div class="hero-big">${S.player.avatar}</div>
+          <h2>英文口說完成！</h2>
+          <p>Ivan勇士，Great job！</p>
+          <div class="hwlist hidden" id="qa"><b>📋 爸爸媽媽可以照著問，Ivan 用完整句子回答：</b>
+            <button class="hb" id="showans">👀 顯示答案</button><ol>${list}</ol></div>
+          <div class="rbtns"><button class="btn" id="again">🔁 再練一次</button>${quiz ? '<button class="btn gold" id="toquiz">🔤 接著做英文作業 ▶</button>' : ''}<button class="btn ${quiz ? '' : 'gold'}" id="back">📅 回今日任務</button></div>
+        </section>`;
+      $app.querySelector('#showans').onclick = (e) => { const qa = $app.querySelector('#qa'); qa.classList.toggle('hidden'); e.target.textContent = qa.classList.contains('hidden') ? '👀 顯示答案' : '🙈 隱藏答案'; };
+      $app.querySelector('#again').onclick = () => showHomework(0);
+      const tq = $app.querySelector('#toquiz'); if (tq) tq.onclick = () => startDailyHomework('english');
+      $app.querySelector('#back').onclick = () => showHome();
+      return;
+    }
     const recs = await Promise.all(HW.items.map((_, k) => recDB.get(recKey(HW, k)).catch(() => null)));
     const recAll = await recDB.get(allKey(HW)).catch(() => null);
     const nrec = recs.filter(Boolean).length;
@@ -1115,7 +1143,7 @@
         <div class="hero-big">${S.player.avatar}</div>
         <h2>今日作業完成！</h2>
         <p>Ivan勇士，Great job！</p>
-        <button class="readall" id="readall"><span>📖</span><b>最後一步：10 題全部念一次</b><small>題目和答案從頭念到尾，可以錄成一個檔案交給老師${recAll ? '・✅ 已經錄好了' : ''}</small></button>
+        <button class="readall" id="readall"><span>📖</span><b>最後一步：${HW.items.length} 題全部念一次</b><small>題目和答案從頭念到尾，可以錄成一個檔案交給老師${recAll ? '・✅ 已經錄好了' : ''}</small></button>
         <div class="hwlist"><b>🎧 我的錄音（${nrec} / ${HW.items.length} 題${recAll ? '＋全部念一次' : ''}）</b>
           <div class="recs">${recList}</div>
           ${nrec >= 1 ? `<div class="merge" id="merge"><button class="btn" id="mergeb">🔗 把 ${nrec} 題的錄音合併成一個檔案</button>
@@ -1204,7 +1232,7 @@
     hush(); stopRecording();
     const HW = window.HOMEWORK, st = hwState(HW);
     const items = HW.items.map((it, k) => ({ q: it.q, a: it.lines.map((line, li) => { const opts = line.options || [line]; return hwFill(opts[Math.min(st.pick[`${k}-${li}`] || 0, opts.length - 1)].en); }) }));
-    const canRec = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.indexedDB);
+    const canRec = HW.record !== false && !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.indexedDB);
     $app.innerHTML = `
       <section class="hw readpage" style="--c:#ff7043">
         <header class="ptop"><button class="icon" id="rax" title="返回">✕</button><span class="pt">📖 全部念一次</span><span class="cnt"></span></header>
