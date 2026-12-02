@@ -1,0 +1,399 @@
+{
+  "date": "2026-12-03",
+  "theme": "冬天暖呼呼",
+  "homework": {
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Winter 冬天來了",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you like to do when it is cold?",
+          "zh": "天氣冷的時候，你喜歡做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍲 吃火鍋",
+                  "en": "I like to eat hot pot with my family.",
+                  "zh": "我喜歡和家人一起吃火鍋。"
+                },
+                {
+                  "pick": "🥣 喝熱湯",
+                  "en": "I like to drink hot soup.",
+                  "zh": "我喜歡喝熱湯。"
+                },
+                {
+                  "pick": "🛏️ 躲在被子裡",
+                  "en": "I like to stay under my blanket.",
+                  "zh": "我喜歡躲在被子裡。"
+                },
+                {
+                  "pick": "📚 在家看書",
+                  "en": "I like to read books at home.",
+                  "zh": "我喜歡在家看書。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you like winter or summer better?",
+          "zh": "你比較喜歡冬天還是夏天？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "❄️ 冬天",
+                  "en": "I like winter better because it is cool.",
+                  "zh": "我比較喜歡冬天，因為很涼快。"
+                },
+                {
+                  "pick": "☀️ 夏天",
+                  "en": "I like summer better because I can swim.",
+                  "zh": "我比較喜歡夏天，因為可以游泳。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「scarf」是什麼意思？",
+          "options": [
+            "圍巾",
+            "手套",
+            "帽子",
+            "外套"
+          ],
+          "answer": "圍巾",
+          "say": "scarf",
+          "lang": "en",
+          "explain": "scarf 是圍巾，冬天圍在脖子上保暖。<br>手套是 gloves，帽子是 hat，外套是 coat 或 jacket。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "snowman",
+            "snowflake",
+            "jacket",
+            "umbrella"
+          ],
+          "answer": "snowman",
+          "visual": "<div style=\"font-size:64px\">⛄</div>",
+          "lang": "en",
+          "say": "What is this?",
+          "explain": "圖片是<b>雪人</b>，英文是 snowman（snow 雪 + man 人）。<br>snowflake 是雪花，jacket 是外套，umbrella 是雨傘。"
+        },
+        {
+          "text": "選出正確的字：<br>It (　) very cold yesterday.",
+          "options": [
+            "was",
+            "is",
+            "were",
+            "are"
+          ],
+          "answer": "was",
+          "say": "It, blank, very cold yesterday.",
+          "lang": "en",
+          "explain": "yesterday 是「昨天」，已經過去了，要用過去式。<br>It 是一個東西，is 的過去式是 <b>was</b>，所以是 It was very cold yesterday.（昨天很冷。）"
+        },
+        {
+          "text": "把字排一排，哪一句的順序是正確的？",
+          "options": [
+            "I wear gloves in winter.",
+            "I gloves wear in winter.",
+            "Wear I gloves in winter.",
+            "In winter wear I gloves."
+          ],
+          "answer": "I wear gloves in winter.",
+          "visual": "<div class=\"passage en\">wear ／ I ／ gloves ／ in winter</div>",
+          "lang": "en",
+          "say": "wear, I, gloves, in winter",
+          "explain": "英文句子先說「誰」（I），再說「做什麼」（wear 穿戴），再說「什麼東西」（gloves 手套），最後說「什麼時候」（in winter）。<br>I wear gloves in winter. 是「我冬天戴手套」。"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Put on your coat. It is cold outside.",
+            "Put on your hat. It is cold outside.",
+            "Put on your coat. It is hot outside."
+          ],
+          "answer": "Put on your coat. It is cold outside.",
+          "say": "Put on your coat. It is cold outside.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 Put on your coat. It is cold outside.（穿上外套，外面很冷。）<br>coat 是外套，hat 是帽子；cold 是冷，hot 是熱。"
+        }
+      ]
+    },
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：女字旁和糸字旁",
+      "battle": {
+        "theme": "underworld",
+        "foe": {
+          "name": "三頭犬",
+          "icon": "svg:cerberus"
+        },
+        "moves": [
+          [
+            "聖光",
+            "✨"
+          ],
+          [
+            "七弦琴催眠曲",
+            "🎵"
+          ],
+          [
+            "勇氣之星",
+            "⭐"
+          ]
+        ],
+        "special": [
+          "聖光大爆發",
+          "🌟"
+        ],
+        "foeMoves": [
+          [
+            "三連吠叫",
+            "💥"
+          ],
+          [
+            "冥火球",
+            "🔥"
+          ],
+          [
+            "大口咬咬",
+            "🦴"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「媽、妹、奶、姐」這四個字的部首都是哪一個？",
+          "options": [
+            "女",
+            "子",
+            "母",
+            "人"
+          ],
+          "answer": "女",
+          "explain": "這四個字的左邊都是「女」，叫做<b>女字旁</b>。媽媽、妹妹、奶奶、姐姐都是女生，所以用女字旁。"
+        },
+        {
+          "text": "「紅、綠、紙、線」這四個字的部首都是哪一個？",
+          "options": [
+            "糸",
+            "米",
+            "木",
+            "金"
+          ],
+          "answer": "糸",
+          "explain": "這四個字的左邊都是「糸」，叫做<b>糸字旁</b>。糸就是細細的絲線，所以和線、布、顏色有關的字常常是糸字旁。"
+        },
+        {
+          "text": "選出正確的字：<br>我在白（　）上畫了一隻小狗。",
+          "options": [
+            "紙",
+            "低",
+            "底",
+            "抵"
+          ],
+          "answer": "紙",
+          "say": "我在白什麼上畫了一隻小狗",
+          "explain": "畫畫要畫在「紙」上。<br>「低」是單人旁，「底」是广部，「抵」是提手旁，它們右邊長得很像，但意思都不一樣。"
+        },
+        {
+          "text": "選出正確的字：<br>奶奶用毛（　）織了一條圍巾。",
+          "options": [
+            "線",
+            "現",
+            "限"
+          ],
+          "answer": "線",
+          "say": "奶奶用毛什麼織了一條圍巾",
+          "explain": "織圍巾要用「毛線」，線是細細長長的，所以是糸字旁的「線」。<br>「現」是現在的現，「限」是限時的限，念起來一樣，可是意思不同。"
+        },
+        {
+          "text": "選出正確的字：<br>小米是女生，（　）喜歡跳舞。",
+          "options": [
+            "她",
+            "他",
+            "地",
+            "池"
+          ],
+          "answer": "她",
+          "say": "小米是女生，什麼喜歡跳舞",
+          "explain": "說到女生時，要用女字旁的「她」。<br>「他」是單人旁，「地」是土字旁（土地），「池」是三點水（水池）。"
+        },
+        {
+          "text": "「織、綁、線」這些字是糸字旁，它們都和什麼有關？",
+          "options": [
+            "絲線",
+            "火",
+            "水",
+            "樹木"
+          ],
+          "answer": "絲線",
+          "explain": "「糸」是一束細細的絲線。織毛衣要用線，綁鞋帶也是用線和繩子，所以這些字都是糸字旁。<br>和火有關是火字旁，和水有關是三點水，和樹木有關是木字旁。"
+        },
+        {
+          "text": "「粗」的相反詞是什麼？",
+          "options": [
+            "細",
+            "小",
+            "短",
+            "輕"
+          ],
+          "answer": "細",
+          "explain": "粗粗的繩子、細細的線，「粗」和「細」意思剛好相反。<br>「細」也是糸字旁喔！線很細，所以用糸字旁。"
+        },
+        {
+          "text": "下面哪一組字<b>都是</b>女字旁？",
+          "options": [
+            "媽、妹、好",
+            "媽、安、好",
+            "她、要、姐",
+            "妹、委、奶"
+          ],
+          "answer": "媽、妹、好",
+          "explain": "女字旁的「女」要在<b>左邊</b>。<br>「安」的女在寶蓋頭下面，「要」和「委」的女也在下面，都不是女字旁。<br>只有「媽、妹、好」的女都在左邊。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "三位數加減應用題：一共、還剩、比多少",
+      "battle": {
+        "theme": "space",
+        "foe": {
+          "name": "三位數外星人",
+          "icon": "👽"
+        },
+        "moves": [
+          [
+            "加法雷射",
+            "🔫"
+          ],
+          [
+            "減法飛彈",
+            "🚀"
+          ],
+          [
+            "星星光束",
+            "🌟"
+          ]
+        ],
+        "special": [
+          "百位數大砲",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "算錯光線",
+            "🟢"
+          ],
+          [
+            "數字隕石",
+            "☄️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "小安有 235 張貼紙，又買了 140 張。<br>小安一共有幾張貼紙？",
+          "options": [
+            "375",
+            "95",
+            "365",
+            "475"
+          ],
+          "answer": "375",
+          "explain": "「又買了」是變多，要用加法：235 + 140。<br>個位 5 + 0 = 5，十位 3 + 4 = 7，百位 2 + 1 = 3，所以是 375 張。"
+        },
+        {
+          "text": "書店有 468 本故事書，賣出 152 本。<br>還剩幾本？",
+          "options": [
+            "316",
+            "620",
+            "326",
+            "306"
+          ],
+          "answer": "316",
+          "explain": "「賣出」是變少，要用減法：468 − 152。<br>個位 8 − 2 = 6，十位 6 − 5 = 1，百位 4 − 1 = 3，所以還剩 316 本。"
+        },
+        {
+          "text": "一盒彩色筆 186 元，一本繪本 245 元。<br>兩樣一共要多少元？",
+          "options": [
+            "431",
+            "321",
+            "331",
+            "59"
+          ],
+          "answer": "431",
+          "explain": "一共要用加法：186 + 245。<br>個位 6 + 5 = 11，寫 1、進 1；<br>十位 8 + 4 + 1 = 13，寫 3、進 1；<br>百位 1 + 2 + 1 = 4。所以是 431 元。"
+        },
+        {
+          "text": "學校有 523 位學生，其中 278 位是男生。<br>女生有幾位？",
+          "options": [
+            "245",
+            "355",
+            "801",
+            "255"
+          ],
+          "answer": "245",
+          "explain": "全部減掉男生就是女生：523 − 278。<br>個位 3 不夠減 8，借 1 → 13 − 8 = 5；<br>十位剩 1，不夠減 7，再借 1 → 11 − 7 = 4；<br>百位剩 4，4 − 2 = 2。所以女生有 245 位。"
+        },
+        {
+          "text": "哥哥跳繩跳了 312 下，弟弟跳了 189 下。<br>哥哥比弟弟多跳幾下？",
+          "options": [
+            "123",
+            "277",
+            "133",
+            "501"
+          ],
+          "answer": "123",
+          "explain": "「多幾下」要用大的減小的：312 − 189。<br>個位 2 不夠減 9，借 1 → 12 − 9 = 3；<br>十位剩 0，不夠減 8，向百位借 1 → 10 − 8 = 2；<br>百位剩 2，2 − 1 = 1。所以多跳 123 下。<br>不能每一位都用大的減小的喔！"
+        },
+        {
+          "text": "小樂把存的錢花掉 260 元以後，還剩 375 元。<br>小樂原本有多少元？",
+          "options": [
+            "635",
+            "115",
+            "625",
+            "535"
+          ],
+          "answer": "635",
+          "explain": "花掉的錢 + 剩下的錢 = 原本的錢：260 + 375。<br>個位 0 + 5 = 5，十位 6 + 7 = 13，寫 3、進 1；百位 2 + 3 + 1 = 6。<br>所以原本有 635 元。可以檢查：635 − 260 = 375 ✔"
+        },
+        {
+          "text": "果園摘了 400 顆橘子，上午賣出 125 顆，下午賣出 136 顆。<br>還剩幾顆？",
+          "options": [
+            "139",
+            "261",
+            "149",
+            "239"
+          ],
+          "answer": "139",
+          "explain": "先算一共賣出：125 + 136 = 261 顆。<br>再算還剩：400 − 261 = 139 顆。<br>261 是賣出去的，不是剩下的喔！"
+        },
+        {
+          "text": "一條繩子長 500 公分，剪下 238 公分。<br>剩下幾公分？",
+          "options": [
+            "262",
+            "272",
+            "738",
+            "362"
+          ],
+          "answer": "262",
+          "explain": "剪下是變少，用減法：500 − 238。<br>個位 0 不夠減，十位也是 0，要先向百位借：<br>500 可以想成 4 個百、9 個十、10 個一。<br>個位 10 − 8 = 2，十位 9 − 3 = 6，百位 4 − 2 = 2。所以剩下 262 公分。"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
