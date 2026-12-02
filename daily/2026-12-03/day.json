@@ -395,5 +395,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "女字旁和糸字旁",
+      "summary": "看女和糸走到左邊變瘦變成媽、紅，認識女字旁和糸字旁的字，玩分類遊戲。",
+      "file": "daily/2026-12-03/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Winter Is Here!",
+      "summary": "學 coat、scarf、gloves 等冬天單字，幫小樂穿衣服，認識 is 和 was，練習回答天氣冷時喜歡做什麼。",
+      "file": "daily/2026-12-03/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "三位數加減應用題",
+      "summary": "先找關鍵字判斷加法或減法，再用直式一步一步算進位和退位。",
+      "file": "daily/2026-12-03/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "動物怎麼過冬？",
+      "summary": "認識冬眠、候鳥搬家、換厚毛、存食物四種動物過冬的方法，玩配對遊戲。",
+      "file": "daily/2026-12-03/lessons/science.html"
+    }
+  ]
 }

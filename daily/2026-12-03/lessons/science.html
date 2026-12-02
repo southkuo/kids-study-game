@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動物怎麼過冬？</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #2e9d5b; }
+.scene { background: linear-gradient(180deg, #e3f1ff, #ffffff 70%, #eef7ee); min-height: 250px; }
+.flake { position: absolute; top: -40px; font-size: 22px; animation: fall linear infinite; opacity: .85; }
+@keyframes fall { to { transform: translateY(320px) rotate(360deg); } }
+.animals { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+.animals span { font-size: 58px; display: inline-block; animation: hop 1.8s ease-in-out infinite; }
+.animals span:nth-child(2) { animation-delay: .3s; } .animals span:nth-child(3) { animation-delay: .6s; } .animals span:nth-child(4) { animation-delay: .9s; }
+@keyframes hop { 50% { transform: translateY(-10px); } }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
+.ways div { padding: 10px; border-radius: 18px; background: #eaf7ef; font-size: 19px; font-weight: 900; text-align: center; color: #1d6b3d; }
+.ways .e { display: block; font-size: 40px; }
+.cave { position: relative; width: 260px; height: 170px; margin: 0 auto; border-radius: 130px 130px 16px 16px; background: #8d6e63; box-shadow: inset 0 -14px 0 #6d4c41; display: flex; align-items: flex-end; justify-content: center; }
+.cave .bear { font-size: 84px; margin-bottom: 10px; transition: transform .6s; }
+.cave .zz { position: absolute; right: 50px; top: 30px; font-size: 30px; font-weight: 900; color: #fff; opacity: 0; }
+.cave.sleep .zz { animation: zz 2s ease-in-out infinite; }
+.cave.sleep .bear { transform: rotate(-12deg) scale(.95); }
+@keyframes zz { 0% { opacity: 0; transform: translate(0, 10px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(20px, -20px); } }
+.seasons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.seasons button { min-height: 56px; min-width: 96px; border: 0; border-radius: 18px; background: #eaf7ef; box-shadow: 0 4px 0 #8fd0a8; font: inherit; font-size: 19px; font-weight: 900; color: #1d6b3d; cursor: pointer; }
+.seasons button.sel { background: #2e9d5b; color: #fff; box-shadow: 0 4px 0 #1d6b3d; }
+.msg { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(18px, 5vw, 22px); font-weight: 900; line-height: 1.45; color: #1d6b3d; }
+.msg b { color: #e0702f; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+.card .e { font-size: 50px; }
+.card .w { font-size: 22px; font-weight: 900; color: #2e9d5b; }
+.card .t { font-size: 17px; font-weight: 800; color: #6a5536; line-height: 1.4; }
+.card.pop { animation: pop .4s ease-out; }
+@keyframes pop { 50% { transform: scale(1.1); } }
+.bird { font-size: 56px; display: inline-block; animation: migrate 4s ease-in-out infinite; }
+@keyframes migrate { 0% { transform: translate(-90px, 0) scaleX(-1); } 50% { transform: translate(90px, -20px) scaleX(-1); } 51% { transform: translate(90px, -20px); } 100% { transform: translate(-90px, 0); } }
+.who { width: 100%; text-align: center; }
+.who .now { display: inline-block; min-width: 150px; padding: 6px 16px; border-radius: 24px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; }
+.who .now .e { display: block; font-size: 70px; line-height: 1.1; }
+.who .now .n { font-size: 22px; font-weight: 900; }
+.who .now.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 12px; }
+.bins button { min-height: 64px; border: 0; border-radius: 18px; background: #eaf7ef; box-shadow: 0 4px 0 #8fd0a8; font: inherit; font-size: 19px; font-weight: 900; color: #1d6b3d; cursor: pointer; }
+.bins button:active { transform: translateY(3px); }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+.qbox .big { margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+<section class="step" data-auto="冬天來了，好冷喔！動物們沒有暖氣，也不會穿外套，牠們要怎麼過冬呢？">
+    <h1>🐻 動物怎麼過冬？</h1>
+    <div class="stage scene" id="scene">
+      <div class="animals"><span>🐻</span><span>🐸</span><span>🐿️</span><span>🦊</span></div>
+    </div>
+    <p class="big">冬天好冷，食物也變少了<br>動物們有四個好方法！</p>
+    <div class="ways">
+      <div><span class="e">😴</span>冬眠</div>
+      <div><span class="e">✈️</span>搬家</div>
+      <div><span class="e">🧥</span>換厚毛</div>
+      <div><span class="e">🌰</span>存食物</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="方法一，冬眠。熊秋天吃得飽飽的，冬天躲進山洞裡睡很久，到春天才醒來。按按鈕，看看熊的一年。">
+    <h1>😴 方法一：冬眠</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="cave" id="cave"><span class="bear" id="bear">🐻</span><span class="zz">Zzz</span></div>
+      <div class="seasons">
+        <button data-s="0">🍂 秋天</button><button data-s="1">❄️ 冬天</button><button data-s="2">🌸 春天</button>
+      </div>
+      <div class="msg" id="bmsg">按按鈕，看看熊在做什麼</div>
+    </div>
+    <p class="big" style="font-size:clamp(18px,4.8vw,24px)">冬眠的動物：熊、青蛙、蛇<br>青蛙和蛇會躲在<b style="color:#2e9d5b">土裡或洞裡</b>不動</p>
+    <p class="center"><button class="say" data-say="冬眠的動物有熊、青蛙、蛇。冬眠的時候身體動得很少，用身體裡存的能量過冬。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="方法二，搬家。有些鳥冬天會飛到比較溫暖的地方。黑面琵鷺每年冬天會飛來台灣，在台南過冬，春天再飛回北方。">
+    <h1>✈️ 方法二：搬家</h1>
+    <div class="stage" style="flex-direction:column;min-height:180px">
+      <div class="bird">🐦</div>
+      <div class="msg">北方好冷 ❄️ ➡️ 飛到溫暖的台灣 ☀️</div>
+    </div>
+    <p class="big">冬天飛來、春天飛走的鳥<br>叫做<b style="color:#2e9d5b">候鳥</b></p>
+    <p class="small">例如：黑面琵鷺（嘴巴像一支扁扁的湯匙）<br>每年冬天會到台南過冬</p>
+    <p class="center"><button class="say" data-say="冬天飛來、春天飛走的鳥，叫做候鳥。黑面琵鷺的嘴巴像一支扁扁的湯匙，每年冬天會到台南過冬。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="方法三，換厚毛。方法四，存食物。點點看每一張卡片。">
+    <h1>🧥 方法三、四</h1>
+    <div class="cards">
+      <button class="card" data-say="北極狐冬天的毛，變得又厚又白，又保暖，又可以躲在雪地裡。"><span class="e">🦊</span><span class="w">北極狐</span><span class="t">冬天毛變得<br>又厚又白</span></button>
+      <button class="card" data-say="狗狗和貓咪冬天的毛也會長得比較密，比較保暖。"><span class="e">🐶</span><span class="w">狗和貓</span><span class="t">冬天的毛<br>比較密、比較暖</span></button>
+      <button class="card" data-say="松鼠秋天會把堅果藏起來，冬天找不到食物的時候，再拿出來吃。"><span class="e">🐿️</span><span class="w">松鼠</span><span class="t">秋天把堅果<br>藏起來</span></button>
+      <button class="card" data-say="螞蟻夏天和秋天會把食物搬回家，冬天就躲在窩裡。"><span class="e">🐜</span><span class="w">螞蟻</span><span class="t">把食物<br>搬回窩裡</span></button>
+    </div>
+    <p class="small" style="margin-top:12px">💡 毛變厚，就像我們穿上厚外套！</p>
+  </section>
+
+  <section class="step" data-auto="配對遊戲！看看這個動物，牠用哪一個方法過冬？">
+    <h1>🧩 配配看</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="who"><span class="now" id="now"><span class="e" id="nowE">🐻</span><span class="n" id="nowN">熊</span></span></div>
+      <div class="bins">
+        <button data-k="眠">😴 冬眠</button><button data-k="搬">✈️ 搬家</button>
+        <button data-k="毛">🧥 換厚毛</button><button data-k="存">🌰 存食物</button>
+      </div>
+      <div class="msg" id="m4">牠用哪一個方法過冬？</div>
+    </div>
+    <p class="center"><button class="say" id="redo4">🔄 重來</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，再按答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">青蛙怎麼過冬？</p>
+      <p class="center"><button class="say" data-say="青蛙怎麼過冬？">🔊 念題目</button></p>
+      <div class="quiz" data-why="青蛙會躲在土裡或洞裡冬眠，等春天變暖了再出來。">
+        <button>飛到南方</button><button data-right>躲起來冬眠</button><button>長出厚厚的毛</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">黑面琵鷺冬天為什麼飛來台灣？</p>
+      <p class="center"><button class="say" data-say="黑面琵鷺冬天為什麼飛來台灣？">🔊 念題目</button></p>
+      <div class="quiz" data-why="北方的冬天太冷了，台灣比較溫暖，也找得到食物，所以候鳥飛來這裡過冬。">
+        <button>來看雪</button><button data-right>台灣比較溫暖</button><button>來冬眠</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">松鼠秋天把堅果藏起來，<br>是為了什麼？</p>
+      <p class="center"><button class="say" data-say="松鼠秋天把堅果藏起來，是為了什麼？">🔊 念題目</button></p>
+      <div class="quiz" data-why="冬天食物很少，松鼠先把堅果存起來，冬天餓了就有東西吃。">
+        <button data-right>冬天有東西吃</button><button>拿來玩遊戲</button><button>送給朋友</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sc = $('scene');
+  for (var i = 0; i < 12; i++) {
+    var f = document.createElement('span');
+    f.className = 'flake'; f.textContent = '❄️';
+    f.style.left = (i * 8 + 3) + '%';
+    f.style.animationDuration = (4 + (i % 4)) + 's';
+    f.style.animationDelay = (-(i * 0.8)) + 's';
+    sc.appendChild(f);
+  }
+  document.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } });
+
+  var BEAR = [
+    ['🐻', false, '🍂 秋天：熊拚命吃東西，<br>把身體吃得<b>胖胖的</b>。', '秋天，熊拚命吃東西，把身體吃得胖胖的。'],
+    ['🐻', true, '❄️ 冬天：躲進山洞<b>睡很久</b>，<br>身體動得很少，靠身上的脂肪過冬。', '冬天，熊躲進山洞睡很久，身體動得很少，靠身上的脂肪過冬。'],
+    ['🐻', false, '🌸 春天：天氣變暖，<br>熊<b>醒來</b>出去找東西吃！', '春天，天氣變暖，熊醒來出去找東西吃！']
+  ];
+  function setBear(k) {
+    [].forEach.call(document.querySelectorAll('.seasons button'), function (b) { b.classList.toggle('sel', +b.dataset.s === k); });
+    $('cave').classList.toggle('sleep', BEAR[k][1]);
+    $('bmsg').innerHTML = BEAR[k][2];
+  }
+  [].forEach.call(document.querySelectorAll('.seasons button'), function (b) {
+    b.onclick = function () { var k = +b.dataset.s; setBear(k); say(BEAR[k][3]); };
+  });
+  function resetBear() { [].forEach.call(document.querySelectorAll('.seasons button'), function (b) { b.classList.remove('sel'); }); $('cave').classList.remove('sleep'); $('bmsg').innerHTML = '按按鈕，看看熊在做什麼'; }
+
+  var ANI = [['🐻', '熊', '眠', '熊會躲進山洞冬眠'], ['🐦', '黑面琵鷺', '搬', '黑面琵鷺會飛到溫暖的台灣過冬'], ['🐿️', '松鼠', '存', '松鼠會把堅果藏起來'], ['🐸', '青蛙', '眠', '青蛙會躲在土裡冬眠'], ['🦊', '北極狐', '毛', '北極狐的毛會變得又厚又白'], ['🐍', '蛇', '眠', '蛇會躲在洞裡冬眠']];
+  var ai = 0;
+  function showA() {
+    if (ai >= ANI.length) { $('nowE').textContent = '🎉'; $('nowN').textContent = '全部配對好了！'; $('m4').innerHTML = '你是<b>動物小博士</b>！'; say('全部配對好了！你是動物小博士！'); return; }
+    $('nowE').textContent = ANI[ai][0]; $('nowN').textContent = ANI[ai][1];
+  }
+  function reset4() { ai = 0; $('m4').textContent = '牠用哪一個方法過冬？'; showA(); }
+  [].forEach.call(document.querySelectorAll('.bins button'), function (b) {
+    b.onclick = function () {
+      if (ai >= ANI.length) return;
+      var a = ANI[ai];
+      if (b.dataset.k === a[2]) { $('m4').innerHTML = '答對！' + a[3] + '。'; say('答對！' + a[3] + '。'); ai++; setTimeout(showA, 300); }
+      else { var n = $('now'); n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); $('m4').textContent = '再想一想喔！'; say('再想一想喔！'); }
+    };
+  });
+  $('redo4').onclick = reset4;
+  window.onStep = function (i) { if (i === 1) resetBear(); if (i === 4) reset4(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
