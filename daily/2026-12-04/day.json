@@ -1,0 +1,453 @@
+{
+  "date": "2026-12-04",
+  "theme": "寵物和花圃",
+  "homework": {
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Pets 寵物",
+      "record": false,
+      "items": [
+        {
+          "q": "What pet would you like to have?",
+          "zh": "你想養什麼寵物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐶 狗",
+                  "en": "I would like to have a dog.",
+                  "zh": "我想養一隻狗。"
+                },
+                {
+                  "pick": "🐱 貓",
+                  "en": "I would like to have a cat.",
+                  "zh": "我想養一隻貓。"
+                },
+                {
+                  "pick": "🐰 兔子",
+                  "en": "I would like to have a rabbit.",
+                  "zh": "我想養一隻兔子。"
+                },
+                {
+                  "pick": "🐠 魚",
+                  "en": "I would like to have some fish.",
+                  "zh": "我想養一些魚。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "How can you take care of a pet?",
+          "zh": "你可以怎麼照顧寵物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍖 餵牠吃東西",
+                  "en": "I can feed it every day.",
+                  "zh": "我可以每天餵牠吃東西。"
+                },
+                {
+                  "pick": "💧 給牠喝水",
+                  "en": "I can give it fresh water.",
+                  "zh": "我可以給牠乾淨的水。"
+                },
+                {
+                  "pick": "🦮 帶牠散步",
+                  "en": "I can take it for a walk.",
+                  "zh": "我可以帶牠去散步。"
+                },
+                {
+                  "pick": "🎾 陪牠玩",
+                  "en": "I can play with it.",
+                  "zh": "我可以陪牠玩。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「turtle」是什麼意思？",
+          "options": [
+            "烏龜",
+            "兔子",
+            "金魚",
+            "鸚鵡"
+          ],
+          "answer": "烏龜",
+          "say": "turtle",
+          "lang": "en",
+          "explain": "turtle 是烏龜，背上有硬硬的殼，走路慢慢的。<br>兔子是 rabbit，金魚是 goldfish，鸚鵡是 parrot。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "parrot",
+            "rabbit",
+            "goldfish",
+            "kitten"
+          ],
+          "answer": "parrot",
+          "visual": "<div style=\"font-size:64px\">🦜</div>",
+          "lang": "en",
+          "say": "What is this?",
+          "explain": "圖片是<b>鸚鵡</b>，英文是 parrot，有些鸚鵡會學人說話。<br>rabbit 是兔子，goldfish 是金魚，kitten 是小貓。"
+        },
+        {
+          "text": "選出正確的字：<br>My dog (　) to play with a ball.",
+          "options": [
+            "likes",
+            "like",
+            "liking",
+            "is like"
+          ],
+          "answer": "likes",
+          "say": "My dog, blank, to play with a ball.",
+          "lang": "en",
+          "explain": "My dog（我的狗）是<b>一隻</b>，而且是「他、她、牠」這一類，動詞後面要加 s。<br>所以是 My dog <b>likes</b> to play with a ball.（我的狗喜歡玩球。）"
+        },
+        {
+          "text": "把字排一排，哪一句的順序是正確的？",
+          "options": [
+            "I feed my cat every morning.",
+            "I my cat feed every morning.",
+            "My cat I feed every morning.",
+            "Feed I my cat every morning."
+          ],
+          "answer": "I feed my cat every morning.",
+          "visual": "<div class=\"passage en\">feed ／ I ／ my cat ／ every morning</div>",
+          "lang": "en",
+          "say": "feed, I, my cat, every morning",
+          "explain": "英文句子先說「誰」（I），再說「做什麼」（feed 餵），再說「餵誰」（my cat），最後說「什麼時候」（every morning）。<br>I feed my cat every morning. 是「我每天早上餵我的貓」。"
+        },
+        {
+          "text": "讀一讀短文，豆豆什麼時候帶 Lucky 去散步？",
+          "options": [
+            "Every evening.",
+            "Every morning.",
+            "Every afternoon.",
+            "Every Sunday."
+          ],
+          "answer": "Every evening.",
+          "visual": "<div class=\"passage en\">Doudou has a little dog. Its name is Lucky. Lucky is brown and white. Every evening, Doudou takes Lucky for a walk in the park.</div>",
+          "lang": "en",
+          "say": "Doudou has a little dog. Its name is Lucky. Lucky is brown and white. Every evening, Doudou takes Lucky for a walk in the park.",
+          "explain": "短文最後一句說 Every evening, Doudou takes Lucky for a walk.（豆豆每天<b>傍晚</b>帶 Lucky 去散步。）<br>evening 是傍晚、晚上；morning 是早上，afternoon 是下午。"
+        }
+      ]
+    },
+    "chinese": {
+      "title": "國文作業",
+      "topic": "疊字詞 AABB：高高興興、乾乾淨淨",
+      "battle": {
+        "theme": "volcano",
+        "foe": {
+          "name": "火龍",
+          "icon": "svg:fire-dragon"
+        },
+        "moves": [
+          [
+            "冰凍箭",
+            "❄️"
+          ],
+          [
+            "水龍捲",
+            "💧"
+          ],
+          [
+            "雪球連發",
+            "⚪"
+          ]
+        ],
+        "special": [
+          "冰雪大風暴",
+          "🌨️"
+        ],
+        "foeMoves": [
+          [
+            "火焰吐息",
+            "🔥"
+          ],
+          [
+            "熔岩噴發",
+            "🌋"
+          ],
+          [
+            "尾巴橫掃",
+            "💥"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「高高興興」是把哪一個詞的每個字都重複一次？",
+          "options": [
+            "高興",
+            "興高",
+            "高大",
+            "開心"
+          ],
+          "answer": "高興",
+          "say": "高高興興，是把哪一個詞的每個字都重複一次",
+          "explain": "「高興」的「高」重複一次、「興」重複一次，就變成「高高興興」。<br>這種詞的樣子是 AABB，念起來更有感覺。"
+        },
+        {
+          "text": "選出最適合的詞：<br>小米把房間整理得（　），一點灰塵也沒有。",
+          "options": [
+            "乾乾淨淨",
+            "高高興興",
+            "熱熱鬧鬧",
+            "大大小小"
+          ],
+          "answer": "乾乾淨淨",
+          "say": "小米把房間整理得什麼，一點灰塵也沒有",
+          "explain": "「一點灰塵也沒有」就是很乾淨，所以是<b>乾乾淨淨</b>。<br>高高興興是心情，熱熱鬧鬧是人很多、聲音很多。"
+        },
+        {
+          "text": "選出最適合的詞：<br>圖書館裡（　）的，大家都在看書。",
+          "options": [
+            "安安靜靜",
+            "熱熱鬧鬧",
+            "高高興興",
+            "大大小小"
+          ],
+          "answer": "安安靜靜",
+          "say": "圖書館裡什麼的，大家都在看書",
+          "explain": "在圖書館看書不能吵鬧，要沒有聲音，所以是<b>安安靜靜</b>。"
+        },
+        {
+          "text": "選出最適合的詞：<br>過年的時候，街上（　）的，到處都是人。",
+          "options": [
+            "熱熱鬧鬧",
+            "安安靜靜",
+            "乾乾淨淨",
+            "整整齊齊"
+          ],
+          "answer": "熱熱鬧鬧",
+          "say": "過年的時候，街上什麼的，到處都是人",
+          "explain": "「到處都是人」，人很多、聲音也很多，就是<b>熱熱鬧鬧</b>。<br>安安靜靜是沒有聲音，剛好相反。"
+        },
+        {
+          "text": "選出最適合的詞：<br>鉛筆盒裡的鉛筆排得（　）的，一枝都沒有亂放。",
+          "options": [
+            "整整齊齊",
+            "熱熱鬧鬧",
+            "高高興興",
+            "安安靜靜"
+          ],
+          "answer": "整整齊齊",
+          "say": "鉛筆盒裡的鉛筆排得什麼的，一枝都沒有亂放",
+          "explain": "東西排好、沒有亂放，就是<b>整整齊齊</b>。"
+        },
+        {
+          "text": "選出最適合的詞：<br>今天要去校外教學，小樂（　）地出門了。",
+          "options": [
+            "高高興興",
+            "乾乾淨淨",
+            "整整齊齊",
+            "熱熱鬧鬧"
+          ],
+          "answer": "高高興興",
+          "say": "今天要去校外教學，小樂什麼地出門了",
+          "explain": "要去校外教學，小樂心情很好，所以是<b>高高興興</b>地出門。<br>乾乾淨淨、整整齊齊是說東西的樣子，不是心情。"
+        },
+        {
+          "text": "選出最適合的詞：<br>寫完考卷，要（　）地再檢查一遍。",
+          "options": [
+            "仔仔細細",
+            "熱熱鬧鬧",
+            "高高興興",
+            "大大小小"
+          ],
+          "answer": "仔仔細細",
+          "say": "寫完考卷，要什麼地再檢查一遍",
+          "explain": "檢查要一題一題慢慢看、很小心，這就是<b>仔仔細細</b>。"
+        },
+        {
+          "text": "「乾乾淨淨」是 AABB 的樣子。下面哪一個詞也是 AABB？",
+          "options": [
+            "快快樂樂",
+            "亮晶晶",
+            "綠油油",
+            "快樂"
+          ],
+          "answer": "快快樂樂",
+          "say": "乾乾淨淨是AABB的樣子。下面哪一個詞也是AABB",
+          "explain": "「快快樂樂」是「快」兩個、「樂」兩個，和「乾乾淨淨」一樣是 AABB。<br>「亮晶晶」「綠油油」只有後面兩個字一樣，是 ABB；「快樂」沒有重複。"
+        },
+        {
+          "text": "「熱熱鬧鬧」的相反詞是哪一個？",
+          "options": [
+            "安安靜靜",
+            "高高興興",
+            "整整齊齊",
+            "乾乾淨淨"
+          ],
+          "answer": "安安靜靜",
+          "say": "熱熱鬧鬧的相反詞是哪一個",
+          "explain": "熱熱鬧鬧是人多、聲音多；<b>安安靜靜</b>是沒有聲音，意思剛好相反。<br>其他的詞說的是心情或東西的樣子，不是相反。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "周長的初步：沿著圖形繞一圈",
+      "battle": {
+        "theme": "savanna",
+        "foe": {
+          "name": "鐵甲犀牛",
+          "icon": "svg:armor-rhino"
+        },
+        "moves": [
+          [
+            "量尺飛鏢",
+            "📏"
+          ],
+          [
+            "繞圈旋風",
+            "🌀"
+          ],
+          [
+            "公分光束",
+            "✨"
+          ]
+        ],
+        "special": [
+          "周長大圍攻",
+          "⭐"
+        ],
+        "foeMoves": [
+          [
+            "鐵角衝撞",
+            "🦏"
+          ],
+          [
+            "塵土飛揚",
+            "💨"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "小螞蟻沿著三角形的邊，從一個點出發，走一圈回到原來的點。走過的全部長度，叫做三角形的什麼？",
+          "options": [
+            "周長",
+            "邊",
+            "角"
+          ],
+          "answer": "周長",
+          "say": "小螞蟻沿著三角形的邊，走一圈回到原來的點。走過的全部長度，叫做三角形的什麼",
+          "visual": "<div style=\"text-align:center\"><div style=\"font-size:30px\">🐜 ➡️ 🔺 ➡️ 🐜</div></div>",
+          "explain": "沿著圖形的邊<b>繞一圈</b>，全部加起來的長度，就叫做<b>周長</b>。<br>「邊」是一條一條的線，「角」是兩條邊碰在一起的地方，都不是繞一圈的長度。"
+        },
+        {
+          "text": "這個三角形的三條邊是 3 公分、4 公分、5 公分，周長是幾公分？",
+          "options": [
+            "12",
+            "7",
+            "9",
+            "11"
+          ],
+          "answer": "12",
+          "visual": "<div style=\"text-align:center\"><svg width=\"200\" height=\"140\" viewBox=\"0 0 200 140\"><polygon points=\"100,15 180,115 20,115\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"36\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">3 公分</text><text x=\"164\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">4 公分</text><text x=\"100\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">5 公分</text></svg></div>",
+          "say": "三角形的三條邊是三公分、四公分、五公分，周長是幾公分",
+          "explain": "周長要把<b>每一條邊</b>都加起來：3 + 4 + 5 = 12，所以是 12 公分。<br>只加兩條邊（3 + 4 = 7）就少算了一條邊喔！"
+        },
+        {
+          "text": "正方形的每一條邊都是 4 公分，周長是幾公分？",
+          "options": [
+            "16",
+            "8",
+            "12",
+            "4"
+          ],
+          "answer": "16",
+          "visual": "<div style=\"text-align:center\"><svg width=\"180\" height=\"150\" viewBox=\"0 0 180 150\"><rect x=\"45\" y=\"15\" width=\"90\" height=\"90\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"90\" y=\"130\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">4 公分</text><text x=\"22\" y=\"65\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">4 公分</text></svg></div>",
+          "say": "正方形的每一條邊都是四公分，周長是幾公分",
+          "explain": "正方形有 <b>4 條邊</b>，每條都一樣長。<br>4 + 4 + 4 + 4 = 16，也可以用乘法：4 × 4 = 16，口訣「四四十六」。"
+        },
+        {
+          "text": "三條邊都是 5 公分的三角形，周長是幾公分？",
+          "options": [
+            "15",
+            "10",
+            "20",
+            "8"
+          ],
+          "answer": "15",
+          "visual": "<div style=\"text-align:center\"><svg width=\"200\" height=\"140\" viewBox=\"0 0 200 140\"><polygon points=\"100,15 180,115 20,115\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"36\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">5 公分</text><text x=\"164\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">5 公分</text><text x=\"100\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">5 公分</text></svg></div>",
+          "say": "三條邊都是五公分的三角形，周長是幾公分",
+          "explain": "三角形有 <b>3 條邊</b>，每條 5 公分：5 + 5 + 5 = 15。<br>也可以用乘法：5 × 3 = 15，口訣「五三十五」。"
+        },
+        {
+          "text": "長方形的長是 6 公分，寬是 3 公分，周長是幾公分？",
+          "options": [
+            "18",
+            "9",
+            "12",
+            "15"
+          ],
+          "answer": "18",
+          "visual": "<div style=\"text-align:center\"><svg width=\"210\" height=\"120\" viewBox=\"0 0 210 120\"><rect x=\"45\" y=\"15\" width=\"120\" height=\"60\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"105\" y=\"100\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">6 公分</text><text x=\"22\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">3 公分</text></svg></div>",
+          "say": "長方形的長是六公分，寬是三公分，周長是幾公分",
+          "explain": "長方形有 4 條邊：兩條長 6 公分、兩條寬 3 公分。<br>6 + 3 + 6 + 3 = 18，所以是 18 公分。<br>只算 6 + 3 = 9 是繞半圈而已喔！"
+        },
+        {
+          "text": "學校的花圃是長方形，長 8 公尺、寬 5 公尺。小樂沿著花圃走一圈，走了幾公尺？",
+          "options": [
+            "26",
+            "13",
+            "21",
+            "40"
+          ],
+          "answer": "26",
+          "visual": "<div style=\"text-align:center\"><svg width=\"218\" height=\"140\" viewBox=\"0 0 218 140\"><rect x=\"45\" y=\"15\" width=\"128\" height=\"80\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"109\" y=\"120\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">8 公尺</text><text x=\"22\" y=\"60\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">5 公尺</text></svg></div>",
+          "say": "學校的花圃是長方形，長八公尺、寬五公尺。小樂沿著花圃走一圈，走了幾公尺",
+          "explain": "走一圈就是算周長：8 + 5 + 8 + 5 = 26，所以走了 26 公尺。<br>13 是只走了一條長和一條寬（半圈）。"
+        },
+        {
+          "text": "三角形的周長是 15 公分，有兩條邊是 4 公分和 6 公分，第三條邊是幾公分？",
+          "options": [
+            "5",
+            "10",
+            "6",
+            "25"
+          ],
+          "answer": "5",
+          "visual": "<div style=\"text-align:center\"><svg width=\"200\" height=\"140\" viewBox=\"0 0 200 140\"><polygon points=\"100,15 180,115 20,115\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"36\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">4 公分</text><text x=\"164\" y=\"62\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">6 公分</text><text x=\"100\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">? 公分</text></svg></div>",
+          "say": "三角形的周長是十五公分，有兩條邊是四公分和六公分，第三條邊是幾公分",
+          "explain": "三條邊加起來是 15 公分。已經知道 4 + 6 = 10，<br>還差多少？15 − 10 = 5，所以第三條邊是 5 公分。<br>檢查：4 + 6 + 5 = 15 ✔"
+        },
+        {
+          "text": "一條 20 公分長的毛線，剛好圍成一個正方形（沒有剩下），每一條邊是幾公分？",
+          "options": [
+            "5",
+            "4",
+            "10",
+            "16"
+          ],
+          "answer": "5",
+          "say": "一條二十公分長的毛線，剛好圍成一個正方形，每一條邊是幾公分",
+          "visual": "<div style=\"text-align:center\"><div style=\"font-size:30px\">🧶 ➡️ ⬜</div></div>",
+          "explain": "正方形有 <b>4 條</b>一樣長的邊，4 條加起來是 20 公分。<br>每條幾公分，4 條會是 20？5 × 4 = 20，口訣「五四二十」，所以每條邊是 5 公分。<br>小心不要選 4，4 是邊的條數喔！"
+        },
+        {
+          "text": "哪一個圖形的周長比較長？<br>甲：每條邊 3 公分的正方形<br>乙：長 5 公分、寬 2 公分的長方形",
+          "options": [
+            "乙比較長",
+            "甲比較長",
+            "一樣長"
+          ],
+          "answer": "乙比較長",
+          "say": "哪一個圖形的周長比較長？甲是每條邊三公分的正方形，乙是長五公分、寬二公分的長方形",
+          "explain": "先各算周長：<br>甲：3 + 3 + 3 + 3 = 12 公分<br>乙：5 + 2 + 5 + 2 = 14 公分<br>14 比 12 多，所以<b>乙比較長</b>。"
+        }
+      ]
+    }
+  }
+}
