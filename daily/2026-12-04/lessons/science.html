@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動物寶寶怎麼出生？</title>
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #2e9d5b; }
+.nest { flex-direction: column; background: linear-gradient(180deg, #eef8f0, #fff); }
+.egg { position: relative; width: 130px; height: 160px; margin: 0 auto; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+.egg .shell { position: absolute; inset: 0; border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff, #f6ecd9 60%, #e9d6b4); box-shadow: 0 6px 0 #d9c29a; }
+.egg.wobble .shell { animation: wob .5s ease-in-out 3; }
+@keyframes wob { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+.egg .crack { position: absolute; left: 18px; right: 18px; top: 70px; height: 4px; opacity: 0; border-top: 4px dashed #8d6e63; }
+.egg.open .crack { opacity: 1; }
+.egg .chick { position: absolute; left: 0; right: 0; top: 30px; font-size: 76px; text-align: center; opacity: 0; transform: scale(.3); transition: all .6s cubic-bezier(.3,1.6,.5,1); }
+.egg.open .shell { clip-path: polygon(0 48%, 15% 42%, 30% 50%, 45% 41%, 60% 50%, 75% 42%, 90% 50%, 100% 45%, 100% 100%, 0 100%); }
+.egg.open .chick { opacity: 1; transform: scale(1); }
+.msg { width: 100%; min-height: 2.6em; text-align: center; font-size: clamp(18px, 5vw, 22px); font-weight: 900; line-height: 1.45; color: #1d6b3d; }
+.msg b { color: #e0702f; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+.card .e { font-size: 50px; min-height: 64px; }
+.card .w { font-size: 22px; font-weight: 900; color: #2e9d5b; }
+.card .t { font-size: 17px; font-weight: 800; color: #6a5536; line-height: 1.4; min-height: 2.8em; }
+.card.pop { animation: pop .45s ease-out; }
+@keyframes pop { 50% { transform: scale(1.1); } }
+.mom { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.mom .big1 { font-size: 92px; }
+.mom .baby { font-size: 46px; display: inline-block; animation: nurse 1.4s ease-in-out infinite; }
+.mom .baby:nth-child(3) { animation-delay: .4s; }
+@keyframes nurse { 50% { transform: translateY(-6px) rotate(-8deg); } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.two > div { padding: 12px; border-radius: 20px; text-align: center; font-size: clamp(18px, 4.8vw, 22px); font-weight: 900; line-height: 1.6; }
+.two .p1 { background: #fff7e0; } .two .p2 { background: #eaf7ef; }
+.two .ttl { font-size: clamp(22px, 6vw, 28px); }
+.two .p1 .ttl { color: #c98a00; } .two .p2 .ttl { color: #2e9d5b; }
+.who { width: 100%; text-align: center; }
+.who .now { display: inline-block; min-width: 150px; padding: 6px 16px; border-radius: 24px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; }
+.who .now .e { display: block; font-size: 70px; line-height: 1.1; }
+.who .now .n { font-size: 22px; font-weight: 900; }
+.who .now.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 12px; }
+.bins button { min-height: 64px; border: 0; border-radius: 18px; background: #eaf7ef; box-shadow: 0 4px 0 #8fd0a8; font: inherit; font-size: 20px; font-weight: 900; color: #1d6b3d; cursor: pointer; }
+.bins button:active { transform: translateY(3px); }
+.hen { font-size: 80px; display: inline-block; animation: sit 2s ease-in-out infinite; }
+@keyframes sit { 50% { transform: translateY(4px) scaleY(.95); } }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+.qbox .big { margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+<section class="step" data-auto="動物寶寶是怎麼出生的呢？點一點這顆蛋，看看裡面住著誰！">
+    <h1>🥚 動物寶寶怎麼出生？</h1>
+    <div class="stage nest">
+      <button class="egg" id="egg1" aria-label="點蛋"><span class="shell"></span><span class="crack"></span><span class="chick">🐥</span></button>
+      <div class="msg" id="m1">👆 點一點蛋</div>
+    </div>
+    <p class="big">有的寶寶從<b style="color:#c98a00">蛋</b>裡出來<br>有的從<b style="color:#2e9d5b">媽媽肚子</b>裡生出來</p>
+  </section>
+
+  <section class="step" data-auto="從蛋裡孵出來的動物，叫做卵生。卵，就是蛋。點點看每一顆蛋，看看是誰的寶寶。">
+    <h1>🥚 卵生：從蛋裡出來</h1>
+    <div class="cards" id="eggs">
+      <button class="card" data-b="🐥" data-n="小雞" data-t="母雞孵蛋，<br>小雞啄破蛋殼" data-s="這是小雞！母雞坐在蛋上孵蛋，小雞長大了，就啄破蛋殼出來。"><span class="e">🥚</span><span class="w">誰的蛋？</span><span class="t">點我看看</span></button>
+      <button class="card" data-b="🐢" data-n="小烏龜" data-t="蛋埋在沙子<br>或土裡" data-s="這是小烏龜！烏龜媽媽把蛋埋在沙子或土裡，小烏龜孵出來以後，自己爬出來。"><span class="e">🥚</span><span class="w">誰的蛋？</span><span class="t">點我看看</span></button>
+      <button class="card" data-b="🐸" data-n="青蛙" data-t="卵在水裡，<br>先變成蝌蚪" data-s="這是青蛙！青蛙的卵生在水裡，孵出來是小蝌蚪，蝌蚪長大才變成青蛙。"><span class="e">🥚</span><span class="w">誰的蛋？</span><span class="t">點我看看</span></button>
+      <button class="card" data-b="🦜" data-n="鸚鵡" data-t="鳥都是<br>從蛋裡孵出來" data-s="這是鸚鵡！鳥都是從蛋裡孵出來的，鳥媽媽會在鳥巢裡孵蛋。"><span class="e">🥚</span><span class="w">誰的蛋？</span><span class="t">點我看看</span></button>
+    </div>
+    <p class="small" style="margin-top:12px">💡 鳥、烏龜、青蛙、金魚都是卵生</p>
+  </section>
+
+  <section class="step" data-auto="寶寶先在媽媽的肚子裡長大，再生出來，這叫做胎生。胎生的寶寶出生以後，會喝媽媽的奶長大。狗、貓、兔子、牛都是胎生，我們人也是胎生喔！">
+    <h1>🤱 胎生：從媽媽肚子裡生出來</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="mom"><span class="big1" id="momE">🐕</span><span class="baby" id="b1">🐶</span><span class="baby" id="b2">🐶</span></div>
+      <div class="msg" id="m3">小狗喝媽媽的奶長大 🍼</div>
+      <div class="bins" id="moms">
+        <button data-m="🐕" data-b="🐶" data-n="狗">🐶 狗</button><button data-m="🐈" data-b="🐱" data-n="貓">🐱 貓</button>
+        <button data-m="🐇" data-b="🐰" data-n="兔子">🐰 兔子</button><button data-m="🐄" data-b="🐮" data-n="牛">🐮 牛</button>
+      </div>
+    </div>
+    <p class="small">💡 我們人也是胎生，小時候也喝奶喔！</p>
+  </section>
+
+  <section class="step" data-auto="卵生和胎生，有什麼不一樣？卵生的寶寶在蛋裡長大，胎生的寶寶在媽媽肚子裡長大，出生後喝媽媽的奶。">
+    <h1>⚖️ 比一比</h1>
+    <div class="two">
+      <div class="p1" data-say="卵生：寶寶在蛋裡長大，從蛋殼裡孵出來。例如雞、烏龜、青蛙。"><div class="ttl">🥚 卵生</div>寶寶在<b>蛋</b>裡長大<br>從蛋殼孵出來<br>🐔 🐢 🐸 🐠</div>
+      <div class="p2" data-say="胎生：寶寶在媽媽肚子裡長大，生出來以後喝媽媽的奶。例如狗、貓、兔子，還有我們人。"><div class="ttl">🤱 胎生</div>寶寶在<b>媽媽肚子</b>裡長大<br>出生後喝奶<br>🐶 🐱 🐰 🧒</div>
+    </div>
+    <div class="stage" style="min-height:150px;flex-direction:column;margin-top:14px">
+      <span class="hen">🐔</span>
+      <div class="msg" style="min-height:0">母雞坐在蛋上，是要用身體<br>讓蛋<b>保持溫暖</b>，小雞才能長大</div>
+    </div>
+    <p class="center"><button class="say" data-say="母雞坐在蛋上孵蛋，是要用身體讓蛋保持溫暖，蛋裡的小雞才能慢慢長大。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="分類遊戲！看看這個動物，牠是卵生還是胎生？">
+    <h1>🧩 分分看</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="who"><span class="now" id="now"><span class="e" id="nowE">🐔</span><span class="n" id="nowN">雞</span></span></div>
+      <div class="bins" id="sort">
+        <button data-k="卵">🥚 卵生</button><button data-k="胎">🤱 胎生</button>
+      </div>
+      <div class="msg" id="m5">牠是卵生還是胎生？</div>
+    </div>
+    <p class="center"><button class="say" id="redo5">🔄 重來</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，再按答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">小狗是怎麼出生的？</p>
+      <p class="center"><button class="say" data-say="小狗是怎麼出生的？">🔊 念題目</button></p>
+      <div class="quiz" data-why="狗是胎生，小狗在媽媽肚子裡長大，生出來以後喝媽媽的奶。">
+        <button>從蛋裡孵出來</button><button data-right>從媽媽肚子裡生出來</button><button>從土裡長出來</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">哪一種動物是卵生？</p>
+      <p class="center"><button class="say" data-say="哪一種動物是卵生？">🔊 念題目</button></p>
+      <div class="quiz" data-why="烏龜媽媽會生蛋，小烏龜從蛋裡孵出來，所以是卵生。貓和兔子是胎生。">
+        <button>🐱 貓</button><button>🐰 兔子</button><button data-right>🐢 烏龜</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">母雞為什麼要坐在蛋上面？</p>
+      <p class="center"><button class="say" data-say="母雞為什麼要坐在蛋上面？">🔊 念題目</button></p>
+      <div class="quiz" data-why="母雞用身體讓蛋保持溫暖，蛋裡的小雞才能長大、孵出來。">
+        <button data-right>讓蛋保持溫暖</button><button>把蛋壓破</button><button>在蛋上睡午覺</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var egg = $('egg1'), hatching = false;
+  function resetEgg() { egg.classList.remove('open', 'wobble'); hatching = false; $('m1').textContent = '👆 點一點蛋'; }
+  egg.onclick = function () {
+    if (hatching) { if (egg.classList.contains('open')) { resetEgg(); } return; }
+    hatching = true; egg.classList.add('wobble'); $('m1').textContent = '蛋在動了……'; say('蛋在動了！');
+    setTimeout(function () { egg.classList.add('open'); $('m1').innerHTML = '是<b>小雞</b>！牠從蛋裡孵出來了！<br><span style="font-size:17px">再點一下可以重來</span>'; say('是小雞！牠從蛋裡孵出來了！'); }, 1600);
+  };
+
+  [].forEach.call(document.querySelectorAll('#eggs .card'), function (c) {
+    c.onclick = function () {
+      c.querySelector('.e').textContent = c.dataset.b; c.querySelector('.w').textContent = c.dataset.n; c.querySelector('.t').innerHTML = c.dataset.t;
+      c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); say(c.dataset.s);
+    };
+  });
+  function resetEggs() { [].forEach.call(document.querySelectorAll('#eggs .card'), function (c) { c.querySelector('.e').textContent = '🥚'; c.querySelector('.w').textContent = '誰的蛋？'; c.querySelector('.t').textContent = '點我看看'; }); }
+
+  [].forEach.call(document.querySelectorAll('#moms button'), function (b) {
+    b.onclick = function () {
+      $('momE').textContent = b.dataset.m; $('b1').textContent = b.dataset.b; $('b2').textContent = b.dataset.b;
+      $('m3').textContent = b.dataset.n + '寶寶在媽媽肚子裡長大，出生後喝奶 🍼';
+      say(b.dataset.n + '是胎生。寶寶在媽媽肚子裡長大，出生以後喝媽媽的奶。');
+    };
+  });
+
+  var ANI = [['🐔', '雞', '卵', '雞從蛋裡孵出來'], ['🐶', '狗', '胎', '小狗從媽媽肚子裡生出來'], ['🐢', '烏龜', '卵', '小烏龜從蛋裡孵出來'], ['🐰', '兔子', '胎', '小兔子從媽媽肚子裡生出來'], ['🦜', '鸚鵡', '卵', '鳥都是從蛋裡孵出來的'], ['🐹', '倉鼠', '胎', '倉鼠寶寶從媽媽肚子裡生出來'], ['🐸', '青蛙', '卵', '青蛙的卵在水裡孵成蝌蚪'], ['🐮', '牛', '胎', '小牛從媽媽肚子裡生出來，喝牛奶長大']];
+  var ai = 0;
+  function showA() {
+    if (ai >= ANI.length) { $('nowE').textContent = '🎉'; $('nowN').textContent = '全部分好了！'; $('m5').innerHTML = '你是<b>動物小博士</b>！'; say('全部分好了！你是動物小博士！'); return; }
+    $('nowE').textContent = ANI[ai][0]; $('nowN').textContent = ANI[ai][1];
+  }
+  function reset5() { ai = 0; $('m5').textContent = '牠是卵生還是胎生？'; showA(); }
+  [].forEach.call(document.querySelectorAll('#sort button'), function (b) {
+    b.onclick = function () {
+      if (ai >= ANI.length) return;
+      var a = ANI[ai], k = a[2] === '卵' ? '卵生' : '胎生';
+      if (b.dataset.k === a[2]) { $('m5').innerHTML = '答對！' + a[3] + '，是<b>' + k + '</b>。'; say('答對！' + a[3] + '，是' + k + '。'); ai++; setTimeout(showA, 400); }
+      else { var n = $('now'); n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); $('m5').textContent = '再想一想喔！'; say('再想一想喔！'); }
+    };
+  });
+  $('redo5').onclick = reset5;
+  window.onStep = function (i) { if (i === 0) resetEgg(); if (i === 1) resetEggs(); if (i === 4) reset5(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

@@ -449,5 +449,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "疊字詞 AABB：高高興興",
+      "summary": "看「高興」變身成「高高興興」，點卡片把兩個字的詞變成 AABB，分清楚 AABB 和 ABB，再玩填空遊戲。",
+      "file": "daily/2026-12-04/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "My Pet Friends",
+      "summary": "學 dog、hamster、parrot 等寵物單字，用 I would like to have a ___. 說想養的寵物，照顧小狗學 I can feed it.，認識 likes 要加 s。",
+      "file": "daily/2026-12-04/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "周長：沿著圖形繞一圈",
+      "summary": "跟著小螞蟻沿邊走一圈認識周長，算三角形、正方形、長方形的周長，自己調整花圃的長和寬，再倒過來找第三條邊。",
+      "file": "daily/2026-12-04/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "動物寶寶怎麼出生？",
+      "summary": "點蛋看小雞孵出來，認識卵生（從蛋裡孵出來）和胎生（從媽媽肚子裡生出來、喝奶長大），玩分類遊戲。",
+      "file": "daily/2026-12-04/lessons/science.html"
+    }
+  ]
 }
