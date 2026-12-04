@@ -430,5 +430,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "週末複習：部首運動會",
+      "summary": "複習雨、竹、火、金、女、糸六個部首，玩部首接力賽，再看包家族形近字和越越、如果就、先再句型。",
+      "file": "daily/2026-12-05/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Sports Time!",
+      "summary": "學運動的英文，用 I can… 和 I want to learn… 造句，還有運動完怎麼說自己的感覺。",
+      "file": "daily/2026-12-05/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "週末複習：運動會闖關",
+      "summary": "五個關卡複習容量比較、平分、錢幣、三位數進位退位和圖形周長。",
+      "file": "daily/2026-12-05/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "骨頭和肌肉",
+      "summary": "認識骨頭撐住和保護身體、肌肉拉骨頭讓手臂彎起來，還有會彎的關節。",
+      "file": "daily/2026-12-05/lessons/science.html"
+    }
+  ]
 }

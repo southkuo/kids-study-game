@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨頭和肌肉</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #2e9d5b; }
+.hero { font-size: 90px; display: inline-block; animation: hop 1.2s ease-in-out infinite; }
+.hero:nth-child(2) { animation-delay: .4s; } .hero:nth-child(3) { animation-delay: .8s; }
+@keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-34px) rotate(-8deg); } 60% { transform: translateY(-34px) rotate(8deg); } }
+svg.fig { width: 100%; max-width: 330px; height: auto; display: block; margin: 0 auto; }
+.tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.tabs button { min-height: 56px; min-width: 100px; border: 0; border-radius: 18px; background: #e3f5ea; box-shadow: 0 4px 0 #8fd1a8; font: inherit; font-size: 19px; font-weight: 900; color: #1d6b3d; cursor: pointer; }
+.tabs button.sel { background: #2e9d5b; color: #fff; box-shadow: 0 4px 0 #1d6b3d; }
+.msg { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(19px, 5vw, 24px); font-weight: 900; line-height: 1.45; color: #2b2112; }
+.msg b { color: #2e9d5b; }
+.tip { width: 100%; text-align: center; font-size: clamp(17px, 4.6vw, 21px); font-weight: 900; color: #6a5536; line-height: 1.5; }
+.tip b { color: #2e9d5b; }
+.slider { width: 100%; max-width: 380px; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; }
+.slider input { flex: 1; height: 48px; accent-color: #2e9d5b; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
+.grid .card { min-height: 118px; }
+.grid .card .e { font-size: 42px; }
+.grid .card .w { font-size: 20px; font-weight: 900; color: #1d6b3d; }
+.grid .card .z { font-size: 17px; font-weight: 700; color: #6a5536; }
+.grid .card.lit { background: #e3f5ea; box-shadow: 0 4px 0 #2e9d5b; animation: wig .5s; }
+@keyframes wig { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <section class="step" data-auto="為什麼我們可以跑、可以跳、可以打球？因為身體裡面有骨頭和肌肉！它們是一起合作的好朋友。">
+    <h1>🦴 骨頭和肌肉</h1>
+    <div class="stage"><span class="hero">🏃</span><span class="hero">🤸</span><span class="hero">⛹️</span></div>
+    <p class="big">能跑、能跳、能打球，<br>都要靠<b style="color:#2e9d5b">骨頭</b>和<b style="color:#e0702f">肌肉</b>！</p>
+    <p class="center"><button class="say" data-say="能跑、能跳、能打球，都要靠骨頭和肌肉！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="骨頭有兩個重要的工作：撐住身體，還有保護身體裡面的器官。點點看不同的骨頭。">
+    <h1>🏠 骨頭的工作</h1>
+    <div class="tabs" id="tab2"><button data-k="0">頭骨</button><button data-k="1">肋骨</button><button data-k="2">腿骨</button></div>
+    <div class="stage" style="flex-direction:column">
+      <svg class="fig" id="bones" viewBox="0 0 320 300">
+        <g fill="none" stroke="#9c8f7a" stroke-width="7" stroke-linecap="round">
+          <circle id="b-head" cx="160" cy="45" r="30" fill="#fffdf6"/>
+          <line x1="160" y1="78" x2="160" y2="185"/>
+          <g id="b-ribs" stroke-width="5">
+            <path d="M160 98 Q120 100 122 125 M160 98 Q200 100 198 125"/>
+            <path d="M160 114 Q116 116 120 142 M160 114 Q204 116 200 142"/>
+            <path d="M160 130 Q120 132 126 156 M160 130 Q200 132 194 156"/>
+          </g>
+          <line x1="118" y1="90" x2="202" y2="90"/>
+          <line x1="118" y1="90" x2="98" y2="150"/><line x1="98" y1="150" x2="90" y2="205"/>
+          <line x1="202" y1="90" x2="222" y2="150"/><line x1="222" y1="150" x2="230" y2="205"/>
+          <path d="M132 185 L188 185 L176 202 L144 202 Z" fill="#fffdf6"/>
+          <g id="b-legs"><line x1="144" y1="202" x2="138" y2="250"/><line x1="138" y1="250" x2="134" y2="292"/><line x1="176" y1="202" x2="182" y2="250"/><line x1="182" y1="250" x2="186" y2="292"/></g>
+        </g>
+        <text id="b-in" x="160" y="0" font-size="24" text-anchor="middle"></text>
+      </svg>
+      <div class="msg" id="m2">骨頭撐住身體，<br>就像房子的<b>柱子</b>。</div>
+    </div>
+    <p class="tip">大人的身體裡有 <b>兩百多塊</b> 骨頭！</p>
+  </section>
+
+  <section class="step" data-auto="骨頭自己不會動，是肌肉拉著骨頭動。拉拉看下面的滑桿，把手臂彎起來，看看手臂前面的肌肉有什麼變化。">
+    <h1>💪 肌肉拉骨頭</h1>
+    <div class="stage" style="flex-direction:column">
+      <svg class="fig" id="arm" viewBox="0 0 320 260"></svg>
+      <div class="slider"><span>伸直</span><input id="bend" type="range" min="0" max="100" value="0" aria-label="彎手臂"><span>彎起來</span></div>
+      <div class="msg" id="m3">拉拉看滑桿 👆</div>
+    </div>
+    <p class="tip">摸摸看：把手臂彎起來時，<br>上臂前面的肌肉會<b>變短、變粗、變硬</b>！</p>
+  </section>
+
+  <section class="step" data-auto="骨頭和骨頭接在一起，可以彎的地方，叫做關節。點點看每一張卡片，跟著一起動一動。">
+    <h1>🔩 會彎的關節</h1>
+    <div class="stage">
+      <div class="grid" id="joints">
+        <button class="card" data-say="肩膀。轉一轉你的肩膀。"><span class="e">🙆</span><span class="w">肩膀</span><span class="z">轉一轉</span></button>
+        <button class="card" data-say="手肘。彎一彎你的手肘。"><span class="e">💪</span><span class="w">手肘</span><span class="z">彎一彎</span></button>
+        <button class="card" data-say="手腕。轉一轉你的手腕。"><span class="e">👋</span><span class="w">手腕</span><span class="z">轉一轉</span></button>
+        <button class="card" data-say="膝蓋。蹲下來，彎一彎你的膝蓋。"><span class="e">🧎</span><span class="w">膝蓋</span><span class="z">蹲一蹲</span></button>
+        <button class="card" data-say="腳踝。踮起腳尖，動一動你的腳踝。"><span class="e">🦶</span><span class="w">腳踝</span><span class="z">踮一踮</span></button>
+      </div>
+    </div>
+    <p class="tip">沒有關節，手和腳就<b>彎不起來</b>，<br>跑步、跳繩都做不到喔！</p>
+  </section>
+
+  <section class="step" data-auto="怎麼讓骨頭和肌肉更強壯？點點看這些好習慣。">
+    <h1>🌟 變強壯的好習慣</h1>
+    <div class="stage">
+      <div class="grid" id="habits">
+        <button class="card" data-say="常常運動，骨頭和肌肉會更強壯。"><span class="e">⚽</span><span class="w">常常運動</span></button>
+        <button class="card" data-say="喝牛奶、吃小魚乾和豆腐，可以幫骨頭長得更好。"><span class="e">🥛</span><span class="w">喝牛奶、吃豆腐</span></button>
+        <button class="card" data-say="運動前先暖身，比較不容易受傷。"><span class="e">🙆</span><span class="w">運動前先暖身</span></button>
+        <button class="card" data-say="早點睡覺，睡飽了身體才會長大。"><span class="e">😴</span><span class="w">早點睡覺</span></button>
+        <button class="card" data-say="坐要坐正，背才不會駝。"><span class="e">🪑</span><span class="w">坐姿要端正</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，再按答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">哪一種骨頭保護我們的<b style="color:#2e9d5b">大腦</b>？</p>
+      <p class="center"><button class="say" data-say="哪一種骨頭保護我們的大腦？">🔊 念題目</button></p>
+      <div class="quiz" data-why="頭骨像一頂硬硬的安全帽，把大腦包在裡面保護好。肋骨保護的是心臟和肺。">
+        <button>肋骨</button><button data-right>頭骨</button><button>腿骨</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">把手臂彎起來的時候，<br>是誰把骨頭拉起來？</p>
+      <p class="center"><button class="say" data-say="把手臂彎起來的時候，是誰把骨頭拉起來？">🔊 念題目</button></p>
+      <div class="quiz" data-why="骨頭自己不會動，是肌肉變短，把骨頭拉起來。">
+        <button data-right>肌肉</button><button>指甲</button><button>頭髮</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">膝蓋、手肘這些<br>可以彎的地方叫做什麼？</p>
+      <p class="center"><button class="say" data-say="膝蓋、手肘這些可以彎的地方叫做什麼？">🔊 念題目</button></p>
+      <div class="quiz" data-why="骨頭和骨頭接在一起、可以彎的地方叫做關節。">
+        <button>肌肉</button><button>皮膚</button><button data-right>關節</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(svg, tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+
+  // 第 2 頁：點骨頭
+  var PART = [
+    { id: 'b-head', icon: '🧠', y: 54, m: '<b>頭骨</b>硬硬的，像安全帽，<br>保護裡面的<b>大腦</b>。', s: '頭骨硬硬的，像安全帽，保護裡面的大腦。' },
+    { id: 'b-ribs', icon: '❤️', y: 136, m: '<b>肋骨</b>像一個籠子，<br>保護裡面的<b>心臟和肺</b>。', s: '肋骨像一個籠子，保護裡面的心臟和肺。' },
+    { id: 'b-legs', icon: '', y: 0, m: '<b>腿骨</b>又長又粗，<br>撐住身體，讓我們站得穩。', s: '腿骨又長又粗，撐住身體，讓我們站得穩。' }
+  ];
+  function reset2() { PART.forEach(function (p) { $(p.id).setAttribute('stroke', '#9c8f7a'); }); $('b-in').textContent = ''; [].forEach.call($('tab2').children, function (b) { b.classList.remove('sel'); }); $('m2').innerHTML = '骨頭撐住身體，<br>就像房子的<b>柱子</b>。'; }
+  [].forEach.call($('tab2').children, function (b) {
+    b.onclick = function () {
+      var k = +b.dataset.k, p = PART[k];
+      reset2(); b.classList.add('sel');
+      $(p.id).setAttribute('stroke', '#2e9d5b');
+      if (p.icon) { $('b-in').textContent = p.icon; $('b-in').setAttribute('y', p.y); }
+      $('m2').innerHTML = p.m; say(p.s);
+    };
+  });
+
+  // 第 3 頁：彎手臂（上臂固定，前臂繞著手肘轉）
+  var SX = 120, SY = 30, EX = 120, EY = 135, FL = 105, spoke = -1;
+  function drawArm(v) {
+    var svg = $('arm'), t = v / 100, a = t * 140 * Math.PI / 180;
+    var hx = EX + FL * Math.sin(a), hy = EY + FL * Math.cos(a);
+    svg.innerHTML = '';
+    el(svg, 'line', { x1: SX, y1: SY, x2: EX, y2: EY, stroke: '#f2c29b', 'stroke-width': 40, 'stroke-linecap': 'round' });
+    el(svg, 'line', { x1: EX, y1: EY, x2: hx, y2: hy, stroke: '#f2c29b', 'stroke-width': 34, 'stroke-linecap': 'round' });
+    el(svg, 'line', { x1: SX, y1: SY + 8, x2: EX, y2: EY, stroke: '#fffdf6', 'stroke-width': 9, 'stroke-linecap': 'round' });
+    el(svg, 'line', { x1: EX, y1: EY, x2: hx, y2: hy, stroke: '#fffdf6', 'stroke-width': 8, 'stroke-linecap': 'round' });
+    el(svg, 'ellipse', { cx: 138 + 6 * t, cy: 82, rx: 9 + 13 * t, ry: 36 - 10 * t, fill: '#e57373', opacity: .85 });
+    el(svg, 'circle', { cx: EX, cy: EY, r: 9, fill: '#ffd54f', stroke: '#9c8f7a', 'stroke-width': 2 });
+    el(svg, 'text', { x: hx, y: hy + 12, 'font-size': 32, 'text-anchor': 'middle' }, '✊');
+    el(svg, 'text', { x: 228, y: 70, 'font-size': 16, 'font-weight': 900, fill: '#c62828' }, '← 肌肉');
+    el(svg, 'text', { x: 36, y: 100, 'font-size': 16, 'font-weight': 900, fill: '#6a5536' }, '骨頭 →');
+    el(svg, 'text', { x: EX - 18, y: EY + 6, 'font-size': 16, 'font-weight': 900, fill: '#b8860b', 'text-anchor': 'end' }, '關節');
+    var stage = t < .3 ? 0 : t < .75 ? 1 : 2;
+    $('m3').innerHTML = ['手臂伸直，肌肉<b>長長的、軟軟的</b>。', '肌肉開始<b>變短</b>，把骨頭往上拉……', '肌肉<b>變短、變粗</b>，手臂彎起來了！💪'][stage];
+    if (stage !== spoke && v > 0) { spoke = stage; say(['手臂伸直，肌肉長長的、軟軟的。', '肌肉開始變短，把骨頭往上拉。', '肌肉變短、變粗，手臂彎起來了！'][stage]); }
+  }
+  $('bend').addEventListener('input', function () { drawArm(+this.value); });
+
+  // 第 4、5 頁：點卡片亮起來
+  [].forEach.call(document.querySelectorAll('#joints .card, #habits .card'), function (c) {
+    c.addEventListener('click', function () { c.classList.remove('lit'); void c.offsetWidth; c.classList.add('lit'); });
+  });
+
+  window.onStep = function (i) {
+    if (i === 1) reset2();
+    if (i === 2) { $('bend').value = 0; spoke = -1; drawArm(0); $('m3').textContent = '拉拉看滑桿 👆'; }
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

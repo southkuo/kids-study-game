@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末複習：部首運動會</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #ff7043; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+:root { --c: #c0573b; }
+.track { position: relative; width: 100%; height: 200px; border-radius: 18px; background: linear-gradient(180deg, #e9f7e4 0 45%, #e98d63 45% 100%); overflow: hidden; }
+.track .lane { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.8); }
+.runner { position: absolute; left: -70px; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 #c0573b; font-size: 34px; font-weight: 900; color: #c0573b; }
+.track.go .runner { animation: run 3.2s ease-out forwards; }
+@keyframes run { 0% { left: -70px; } 80% { transform: translateY(0); } 90% { transform: translateY(-14px); } 100% { left: calc(100% - 74px); transform: translateY(0); } }
+.finish { position: absolute; right: 8px; top: 6px; font-size: 40px; }
+.rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 100%; }
+.rad .card { min-height: 120px; }
+.rad .card .r { font-size: 40px; font-weight: 900; color: #c0573b; line-height: 1.1; }
+.rad .card .n { font-size: 18px; font-weight: 900; color: #6a5536; }
+.rad .card .w { font-size: 26px; font-weight: 900; letter-spacing: 4px; }
+.rad .card.lit { background: #ffe9df; box-shadow: 0 4px 0 #c0573b; animation: pop .4s; }
+@keyframes pop { 50% { transform: scale(1.08); } }
+.bigch { font-size: 110px; font-weight: 900; line-height: 1; color: #2b2112; width: 100%; text-align: center; }
+.bigch.in { animation: drop .5s ease-out; }
+@keyframes drop { from { transform: translateY(-40px) scale(.6); opacity: 0; } }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.pick button { min-height: 60px; border: 0; border-radius: 16px; background: #fff3ea; box-shadow: 0 4px 0 #e0b59a; font: inherit; font-size: 20px; font-weight: 900; color: #7a3420; cursor: pointer; }
+.pick button.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.pick button.no { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.msg { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(18px, 4.8vw, 22px); font-weight: 900; line-height: 1.4; color: #6a5536; }
+.msg b { color: #c0573b; }
+.score { width: 100%; text-align: center; font-size: 22px; }
+.fam { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; width: 100%; }
+.fam .card .w { font-size: 50px; font-weight: 900; line-height: 1.1; }
+.fam .card .w i { font-style: normal; color: #c0573b; }
+.fam .card .e { font-size: 30px; }
+.fam .card .n { font-size: 17px; font-weight: 900; color: #6a5536; }
+.bao { font-size: 60px; font-weight: 900; color: #c0573b; width: 100%; text-align: center; }
+.sent { width: 100%; display: grid; gap: 10px; }
+.sent button { min-height: 60px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 19px; font-weight: 900; color: #2b2112; cursor: pointer; text-align: left; padding: 10px 14px; }
+.sent button .k { display: inline-block; min-width: 7.5em; color: #c0573b; }
+.sent button .s { display: none; margin-top: 6px; font-size: 20px; color: #2b2112; }
+.sent button .s b { color: #c0573b; }
+.sent button.open .s { display: block; animation: stepIn .35s ease-out; }
+.qbox { margin-bottom: 22px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #eadfc8; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <section class="step" data-auto="歡迎來到部首運動會！這個禮拜學過的字，全部跑出來比賽了。我們一起來複習部首、形近字、句型和疊字詞！">
+    <h1>🏅 部首運動會</h1>
+    <div class="stage">
+      <div class="track" id="track">
+        <div class="lane" style="top:62%"></div><div class="lane" style="top:82%"></div>
+        <div class="finish">🏁</div>
+        <div class="runner" style="top:48%;animation-delay:0s">雪</div>
+        <div class="runner" style="top:48%;animation-delay:.5s">筆</div>
+        <div class="runner" style="top:68%;animation-delay:.25s">燈</div>
+        <div class="runner" style="top:68%;animation-delay:.8s">鉛</div>
+        <div class="runner" style="top:30%;animation-delay:1s">媽</div>
+        <div class="runner" style="top:30%;animation-delay:.4s">紅</div>
+      </div>
+    </div>
+    <p class="big">這個禮拜學過的字<br>跑出來比賽囉！</p>
+    <p class="center"><button class="say" id="rerun">🏃 再跑一次</button> <button class="say" data-say="這個禮拜學過的字，跑出來比賽囉！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="六個部首隊伍出場了！雨字頭、竹字頭、火字旁、金字旁、女字旁、糸字旁。點一點每一隊，聽聽它們的字。">
+    <h1>📣 六個部首隊伍</h1>
+    <div class="stage">
+      <div class="rad">
+        <button class="card" data-say="雨字頭：雪、雷、雲。都和天氣、天空有關。"><span class="r">雨</span><span class="n">雨字頭 🌧️</span><span class="w">雪雷雲</span></button>
+        <button class="card" data-say="竹字頭：筆、筷、笑。筆和筷子以前常用竹子做。"><span class="r">⺮</span><span class="n">竹字頭 🎋</span><span class="w">筆筷笑</span></button>
+        <button class="card" data-say="火字旁：炒、燈、燒。都和火、熱、光有關。"><span class="r">火</span><span class="n">火字旁 🔥</span><span class="w">炒燈燒</span></button>
+        <button class="card" data-say="金字旁：鉛、鈴、針。很多和金屬有關。"><span class="r">金</span><span class="n">金字旁 🔔</span><span class="w">鉛鈴針</span></button>
+        <button class="card" data-say="女字旁：媽、妹、姊。很多是女生的稱呼。"><span class="r">女</span><span class="n">女字旁 👧</span><span class="w">媽妹姊</span></button>
+        <button class="card" data-say="糸字旁：紅、紙、線。糸是細細的絲線。"><span class="r">糸</span><span class="n">糸字旁 🧵</span><span class="w">紅紙線</span></button>
+      </div>
+    </div>
+    <p class="small">小提醒：竹字頭「⺮」和草字頭「艹」長得有點像，要看仔細！</p>
+  </section>
+
+  <section class="step" data-auto="部首接力賽！看看出現的字，點它的部首。答對可以得到一顆星星！">
+    <h1>🏃 部首接力賽</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="score" id="score"></div>
+      <div class="bigch" id="ch">雪</div>
+      <div class="pick" id="pick">
+        <button data-r="雨">雨字頭</button><button data-r="竹">竹字頭</button><button data-r="火">火字旁</button>
+        <button data-r="金">金字旁</button><button data-r="女">女字旁</button><button data-r="糸">糸字旁</button>
+      </div>
+      <div class="msg" id="msg">這個字的部首是什麼？</div>
+    </div>
+    <p class="center"><button class="say" id="again">🔄 重新開始</button></p>
+  </section>
+
+  <section class="step" data-auto="形近字大家族！包、抱、跑、泡、飽，都有一個包。看旁邊是什麼，就知道意思。點一點每個字。">
+    <h1>👀 形近字：包家族</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="bao">包</div>
+      <div class="fam">
+        <button class="card" data-say="抱，提手旁。用手抱，媽媽抱寶寶。"><span class="e">🤗</span><span class="w"><i>扌</i>包</span><span class="n">抱：用手抱</span></button>
+        <button class="card" data-say="跑，足字旁。用腳跑，在操場上跑步。"><span class="e">🏃</span><span class="w"><i>足</i>包</span><span class="n">跑：用腳跑</span></button>
+        <button class="card" data-say="泡，三點水。和水有關，泡泡、泡茶。"><span class="e">🫧</span><span class="w"><i>氵</i>包</span><span class="n">泡：和水有關</span></button>
+        <button class="card" data-say="飽，食字旁。吃很多，吃得飽飽的。"><span class="e">😋</span><span class="w"><i>食</i>包</span><span class="n">飽：吃東西</span></button>
+      </div>
+    </div>
+    <p class="big" style="font-size:clamp(19px,5vw,24px)">右邊一樣，<b style="color:#c0573b">看左邊</b>就知道意思！</p>
+  </section>
+
+  <section class="step" data-auto="句型和疊字詞。點一點每一個句型，看看例句。">
+    <h1>🚂 句型和疊字詞</h1>
+    <div class="stage">
+      <div class="sent" id="sent">
+        <button data-say="越，越。雨越下越大。"><span class="k">越……越……</span>📈<span class="s">雨<b>越</b>下<b>越</b>大。</span></button>
+        <button data-say="如果，就。如果明天下雨，我們就帶雨傘。"><span class="k">如果……就……</span>☔<span class="s"><b>如果</b>明天下雨，我們<b>就</b>帶雨傘。</span></button>
+        <button data-say="先，再。我先寫功課，再去打球。"><span class="k">先……再……</span>✏️<span class="s">我<b>先</b>寫功課，<b>再</b>去打球。</span></button>
+        <button data-say="熱熱鬧鬧。運動會的操場熱熱鬧鬧的。"><span class="k">疊字詞</span>🎉<span class="s">運動會的操場<b>熱熱鬧鬧</b>的。</span></button>
+        <button data-say="安安靜靜。圖書館裡安安靜靜的。"><span class="k">疊字詞</span>📚<span class="s">圖書館裡<b>安安靜靜</b>的。</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，再按答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">「燈」的部首是哪一個？</p>
+      <p class="center"><button class="say" data-say="燈的部首是哪一個？">🔊 念題目</button></p>
+      <div class="quiz" data-why="燈會發光，以前的燈要用火，所以是火字旁。">
+        <button>金字旁</button><button data-right>火字旁</button><button>竹字頭</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">媽媽把小寶寶（　）起來。</p>
+      <p class="center"><button class="say" data-say="媽媽把小寶寶，什麼，起來。">🔊 念題目</button></p>
+      <div class="quiz" data-why="抱要用手，所以是提手旁的抱。跑是用腳，飽是吃東西。">
+        <button>跑</button><button>飽</button><button data-right>抱</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">天氣（　）來（　）冷，<br>要多穿一件外套。</p>
+      <p class="center"><button class="say" data-say="天氣，什麼來，什麼冷，要多穿一件外套。">🔊 念題目</button></p>
+      <div class="quiz" data-why="天氣一直變得更冷，就說天氣越來越冷。">
+        <button data-right>越……越……</button><button>如果……就……</button><button>先……再……</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function runTrack() { var t = $('track'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); }
+  $('rerun').onclick = runTrack;
+
+  // 第 2 頁：點卡片亮起來
+  [].forEach.call(document.querySelectorAll('.rad .card'), function (c) {
+    c.addEventListener('click', function () { c.classList.remove('lit'); void c.offsetWidth; c.classList.add('lit'); });
+  });
+
+  // 第 3 頁：部首接力賽
+  var Q = [['雪', '雨', '雪是從天上下來的'], ['筷', '竹', '筷子以前常用竹子做'], ['燈', '火', '燈會發光、發熱'], ['鈴', '金', '鈴鐺常用金屬做'], ['姊', '女', '姊姊是女生'], ['紙', '糸', '紙的左邊是糸'],
+           ['雲', '雨', '雲在天空上'], ['炒', '火', '炒菜要用火'], ['妹', '女', '妹妹是女生'], ['線', '糸', '線是細細長長的'], ['針', '金', '針是金屬做的'], ['笑', '竹', '笑的上面是竹字頭']];
+  var NAME = { '雨': '雨字頭', '竹': '竹字頭', '火': '火字旁', '金': '金字旁', '女': '女字旁', '糸': '糸字旁' };
+  var order = [], k = 0, stars = 0, lock = false;
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function showQ() {
+    var btns = [].slice.call(document.querySelectorAll('#pick button'));
+    btns.forEach(function (b) { b.className = ''; });
+    $('score').textContent = '⭐ ' + stars + ' / ' + order.length;
+    if (k >= order.length) { $('ch').textContent = '🏆'; $('msg').innerHTML = '全部跑完了！你得到 <b>' + stars + '</b> 顆星星！'; say('全部跑完了！你得到' + stars + '顆星星！'); return; }
+    var ch = $('ch'); ch.textContent = order[k][0]; ch.classList.remove('in'); void ch.offsetWidth; ch.classList.add('in');
+    $('msg').textContent = '「' + order[k][0] + '」的部首是什麼？';
+    lock = false; tries = 0;
+  }
+  var tries = 0;
+  function reset3() { order = shuffle(Q.slice()).slice(0, 6); k = 0; stars = 0; showQ(); }
+  $('again').onclick = reset3;
+  $('pick').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || lock || k >= order.length) return;
+    var q = order[k];
+    if (b.dataset.r === q[1]) {
+      lock = true; b.className = 'ok'; if (!tries) stars++;
+      $('score').textContent = '⭐ ' + stars + ' / ' + order.length;
+      $('msg').innerHTML = '答對了！「' + q[0] + '」是<b>' + NAME[q[1]] + '</b>，' + q[2] + '。';
+      say('答對了！' + q[0] + '，是' + NAME[q[1]] + '。' + q[2] + '。');
+      setTimeout(function () { k++; showQ(); }, 2600);
+    } else { tries++; b.className = 'no'; $('msg').textContent = '再看看，是哪一個部首？'; say('再看看'); }
+  });
+
+  // 第 5 頁：點句型打開例句
+  [].forEach.call(document.querySelectorAll('#sent button'), function (b) { b.addEventListener('click', function () { b.classList.add('open'); }); });
+
+  window.onStep = function (i) {
+    if (i === 0) runTrack();
+    if (i === 2) reset3();
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
