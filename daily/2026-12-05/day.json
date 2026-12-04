@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-05",
+  "theme": "週末複習：運動場上的小勇士",
+  "homework": {
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Sports 運動時間",
+      "record": false,
+      "items": [
+        {
+          "q": "What sport do you want to learn?",
+          "zh": "你想學什麼運動？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🏀 籃球",
+                  "en": "I want to learn basketball.",
+                  "zh": "我想學籃球。"
+                },
+                {
+                  "pick": "🏸 羽毛球",
+                  "en": "I want to learn badminton.",
+                  "zh": "我想學羽毛球。"
+                },
+                {
+                  "pick": "🏓 桌球",
+                  "en": "I want to learn table tennis.",
+                  "zh": "我想學桌球。"
+                },
+                {
+                  "pick": "🏊 游泳",
+                  "en": "I want to learn to swim.",
+                  "zh": "我想學游泳。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "How do you feel after you exercise?",
+          "zh": "你運動完覺得怎麼樣？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🥵 很熱",
+                  "en": "I feel hot.",
+                  "zh": "我覺得很熱。"
+                },
+                {
+                  "pick": "😊 累但開心",
+                  "en": "I feel tired but happy.",
+                  "zh": "我覺得很累，但是很開心。"
+                },
+                {
+                  "pick": "💧 口渴",
+                  "en": "I feel thirsty.",
+                  "zh": "我覺得口渴。"
+                },
+                {
+                  "pick": "💪 很有力氣",
+                  "en": "I feel strong.",
+                  "zh": "我覺得自己很強壯。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「jump rope」是什麼意思？",
+          "options": [
+            "跳繩",
+            "跑步",
+            "游泳",
+            "溜滑梯"
+          ],
+          "answer": "跳繩",
+          "say": "jump rope",
+          "lang": "en",
+          "explain": "jump 是「跳」，rope 是「繩子」，合起來 jump rope 就是<b>跳繩</b>。<br>跑步是 run，游泳是 swim，溜滑梯是 go down the slide。"
+        },
+        {
+          "text": "圖片裡是什麼運動？",
+          "options": [
+            "badminton",
+            "baseball",
+            "basketball",
+            "volleyball"
+          ],
+          "answer": "badminton",
+          "visual": "<div style=\"font-size:64px\">🏸</div>",
+          "lang": "en",
+          "say": "What sport is this?",
+          "explain": "圖片是羽毛球拍和羽毛球，英文是 <b>badminton</b>。<br>baseball 是棒球，basketball 是籃球，volleyball 是排球。"
+        },
+        {
+          "text": "選出正確的字：<br>Mimi can (　) very fast.",
+          "options": [
+            "run",
+            "runs",
+            "running",
+            "to run"
+          ],
+          "answer": "run",
+          "say": "Mimi can, blank, very fast.",
+          "lang": "en",
+          "explain": "can（會、能）後面的動詞要用<b>原來的樣子</b>，不加 s、不加 ing，也不加 to。<br>所以是 Mimi can <b>run</b> very fast.（米米可以跑得很快。）"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "I play table tennis with my dad.",
+            "I play tennis with my dad.",
+            "I play table tennis with my mom.",
+            "I watch table tennis with my dad."
+          ],
+          "answer": "I play table tennis with my dad.",
+          "say": "I play table tennis with my dad.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 I <b>play table tennis</b> with my <b>dad</b>.（我和爸爸打桌球。）<br>table tennis 是桌球，tennis 是網球；dad 是爸爸，mom 是媽媽；play 是打（球），watch 是看。"
+        },
+        {
+          "text": "讀一讀短文，小米和誰一起打羽毛球？",
+          "options": [
+            "Her brother.",
+            "Her sister.",
+            "Her mom.",
+            "Her friend."
+          ],
+          "answer": "Her brother.",
+          "visual": "<div class=\"passage en\">Xiaomi goes to the park on Saturday morning. She plays badminton with her brother. After that, they drink some water and go home for lunch.</div>",
+          "lang": "en",
+          "say": "Xiaomi goes to the park on Saturday morning. She plays badminton with her brother. After that, they drink some water and go home for lunch.",
+          "explain": "短文第二句說 She plays badminton with <b>her brother</b>.（她和<b>哥哥或弟弟</b>一起打羽毛球。）<br>brother 是兄弟，sister 是姊妹。"
+        }
+      ]
+    },
+    "chinese": {
+      "title": "國文作業",
+      "topic": "本週複習：形近字、部首（雨、竹、火、金、女、糸）、句型、疊字詞",
+      "battle": {
+        "theme": "jungle",
+        "foe": {
+          "name": "鋼牙虎",
+          "icon": "svg:steel-tiger"
+        },
+        "moves": [
+          [
+            "生字飛刀",
+            "📝"
+          ],
+          [
+            "部首旋風",
+            "🌀"
+          ],
+          [
+            "句型連擊",
+            "⚡"
+          ]
+        ],
+        "special": [
+          "複習大爆發",
+          "🌟"
+        ],
+        "foeMoves": [
+          [
+            "鋼牙咬咬",
+            "🦷"
+          ],
+          [
+            "虎嘯震天",
+            "💥"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「媽、奶、妹」這三個字的部首都是哪一個？",
+          "options": [
+            "女字旁",
+            "糸字旁",
+            "口字旁",
+            "火字旁"
+          ],
+          "answer": "女字旁",
+          "say": "媽、奶、妹，這三個字的部首都是哪一個",
+          "explain": "「媽、奶、妹」左邊都是「女」，所以部首是<b>女字旁</b>。<br>媽媽、奶奶、妹妹都是女生，所以用女字旁。"
+        },
+        {
+          "text": "選出正確的字：<br>晚餐吃得好（　），肚子圓圓的。",
+          "options": [
+            "飽",
+            "包",
+            "抱",
+            "跑"
+          ],
+          "answer": "飽",
+          "say": "晚餐吃得好什麼，肚子圓圓的",
+          "explain": "吃東西吃很多，要用有「食」的<b>飽</b>。<br>「抱」是用手抱，「跑」是用腳跑，「包」是書包的包。"
+        },
+        {
+          "text": "下面哪一個字的部首是「雨」？",
+          "options": [
+            "雪",
+            "筆",
+            "燈",
+            "媽"
+          ],
+          "answer": "雪",
+          "say": "下面哪一個字的部首是雨",
+          "explain": "「<b>雪</b>」的上面是雨字頭，雪是從天上下來的。<br>筆是竹字頭，燈是火字旁，媽是女字旁。"
+        },
+        {
+          "text": "下面哪一個字的部首是「竹」？",
+          "options": [
+            "筷",
+            "草",
+            "雷",
+            "炒"
+          ],
+          "answer": "筷",
+          "say": "下面哪一個字的部首是竹",
+          "explain": "「<b>筷</b>」子以前是用竹子做的，所以上面是竹字頭。<br>小心「草」是草字頭（艹），和竹字頭（⺮）長得有點像。雷是雨字頭，炒是火字旁。"
+        },
+        {
+          "text": "選出正確的字：<br>媽媽在廚房（　）菜。",
+          "options": [
+            "炒",
+            "抄",
+            "吵",
+            "沙"
+          ],
+          "answer": "炒",
+          "say": "媽媽在廚房什麼菜",
+          "explain": "炒菜要用火，所以是火字旁的<b>炒</b>。<br>「抄」是用手抄寫，「吵」是用嘴巴吵，「沙」是沙子。"
+        },
+        {
+          "text": "選出正確的字：<br>小樂用（　）筆寫功課。",
+          "options": [
+            "鉛",
+            "沿",
+            "船",
+            "鈴"
+          ],
+          "answer": "鉛",
+          "say": "小樂用什麼筆寫功課",
+          "explain": "鉛筆的「<b>鉛</b>」是金字旁。<br>「鈴」雖然也是金字旁，但它是鈴鐺的鈴，不是鉛筆的鉛喔！"
+        },
+        {
+          "text": "選出最適合的詞：<br>下課的時候，操場上（　）的，大家都在玩。",
+          "options": [
+            "熱熱鬧鬧",
+            "安安靜靜",
+            "整整齊齊",
+            "仔仔細細"
+          ],
+          "answer": "熱熱鬧鬧",
+          "say": "下課的時候，操場上什麼的，大家都在玩",
+          "explain": "大家都在玩，人很多、聲音很多，就是<b>熱熱鬧鬧</b>。<br>安安靜靜是沒有聲音，剛好相反。"
+        },
+        {
+          "text": "選出最適合的句型：<br>雨（　）下（　）大，我們快點回家吧！",
+          "options": [
+            "越……越……",
+            "先……再……",
+            "如果……就……"
+          ],
+          "answer": "越……越……",
+          "say": "雨什麼下什麼大，我們快點回家吧",
+          "explain": "雨一直變大，就說「雨<b>越</b>下<b>越</b>大」。<br>「越……越……」是說一件事一直變得更多、更大。"
+        },
+        {
+          "text": "選出最適合的句型：<br>（　）明天下雨，我們（　）帶雨傘。",
+          "options": [
+            "如果……就……",
+            "越……越……",
+            "不但……而且……"
+          ],
+          "answer": "如果……就……",
+          "say": "什麼明天下雨，我們什麼帶雨傘",
+          "explain": "明天會不會下雨還不知道，所以用「<b>如果</b>……<b>就</b>……」：如果明天下雨，我們就帶雨傘。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "本週複習：容量比較、平面圖形、平分、錢幣、三位數加減、周長",
+      "battle": {
+        "theme": "prehistoric",
+        "fx": "sling",
+        "foe": {
+          "name": "暴龍",
+          "icon": "svg:trex"
+        },
+        "moves": [
+          [
+            "彈弓石子",
+            "🪨"
+          ],
+          [
+            "數字巨木",
+            "🪵"
+          ],
+          [
+            "算式連發",
+            "✨"
+          ]
+        ],
+        "special": [
+          "彈弓三連發",
+          "🪨"
+        ],
+        "foeMoves": [
+          [
+            "暴龍大吼",
+            "💥"
+          ],
+          [
+            "尾巴橫掃",
+            "🌪️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "用同樣大小的杯子倒水。甲水壺倒了 5 杯，乙水壺倒了 7 杯。哪一個水壺裝的水比較多？",
+          "options": [
+            "乙",
+            "甲",
+            "一樣多"
+          ],
+          "answer": "乙",
+          "visual": "<div style=\"font-size:24px;line-height:1.6\">甲：🥛🥛🥛🥛🥛<br>乙：🥛🥛🥛🥛🥛🥛🥛</div>",
+          "say": "用同樣大小的杯子倒水。甲水壺倒了五杯，乙水壺倒了七杯。哪一個水壺裝的水比較多",
+          "explain": "杯子一樣大，倒出<b>越多杯</b>，水就越多。<br>7 杯比 5 杯多，所以<b>乙</b>裝的水比較多。"
+        },
+        {
+          "text": "一個三角形和一個四邊形，一共有幾條邊？",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "12"
+          ],
+          "answer": "7",
+          "visual": "<div style=\"font-size:40px\">🔺 ➕ 🟦</div>",
+          "say": "一個三角形和一個四邊形，一共有幾條邊",
+          "explain": "三角形有 3 條邊，四邊形有 4 條邊。<br>3 + 4 = 7，一共 7 條邊。"
+        },
+        {
+          "text": "12 顆草莓平分給 3 個人，每個人分到幾顆？",
+          "options": [
+            "4",
+            "3",
+            "9",
+            "6"
+          ],
+          "answer": "4",
+          "visual": "<div style=\"font-size:26px\">🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓</div>",
+          "say": "十二顆草莓平分給三個人，每個人分到幾顆",
+          "explain": "平分就是每個人分到<b>一樣多</b>。每人 4 顆，3 個人一共是 4 × 3 = 12，口訣「四三十二」，剛好分完。<br>所以每人分到 4 顆。"
+        },
+        {
+          "text": "桌上有 1 個 50 元、3 個 10 元、2 個 5 元，一共是幾元？",
+          "options": [
+            "90",
+            "85",
+            "100",
+            "65"
+          ],
+          "answer": "90",
+          "visual": "<div style=\"font-size:20px;line-height:1.8\">🟡50　⚪10 ⚪10 ⚪10　🟤5 🟤5</div>",
+          "say": "桌上有一個五十元、三個十元、兩個五元，一共是幾元",
+          "explain": "先算大的：50 元。<br>3 個 10 元是 30 元，2 個 5 元是 10 元。<br>50 + 30 + 10 = 90，一共 90 元。"
+        },
+        {
+          "text": "一個便當 85 元，阿寶付了 100 元，要找回幾元？",
+          "options": [
+            "15",
+            "25",
+            "5",
+            "185"
+          ],
+          "answer": "15",
+          "say": "一個便當八十五元，阿寶付了一百元，要找回幾元",
+          "explain": "找錢用減法：100 − 85 = 15。<br>也可以往上數：85 再加 5 是 90，再加 10 是 100，5 + 10 = 15 元。"
+        },
+        {
+          "text": "圖書館有 356 本故事書，又買了 178 本，現在一共有幾本？",
+          "options": [
+            "534",
+            "424",
+            "524",
+            "434"
+          ],
+          "answer": "534",
+          "say": "圖書館有三百五十六本故事書，又買了一百七十八本，現在一共有幾本",
+          "explain": "356 + 178：<br>個位 6 + 8 = 14，寫 4 進 1；<br>十位 5 + 7 + 1 = 13，寫 3 進 1；<br>百位 3 + 1 + 1 = 5。答案是 534。<br>忘了進位就會算錯喔！"
+        },
+        {
+          "text": "哥哥存了 502 元，弟弟存了 268 元。哥哥比弟弟多幾元？",
+          "options": [
+            "234",
+            "334",
+            "366",
+            "246"
+          ],
+          "answer": "234",
+          "say": "哥哥存了五百零二元，弟弟存了兩百六十八元。哥哥比弟弟多幾元",
+          "explain": "「多幾元」用減法：502 − 268。<br>個位 2 不夠減 8，十位是 0，要先從百位借：<br>百位 5 變 4，十位變 10，再借 1 給個位，十位剩 9；<br>個位 12 − 8 = 4，十位 9 − 6 = 3，百位 4 − 2 = 2。答案是 234。<br>檢查：234 + 268 = 502 ✔"
+        },
+        {
+          "text": "長方形的花圃，長 7 公尺、寬 4 公尺。沿著花圃走一圈，是幾公尺？",
+          "options": [
+            "22",
+            "11",
+            "28",
+            "18"
+          ],
+          "answer": "22",
+          "visual": "<div style=\"text-align:center\"><svg width=\"220\" height=\"130\" viewBox=\"0 0 220 130\"><rect x=\"45\" y=\"15\" width=\"140\" height=\"80\" fill=\"#bbf7d0\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"115\" y=\"118\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">7 公尺</text><text x=\"22\" y=\"60\" font-size=\"15\" text-anchor=\"middle\" fill=\"#111\">4 公尺</text></svg></div>",
+          "say": "長方形的花圃，長七公尺、寬四公尺。沿著花圃走一圈，是幾公尺",
+          "explain": "走一圈就是周長，長方形有兩條長、兩條寬：<br>7 + 4 + 7 + 4 = 22 公尺。<br>11 只是半圈，28 是把長和寬乘起來，不是周長喔！"
+        }
+      ]
+    }
+  }
+}
