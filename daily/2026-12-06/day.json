@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-06",
+  "theme": "石頭城堡音樂會",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：土字旁和石字旁",
+      "battle": {
+        "theme": "sky",
+        "fx": "arrow",
+        "foe": {
+          "name": "老鷹",
+          "icon": "svg:eagle"
+        },
+        "moves": [
+          [
+            "土字飛箭",
+            "🏹"
+          ],
+          [
+            "石頭穿雲箭",
+            "🪨"
+          ],
+          [
+            "部首連射",
+            "✨"
+          ]
+        ],
+        "special": [
+          "三箭齊發",
+          "🏹"
+        ],
+        "foeMoves": [
+          [
+            "老鷹俯衝",
+            "🦅"
+          ],
+          [
+            "翅膀旋風",
+            "🌪️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「地」的部首是哪一個？",
+          "options": [
+            "土",
+            "也",
+            "口"
+          ],
+          "answer": "土",
+          "say": "土地的地，部首是哪一個",
+          "explain": "「地」的左邊是「土」，是<b>土字旁</b>。土地、地面都和泥土有關。<br>「也」只是右邊的一部分，不是部首。"
+        },
+        {
+          "text": "哪一個字是石字旁？",
+          "options": [
+            "破",
+            "坡",
+            "波",
+            "被"
+          ],
+          "answer": "破",
+          "explain": "「破」的左邊是「石」，是<b>石字旁</b>。<br>「坡」是土字旁，「波」是三點水，「被」是衣字旁。"
+        },
+        {
+          "text": "下雨天走在山（　）上要小心。",
+          "options": [
+            "坡",
+            "破",
+            "波"
+          ],
+          "answer": "坡",
+          "say": "下雨天走在山什麼上要小心",
+          "explain": "山坡是一大片斜斜的<b>泥土</b>地，所以用土字旁的「<b>坡</b>」。<br>「破」是打破，「波」是水波。"
+        },
+        {
+          "text": "吃飯用的（　）。",
+          "options": [
+            "碗",
+            "晚",
+            "完"
+          ],
+          "answer": "碗",
+          "say": "吃飯用的什麼",
+          "explain": "以前的碗是用陶土、石頭這類硬硬的材料做的，所以「<b>碗</b>」是石字旁。<br>「晚」是晚上，「完」是做完。"
+        },
+        {
+          "text": "操（　）上有很多小朋友在跑步。",
+          "options": [
+            "場",
+            "腸",
+            "湯"
+          ],
+          "answer": "場",
+          "say": "操什麼上有很多小朋友在跑步",
+          "explain": "操場是一大片<b>地</b>，所以用土字旁的「<b>場</b>」。<br>「腸」是肚子裡的腸子，「湯」是喝的湯（三點水）。"
+        },
+        {
+          "text": "石頭很（　），敲起來叩叩響。",
+          "options": [
+            "硬",
+            "便",
+            "更"
+          ],
+          "answer": "硬",
+          "say": "石頭很什麼，敲起來叩叩響",
+          "explain": "石頭摸起來硬硬的，所以「<b>硬</b>」是石字旁。<br>「便」是單人旁，「更」是更多的更。"
+        },
+        {
+          "text": "小樂不小心（　）到桌子，好痛！",
+          "options": [
+            "碰",
+            "坪",
+            "朋"
+          ],
+          "answer": "碰",
+          "say": "小樂不小心什麼到桌子，好痛",
+          "explain": "撞到硬硬的東西叫做「<b>碰</b>」，是石字旁。<br>「坪」是土字旁，「朋」是朋友的朋。"
+        },
+        {
+          "text": "哪一組字的部首<b>都是</b>土字旁？",
+          "options": [
+            "城、堆、塔",
+            "城、破、塔",
+            "地、池、他"
+          ],
+          "answer": "城、堆、塔",
+          "explain": "「城、堆、塔」左邊都是「土」，都是<b>土字旁</b>。<br>「破」是石字旁；「池」是三點水，「他」是單人旁。"
+        },
+        {
+          "text": "小米在海邊用沙子堆了一座小山。<br>下面哪一個字是土字旁？",
+          "options": [
+            "堆",
+            "沙",
+            "海",
+            "山"
+          ],
+          "answer": "堆",
+          "say": "小米在海邊用沙子堆了一座小山。下面哪一個字是土字旁",
+          "explain": "「<b>堆</b>」的左邊是「土」，是土字旁，把沙土一層一層放上去就是堆。<br>「沙」和「海」是三點水，「山」本身就是部首。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Music 音樂時間",
+      "record": false,
+      "items": [
+        {
+          "q": "What instrument do you want to play?",
+          "zh": "你想學會演奏什麼樂器？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎹 鋼琴",
+                  "en": "I want to play the piano.",
+                  "zh": "我想彈鋼琴。"
+                },
+                {
+                  "pick": "🎻 小提琴",
+                  "en": "I want to play the violin.",
+                  "zh": "我想拉小提琴。"
+                },
+                {
+                  "pick": "🥁 鼓",
+                  "en": "I want to play the drums.",
+                  "zh": "我想打鼓。"
+                },
+                {
+                  "pick": "🎸 吉他",
+                  "en": "I want to play the guitar.",
+                  "zh": "我想彈吉他。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "When do you like to listen to music?",
+          "zh": "你喜歡什麼時候聽音樂？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🚗 坐車時",
+                  "en": "I like to listen to music in the car.",
+                  "zh": "我喜歡在車上聽音樂。"
+                },
+                {
+                  "pick": "🛏️ 睡覺前",
+                  "en": "I like to listen to music before bed.",
+                  "zh": "我喜歡睡覺前聽音樂。"
+                },
+                {
+                  "pick": "🖍️ 畫畫時",
+                  "en": "I like to listen to music when I draw.",
+                  "zh": "我喜歡一邊畫畫一邊聽音樂。"
+                },
+                {
+                  "pick": "🏠 放學後",
+                  "en": "I like to listen to music after school.",
+                  "zh": "我喜歡放學後聽音樂。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "arctic",
+        "foe": {
+          "name": "北極熊王",
+          "icon": "svg:polar-bear-king"
+        },
+        "moves": [
+          [
+            "音符火球",
+            "🎵"
+          ],
+          [
+            "鼓聲震波",
+            "🥁"
+          ],
+          [
+            "高音衝擊",
+            "🎺"
+          ]
+        ],
+        "special": [
+          "交響大合奏",
+          "🎶"
+        ],
+        "foeMoves": [
+          [
+            "冰雪怒吼",
+            "❄️"
+          ],
+          [
+            "熊掌拍拍",
+            "🐾"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「drum」是什麼意思？",
+          "options": [
+            "鼓",
+            "鋼琴",
+            "吉他",
+            "小提琴"
+          ],
+          "answer": "鼓",
+          "say": "drum",
+          "lang": "en",
+          "explain": "drum 是<b>鼓</b>，用手或鼓棒咚咚咚地打。<br>鋼琴是 piano，吉他是 guitar，小提琴是 violin。"
+        },
+        {
+          "text": "圖片裡是什麼樂器？",
+          "options": [
+            "violin",
+            "guitar",
+            "piano",
+            "trumpet"
+          ],
+          "answer": "violin",
+          "visual": "<div style=\"font-size:64px\">🎻</div>",
+          "lang": "en",
+          "say": "What instrument is this?",
+          "explain": "圖片是用弓拉的<b>小提琴</b>，英文是 <b>violin</b>。<br>guitar 是吉他，piano 是鋼琴，trumpet 是喇叭（小號）。"
+        },
+        {
+          "text": "選出正確的字：<br>Xiaole (　) the piano every day.",
+          "options": [
+            "plays",
+            "play",
+            "playing",
+            "is play"
+          ],
+          "answer": "plays",
+          "lang": "en",
+          "say": "Xiaole, blank, the piano every day.",
+          "explain": "Xiaole（小樂）是<b>一個人</b>，又是每天都會做的事，動詞要加 s：<b>plays</b>。<br>Xiaole plays the piano every day.（小樂每天彈鋼琴。）"
+        },
+        {
+          "text": "把字排一排，哪一句的順序是正確的？",
+          "options": [
+            "My sister can sing an English song.",
+            "My sister sing can an English song.",
+            "Sing my sister can an English song.",
+            "An English song my sister can sing."
+          ],
+          "answer": "My sister can sing an English song.",
+          "visual": "<div class=\"passage en\">can ／ sing ／ my sister ／ an English song</div>",
+          "lang": "en",
+          "say": "can, sing, my sister, an English song",
+          "explain": "英文句子先說「誰」（My sister），再說「會」（can），接著「做什麼」（sing），最後「唱什麼」（an English song）。<br>My sister can sing an English song. 是「我姊姊（妹妹）會唱一首英文歌」。"
+        },
+        {
+          "text": "讀一讀短文，誰在彈吉他？",
+          "options": [
+            "His teacher.",
+            "Doudou.",
+            "His friends.",
+            "His mom."
+          ],
+          "answer": "His teacher.",
+          "visual": "<div class=\"passage en\">Doudou has music class on Friday. His teacher plays the guitar. Doudou and his friends sing and clap their hands. Music class is his favorite class.</div>",
+          "lang": "en",
+          "say": "Doudou has music class on Friday. His teacher plays the guitar. Doudou and his friends sing and clap their hands. Music class is his favorite class.",
+          "explain": "短文說 <b>His teacher plays the guitar.</b>（他的老師彈吉他。）<br>豆豆和朋友是在唱歌（sing）、拍手（clap their hands），不是彈吉他。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "千以內的數：百位、十位、個位和比大小",
+      "battle": {
+        "theme": "river",
+        "foe": {
+          "name": "水蛟龍",
+          "icon": "svg:water-dragon"
+        },
+        "moves": [
+          [
+            "百位水砲",
+            "💧"
+          ],
+          [
+            "十位漩渦",
+            "🌀"
+          ],
+          [
+            "個位泡泡",
+            "🫧"
+          ]
+        ],
+        "special": [
+          "千位大浪",
+          "🌊"
+        ],
+        "foeMoves": [
+          [
+            "蛟龍甩尾",
+            "🌪️"
+          ],
+          [
+            "河水噴泉",
+            "💦"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "3 個百、4 個十、5 個一，合起來是多少？",
+          "options": [
+            "345",
+            "543",
+            "354",
+            "3045"
+          ],
+          "answer": "345",
+          "say": "三個百、四個十、五個一，合起來是多少",
+          "explain": "百位寫 3、十位寫 4、個位寫 5，就是 <b>345</b>。<br>300 + 40 + 5 = 345。順序不能倒過來喔！"
+        },
+        {
+          "text": "608 裡的「6」在百位，它表示多少？",
+          "options": [
+            "600",
+            "60",
+            "6"
+          ],
+          "answer": "600",
+          "say": "六百零八裡的六在百位，它表示多少",
+          "explain": "百位的數字表示「幾個百」。6 在百位，就是 6 個百，也就是 <b>600</b>。<br>608 = 600 + 0 + 8。"
+        },
+        {
+          "text": "🟩 一盒是 100，📏 一條是 10，🔹 一個是 1。<br>下面一共是多少？",
+          "options": [
+            "253",
+            "235",
+            "352",
+            "10"
+          ],
+          "answer": "253",
+          "visual": "<div style=\"text-align:center;font-size:26px\">🟩🟩<br>📏📏📏📏📏<br>🔹🔹🔹</div>",
+          "say": "綠色一盒是一百，尺一條是十，藍色一個是一。下面一共是多少",
+          "explain": "2 盒是 200，5 條是 50，3 個是 3。<br>200 + 50 + 3 = <b>253</b>。"
+        },
+        {
+          "text": "498 和 502，哪一個比較大？",
+          "options": [
+            "502",
+            "498"
+          ],
+          "answer": "502",
+          "say": "四百九十八和五百零二，哪一個比較大",
+          "explain": "比大小先看<b>百位</b>：502 的百位是 5，498 的百位是 4，5 比 4 大，所以 <b>502</b> 比較大。<br>雖然 498 後面的 9 和 8 比較大，但是要先比百位喔！"
+        },
+        {
+          "text": "「七百零九」寫成數字是多少？",
+          "options": [
+            "709",
+            "790",
+            "7009",
+            "79"
+          ],
+          "answer": "709",
+          "say": "七百零九寫成數字是多少",
+          "explain": "七百零九是 7 個百、0 個十、9 個一。<br>十位沒有，要寫 0 佔位子：<b>709</b>。"
+        },
+        {
+          "text": "比 590 多 10 的數是多少？",
+          "options": [
+            "600",
+            "591",
+            "690",
+            "580"
+          ],
+          "answer": "600",
+          "say": "比五百九十多十的數是多少",
+          "explain": "590 是 5 個百、9 個十。再多 1 個十，就有 10 個十，10 個十換成 1 個百。<br>所以變成 6 個百，就是 <b>600</b>。"
+        },
+        {
+          "text": "5 個 5 個數，括號裡應該是多少？<br>395、400、405、（　）、415",
+          "options": [
+            "410",
+            "406",
+            "420",
+            "500"
+          ],
+          "answer": "410",
+          "say": "五個五個數，三百九十五、四百、四百零五、什麼、四百一十五",
+          "explain": "每次多 5：405 再多 5 是 <b>410</b>，410 再多 5 就是 415，對得起來！"
+        },
+        {
+          "text": "1000 裡面有幾個 100？",
+          "options": [
+            "10",
+            "100",
+            "1000",
+            "1"
+          ],
+          "answer": "10",
+          "say": "一千裡面有幾個一百",
+          "explain": "100、200、300……數到 1000，一共數了 <b>10</b> 次。<br>10 個百就是 1000（一千）。"
+        },
+        {
+          "text": "用 3、0、8 三張數字卡，每張用一次，排出最大的三位數是多少？",
+          "options": [
+            "830",
+            "803",
+            "380",
+            "308"
+          ],
+          "answer": "830",
+          "visual": "<div style=\"text-align:center;font-size:26px\">🃏 3　🃏 0　🃏 8</div>",
+          "say": "用三、零、八三張數字卡，每張用一次，排出最大的三位數是多少",
+          "explain": "要最大，就把<b>最大的數字放百位</b>：8 放百位，再把 3 放十位，最小的 0 放個位，就是 <b>830</b>。"
+        }
+      ]
+    }
+  }
+}
