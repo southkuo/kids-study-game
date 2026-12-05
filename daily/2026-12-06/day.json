@@ -465,5 +465,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "土字旁和石字旁",
+      "summary": "土＋皮變坡、石＋皮變破，認識和泥土有關的土字旁、和石頭有關的石字旁，再玩把字送回家的分類遊戲。",
+      "file": "daily/2026-12-06/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Music Time!",
+      "summary": "點一點學樂器和音樂動作的英文，再用 I can / I want to play the ___. 說出完整句子。",
+      "file": "daily/2026-12-06/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "千以內的數：百、十、一",
+      "summary": "看十個一換一個十、十個十換一個百，用組數字工廠認識百位、十位、個位，再學比大小先比百位。",
+      "file": "daily/2026-12-06/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "聲音的高和低",
+      "summary": "敲木琴、撥琴弦，發現振動得快聲音高、振動得慢聲音低，長琴鍵低、短琴鍵高。",
+      "file": "daily/2026-12-06/lessons/science.html"
+    }
+  ]
 }

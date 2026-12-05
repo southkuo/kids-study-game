@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土字旁和石字旁</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.maker { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 150px; }
+.maker .lp, .maker .rp { font-size: clamp(70px, 20vw, 110px); font-weight: 900; line-height: 1; }
+.maker .lp { color: #c0573b; animation: slideIn .7s ease-out both; }
+.maker .rp { color: #6a5536; }
+@keyframes slideIn { from { transform: translateX(-120px) rotate(-20deg); opacity: 0; } }
+.maker .whole { font-size: clamp(110px, 30vw, 160px); font-weight: 900; line-height: 1; color: #2b2112; animation: pop .5s ease-out both; }
+.maker .whole b { color: #c0573b; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.12); } }
+.cap { min-height: 1.6em; font-size: 21px; font-weight: 900; text-align: center; color: #8a3a22; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.ctrl button { min-width: 150px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.btn-tu { background: #f3e1c7; box-shadow: 0 4px 0 #b98a52; color: #6b4317; }
+.btn-shi { background: #e3e6ea; box-shadow: 0 4px 0 #8b939c; color: #39414a; }
+.ctrl button:active { transform: translateY(3px); }
+.zi { font-size: 50px; font-weight: 900; line-height: 1.1; }
+.zi b { color: #c0573b; }
+.word { font-size: 18px; font-weight: 800; color: #6a5536; }
+.card.tu { background: #fbf0e0; box-shadow: 0 4px 0 #d8b98c; }
+.card.shi { background: #eef0f3; box-shadow: 0 4px 0 #b6bcc4; }
+.badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 20px; font-weight: 900; }
+.badge.tu { background: #f3e1c7; color: #6b4317; }
+.badge.shi { background: #e3e6ea; color: #39414a; }
+.pile { font-size: 56px; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.sort-zi { font-size: clamp(90px, 26vw, 130px); font-weight: 900; line-height: 1; color: #2b2112; }
+.sort-zi.ok { animation: fly .6s ease-in forwards; }
+.sort-zi.no { animation: shake .4s; }
+@keyframes fly { to { transform: translateY(120px) scale(.2); opacity: 0; } }
+@keyframes shake { 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
+.baskets { display: flex; justify-content: center; gap: 14px; }
+.basket { flex: 1; max-width: 220px; min-height: 120px; border: 0; border-radius: 22px; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; padding: 10px; }
+.basket .got { display: block; min-height: 30px; margin-top: 6px; font-size: 24px; letter-spacing: 2px; }
+.basket.tu { background: #f3e1c7; box-shadow: 0 5px 0 #b98a52; color: #6b4317; }
+.basket.shi { background: #e3e6ea; box-shadow: 0 5px 0 #8b939c; color: #39414a; }
+.basket:active { transform: translateY(3px); }
+.score { font-size: 20px; font-weight: 900; text-align: center; color: #8a3a22; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="同樣是皮，加上土，變成山坡的坡；加上石，變成打破的破。按按看！">
+    <h1>🏰 土和石，來變字</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="maker" id="maker"><span class="rp">皮</span></div>
+      <div class="cap" id="mcap">右邊是「皮」，左邊要加什麼呢？</div>
+    </div>
+    <div class="ctrl"><button class="btn-tu" id="addTu">🟫 加上「土」</button><button class="btn-shi" id="addShi">🪨 加上「石」</button></div>
+  </section>
+
+  <section class="step" data-auto="土字旁的字，常常和泥土、土地有關。土在左邊的時候，最下面一橫會變成往上挑的提。點點看每一個字。">
+    <h1>🟫 土字旁</h1>
+    <div class="stage" style="flex-direction:column;min-height:0">
+      <div class="pile">🏜️ 🏰 🏖️</div>
+      <p class="big" style="margin:4px 0">和<b style="color:#8a5a1f">泥土、土地</b>有關</p>
+      <p class="small">「土」在左邊時，最下面一橫變成往上挑的「提」</p>
+    </div>
+    <div class="stage" style="min-height:0">
+      <button class="card tu" data-say="土地的地"><span class="zi"><b>土</b>也</span><span class="zi">地</span><span class="word">土地</span></button>
+      <button class="card tu" data-say="操場的場"><span class="zi">場</span><span class="word">操場</span></button>
+      <button class="card tu" data-say="山坡的坡"><span class="zi">坡</span><span class="word">山坡</span></button>
+      <button class="card tu" data-say="城堡的城"><span class="zi">城</span><span class="word">城堡</span></button>
+      <button class="card tu" data-say="堆沙堡的堆"><span class="zi">堆</span><span class="word">堆沙堡</span></button>
+      <button class="card tu" data-say="高塔的塔"><span class="zi">塔</span><span class="word">高塔</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="石字旁的字，常常和石頭、硬硬的東西有關。點點看每一個字。">
+    <h1>🪨 石字旁</h1>
+    <div class="stage" style="flex-direction:column;min-height:0">
+      <div class="pile">🪨 🧱 🥣</div>
+      <p class="big" style="margin:4px 0">和<b style="color:#4b5560">石頭、硬硬的東西</b>有關</p>
+    </div>
+    <div class="stage" style="min-height:0">
+      <button class="card shi" data-say="打破的破，石頭裂開了"><span class="zi"><b>石</b>皮</span><span class="zi">破</span><span class="word">打破</span></button>
+      <button class="card shi" data-say="飯碗的碗"><span class="zi">碗</span><span class="word">飯碗</span></button>
+      <button class="card shi" data-say="硬硬的硬"><span class="zi">硬</span><span class="word">很硬</span></button>
+      <button class="card shi" data-say="碰到的碰"><span class="zi">碰</span><span class="word">碰到</span></button>
+      <button class="card shi" data-say="磚頭的磚"><span class="zi">磚</span><span class="word">磚頭</span></button>
+      <button class="card shi" data-say="碎片的碎"><span class="zi">碎</span><span class="word">碎片</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="分類遊戲！看看中間的字，它的左邊是土還是石？按下面的籃子。">
+    <h1>🧺 把字送回家</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="sort-zi" id="sz">塊</div>
+      <button class="say" id="szSay">🔊 聽這個字</button>
+    </div>
+    <div class="score" id="sscore">左邊是「土」還是「石」？</div>
+    <div class="baskets">
+      <button class="basket tu" id="bTu">🟫 土字旁<span class="got" id="gTu"></span></button>
+      <button class="basket shi" id="bShi">🪨 石字旁<span class="got" id="gShi"></span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！哪一個字是石字旁？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">哪一個字是<b style="color:#4b5560">石字旁</b>？</p>
+    <div class="quiz" data-why="「磚」的左邊是石，磚頭硬硬的像石頭。「場」和「坪」是土字旁。">
+      <button>場</button><button data-right>磚</button><button>坪</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！小米不小心把杯子打什麼了？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">小米不小心把杯子打（　）了。</p>
+    <p class="center"><button class="say" data-say="小米不小心把杯子打什麼了">🔊 聽題目</button></p>
+    <div class="quiz" data-why="杯子裂開是「破」，石字旁，硬硬的東西碎掉了。「坡」是山坡，「皮」是皮膚。">
+      <button>坡</button><button>皮</button><button data-right>破</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var maker = document.getElementById('maker'), cap = document.getElementById('mcap');
+  function build(lp, whole, text, sayText) {
+    maker.innerHTML = '<span class="lp">' + lp + '</span><span class="rp">皮</span>';
+    cap.textContent = '';
+    setTimeout(function () {
+      maker.innerHTML = '<span class="whole">' + whole + '</span>';
+      cap.textContent = text;
+      say(sayText);
+    }, 850);
+  }
+  document.getElementById('addTu').onclick = function () { build('土', '坡', '土＋皮＝坡：山坡是斜斜的泥土地', '土加皮，變成山坡的坡。山坡是斜斜的泥土地。'); };
+  document.getElementById('addShi').onclick = function () { build('石', '破', '石＋皮＝破：石頭裂開，打破了', '石加皮，變成打破的破。'); };
+
+  var LIST = [['塊', 'tu', '一塊蛋糕的塊'], ['碎', 'shi', '碎片的碎'], ['坑', 'tu', '坑洞的坑'], ['磚', 'shi', '磚頭的磚'],
+              ['城', 'tu', '城堡的城'], ['碰', 'shi', '碰到的碰'], ['坪', 'tu', '草坪的坪'], ['硬', 'shi', '硬硬的硬']];
+  var k = 0, busy = false, sz = document.getElementById('sz'), sc = document.getElementById('sscore');
+  function show() {
+    sz.className = 'sort-zi';
+    if (k >= LIST.length) { sz.textContent = '🎉'; sc.textContent = '全部送回家了！土字旁 4 個，石字旁 4 個。'; say('全部送回家了，你好棒！'); return; }
+    sz.textContent = LIST[k][0];
+  }
+  function pick(kind) {
+    if (busy || k >= LIST.length) return;
+    var it = LIST[k];
+    if (it[1] === kind) {
+      busy = true; sz.className = 'sort-zi ok';
+      document.getElementById(kind === 'tu' ? 'gTu' : 'gShi').textContent += it[0];
+      sc.textContent = '✅ ' + it[2] + '，' + (kind === 'tu' ? '土字旁' : '石字旁') + '！';
+      say(it[2] + '，' + (kind === 'tu' ? '土字旁' : '石字旁'));
+      setTimeout(function () { k++; busy = false; show(); }, 900);
+    } else {
+      sz.className = 'sort-zi'; void sz.offsetWidth; sz.className = 'sort-zi no';
+      sc.textContent = '再看看左邊，是「' + (it[1] === 'tu' ? '土' : '石') + '」喔！';
+      say('再看看左邊');
+    }
+  }
+  document.getElementById('bTu').onclick = function () { pick('tu'); };
+  document.getElementById('bShi').onclick = function () { pick('shi'); };
+  document.getElementById('szSay').onclick = function () { if (k < LIST.length) say(LIST[k][2]); };
+  show();
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

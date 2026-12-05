@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千以內的數：百、十、一</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.blk { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px; transition: gap .5s; }
+.blk.merge { gap: 0; }
+.one { width: 14px; height: 14px; background: #ffb74d; border: 1px solid #c77800; border-radius: 2px; }
+.ten { width: 14px; height: 70px; background: repeating-linear-gradient(#64b5f6 0 6px, #1e88e5 6px 7px); border: 1px solid #1565c0; border-radius: 2px; }
+.hun { width: 70px; height: 70px; background: repeating-linear-gradient(#81c784 0 6px, #388e3c 6px 7px), #81c784; background-image: repeating-linear-gradient(#0000 0 6px, #2e7d32 6px 7px), repeating-linear-gradient(90deg, #81c784 0 6px, #2e7d32 6px 7px); border: 1px solid #1b5e20; border-radius: 3px; }
+.blk.merge .hun { margin-left: -60px; }
+.blk.merge .hun:first-child { margin-left: 0; }
+.thou { width: 90px; height: 90px; background: #a5d6a7; border: 3px solid #1b5e20; border-radius: 6px; box-shadow: 8px -8px 0 #66bb6a, 16px -16px 0 #388e3c; }
+.res { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: pop .5s ease-out both; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.1); } }
+.lab { min-height: 1.5em; font-size: 22px; font-weight: 900; text-align: center; color: #1b5a8f; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 140px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.pv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 0; border-radius: 18px; font: inherit; cursor: pointer; }
+.col.h { background: #e8f5e9; } .col.t { background: #e3f2fd; } .col.o { background: #fff3e0; }
+.col .name { font-size: 19px; font-weight: 900; }
+.col .dig { font-size: clamp(44px, 12vw, 64px); font-weight: 900; line-height: 1; }
+.col.h .dig { color: #2e7d32; } .col.t .dig { color: #1565c0; } .col.o .dig { color: #e65100; }
+.col .blk { min-height: 80px; align-content: flex-end; gap: 3px; }
+.col .blk .hun { width: 34px; height: 34px; background-size: auto; background-image: repeating-linear-gradient(#0000 0 2px, #2e7d32 2px 3px), repeating-linear-gradient(90deg, #81c784 0 2px, #2e7d32 2px 3px); }
+.col .blk .ten { width: 8px; height: 40px; background: repeating-linear-gradient(#64b5f6 0 3px, #1e88e5 3px 4px); }
+.col .blk .one { width: 10px; height: 10px; }
+.col .pm { display: flex; gap: 6px; }
+.col .pm span { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 #b0bec5; font-size: 26px; font-weight: 900; }
+.col .pm span:active { transform: translateY(2px); }
+.num { text-align: center; font-size: clamp(48px, 14vw, 76px); font-weight: 900; letter-spacing: .06em; line-height: 1.1; }
+.num .h { color: #2e7d32; } .num .t { color: #1565c0; } .num .o { color: #e65100; }
+.exp { text-align: center; font-size: clamp(20px, 5.4vw, 26px); font-weight: 900; color: #455a64; }
+.hint { min-height: 1.5em; text-align: center; font-size: 19px; font-weight: 900; color: #c62828; }
+.cmp { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cmp .n { display: flex; font-size: clamp(46px, 13vw, 70px); font-weight: 900; }
+.cmp .n span { padding: 0 4px; border-radius: 10px; transition: background .3s; }
+.cmp .n span.look { background: #fff59d; }
+.cmp .n span.win { background: #c8e6c9; color: #1b5e20; }
+.cmp .sym { width: 1.3em; text-align: center; font-size: clamp(46px, 13vw, 70px); font-weight: 900; color: #d81b60; }
+.cmp .sym.show { animation: pop .5s ease-out both; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="十個一，合起來是一個十。十個十，合起來是一個百。十個百呢？按按看！">
+    <h1>🧱 十個換一個</h1>
+    <div class="stage" style="flex-direction:column">
+      <div id="mg" style="min-height:120px;display:flex;align-items:center"></div>
+      <div class="lab" id="mgLab"></div>
+    </div>
+    <div class="ctrl"><button id="mgGo">✨ 合起來</button><button id="mgNext">▶ 下一個</button></div>
+  </section>
+
+  <section class="step" data-auto="三百四十五，有三個百、四個十、五個一。點每一位聽聽看。">
+    <h1>🏠 數字的三個房間</h1>
+    <p class="num"><span class="h">3</span><span class="t">4</span><span class="o">5</span></p>
+    <div class="pv">
+      <button class="col h" data-say="百位是3，3個百，是300"><span class="name">百位</span><span class="dig">3</span><span class="blk"><i class="hun"></i><i class="hun"></i><i class="hun"></i></span><span class="name">300</span></button>
+      <button class="col t" data-say="十位是4，4個十，是40"><span class="name">十位</span><span class="dig">4</span><span class="blk"><i class="ten"></i><i class="ten"></i><i class="ten"></i><i class="ten"></i></span><span class="name">40</span></button>
+      <button class="col o" data-say="個位是5，5個一，是5"><span class="name">個位</span><span class="dig">5</span><span class="blk"><i class="one"></i><i class="one"></i><i class="one"></i><i class="one"></i><i class="one"></i></span><span class="name">5</span></button>
+    </div>
+    <p class="exp">300 + 40 + 5 = 345</p>
+  </section>
+
+  <section class="step" data-auto="自己組數字！按加號和減號，看看數字怎麼變。">
+    <h1>🔧 組數字工廠</h1>
+    <p class="num" id="bNum"></p>
+    <p class="exp" id="bExp"></p>
+    <div class="hint" id="bHint"></div>
+    <div class="pv" id="bPv"></div>
+  </section>
+
+  <section class="step" data-auto="比大小，先比百位。百位一樣，再比十位。十位也一樣，再比個位。按比一比。">
+    <h1>⚖️ 比大小</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="cmp"><div class="n" id="cA"></div><div class="sym" id="cS">?</div><div class="n" id="cB"></div></div>
+      <div class="lab" id="cLab">先比百位 ➜ 再比十位 ➜ 再比個位</div>
+    </div>
+    <div class="ctrl"><button id="cGo">🔍 比一比</button><button id="cNext">▶ 換一題</button></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！4個百、0個十、6個一，是多少？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">4 個百、0 個十、6 個一，是多少？</p>
+    <div class="quiz" data-why="百位寫 4，十位沒有要寫 0 佔位子，個位寫 6，就是 406。">
+      <button>46</button><button data-right>406</button><button>460</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！哪一個數最大？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">哪一個數<b style="color:#2f8fd8">最大</b>？</p>
+    <div class="quiz" data-why="先比百位：6 比 1 大，所以 196 最小。619 和 691 百位都是 6，再比十位：9 比 1 大，所以 691 最大。">
+      <button>619</button><button data-right>691</button><button>196</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  function rep(cls, n) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="' + cls + '"></i>'; return s; }
+  /* 第 1 頁：十個換一個 */
+  var ST = [
+    { from: 'one', to: 'ten', a: '10 個一', b: '10 個一 ＝ 1 個十（10）', s: '十個一，合起來是一個十' },
+    { from: 'ten', to: 'hun', a: '10 個十', b: '10 個十 ＝ 1 個百（100）', s: '十個十，合起來是一個百' },
+    { from: 'hun', to: 'thou', a: '10 個百', b: '10 個百 ＝ 1 個千（1000）', s: '十個百，合起來是一千' }
+  ], si = 0, mg = document.getElementById('mg'), lab = document.getElementById('mgLab'), merging = false;
+  function mgShow() { merging = false; mg.innerHTML = '<div class="blk" id="mgB">' + rep(ST[si].from, 10) + '</div>'; lab.textContent = ST[si].a; }
+  document.getElementById('mgGo').onclick = function () {
+    var b = document.getElementById('mgB'); if (!b || merging) return; merging = true;
+    b.classList.add('merge');
+    setTimeout(function () { mg.innerHTML = '<div class="res">' + rep(ST[si].to, 1) + '</div>'; lab.textContent = ST[si].b; say(ST[si].s); }, 650);
+  };
+  document.getElementById('mgNext').onclick = function () { si = (si + 1) % ST.length; mgShow(); };
+  mgShow();
+
+  /* 第 3 頁：組數字工廠 */
+  var d = [1, 2, 3], K = ['h', 't', 'o'], NAME = ['百位', '十位', '個位'], BL = ['hun', 'ten', 'one'], UNIT = [100, 10, 1];
+  var pv = document.getElementById('bPv');
+  pv.innerHTML = K.map(function (k, i) {
+    return '<div class="col ' + k + '"><span class="name">' + NAME[i] + '</span><span class="dig" id="bd' + i + '"></span><span class="blk" id="bb' + i + '"></span><span class="pm"><span data-i="' + i + '" data-v="-1">－</span><span data-i="' + i + '" data-v="1">＋</span></span></div>';
+  }).join('');
+  function bRender(speak) {
+    var n = d[0] * 100 + d[1] * 10 + d[2];
+    for (var i = 0; i < 3; i++) { document.getElementById('bd' + i).textContent = d[i]; document.getElementById('bb' + i).innerHTML = rep(BL[i], d[i]); }
+    var html = '';
+    String(n).split('').forEach(function (c, j, arr) { var k = K[3 - arr.length + j]; html += '<span class="' + k + '">' + c + '</span>'; });
+    document.getElementById('bNum').innerHTML = html;
+    document.getElementById('bExp').textContent = d[0] + ' 個百、' + d[1] + ' 個十、' + d[2] + ' 個一';
+    document.getElementById('bHint').textContent = (d[0] > 0 && d[1] === 0) ? '十位沒有，要寫 0 佔位子喔！' : '';
+    if (speak) say(String(n));
+  }
+  pv.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (!b) return;
+    var i = +b.dataset.i, v = d[i] + (+b.dataset.v);
+    if (v < 0 || v > 9) { say(v > 9 ? '最多9個，10個就要換到前面一位了' : '已經是0了'); return; }
+    d[i] = v; bRender(true);
+  });
+  bRender(false);
+
+  /* 第 4 頁：比大小 */
+  var P = [[386, 412], [527, 572], [634, 631]], pi = 0, timer = [];
+  var POS = ['百位', '十位', '個位'];
+  function cShow() {
+    timer.forEach(clearTimeout); timer = [];
+    var p = P[pi];
+    ['cA', 'cB'].forEach(function (id, j) { document.getElementById(id).innerHTML = String(p[j]).split('').map(function (c) { return '<span>' + c + '</span>'; }).join(''); });
+    var s = document.getElementById('cS'); s.textContent = '?'; s.classList.remove('show');
+    document.getElementById('cLab').textContent = '先比百位 ➜ 再比十位 ➜ 再比個位';
+  }
+  document.getElementById('cGo').onclick = function () {
+    cShow();
+    var p = P[pi], a = String(p[0]), b = String(p[1]);
+    var A = document.getElementById('cA').children, B = document.getElementById('cB').children;
+    for (var i = 0; i < 3; i++) {
+      (function (i) {
+        timer.push(setTimeout(function () {
+          for (var j = 0; j < 3; j++) { A[j].className = ''; B[j].className = ''; }
+          A[i].className = 'look'; B[i].className = 'look';
+          if (a[i] === b[i]) { document.getElementById('cLab').textContent = POS[i] + '一樣是 ' + a[i] + '，再看下一位'; say(POS[i] + '一樣，再看下一位'); }
+        }, i * 1700));
+      })(i);
+      if (a[i] !== b[i]) {
+        (function (i) {
+          timer.push(setTimeout(function () {
+            var big = a[i] > b[i];
+            (big ? A : B)[i].className = 'win';
+            var s = document.getElementById('cS'); s.textContent = big ? '>' : '<'; s.classList.add('show');
+            var msg = POS[i] + '：' + (big ? a[i] : b[i]) + ' 比 ' + (big ? b[i] : a[i]) + ' 大，所以 ' + (big ? p[0] : p[1]) + ' 比較大';
+            document.getElementById('cLab').textContent = msg;
+            say(POS[i] + '，' + (big ? a[i] : b[i]) + '比' + (big ? b[i] : a[i]) + '大，所以' + (big ? p[0] : p[1]) + '比較大');
+          }, i * 1700 + 700));
+        })(i);
+        break;
+      }
+    }
+  };
+  document.getElementById('cNext').onclick = function () { pi = (pi + 1) % P.length; cShow(); };
+  cShow();
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

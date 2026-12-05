@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聲音的高和低</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.xylo { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 10px 0; }
+.bar { display: flex; align-items: flex-end; justify-content: center; width: clamp(30px, 9vw, 52px); padding-bottom: 6px; border: 0; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 900; color: rgba(0,0,0,.45); cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .1s; }
+.bar.hit { animation: ring .45s ease-out; }
+@keyframes ring { 20% { transform: translateY(5px) scaleY(.96); filter: brightness(1.25); } }
+.xlab { display: flex; justify-content: space-between; width: 100%; max-width: 520px; margin: 0 auto; font-size: 18px; font-weight: 900; color: #2e7d4f; }
+.wave-box { width: 100%; height: 90px; }
+.wave-box path { fill: none; stroke: #2e9d5b; stroke-width: 4; stroke-linecap: round; }
+.strings { position: relative; width: 100%; max-width: 520px; height: 150px; margin: 0 auto; }
+.strings .peg { position: absolute; top: 55px; width: 22px; height: 40px; border-radius: 6px; background: #8d6e63; }
+.strings .peg.l { left: 10px; } .strings .peg.r { right: 10px; }
+.str { position: absolute; left: 30px; right: 30px; top: 74px; height: 4px; border-radius: 2px; background: #6d4c41; }
+.str.buzz { animation: buzz var(--sp, .1s) linear infinite; }
+@keyframes buzz { 0%, 100% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(calc(var(--amp, 10px) * -1)) scaleY(1.5); } 75% { transform: translateY(var(--amp, 10px)) scaleY(1.5); } }
+.slider { width: 100%; max-width: 480px; display: block; margin: 8px auto; height: 48px; accent-color: #2e9d5b; }
+.meter { text-align: center; font-size: 22px; font-weight: 900; color: #1f6e40; min-height: 1.5em; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.ctrl button { min-width: 150px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e0f4e8; box-shadow: 0 4px 0 #8fcfa8; color: #1f6e40; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.pair .card .ic { line-height: 1.1; }
+.pair .card .t { font-size: 19px; font-weight: 900; }
+.pair .card.ring .ic { animation: wob .5s ease-in-out 2; }
+@keyframes wob { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.rule { margin: 10px 0; padding: 12px; border-radius: 18px; background: #e9f7ef; text-align: center; font-size: clamp(20px, 5.4vw, 26px); font-weight: 900; line-height: 1.6; color: #1f6e40; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="木琴的琴鍵有長有短。敲一敲，聲音一樣嗎？">
+    <h1>🎶 聲音有高也有低</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="xylo" id="x0"></div>
+    </div>
+    <p class="big">敲一敲木琴，聲音一樣嗎？</p>
+    <p class="small">有的聲音高高的、尖尖的，有的低低的、粗粗的。</p>
+  </section>
+
+  <section class="step" data-auto="長的琴鍵，振動得比較慢，聲音比較低。短的琴鍵，振動得比較快，聲音比較高。從左邊敲到右邊試試看。">
+    <h1>🎹 長的低、短的高</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="xylo" id="x1"></div>
+      <div class="xlab"><span>⬅ 長：聲音低</span><span>短：聲音高 ➡</span></div>
+      <svg class="wave-box" viewBox="0 0 400 90" preserveAspectRatio="none"><path id="wv" d="M0 45 L400 45"/></svg>
+      <div class="meter" id="xm">敲一根琴鍵，看看振動的波</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="琴弦拉得越緊，振動得越快，聲音就越高。拉一拉滑桿，再撥一下琴弦。">
+    <h1>🎸 琴弦拉緊一點</h1>
+    <div class="stage" style="flex-direction:column;min-height:0">
+      <div class="strings"><span class="peg l"></span><span class="peg r"></span><div class="str" id="str"></div></div>
+      <input class="slider" id="tight" type="range" min="1" max="5" step="1" value="2" aria-label="琴弦鬆緊">
+      <div class="xlab" style="max-width:480px"><span>鬆</span><span>緊</span></div>
+      <div class="meter" id="sm"></div>
+    </div>
+    <div class="ctrl"><button id="pluck">👆 撥一下</button></div>
+  </section>
+
+  <section class="step" data-auto="記住一句話：振動得快，聲音高；振動得慢，聲音低。大的鐘聲音低，小的鈴鐺聲音高。">
+    <h1>🔔 大的低、小的高</h1>
+    <div class="pair" id="bells">
+      <button class="card" data-f="140"><span class="ic" style="font-size:86px">🔔</span><span class="t">大鐘：噹～ 低</span></button>
+      <button class="card" data-f="1300"><span class="ic" style="font-size:42px">🔔</span><span class="t">小鈴鐺：叮！高</span></button>
+    </div>
+    <div class="rule">振動<b>快</b> ➜ 聲音<b>高</b> 🐦<br>振動<b>慢</b> ➜ 聲音<b>低</b> 🐻</div>
+    <p class="small">⚠️ 用力敲是聲音變<b>大聲</b>，不是變高喔！</p>
+    <p class="center"><button class="say" data-say="振動得快，聲音高；振動得慢，聲音低。用力敲是變大聲，不是變高。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！木琴上哪一根琴鍵敲出來的聲音最高？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">木琴上哪一根琴鍵，敲出來的聲音<b style="color:#2e9d5b">最高</b>？</p>
+    <div class="quiz" data-why="短的琴鍵振動得快，聲音就高。最長的那一根聲音最低。">
+      <button>最長的那一根</button><button data-right>最短的那一根</button><button>每一根都一樣</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！把橡皮筋拉得更緊，再撥一下，聲音會怎麼樣？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">把橡皮筋拉得<b style="color:#2e9d5b">更緊</b>，再撥一下，聲音會怎麼樣？</p>
+    <div class="quiz" data-why="拉得越緊，振動得越快，聲音就越高。">
+      <button data-right>變高</button><button>變低</button><button>沒有聲音</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var AC = null;
+  function tone(f, dur, type, vol) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'triangle'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.5, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.8));
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + (dur || 0.8) + 0.05);
+    } catch (e) {}
+  }
+  var F = [261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25];
+  var COL = ['#ef5350', '#ff9800', '#fdd835', '#66bb6a', '#26c6da', '#42a5f5', '#7e57c2', '#ec407a'];
+  var NM = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do'];
+  function makeXylo(id, onHit) {
+    var box = document.getElementById(id);
+    F.forEach(function (f, i) {
+      var b = document.createElement('button'); b.className = 'bar';
+      b.style.height = (190 - i * 16) + 'px'; b.style.background = COL[i]; b.textContent = NM[i];
+      b.onclick = function () { b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); tone(f, 0.9); if (onHit) onHit(i); };
+      box.appendChild(b);
+    });
+  }
+  makeXylo('x0');
+  var wv = document.getElementById('wv');
+  function wave(cycles) {
+    var d = 'M0 45', N = 200;
+    for (var k = 1; k <= N; k++) { var x = k * 400 / N; d += ' L' + x.toFixed(1) + ' ' + (45 - 32 * Math.sin(2 * Math.PI * cycles * k / N)).toFixed(1); }
+    wv.setAttribute('d', d);
+  }
+  makeXylo('x1', function (i) {
+    wave(3 + i * 1.5);
+    document.getElementById('xm').textContent = i < 3 ? '長琴鍵：波比較疏，振動慢，聲音低' : (i > 4 ? '短琴鍵：波很密，振動快，聲音高' : '中間的琴鍵：聲音不高也不低');
+  });
+
+  var TF = [0, 147, 196, 262, 330, 392], TN = ['', '很鬆', '有點鬆', '剛剛好', '有點緊', '很緊'];
+  var sl = document.getElementById('tight'), str = document.getElementById('str'), sm = document.getElementById('sm'), stopT = null;
+  function info() { var v = +sl.value; sm.textContent = '琴弦：' + TN[v] + (v >= 4 ? '，聲音比較高' : (v <= 2 ? '，聲音比較低' : '')); }
+  function pluck() {
+    var v = +sl.value;
+    str.style.setProperty('--sp', (0.22 - v * 0.038).toFixed(3) + 's');
+    str.style.setProperty('--amp', (14 - v * 1.6) + 'px');
+    str.classList.remove('buzz'); void str.offsetWidth; str.classList.add('buzz');
+    clearTimeout(stopT); stopT = setTimeout(function () { str.classList.remove('buzz'); }, 1100);
+    tone(TF[v], 1.1, 'sawtooth', 0.25);
+  }
+  sl.oninput = function () { info(); };
+  sl.onchange = function () { pluck(); var v = +sl.value; say(v >= 4 ? '拉緊了，聲音變高' : (v <= 2 ? '放鬆了，聲音變低' : '剛剛好')); };
+  document.getElementById('pluck').onclick = pluck;
+  info();
+
+  document.getElementById('bells').addEventListener('click', function (e) {
+    var c = e.target.closest('.card'); if (!c) return;
+    c.classList.remove('ring'); void c.offsetWidth; c.classList.add('ring');
+    tone(+c.dataset.f, 1.4, 'sine', 0.5);
+  });
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
