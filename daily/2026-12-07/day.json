@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-07",
+  "theme": "穿暖暖送祝福",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：衣字旁（衤）和示字旁（礻）",
+      "battle": {
+        "theme": "underworld",
+        "fx": "punch",
+        "foe": {
+          "name": "冥將",
+          "icon": "svg:skeleton-general"
+        },
+        "moves": [
+          [
+            "衣字鐵拳",
+            "🤜"
+          ],
+          [
+            "祝福快拳",
+            "👊"
+          ],
+          [
+            "偏旁連打",
+            "✨"
+          ]
+        ],
+        "special": [
+          "正義連環拳",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "骷髏劍",
+            "⚔️"
+          ],
+          [
+            "冥界黑霧",
+            "🌫️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "和<b>衣服</b>有關的字，左邊通常是哪一個偏旁？",
+          "options": [
+            "衤（衣字旁）",
+            "礻（示字旁）"
+          ],
+          "answer": "衤（衣字旁）",
+          "say": "和衣服有關的字，左邊通常是衣字旁，還是示字旁",
+          "explain": "「衤」是<b>衣字旁</b>，從「衣服」的衣變來的，像褲、襪、裙。<br>衣字旁比示字旁<b>多一筆</b>，寫的時候要看清楚喔！"
+        },
+        {
+          "text": "「褲」的左邊是哪一個偏旁？",
+          "options": [
+            "衤（衣字旁）",
+            "礻（示字旁）"
+          ],
+          "answer": "衤（衣字旁）",
+          "say": "褲子的褲，左邊是衣字旁還是示字旁",
+          "explain": "褲子是穿在身上的<b>衣物</b>，所以「褲」是<b>衣字旁</b>。"
+        },
+        {
+          "text": "哪一個字是示字旁？",
+          "options": [
+            "祝",
+            "被",
+            "裙"
+          ],
+          "answer": "祝",
+          "explain": "「祝」的左邊是「礻」，是<b>示字旁</b>，祝福、祝你生日快樂都用這個字。<br>「被」和「裙」都是衣字旁。"
+        },
+        {
+          "text": "天氣變冷了，要穿上長（　）。",
+          "options": [
+            "褲",
+            "庫",
+            "補"
+          ],
+          "answer": "褲",
+          "say": "天氣變冷了，要穿上長什麼",
+          "explain": "長褲是穿的衣物，用衣字旁的「<b>褲</b>」。<br>「庫」是倉庫的庫；「補」是補衣服的補，「長補」不是詞語。"
+        },
+        {
+          "text": "腳上要穿（　）子和鞋子。",
+          "options": [
+            "襪",
+            "抹",
+            "末"
+          ],
+          "answer": "襪",
+          "say": "腳上要穿什麼子和鞋子",
+          "explain": "襪子是穿在腳上的衣物，所以「<b>襪</b>」是衣字旁。<br>「抹」是提手旁，「末」是週末的末。"
+        },
+        {
+          "text": "晚上睡覺要蓋好棉（　）。",
+          "options": [
+            "被",
+            "波",
+            "坡"
+          ],
+          "answer": "被",
+          "say": "晚上睡覺要蓋好棉什麼",
+          "explain": "棉被是蓋在身上、用布做的，所以「<b>被</b>」是衣字旁。<br>「波」是三點水，「坡」是土字旁。"
+        },
+        {
+          "text": "過新年時，大家說「恭喜發財」，祝福大家有（　）氣。",
+          "options": [
+            "福",
+            "幅",
+            "副"
+          ],
+          "answer": "福",
+          "say": "過新年時，大家說恭喜發財，祝福大家有什麼氣",
+          "explain": "「<b>福</b>」是示字旁，和祝福、好運有關，福氣就是好運氣。<br>「幅」是一幅畫的幅，「副」是一副眼鏡的副。"
+        },
+        {
+          "text": "哪一組字的部首<b>都是</b>衣字旁？",
+          "options": [
+            "衫、褲、裙",
+            "衫、神、裙",
+            "福、禮、祝"
+          ],
+          "answer": "衫、褲、裙",
+          "explain": "「衫、褲、裙」都是衣服，左邊都是「衤」，是<b>衣字旁</b>。<br>「神」是示字旁；「福、禮、祝」三個都是<b>示字旁</b>。"
+        },
+        {
+          "text": "阿寶的生日到了，小安送他一份禮物，還寫了一張卡片祝他生日快樂。<br>「禮」和「祝」都是什麼偏旁？",
+          "options": [
+            "礻（示字旁）",
+            "衤（衣字旁）",
+            "木（木字旁）"
+          ],
+          "answer": "礻（示字旁）",
+          "say": "阿寶的生日到了，小安送他一份禮物，還寫了一張卡片祝他生日快樂。禮和祝都是什麼偏旁",
+          "explain": "「禮」和「祝」的左邊都是「礻」，是<b>示字旁</b>，常常和送禮、祝福有關。<br>衣字旁多一筆，和衣服有關。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Clothes 我的衣服",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you like to wear on weekends?",
+          "zh": "你週末喜歡穿什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👕 T恤和短褲",
+                  "en": "I like to wear a T-shirt and shorts.",
+                  "zh": "我喜歡穿 T 恤和短褲。"
+                },
+                {
+                  "pick": "👖 牛仔褲",
+                  "en": "I like to wear jeans.",
+                  "zh": "我喜歡穿牛仔褲。"
+                },
+                {
+                  "pick": "🧥 連帽外套",
+                  "en": "I like to wear my hoodie.",
+                  "zh": "我喜歡穿我的連帽外套。"
+                },
+                {
+                  "pick": "🏃 運動服",
+                  "en": "I like to wear sports clothes.",
+                  "zh": "我喜歡穿運動服。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you get dressed by yourself?",
+          "zh": "你會自己穿衣服嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "✅ 會",
+                  "en": "Yes, I do. I get dressed by myself.",
+                  "zh": "會，我自己穿衣服。"
+                },
+                {
+                  "pick": "🤝 有時候要幫忙",
+                  "en": "Sometimes my mom helps me get dressed.",
+                  "zh": "有時候媽媽會幫我穿衣服。"
+                },
+                {
+                  "pick": "🙋 正在練習",
+                  "en": "I am learning to get dressed by myself.",
+                  "zh": "我正在學自己穿衣服。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "storm",
+        "foe": {
+          "name": "雷電豹",
+          "icon": "svg:thunder-leopard"
+        },
+        "moves": [
+          [
+            "圍巾鞭",
+            "🧣"
+          ],
+          [
+            "手套拳",
+            "🧤"
+          ],
+          [
+            "帽子飛盤",
+            "🧢"
+          ]
+        ],
+        "special": [
+          "冬衣大變身",
+          "🧥"
+        ],
+        "foeMoves": [
+          [
+            "閃電爪",
+            "⚡"
+          ],
+          [
+            "雷聲怒吼",
+            "🌩️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「socks」是什麼意思？",
+          "options": [
+            "襪子",
+            "鞋子",
+            "手套",
+            "帽子"
+          ],
+          "answer": "襪子",
+          "say": "socks",
+          "lang": "en",
+          "explain": "socks 是<b>襪子</b>，穿在腳上、鞋子裡面。<br>鞋子是 shoes，手套是 gloves，帽子是 hat。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "scarf",
+            "gloves",
+            "hat",
+            "jacket"
+          ],
+          "answer": "scarf",
+          "visual": "<div style=\"font-size:64px\">🧣</div>",
+          "lang": "en",
+          "say": "What is this?",
+          "explain": "圖片是圍在脖子上的<b>圍巾</b>，英文是 <b>scarf</b>。<br>gloves 是手套，hat 是帽子，jacket 是外套。"
+        },
+        {
+          "text": "選出正確的字：<br>These shoes (　) too small for me.",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "be"
+          ],
+          "answer": "are",
+          "lang": "en",
+          "say": "These shoes, blank, too small for me.",
+          "explain": "shoes（鞋子）是<b>兩隻、很多個</b>，these 也是「這些」，所以 be 動詞用 <b>are</b>。<br>These shoes are too small for me. 是「這雙鞋子對我來說太小了」。"
+        },
+        {
+          "text": "把字排一排，哪一句的順序是正確的？",
+          "options": [
+            "I put on my coat before I go out.",
+            "I my coat put on before I go out.",
+            "Put on I my coat before I go out.",
+            "Before I go out my coat I put on."
+          ],
+          "answer": "I put on my coat before I go out.",
+          "visual": "<div class=\"passage en\">put on ／ my coat ／ I ／ before I go out</div>",
+          "lang": "en",
+          "say": "put on, my coat, I, before I go out",
+          "explain": "英文句子先說「誰」（I），再說「做什麼」（put on 穿上），接著「穿什麼」（my coat），最後「什麼時候」（before I go out）。<br>I put on my coat before I go out. 是「我出門前穿上外套」。"
+        },
+        {
+          "text": "讀一讀短文，小米的手套在哪裡？",
+          "options": [
+            "In her bag.",
+            "On her hands.",
+            "On her head.",
+            "Under her bed."
+          ],
+          "answer": "In her bag.",
+          "visual": "<div class=\"passage en\">It is cold today. Xiaomi puts on her red jacket and her blue hat. She does not wear her gloves now. She puts them in her bag.</div>",
+          "lang": "en",
+          "say": "It is cold today. Xiaomi puts on her red jacket and her blue hat. She does not wear her gloves now. She puts them in her bag.",
+          "explain": "短文最後說 <b>She puts them in her bag.</b>（她把手套放進包包裡。）<br>她現在沒有戴手套（does not wear her gloves now），所以不是 On her hands。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "分裝：每幾個裝一袋，可以裝幾袋",
+      "battle": {
+        "theme": "swamp",
+        "foe": {
+          "name": "鱷魚王",
+          "icon": "svg:croc-king"
+        },
+        "moves": [
+          [
+            "分裝泡泡",
+            "🫧"
+          ],
+          [
+            "打包旋風",
+            "🌀"
+          ],
+          [
+            "一袋一袋砲",
+            "🎒"
+          ]
+        ],
+        "special": [
+          "裝滿大爆發",
+          "📦"
+        ],
+        "foeMoves": [
+          [
+            "鱷魚大咬",
+            "🐊"
+          ],
+          [
+            "泥巴甩尾",
+            "💩"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "12 顆糖果，每 3 顆裝一袋，可以裝幾袋？",
+          "options": [
+            "4 袋",
+            "3 袋",
+            "9 袋",
+            "36 袋"
+          ],
+          "answer": "4 袋",
+          "visual": "<div style=\"font-size:28px\">🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬🍬</div>",
+          "say": "12顆糖果，每3顆裝一袋，可以裝幾袋",
+          "explain": "3 顆一袋，數數看：3、6、9、12，數了 <b>4</b> 次，所以是 <b>4 袋</b>。<br>也可以想「幾個 3 是 12？」三四十二，3 × 4 = 12。"
+        },
+        {
+          "text": "10 個橘子，每 2 個裝一盒，可以裝幾盒？",
+          "options": [
+            "5 盒",
+            "8 盒",
+            "2 盒",
+            "20 盒"
+          ],
+          "answer": "5 盒",
+          "visual": "<div style=\"font-size:28px\">🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊</div>",
+          "say": "10個橘子，每2個裝一盒，可以裝幾盒",
+          "explain": "2 個一盒：2、4、6、8、10，數了 <b>5</b> 次，所以是 <b>5 盒</b>。<br>二五一十，2 × 5 = 10。「8 盒」是把 10 − 2 算成答案了喔！"
+        },
+        {
+          "text": "20 枝鉛筆，每 5 枝綁成一束，可以綁幾束？",
+          "options": [
+            "4 束",
+            "5 束",
+            "15 束",
+            "25 束"
+          ],
+          "answer": "4 束",
+          "visual": "<div style=\"font-size:28px\">✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️✏️</div>",
+          "say": "20枝鉛筆，每5枝綁成一束，可以綁幾束",
+          "explain": "5 枝一束：5、10、15、20，數了 <b>4</b> 次，所以是 <b>4 束</b>。<br>五四二十，5 × 4 = 20。"
+        },
+        {
+          "text": "18 顆蛋，每盒裝 6 顆。<br>18 − 6 − 6 − 6 = 0，可以裝滿幾盒？",
+          "options": [
+            "3 盒",
+            "6 盒",
+            "2 盒",
+            "12 盒"
+          ],
+          "answer": "3 盒",
+          "visual": "<div style=\"font-size:28px\">🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚🥚</div>",
+          "say": "18顆蛋，每盒裝6顆。18減6減6減6等於0，可以裝滿幾盒",
+          "explain": "每裝一盒就減掉 6，一共減了 <b>3</b> 次，剛好減完，所以裝滿 <b>3 盒</b>。<br>六三十八，6 × 3 = 18。"
+        },
+        {
+          "text": "24 個麵包，每 4 個裝一袋，可以裝幾袋？",
+          "options": [
+            "6 袋",
+            "8 袋",
+            "5 袋",
+            "20 袋"
+          ],
+          "answer": "6 袋",
+          "say": "24個麵包，每4個裝一袋，可以裝幾袋",
+          "explain": "想一想「幾個 4 是 24？」<br>四六二十四，4 × 6 = 24，所以可以裝 <b>6 袋</b>。"
+        },
+        {
+          "text": "40 元，每枝鉛筆 5 元，最多可以買幾枝？",
+          "options": [
+            "8 枝",
+            "35 枝",
+            "45 枝",
+            "5 枝"
+          ],
+          "answer": "8 枝",
+          "say": "40元，每枝鉛筆5元，最多可以買幾枝",
+          "explain": "5 元買一枝：5、10、15、20、25、30、35、40，數了 <b>8</b> 次。<br>五八四十，5 × 8 = 40，所以可以買 <b>8 枝</b>。"
+        },
+        {
+          "text": "每條小船坐 4 個人。32 個小朋友剛好坐滿幾條小船？",
+          "options": [
+            "8 條",
+            "7 條",
+            "28 條",
+            "36 條"
+          ],
+          "answer": "8 條",
+          "visual": "<div style=\"font-size:36px\">🚣</div>",
+          "say": "每條小船坐4個人。32個小朋友剛好坐滿幾條小船",
+          "explain": "想「幾個 4 是 32？」<br>四八三十二，4 × 8 = 32，所以坐滿 <b>8 條</b>小船。"
+        },
+        {
+          "text": "14 片餅乾，每 4 片裝一盒，可以裝滿幾盒？還剩幾片？",
+          "options": [
+            "裝滿 3 盒，剩 2 片",
+            "裝滿 4 盒，剩 0 片",
+            "裝滿 3 盒，剩 4 片",
+            "裝滿 2 盒，剩 6 片"
+          ],
+          "answer": "裝滿 3 盒，剩 2 片",
+          "visual": "<div style=\"font-size:28px\">🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪</div>",
+          "say": "14片餅乾，每4片裝一盒，可以裝滿幾盒？還剩幾片",
+          "explain": "4、8、12，裝滿 <b>3 盒</b>用了 12 片，14 − 12 = <b>2</b> 片。<br>剩下 2 片不夠 4 片，不能再裝滿一盒了。<br>「剩 4 片」不對，因為 4 片還可以再裝一盒喔！"
+        },
+        {
+          "text": "30 顆彈珠，每袋裝 5 顆和每袋裝 6 顆，哪一種裝出來的袋數比較多？",
+          "options": [
+            "每袋裝 5 顆",
+            "每袋裝 6 顆",
+            "一樣多"
+          ],
+          "answer": "每袋裝 5 顆",
+          "say": "30顆彈珠，每袋裝5顆和每袋裝6顆，哪一種裝出來的袋數比較多",
+          "explain": "每袋 5 顆：五六三十，可以裝 <b>6 袋</b>。<br>每袋 6 顆：六五三十，可以裝 <b>5 袋</b>。<br>每袋裝得<b>越少</b>，袋數就<b>越多</b>。"
+        }
+      ]
+    }
+  }
+}
