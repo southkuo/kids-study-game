@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分裝：每幾個裝一袋</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 48px; font-size: 34px; }
+.pile span { display: inline-block; transition: transform .45s, opacity .45s; }
+.pile span.go { transform: translateY(60px) scale(.4); opacity: 0; }
+.bags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-height: 92px; }
+.bag { display: flex; flex-direction: column; align-items: center; padding: 6px 8px 4px; border-radius: 16px 16px 22px 22px; background: #e3f2fd; border: 3px solid #2f8fd8; animation: pop .45s ease-out both; }
+.bag .in { display: flex; flex-wrap: wrap; justify-content: center; max-width: 90px; font-size: 20px; line-height: 1.1; }
+.bag .no { font-size: 16px; font-weight: 900; color: #1b5a8f; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.1); } }
+.lab { min-height: 1.5em; font-size: 22px; font-weight: 900; text-align: center; color: #1b5a8f; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 140px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button:disabled { opacity: .4; }
+.steps { display: grid; gap: 8px; width: 100%; max-width: 420px; }
+.steps div { padding: 8px 14px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #cfe3f5; font-size: clamp(20px, 5.4vw, 26px); font-weight: 900; text-align: center; opacity: 0; }
+.steps div.show { animation: pop .45s ease-out both; opacity: 1; }
+.steps div b { color: #d81b60; }
+.tbl { display: grid; gap: 8px; width: 100%; max-width: 440px; }
+.tbl div { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #cfe3f5; font-size: clamp(20px, 5.4vw, 26px); font-weight: 900; opacity: .25; transition: opacity .3s, background .3s; }
+.tbl div.show { opacity: 1; }
+.tbl div.hit { background: #fff59d; box-shadow: 0 3px 0 #f9a825; }
+.pick { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 6px 0; font-size: 19px; font-weight: 900; }
+.pick button { min-width: 52px; min-height: 52px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #b0c7dc; font: inherit; font-size: 21px; font-weight: 900; color: #1b5a8f; cursor: pointer; }
+.pick button.on { background: #2f8fd8; color: #fff; box-shadow: 0 3px 0 #1b5a8f; }
+.left { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 14px; background: #ffebee; font-size: 18px; font-weight: 900; color: #c62828; }
+.grp { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.grp .g { padding: 6px 8px; border: 3px solid #2f8fd8; border-radius: 14px; font-size: 26px; background: #e3f2fd; }
+.grp .g.rest { border-style: dashed; border-color: #e53935; background: #ffebee; }
+.key { margin: 12px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cfe3f5; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="12顆糖果，每3顆裝一袋，可以裝幾袋呢？按裝一袋，一袋一袋裝裝看！">
+    <h1>🍬 每 3 顆裝一袋</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="pile" id="oPile"></div>
+      <div class="bags" id="oBags"></div>
+      <div class="lab" id="oLab">12 顆糖果，每 3 顆裝一袋</div>
+    </div>
+    <div class="ctrl"><button id="oGo">🛍️ 裝一袋</button><button id="oRe">🔄 重來</button></div>
+  </section>
+
+  <section class="step" data-auto="方法一，一袋一袋減。每裝一袋，就減掉3。12減3等於9，9減3等於6，6減3等於3，3減3等於0。減了4次，就是4袋。">
+    <h1>➖ 方法一：一袋一袋減</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="steps" id="sub">
+        <div>12 − 3 = 9　🛍️ 第 1 袋</div>
+        <div>9 − 3 = 6　🛍️ 第 2 袋</div>
+        <div>6 − 3 = 3　🛍️ 第 3 袋</div>
+        <div>3 − 3 = 0　🛍️ 第 4 袋</div>
+        <div>減了 <b>4</b> 次，剛好減完 ➜ <b>4 袋</b></div>
+      </div>
+    </div>
+    <p class="center"><button class="say" id="subAgain">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="方法二，用乘法想：幾個3是12？按念下一句，背三的口訣，找到12就停！">
+    <h1>✖️ 方法二：幾個 3 是 12？</h1>
+    <p class="big">3 × ( ? ) = 12</p>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="tbl" id="tbl"></div>
+      <div class="lab" id="tLab"></div>
+    </div>
+    <div class="ctrl"><button id="tGo">🗣️ 念下一句</button><button id="tRe">🔄 重來</button></div>
+  </section>
+
+  <section class="step" data-auto="分裝機器！先選有幾個、每袋裝幾個，再按裝一袋。看看可以裝幾袋，會不會有剩下的。">
+    <h1>🏭 分裝機器</h1>
+    <div class="pick">一共：<span id="pT"></span></div>
+    <div class="pick">每袋：<span id="pP"></span></div>
+    <div class="stage" style="flex-direction:column;min-height:220px">
+      <div class="pile" id="mPile"></div>
+      <div class="bags" id="mBags"></div>
+      <div class="lab" id="mLab"></div>
+    </div>
+    <div class="ctrl"><button id="mGo">🛍️ 裝一袋</button><button id="mAll">⏩ 全部裝完</button></div>
+  </section>
+
+  <section class="step" data-auto="有時候會剩下。14片餅乾，每4片裝一盒。4、8、12，裝滿3盒，還剩2片。剩下的2片不夠4片，不能再裝滿一盒了。">
+    <h1>🍪 裝不滿，就是剩下的</h1>
+    <p class="big">14 片餅乾，每 4 片裝一盒</p>
+    <div class="stage">
+      <div class="grp">
+        <span class="g">🍪🍪🍪🍪</span><span class="g">🍪🍪🍪🍪</span><span class="g">🍪🍪🍪🍪</span><span class="g rest">🍪🍪</span>
+      </div>
+    </div>
+    <div class="key">4、8、12 ➜ 裝滿 <b style="color:#2f8fd8">3 盒</b><br>14 − 12 = 2 ➜ 剩 <b style="color:#e53935">2 片</b></div>
+    <div class="key">⭐ 剩下的一定比「一盒裝的數量」<b>少</b>。<br>如果剩下 4 片，就還能再裝一盒喔！</div>
+    <p class="center"><button class="say" data-say="4、8、12，裝滿3盒。14減12等於2，剩2片。剩下的一定比一盒裝的數量少。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！15顆草莓，每5顆裝一盒，可以裝幾盒？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">15 顆草莓 🍓，每 5 顆裝一盒，<br>可以裝幾盒？</p>
+    <div class="quiz" data-why="5顆一盒：5、10、15，數了3次。五三十五，5乘3等於15，所以是3盒。">
+      <button>10 盒</button><button data-right>3 盒</button><button>20 盒</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！20個布丁，每6個裝一盒，可以裝滿幾盒？還剩幾個？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">20 個布丁 🍮，每 6 個裝一盒，<br>可以裝滿幾盒？還剩幾個？</p>
+    <div class="quiz" data-why="6、12、18，裝滿3盒用了18個。20減18等於2，剩2個，不夠6個，不能再裝一盒。">
+      <button>裝滿 2 盒，剩 8 個</button><button data-right>裝滿 3 盒，剩 2 個</button><button>裝滿 4 盒，剩 0 個</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  function rep(s, n) { var o = ''; for (var i = 0; i < n; i++) o += '<span>' + s + '</span>'; return o; }
+  var NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  /* 通用：一袋一袋裝 */
+  function packer(pileEl, bagsEl, labEl, icon) {
+    var st = { total: 0, per: 1, left: 0, bags: 0, busy: false };
+    st.reset = function (total, per) {
+      st.total = total; st.per = per; st.left = total; st.bags = 0; st.busy = false;
+      pileEl.innerHTML = rep(icon, total); bagsEl.innerHTML = '';
+      labEl.textContent = total + ' 個，每 ' + per + ' 個裝一袋';
+    };
+    st.one = function (cb) {
+      if (st.busy) return;
+      if (st.left < st.per) { st.done(); return; }
+      st.busy = true;
+      var sp = [].slice.call(pileEl.children).slice(-st.per);
+      sp.forEach(function (s) { s.classList.add('go'); });
+      setTimeout(function () {
+        sp.forEach(function (s) { s.remove(); });
+        st.left -= st.per; st.bags++;
+        var b = document.createElement('div'); b.className = 'bag';
+        b.innerHTML = '<div class="in">' + rep(icon, st.per) + '</div><div class="no">第 ' + st.bags + ' 袋</div>';
+        bagsEl.appendChild(b);
+        st.busy = false;
+        if (st.left < st.per) st.done(); else { labEl.textContent = '裝了 ' + st.bags + ' 袋，還有 ' + st.left + ' 個'; say(String(st.bags)); }
+        if (cb) cb();
+      }, 480);
+    };
+    st.done = function () {
+      var t = '裝滿 ' + st.bags + ' 袋' + (st.left ? '，剩 ' + st.left + ' 個' : '，剛好裝完');
+      labEl.textContent = t;
+      if (st.left) {
+        var l = document.createElement('div'); l.className = 'left'; l.textContent = '剩下 ' + st.left + ' 個，不夠 ' + st.per + ' 個';
+        bagsEl.appendChild(l);
+      }
+      say(st.total + '個，每' + st.per + '個裝一袋，' + t.replace(/ /g, ''));
+      st.end = true;
+    };
+    return st;
+  }
+
+  /* 第 1 頁 */
+  var o = packer(document.getElementById('oPile'), document.getElementById('oBags'), document.getElementById('oLab'), '🍬');
+  function oReset() { o.end = false; o.reset(12, 3); document.getElementById('oLab').textContent = '12 顆糖果，每 3 顆裝一袋'; }
+  document.getElementById('oGo').onclick = function () { if (!o.end) o.one(); };
+  document.getElementById('oRe').onclick = oReset;
+  oReset();
+
+  /* 第 2 頁：連減一行一行出現 */
+  var subT = [];
+  function subPlay() {
+    subT.forEach(clearTimeout); subT = [];
+    var rows = document.querySelectorAll('#sub div');
+    [].forEach.call(rows, function (r, i) { r.classList.remove('show'); subT.push(setTimeout(function () { r.classList.add('show'); }, 600 + i * 1700)); });
+  }
+  document.getElementById('subAgain').onclick = function () { subPlay(); say(document.querySelector('[data-auto^="方法一"]').dataset.auto); };
+
+  /* 第 3 頁：3 的口訣（3 在前面） */
+  var K = ['三一得三', '三二得六', '三三得九', '三四十二'], ti = 0, tbl = document.getElementById('tbl');
+  function tReset() {
+    ti = 0;
+    tbl.innerHTML = K.map(function (k, i) { return '<div><span>' + k + '</span><span>3 × ' + (i + 1) + ' = ' + 3 * (i + 1) + '</span></div>'; }).join('');
+    document.getElementById('tLab').textContent = '';
+    document.getElementById('tGo').disabled = false;
+  }
+  document.getElementById('tGo').onclick = function () {
+    if (ti >= K.length) return;
+    var r = tbl.children[ti]; r.classList.add('show'); ti++;
+    if (ti === K.length) {
+      r.classList.add('hit');
+      document.getElementById('tLab').textContent = '找到 12 了！4 個 3 是 12 ➜ 裝 4 袋';
+      say('三四十二！4個3是12，所以可以裝4袋。');
+      document.getElementById('tGo').disabled = true;
+    } else say(K[ti - 1] + '，還不是12');
+  };
+  document.getElementById('tRe').onclick = tReset;
+  tReset();
+
+  /* 第 4 頁：分裝機器 */
+  var TOT = [12, 14, 15, 18, 20, 24], PER = [2, 3, 4, 5, 6], ct = 14, cp = 4;
+  var m = packer(document.getElementById('mPile'), document.getElementById('mBags'), document.getElementById('mLab'), '🍪');
+  function pk(el, arr, val, key) {
+    el.innerHTML = arr.map(function (n) { return '<button data-n="' + n + '"' + (n === val ? ' class="on"' : '') + '>' + n + '</button>'; }).join('');
+    el.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b || m.busy) return;
+      if (key === 't') ct = +b.dataset.n; else cp = +b.dataset.n;
+      [].forEach.call(el.children, function (x) { x.classList.toggle('on', x === b); });
+      mReset(); say(ct + '個，每' + cp + '個裝一袋');
+    };
+  }
+  function mReset() { m.end = false; m.reset(ct, cp); }
+  pk(document.getElementById('pT'), TOT, ct, 't');
+  pk(document.getElementById('pP'), PER, cp, 'p');
+  document.getElementById('mGo').onclick = function () { if (!m.end) m.one(); };
+  document.getElementById('mAll').onclick = function () {
+    if (m.end || m.busy) return;
+    (function loop() { if (!m.end) m.one(function () { if (!m.end) setTimeout(loop, 150); }); })();
+  };
+  mReset();
+
+  window.onStep = function (i) {
+    subT.forEach(clearTimeout); subT = [];
+    if (i === 1) subPlay();
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

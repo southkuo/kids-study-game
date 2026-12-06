@@ -462,5 +462,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "衣字旁和示字旁",
+      "summary": "看衣服變成衣字旁、禮物變成示字旁，學會穿的蓋的用「衤」、祝福拜拜用「礻」，再玩把字送回家的分類遊戲。",
+      "file": "daily/2026-12-07/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Clothes 我的衣服",
+      "summary": "點一點學衣服的英文，分清楚 This … is 和 These … are，再選天氣幫小安穿衣服說 I put on my ___.",
+      "file": "daily/2026-12-07/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "分裝：每幾個裝一袋",
+      "summary": "看糖果一袋一袋裝，用連減和乘法口訣算出可以裝幾袋，再用分裝機器發現裝不滿的就是剩下的。",
+      "file": "daily/2026-12-07/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "種子去旅行",
+      "summary": "吹散蒲公英，認識種子靠風、水、黏在動物身上、被鳥吃、自己彈開五種方法去遠方長大。",
+      "file": "daily/2026-12-07/lessons/science.html"
+    }
+  ]
 }

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clothes 我的衣服</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.parade { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 54px; }
+.parade span { display: inline-block; animation: hop 1.6s ease-in-out infinite; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-22px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.words .card { min-width: 0; }
+.words .card .e { font-size: 48px; line-height: 1.2; }
+.words .card .w { font-size: 22px; font-weight: 900; color: #3f6fe0; }
+.words .card .z { font-size: 17px; font-weight: 700; color: #6a5536; }
+.words .card.lit { animation: pop .4s ease-out; background: #e7eeff; }
+@keyframes pop { from { transform: scale(.6); } 70% { transform: scale(1.1); } }
+.tt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tt .col { padding: 10px; border-radius: 20px; text-align: center; }
+.tt .one { background: #fff3e0; } .tt .two { background: #e7eeff; }
+.tt h3 { margin: 4px 0 8px; font-size: 22px; }
+.tt .card { width: 100%; min-width: 0; margin-bottom: 8px; }
+.tt .card .e { font-size: 40px; }
+.tt .card .s { font-size: 19px; font-weight: 900; color: #2b2112; }
+.tt .card .s b { color: #d81b60; }
+.wx { display: flex; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.wx button { min-height: 56px; min-width: 130px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #fff; box-shadow: 0 4px 0 #c9d6f5; cursor: pointer; }
+.wx button.on { background: #3f6fe0; color: #fff; box-shadow: 0 4px 0 #22479f; }
+.kid { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.kid .sky { font-size: 48px; min-height: 60px; }
+.kid .me { font-size: 90px; line-height: 1; }
+.kid .worn { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 58px; font-size: 46px; }
+.kid .worn span { animation: pop .4s ease-out; }
+.line { min-height: 1.6em; font-size: 22px; font-weight: 900; color: #3f6fe0; text-align: center; }
+.closet { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.closet button { min-height: 76px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #c9d6f5; font: inherit; font-size: 17px; font-weight: 900; color: #2b2112; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.closet button .e { font-size: 34px; }
+.closet button.used { opacity: .35; }
+.closet button:active { transform: translateY(3px); }
+.en { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-lang="en-US" data-auto="Clothes! What do you wear today?">
+    <h1>👕 Clothes 我的衣服</h1>
+    <div class="stage">
+      <div class="parade">
+        <span>👕</span><span style="animation-delay:.15s">👖</span><span style="animation-delay:.3s">🧥</span><span style="animation-delay:.45s">🧣</span><span style="animation-delay:.6s">🧤</span><span style="animation-delay:.75s">🧦</span><span style="animation-delay:.9s">👟</span>
+      </div>
+    </div>
+    <p class="big en">What do you wear today?</p>
+    <p class="small">你今天穿什麼？</p>
+    <p class="center"><button class="say" data-lang="en-US" data-say="What do you wear today?">🔊 Listen</button></p>
+  </section>
+
+  <section class="step" data-auto="點一點，聽聽看衣服的英文怎麼說。">
+    <h1>🔊 點一點、聽一聽</h1>
+    <div class="words en">
+      <button class="card" data-lang="en-US" data-say="T-shirt"><span class="e">👕</span><span class="w">T-shirt</span><span class="z">T 恤</span></button>
+      <button class="card" data-lang="en-US" data-say="jacket"><span class="e">🧥</span><span class="w">jacket</span><span class="z">外套</span></button>
+      <button class="card" data-lang="en-US" data-say="jeans"><span class="e">👖</span><span class="w">jeans</span><span class="z">牛仔褲</span></button>
+      <button class="card" data-lang="en-US" data-say="shorts"><span class="e">🩳</span><span class="w">shorts</span><span class="z">短褲</span></button>
+      <button class="card" data-lang="en-US" data-say="dress"><span class="e">👗</span><span class="w">dress</span><span class="z">洋裝</span></button>
+      <button class="card" data-lang="en-US" data-say="scarf"><span class="e">🧣</span><span class="w">scarf</span><span class="z">圍巾</span></button>
+      <button class="card" data-lang="en-US" data-say="gloves"><span class="e">🧤</span><span class="w">gloves</span><span class="z">手套</span></button>
+      <button class="card" data-lang="en-US" data-say="cap"><span class="e">🧢</span><span class="w">cap</span><span class="z">棒球帽</span></button>
+      <button class="card" data-lang="en-US" data-say="socks"><span class="e">🧦</span><span class="w">socks</span><span class="z">襪子</span></button>
+      <button class="card" data-lang="en-US" data-say="shoes"><span class="e">👟</span><span class="w">shoes</span><span class="z">鞋子</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="一件東西，用 this 和 is。兩隻一雙的東西，像襪子、手套、鞋子，用 these 和 are。點點看。">
+    <h1>☝️ This … is ／ ✌️ These … are</h1>
+    <div class="tt en">
+      <div class="col one">
+        <h3>☝️ 一件</h3>
+        <button class="card" data-lang="en-US" data-say="This jacket is red."><span class="e">🧥</span><span class="s">This jacket <b>is</b> red.</span></button>
+        <button class="card" data-lang="en-US" data-say="This scarf is warm."><span class="e">🧣</span><span class="s">This scarf <b>is</b> warm.</span></button>
+        <button class="card" data-lang="en-US" data-say="This cap is blue."><span class="e">🧢</span><span class="s">This cap <b>is</b> blue.</span></button>
+      </div>
+      <div class="col two">
+        <h3>✌️ 一雙、很多個</h3>
+        <button class="card" data-lang="en-US" data-say="These socks are white."><span class="e">🧦</span><span class="s">These socks <b>are</b> white.</span></button>
+        <button class="card" data-lang="en-US" data-say="These gloves are warm."><span class="e">🧤</span><span class="s">These gloves <b>are</b> warm.</span></button>
+        <button class="card" data-lang="en-US" data-say="These shoes are too small."><span class="e">👟</span><span class="s">These shoes <b>are</b> too small.</span></button>
+      </div>
+    </div>
+    <p class="small">socks、gloves、shoes、jeans、shorts 都是 <b>s</b> 結尾，要用 <b>these … are</b>。</p>
+  </section>
+
+  <section class="step" data-auto="換衣服遊戲！先選天氣，再點衣服幫小安穿上。">
+    <h1>🧒 幫小安穿衣服</h1>
+    <div class="wx en">
+      <button data-w="cold" class="on">❄️ cold</button><button data-w="hot">☀️ hot</button>
+    </div>
+    <div class="stage" style="min-height:200px;padding:10px">
+      <div class="kid"><div class="sky" id="sky">❄️</div><div class="me">🧒</div><div class="worn" id="worn"></div></div>
+    </div>
+    <div class="line en" id="dLine">It is cold. Put on your jacket.</div>
+    <div class="closet en" id="closet"></div>
+    <p class="center"><button class="say" id="dReset">🔄 全部脫掉</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！選出正確的字。These socks, blank, blue.">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big en">These socks (　) blue.</p>
+    <p class="center"><button class="say" data-lang="en-US" data-say="These socks, blank, blue.">🔊 Listen</button></p>
+    <div class="quiz en" data-why="socks 襪子是一雙、很多個，前面又是 these，所以用 are。">
+      <button>is</button><button data-right>are</button><button>am</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！先按聽一聽，小安要戴上什麼？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="center"><button class="say" data-lang="en-US" data-say="It is very cold. Put on your gloves.">🔊 Listen</button></p>
+    <p class="big">聽一聽，小安要戴上什麼？</p>
+    <div class="quiz en" data-why="句子說 Put on your gloves，gloves 是手套，天氣冷要戴在手上。">
+      <button>🩳 shorts</button><button data-right>🧤 gloves</button><button>🧢 cap</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！I wear socks on my, blank. 襪子穿在哪裡？">
+    <h1>✏️ 小測驗 3</h1>
+    <p class="big en">I wear socks on my (　).</p>
+    <p class="center"><button class="say" data-lang="en-US" data-say="I wear socks on my, blank.">🔊 Listen</button></p>
+    <div class="quiz en" data-why="襪子穿在腳上。一隻腳是 foot，兩隻腳要說 feet 喔！">
+      <button>head</button><button>hands</button><button data-right>feet</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.words .card'); if (!c) return;
+    c.classList.remove('lit'); void c.offsetWidth; c.classList.add('lit');
+  });
+  /* 第 4 頁：換衣服遊戲 */
+  var C = [
+    ['🧥', 'jacket', 'my jacket', 'cold'], ['🧣', 'scarf', 'my scarf', 'cold'], ['🧤', 'gloves', 'my gloves', 'cold'],
+    ['👖', 'jeans', 'my jeans', 'cold'], ['👕', 'T-shirt', 'my T-shirt', 'hot'], ['🩳', 'shorts', 'my shorts', 'hot'],
+    ['🧢', 'cap', 'my cap', 'hot'], ['🧦', 'socks', 'my socks', 'both'], ['👟', 'shoes', 'my shoes', 'both']
+  ], wx = 'cold', worn = [];
+  var closet = document.getElementById('closet'), line = document.getElementById('dLine');
+  closet.innerHTML = C.map(function (c, i) { return '<button data-i="' + i + '"><span class="e">' + c[0] + '</span>' + c[1] + '</button>'; }).join('');
+  function draw() {
+    document.getElementById('worn').innerHTML = worn.map(function (i) { return '<span>' + C[i][0] + '</span>'; }).join('');
+    [].forEach.call(closet.children, function (b) { b.classList.toggle('used', worn.indexOf(+b.dataset.i) >= 0); });
+  }
+  function hint() { return wx === 'cold' ? 'It is cold. Put on your jacket.' : 'It is hot. Put on your T-shirt.'; }
+  closet.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var i = +b.dataset.i, c = C[i];
+    if (worn.indexOf(i) >= 0) { say('You have ' + c[2].replace('my', 'your') + ' on.', 'en-US'); return; }
+    if (c[3] !== 'both' && c[3] !== wx) {
+      line.textContent = wx === 'cold' ? 'Brr! It is cold. No ' + c[1] + ' today.' : 'Phew! It is hot. No ' + c[1] + ' today.';
+      say(line.textContent, 'en-US'); return;
+    }
+    worn.push(i); draw();
+    line.textContent = 'I put on ' + c[2] + '.';
+    say(line.textContent, 'en-US');
+  });
+  [].forEach.call(document.querySelectorAll('.wx button'), function (b) {
+    b.onclick = function () {
+      wx = b.dataset.w; worn = [];
+      [].forEach.call(document.querySelectorAll('.wx button'), function (x) { x.classList.toggle('on', x === b); });
+      document.getElementById('sky').textContent = wx === 'cold' ? '❄️' : '☀️';
+      line.textContent = hint(); draw(); say(line.textContent, 'en-US');
+    };
+  });
+  document.getElementById('dReset').onclick = function () { worn = []; draw(); line.textContent = hint(); say(hint(), 'en-US'); };
+  draw();
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

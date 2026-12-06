@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衣字旁和示字旁</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.box { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 20px; }
+.box.y { background: #fdeee8; } .box.s { background: #fff6dc; }
+.morph { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 96px; font-weight: 900; line-height: 1; }
+.morph span { display: inline-block; animation: pop .55s ease-out both; }
+.box.y .morph { color: #c0573b; } .box.s .morph { color: #b7791f; }
+.tag { font-size: 20px; font-weight: 900; }
+@keyframes pop { from { transform: scale(.3) rotate(-15deg); opacity: 0; } 70% { transform: scale(1.12); } }
+.chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 12px; }
+.chars .card { min-width: 0; }
+.chars .card b { font-size: 58px; line-height: 1.15; }
+.chars .card small { font-size: 18px; font-weight: 900; color: #6a5536; }
+.chars.y .card b { color: #c0573b; } .chars.s .card b { color: #b7791f; }
+.chars .card.lit { animation: pop .4s ease-out; background: #ffe9c7; }
+.head { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; }
+.head .r { font-size: 70px; line-height: 1; }
+.cmpch { display: flex; justify-content: center; gap: 18px; }
+.cmpch button { display: flex; flex-direction: column; align-items: center; min-width: 140px; padding: 10px 16px; border: 0; border-radius: 22px; font: inherit; cursor: pointer; }
+.cmpch button.y { background: #fdeee8; box-shadow: 0 4px 0 #e7b3a2; }
+.cmpch button.s { background: #fff6dc; box-shadow: 0 4px 0 #ecd38d; }
+.cmpch .r { font-size: clamp(100px, 28vw, 150px); font-weight: 900; line-height: 1.05; }
+.cmpch .y .r { color: #c0573b; } .cmpch .s .r { color: #b7791f; }
+.cmpch small { font-size: 19px; font-weight: 900; }
+.tip { margin: 12px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #eadfc8; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.sortq { font-size: 100px; font-weight: 900; line-height: 1.1; text-align: center; color: #3b2a14; }
+.sortq.ok { animation: pop .45s ease-out; color: #2e7d32; }
+.sortq.no { animation: shake .4s; color: #c62828; }
+@keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.bin { min-height: 150px; padding: 10px; border: 0; border-radius: 20px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bin.y { background: #fdeee8; box-shadow: 0 4px 0 #e7b3a2; } .bin.s { background: #fff6dc; box-shadow: 0 4px 0 #ecd38d; }
+.bin:active { transform: translateY(3px); }
+.bin .t { font-size: 22px; font-weight: 900; }
+.bin .got { font-size: 34px; font-weight: 900; letter-spacing: 4px; min-height: 1.3em; }
+.bin.y .got { color: #c0573b; } .bin.s .got { color: #b7791f; }
+.msg { min-height: 1.6em; text-align: center; font-size: 20px; font-weight: 900; color: #2e7d32; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="衣服的衣，變成小小的衣字旁。示字旁和衣字旁長得很像，今天來把它們分清楚！">
+    <h1>👕 衣字旁和示字旁 🎁</h1>
+    <div class="stage">
+      <div class="duo">
+        <div class="box y"><div class="morph" id="m1"><span>👕</span></div><div class="tag" id="t1">衣服</div></div>
+        <div class="box s"><div class="morph" id="m2"><span>🎁</span></div><div class="tag" id="t2">祝福</div></div>
+      </div>
+    </div>
+    <p class="big">衣 ➜ 衤（衣字旁）<br>示 ➜ 礻（示字旁）</p>
+    <p class="center"><button class="say" data-say="衣服的衣，寫在左邊變成衣字旁。示字旁長得很像，要分清楚。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="衣字旁的字，常常和衣服、布有關係。點點看每一個字。">
+    <h1>👕 衣字旁 衤</h1>
+    <div class="head"><span class="r" style="color:#c0573b">衤</span><span>和<b style="color:#c0573b">衣服、布</b>有關</span></div>
+    <div class="chars y">
+      <button class="card" data-say="衫，襯衫的衫"><b>衫</b><small>襯衫</small></button>
+      <button class="card" data-say="褲，褲子的褲"><b>褲</b><small>褲子</small></button>
+      <button class="card" data-say="襪，襪子的襪"><b>襪</b><small>襪子</small></button>
+      <button class="card" data-say="裙，裙子的裙"><b>裙</b><small>裙子</small></button>
+      <button class="card" data-say="袖，袖子的袖"><b>袖</b><small>袖子</small></button>
+      <button class="card" data-say="被，棉被的被"><b>被</b><small>棉被</small></button>
+    </div>
+    <p class="small">襯衫、褲子、襪子、裙子、袖子、棉被，都是用布做的喔！</p>
+  </section>
+
+  <section class="step" data-auto="示字旁的字，常常和祝福、拜拜、祖先有關係。點點看每一個字。">
+    <h1>🎁 示字旁 礻</h1>
+    <div class="head"><span class="r" style="color:#b7791f">礻</span><span>和<b style="color:#b7791f">祝福、拜拜</b>有關</span></div>
+    <div class="chars s">
+      <button class="card" data-say="祝，祝福的祝"><b>祝</b><small>祝福</small></button>
+      <button class="card" data-say="福，福氣的福"><b>福</b><small>福氣</small></button>
+      <button class="card" data-say="禮，禮物的禮"><b>禮</b><small>禮物</small></button>
+      <button class="card" data-say="神，神明的神"><b>神</b><small>神明</small></button>
+      <button class="card" data-say="祖，祖先的祖"><b>祖</b><small>祖先</small></button>
+    </div>
+    <p class="small">過年拜拜、送禮物、說祝福的話，常常會用到示字旁的字。</p>
+  </section>
+
+  <section class="step" data-auto="衣字旁和示字旁長得很像。看看右下角，衣字旁多了一個小點。記住：衣服多穿一件，衣字旁就多一點！點點看兩個偏旁。">
+    <h1>🔍 看清楚，不要寫錯</h1>
+    <div class="cmpch">
+      <button class="y" data-say="衣字旁，右下角多一個小點，和衣服有關"><span class="r">衤</span><small>衣字旁</small></button>
+      <button class="s" data-say="示字旁，右下角只有一個點，和祝福有關"><span class="r">礻</span><small>示字旁</small></button>
+    </div>
+    <div class="tip">👀 看右下角：<b style="color:#c0573b">衣字旁多一個小點</b>。<br>🧥 口訣：衣服多穿一件，衣字旁就多一點！</div>
+    <div class="tip">先想意思：<b style="color:#c0573b">穿的、蓋的</b>用衣字旁；<b style="color:#b7791f">祝福、拜拜</b>用示字旁。</div>
+  </section>
+
+  <section class="step" data-auto="分分看！這個字是衣字旁，還是示字旁？點下面的籃子。">
+    <h1>🧺 把字送回家</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="sortq" id="sq"></div>
+      <div class="small" id="sw"></div>
+    </div>
+    <div class="bins">
+      <button class="bin y" data-k="y"><span class="t">👕 衣字旁</span><span class="got" id="gy"></span></button>
+      <button class="bin s" data-k="s"><span class="t">🎁 示字旁</span><span class="got" id="gs"></span></button>
+    </div>
+    <div class="msg" id="smsg"></div>
+    <p class="center"><button class="say" id="sAgain">🔄 再玩一次</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！哪一個字是衣字旁？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">哪一個字是<b style="color:#c0573b">衣字旁</b>？</p>
+    <div class="quiz" data-why="袖子是衣服的一部分，所以袖是衣字旁。祖是示字旁，油是三點水。">
+      <button>祖</button><button data-right>袖</button><button>油</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！小樂寫卡片給阿寶，空格要填哪一個字？什麼你生日快樂！">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">小樂寫卡片給阿寶：<br>「（　）你生日快樂！」</p>
+    <div class="quiz" data-why="祝福別人要用示字旁的祝。住是住在家裡的住，裙是裙子的裙。">
+      <button>住</button><button>裙</button><button data-right>祝</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 第 1 頁：圖變成字、字變成偏旁 */
+  var A = [['👕', '衣服'], ['衣', '衣'], ['衤', '衣字旁']], B = [['🎁', '祝福'], ['示', '示'], ['礻', '示字旁']], k = 0, tm = null;
+  function tick() {
+    k = (k + 1) % 3;
+    document.getElementById('m1').innerHTML = '<span>' + A[k][0] + '</span>'; document.getElementById('t1').textContent = A[k][1];
+    document.getElementById('m2').innerHTML = '<span>' + B[k][0] + '</span>'; document.getElementById('t2').textContent = B[k][1];
+  }
+  /* 點字卡會跳一下 */
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chars .card'); if (!c) return;
+    c.classList.remove('lit'); void c.offsetWidth; c.classList.add('lit');
+  });
+  /* 第 5 頁：分類遊戲 */
+  var W = [['褲', 'y', '褲子'], ['祝', 's', '祝福'], ['裙', 'y', '裙子'], ['福', 's', '福氣'], ['襪', 'y', '襪子'], ['禮', 's', '禮物'], ['被', 'y', '棉被'], ['神', 's', '神明']], wi = 0, busy = false;
+  var sq = document.getElementById('sq'), sw = document.getElementById('sw'), msg = document.getElementById('smsg');
+  function show() {
+    sq.className = 'sortq';
+    if (wi >= W.length) { sq.textContent = '🎉'; sw.textContent = ''; msg.textContent = '全部送回家了！你分得好清楚！'; say('全部送回家了！你分得好清楚！'); return; }
+    sq.textContent = W[wi][0]; sw.textContent = W[wi][2]; msg.textContent = '';
+  }
+  function reset() { wi = 0; busy = false; document.getElementById('gy').textContent = ''; document.getElementById('gs').textContent = ''; show(); }
+  document.querySelector('.bins').addEventListener('click', function (e) {
+    var b = e.target.closest('.bin'); if (!b || busy || wi >= W.length) return;
+    var w = W[wi];
+    if (b.dataset.k === w[1]) {
+      busy = true; sq.className = 'sortq ok';
+      document.getElementById('g' + w[1]).textContent += w[0];
+      msg.style.color = '#2e7d32';
+      msg.textContent = w[2] + '的' + w[0] + '，是' + (w[1] === 'y' ? '衣字旁' : '示字旁') + '！';
+      say(msg.textContent);
+      setTimeout(function () { wi++; busy = false; show(); }, 1300);
+    } else {
+      sq.className = 'sortq'; void sq.offsetWidth; sq.className = 'sortq no';
+      msg.style.color = '#c62828';
+      msg.textContent = '再想想：' + w[2] + (w[1] === 'y' ? '是穿的、蓋的東西喔！' : '和祝福、拜拜有關喔！');
+      say(msg.textContent);
+    }
+  });
+  document.getElementById('sAgain').onclick = reset;
+  reset();
+  window.onStep = function (i) {
+    clearInterval(tm); tm = null;
+    if (i === 0) { k = -1; tick(); tm = setInterval(tick, 1600); }
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
