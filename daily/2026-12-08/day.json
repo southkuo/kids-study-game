@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-08",
+  "theme": "花園裡的摔角大賽",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "相反詞：動作和比賽（推—拉、輸—贏、站—坐）",
+      "battle": {
+        "theme": "ring",
+        "fx": "wrestle",
+        "foe": {
+          "name": "部落摔角冠軍",
+          "icon": "svg:tribal-wrestler"
+        },
+        "moves": [
+          [
+            "相反詞過肩摔",
+            "🤼"
+          ],
+          [
+            "推拉大翻身",
+            "🔄"
+          ],
+          [
+            "飛身壓制",
+            "💪"
+          ]
+        ],
+        "special": [
+          "冠軍大絕招",
+          "🏆"
+        ],
+        "foeMoves": [
+          [
+            "羽毛頭槌",
+            "🪶"
+          ],
+          [
+            "旋風摔",
+            "🌪️"
+          ],
+          [
+            "大熊抱",
+            "🐻"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「推」的相反詞是哪一個？",
+          "options": [
+            "拉",
+            "打",
+            "抱",
+            "跑"
+          ],
+          "answer": "拉",
+          "say": "推的相反詞是哪一個",
+          "explain": "「推」是把東西往<b>前面</b>送出去，「<b>拉</b>」是把東西往<b>自己這邊</b>拿過來，方向剛好相反。<br>門上常常寫著「推」或「拉」喔！"
+        },
+        {
+          "text": "「輸」的相反詞是哪一個？",
+          "options": [
+            "贏",
+            "玩",
+            "跳",
+            "摔"
+          ],
+          "answer": "贏",
+          "say": "輸的相反詞是哪一個",
+          "explain": "比賽結果不是「輸」，就是「<b>贏</b>」，所以輸和贏是相反詞。"
+        },
+        {
+          "text": "「站」的相反詞是哪一個？",
+          "options": [
+            "坐",
+            "走",
+            "跳",
+            "立"
+          ],
+          "answer": "坐",
+          "say": "站的相反詞是哪一個",
+          "explain": "「站」是用腳撐著身體，「<b>坐</b>」是屁股坐在椅子上，兩個動作相反。<br>「立」和站的意思差不多（站立），是相似詞，不是相反詞。"
+        },
+        {
+          "text": "「進」的相反詞是哪一個？",
+          "options": [
+            "出",
+            "入",
+            "近",
+            "走"
+          ],
+          "answer": "出",
+          "say": "進的相反詞是哪一個",
+          "explain": "走<b>進</b>教室、走<b>出</b>教室，方向相反，所以進和出是相反詞。<br>「入」和進的意思差不多；「近」只是聲音很像。"
+        },
+        {
+          "text": "選出相反詞，填進句子：<br>小樂這次比賽輸了，他說：「下一次我一定要（　）！」",
+          "options": [
+            "贏",
+            "輸",
+            "哭"
+          ],
+          "answer": "贏",
+          "say": "小樂這次比賽輸了，他說，下一次我一定要什麼",
+          "explain": "這次「輸」了，下一次想要的是相反的結果，就是「<b>贏</b>」。<br>輸了不放棄，繼續加油，真棒！"
+        },
+        {
+          "text": "選出相反詞，填進句子：<br>小安先拿起球，比賽結束後再把球（　）下。",
+          "options": [
+            "放",
+            "拿",
+            "跑"
+          ],
+          "answer": "放",
+          "say": "小安先拿起球，比賽結束後再把球什麼下",
+          "explain": "「拿起」的相反是「<b>放下</b>」：把手上的東西放回地上或桌上。"
+        },
+        {
+          "text": "選出相反詞，填進句子：<br>阿寶往前走三步，再往（　）退兩步。",
+          "options": [
+            "後",
+            "前",
+            "上"
+          ],
+          "answer": "後",
+          "say": "阿寶往前走三步，再往什麼退兩步",
+          "explain": "「前」的相反詞是「<b>後</b>」。往前走是向前面，往後退是向後面。"
+        },
+        {
+          "text": "下面哪一組<b>不是</b>相反詞？",
+          "options": [
+            "跑－跳",
+            "推－拉",
+            "輸－贏",
+            "站－坐"
+          ],
+          "answer": "跑－跳",
+          "explain": "跑和跳都是運動的動作，但意思<b>不是相反</b>的。<br>推－拉、輸－贏、站－坐都是意思相反的一對。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "In the garden 花園裡的小生物",
+      "record": false,
+      "items": [
+        {
+          "q": "What insects can you find in a garden?",
+          "zh": "你在花園裡可以找到哪些昆蟲？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐝 蜜蜂",
+                  "en": "I can find bees in a garden.",
+                  "zh": "我可以在花園裡找到蜜蜂。"
+                },
+                {
+                  "pick": "🦋 蝴蝶",
+                  "en": "I can find butterflies in a garden.",
+                  "zh": "我可以在花園裡找到蝴蝶。"
+                },
+                {
+                  "pick": "🐞 瓢蟲",
+                  "en": "I can find ladybugs in a garden.",
+                  "zh": "我可以在花園裡找到瓢蟲。"
+                },
+                {
+                  "pick": "🐜 螞蟻",
+                  "en": "I can find ants in a garden.",
+                  "zh": "我可以在花園裡找到螞蟻。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Are you afraid of bees?",
+          "zh": "你怕蜜蜂嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "😎 不怕",
+                  "en": "No, I'm not. I am not afraid of bees.",
+                  "zh": "不怕，我不怕蜜蜂。"
+                },
+                {
+                  "pick": "😨 會怕",
+                  "en": "Yes, I am. I am afraid of bees.",
+                  "zh": "會，我怕蜜蜂。"
+                },
+                {
+                  "pick": "🤏 有一點",
+                  "en": "I am a little afraid of bees.",
+                  "zh": "我有一點怕蜜蜂。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "garden",
+        "foe": {
+          "name": "螳螂王",
+          "icon": "svg:mantis-king"
+        },
+        "moves": [
+          [
+            "花粉炸彈",
+            "🌼"
+          ],
+          [
+            "瓢蟲飛彈",
+            "🐞"
+          ],
+          [
+            "蝴蝶旋風",
+            "🦋"
+          ]
+        ],
+        "special": [
+          "百花大爆發",
+          "🌸"
+        ],
+        "foeMoves": [
+          [
+            "鐮刀手",
+            "🦗"
+          ],
+          [
+            "草葉飛鏢",
+            "🍃"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「butterfly」是什麼意思？",
+          "options": [
+            "蝴蝶",
+            "蜜蜂",
+            "螞蟻",
+            "瓢蟲"
+          ],
+          "answer": "蝴蝶",
+          "say": "butterfly",
+          "lang": "en",
+          "explain": "butterfly 是<b>蝴蝶</b>，有漂亮的大翅膀。<br>蜜蜂是 bee，螞蟻是 ant，瓢蟲是 ladybug。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "bee",
+            "ant",
+            "ladybug",
+            "spider"
+          ],
+          "answer": "bee",
+          "visual": "<div style=\"font-size:64px\">🐝</div>",
+          "lang": "en",
+          "say": "What is this?",
+          "explain": "圖片是黃黑條紋、會採花蜜的<b>蜜蜂</b>，英文是 <b>bee</b>。<br>ant 是螞蟻，ladybug 是瓢蟲，spider 是蜘蛛。"
+        },
+        {
+          "text": "選出正確的字：<br>A bee (　) six legs.",
+          "options": [
+            "has",
+            "have",
+            "is",
+            "are"
+          ],
+          "answer": "has",
+          "lang": "en",
+          "say": "A bee, blank, six legs.",
+          "explain": "A bee 是<b>一隻</b>（第三人稱單數），「有」要用 <b>has</b>。<br>如果是 Bees（很多隻），才用 have：Bees have six legs."
+        },
+        {
+          "text": "哪一句的順序是對的？",
+          "options": [
+            "The bees are busy in the garden.",
+            "The bees busy are in the garden.",
+            "Busy the bees are in the garden.",
+            "In the garden bees the are busy."
+          ],
+          "answer": "The bees are busy in the garden.",
+          "lang": "en",
+          "explain": "英文句子的順序是：<b>誰</b>（The bees）＋<b>are</b>＋<b>怎麼樣</b>（busy）＋<b>在哪裡</b>（in the garden）。<br>意思是「蜜蜂在花園裡很忙」。"
+        },
+        {
+          "text": "讀一讀，回答問題：<br>When does Sam water the flowers?",
+          "options": [
+            "After school.",
+            "Every morning.",
+            "At night.",
+            "Before school."
+          ],
+          "answer": "After school.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Sam has a small garden. There are red flowers in it. Every morning, bees come to the flowers. Sam waters the flowers after school.</div>",
+          "say": "Sam has a small garden. There are red flowers in it. Every morning, bees come to the flowers. Sam waters the flowers after school. When does Sam water the flowers?",
+          "explain": "短文最後一句說 Sam waters the flowers <b>after school</b>（放學後澆花）。<br>Every morning 是蜜蜂來找花的時間，不是 Sam 澆花的時間喔！"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "月曆：年、月、日和星期",
+      "battle": {
+        "theme": "meadow",
+        "foe": {
+          "name": "蜜蜂戰鬥軍團",
+          "icon": "svg:bee-legion"
+        },
+        "moves": [
+          [
+            "捕蟲網",
+            "🥅"
+          ],
+          [
+            "蜂蜜陷阱",
+            "🍯"
+          ],
+          [
+            "月曆飛盤",
+            "📅"
+          ]
+        ],
+        "special": [
+          "花海大網撈",
+          "🌻"
+        ],
+        "foeMoves": [
+          [
+            "長矛衝鋒",
+            "🔱"
+          ],
+          [
+            "嗡嗡音波",
+            "🐝"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "一個星期有幾天？",
+          "options": [
+            "7 天",
+            "5 天",
+            "6 天",
+            "10 天"
+          ],
+          "answer": "7 天",
+          "explain": "星期日、一、二、三、四、五、六，一共 <b>7 天</b>。<br>上學 5 天，加上週末 2 天，5 + 2 = 7。"
+        },
+        {
+          "text": "一年有幾個月？",
+          "options": [
+            "12 個月",
+            "10 個月",
+            "7 個月",
+            "31 個月"
+          ],
+          "answer": "12 個月",
+          "explain": "從 1 月到 12 月，一年有 <b>12 個月</b>。現在是 12 月，是一年的最後一個月。"
+        },
+        {
+          "text": "12 月有幾天？",
+          "options": [
+            "31 天",
+            "30 天",
+            "28 天",
+            "12 天"
+          ],
+          "answer": "31 天",
+          "explain": "12 月有 <b>31 天</b>，最後一天是 12 月 31 日，過完就是新的一年。<br>可以用拳頭數月份：凸起來的骨頭是大月（31 天），12 月是大月。"
+        },
+        {
+          "text": "今天是 12 月 8 日星期二。再過 2 天是星期幾？",
+          "options": [
+            "星期四",
+            "星期三",
+            "星期五",
+            "星期二"
+          ],
+          "answer": "星期四",
+          "visual": "<div style=\"font-size:22px\">二 → 三 → <b>四</b></div>",
+          "explain": "從星期二往後數 2 天：星期三（1 天）、<b>星期四</b>（2 天）。<br>12 月 10 日是星期四。"
+        },
+        {
+          "text": "今天是 12 月 8 日星期二。再過 7 天是 12 月幾日？",
+          "options": [
+            "15 日",
+            "14 日",
+            "16 日",
+            "9 日"
+          ],
+          "answer": "15 日",
+          "explain": "8 + 7 = <b>15</b>，是 12 月 15 日。<br>過了 7 天就是一個星期，所以那天也是星期二。"
+        },
+        {
+          "text": "小蜜蜂每天採 8 朵花，一個星期（7 天）一共採幾朵花？",
+          "options": [
+            "56 朵",
+            "15 朵",
+            "48 朵",
+            "54 朵"
+          ],
+          "answer": "56 朵",
+          "visual": "<div style=\"font-size:26px\">🐝🌼 × 7 天</div>",
+          "explain": "每天 8 朵，有 7 天，就是 7 個 8：8 × 7 = <b>56</b>。<br>口訣「八七五十六」。"
+        },
+        {
+          "text": "今天是 12 月 8 日，再過幾天就是 12 月 25 日聖誕節？",
+          "options": [
+            "17 天",
+            "18 天",
+            "16 天",
+            "33 天"
+          ],
+          "answer": "17 天",
+          "explain": "用 25 − 8 = <b>17</b>，再過 17 天就是聖誕節。<br>小心不要用加法：8 + 25 = 33 是錯的。"
+        },
+        {
+          "text": "今年 12 月 1 日是星期二。12 月一共有幾個星期二？",
+          "options": [
+            "5 個",
+            "4 個",
+            "6 個",
+            "3 個"
+          ],
+          "answer": "5 個",
+          "visual": "<div style=\"font-size:20px\">12 月的星期二：1、8、15、22、29 日</div>",
+          "explain": "每過 7 天又是星期二：1、8、15、22、29 日，一共 <b>5 個</b>。<br>29 + 7 = 36，可是 12 月只有 31 天，所以沒有第 6 個。"
+        },
+        {
+          "text": "明年 1 月有 31 天，2 月有 28 天。1 月和 2 月一共有幾天？",
+          "options": [
+            "59 天",
+            "58 天",
+            "69 天",
+            "60 天"
+          ],
+          "answer": "59 天",
+          "explain": "31 + 28 = <b>59</b>。<br>個位 1 + 8 = 9，十位 3 + 2 = 5，所以是 59 天。"
+        }
+      ]
+    }
+  }
+}
