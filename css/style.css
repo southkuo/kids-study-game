@@ -588,3 +588,32 @@ body:has(.hw) { background: #fffaf0; }
 .foe-svg .dhead.h2 { animation-delay: .5s; } .foe-svg .dhead.h3 { animation-delay: 1s; }
 @keyframes dhead { to { opacity: .92; filter: brightness(1.15); } }
 .arena.th-underworld .foe-svg { filter: drop-shadow(0 0 3px rgba(255,255,255,.5)); }
+
+/* 花海、蜜蜂、摔角擂台 */
+.arena.th-meadow { background: radial-gradient(ellipse at 50% 106%, #9ccc65 0 33%, transparent 34%), linear-gradient(#b3e5fc, #e1f5fe 50%, #f1f8e9); }
+.arena.th-meadow::before { content: "🌻　🌷　🌼　　　　🌸　🌻　🌷"; position: absolute; left: 0; right: 0; bottom: 4px; font-size: 22px; text-align: center; opacity: .9; pointer-events: none; }
+.arena.th-meadow::after { content: "🍯"; position: absolute; top: 44px; left: 46%; font-size: 30px; opacity: .85; pointer-events: none; animation: bob 3s ease-in-out infinite; }
+.foe-svg .bee { animation: beefly 1.2s ease-in-out infinite alternate; }
+.foe-svg .bee.b2 { animation-delay: .4s; } .foe-svg .bee.b3 { animation-delay: .8s; }
+@keyframes beefly { to { translate: -3px -5px; } }
+.foe-svg .bwing { animation: buzz .08s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes buzz { to { transform: scaleY(.55); } }
+.arena.th-meadow .foe .body { animation: swim 2.2s ease-in-out infinite; }
+.arena.th-meadow .foe.hit .body { animation: hitR .5s; }
+.arena.th-meadow .foe.ko .body { animation: koFall 1.1s ease-in forwards; }
+.arena.th-ring { background: radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.35), transparent 40%), radial-gradient(ellipse at 75% 0%, rgba(255,255,255,.35), transparent 40%), linear-gradient(#1a1a2e 0 38%, #42a5f5 38%, #1e88e5 100%); }
+.arena.th-ring::before { content: ""; position: absolute; left: 0; right: 0; top: 40%; height: 34px; pointer-events: none;
+  background: linear-gradient(#e53935, #e53935) 0 0 / 100% 4px no-repeat, linear-gradient(#fafafa, #fafafa) 0 14px / 100% 4px no-repeat, linear-gradient(#1565c0, #1565c0) 0 28px / 100% 4px no-repeat; }
+.arena.th-ring::after { content: "👏🙌👏　📣🎉　👏🙌👏"; position: absolute; left: 0; right: 0; top: 44px; font-size: 20px; text-align: center; opacity: .85; pointer-events: none; animation: bob 1.4s ease-in-out infinite; }
+.foe-svg .flex { animation: flex 1s ease-in-out infinite alternate; transform-box: fill-box; }
+.foe-svg .f1 { transform-origin: 100% 100%; } .foe-svg .f2 { transform-origin: 0% 100%; }
+@keyframes flex { to { transform: rotate(-8deg) scale(1.05); } }
+.arena.fx-wrestle .hero.lunge .body { animation: grappleR .62s ease-in-out; }
+.arena.fx-wrestle .foe.lunge .body { animation: grappleL .62s ease-in-out; }
+@keyframes grappleR { 45% { transform: translateX(min(30vw, 200px)) scale(1.12) rotate(6deg); } 65% { transform: translateX(min(28vw, 190px)) rotate(-8deg); } }
+@keyframes grappleL { 45% { transform: translateX(max(-30vw, -200px)) scale(1.12) rotate(-6deg); } 65% { transform: translateX(max(-28vw, -190px)) rotate(8deg); } }
+.proj.impact { bottom: 64px; font-size: 54px; animation: impact .52s ease-out forwards; }
+.proj.impact.big { font-size: 88px; bottom: 48px; }
+.proj.impact.at-r { right: 14%; }
+.proj.impact.at-l { left: 14%; }
+@keyframes impact { 0% { transform: scale(.3); opacity: 0; } 30% { opacity: 0; } 55% { transform: scale(1.4); opacity: 1; } 100% { transform: scale(1); opacity: .2; } }

@@ -473,6 +473,59 @@
       + '<path d="M20 20 L22 6 L27 14 L32 2 L37 14 L42 6 L44 20 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.6" stroke-linejoin="round"/>'
       + '<path class="shine" d="M26 16 L28 10 M36 16 L34 10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="16" r="2" fill="#4fc3f7"/>'
       + '<path d="M78 48 Q88 46 92 54" stroke="#cfd8dc" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    'bee-legion': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<g class="bee b1" transform="translate(62 22) scale(1.05)">'
+      + '<g class="bwing"><ellipse cx="4" cy="-12" rx="7" ry="10" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/><ellipse cx="12" cy="-10" rx="6" ry="9" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/></g>'
+      + '<path d="M22 2 L30 4 L22 6 Z" fill="#3e2723"/>'
+      + '<ellipse cx="8" cy="3" rx="15" ry="10" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M6 -6.5 Q8 3 6 12.5 M13 -5.5 Q15 3 13 11.5 M19 -3 Q20.5 3 19 9" stroke="#3e2723" stroke-width="3.2" fill="none"/>'
+      + '<circle cx="-8" cy="0" r="8" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M-16 -2 Q-8 -14 0 -3 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="1.2" stroke-linejoin="round"/><path d="M-8 -10 L-8 -16" stroke="#e53935" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<circle cx="-11" cy="1" r="2.2" fill="#212121"/><path d="M-14 -2 L-8 -1" stroke="#212121" stroke-width="1.4" stroke-linecap="round"/>'
+      + '<path d="M-13 5 Q-10 7 -7 5" stroke="#3e2723" stroke-width="1.2" fill="none"/>'
+      + '<path d="M-4 6 L-26 12" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/><path d="M-26 12 L-31 13.5 L-25 9.5 Z" fill="#b0bec5" stroke="#546e7a" stroke-width=".8"/>'
+      + '</g>'
+      + '<g class="bee b2" transform="translate(42 52) scale(1.25)">'
+      + '<g class="bwing"><ellipse cx="4" cy="-12" rx="7" ry="10" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/><ellipse cx="12" cy="-10" rx="6" ry="9" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/></g>'
+      + '<path d="M22 2 L30 4 L22 6 Z" fill="#3e2723"/>'
+      + '<ellipse cx="8" cy="3" rx="15" ry="10" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M6 -6.5 Q8 3 6 12.5 M13 -5.5 Q15 3 13 11.5 M19 -3 Q20.5 3 19 9" stroke="#3e2723" stroke-width="3.2" fill="none"/>'
+      + '<circle cx="-8" cy="0" r="8" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M-16 -2 Q-8 -14 0 -3 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="1.2" stroke-linejoin="round"/><path d="M-8 -10 L-8 -16" stroke="#e53935" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<circle cx="-11" cy="1" r="2.2" fill="#212121"/><path d="M-14 -2 L-8 -1" stroke="#212121" stroke-width="1.4" stroke-linecap="round"/>'
+      + '<path d="M-13 5 Q-10 7 -7 5" stroke="#3e2723" stroke-width="1.2" fill="none"/>'
+      + '<path d="M-4 6 L-26 12" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/><path d="M-26 12 L-31 13.5 L-25 9.5 Z" fill="#b0bec5" stroke="#546e7a" stroke-width=".8"/>'
+      + '</g>'
+      + '<g class="bee b3" transform="translate(70 80) scale(1.0)">'
+      + '<g class="bwing"><ellipse cx="4" cy="-12" rx="7" ry="10" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/><ellipse cx="12" cy="-10" rx="6" ry="9" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.2" opacity=".85"/></g>'
+      + '<path d="M22 2 L30 4 L22 6 Z" fill="#3e2723"/>'
+      + '<ellipse cx="8" cy="3" rx="15" ry="10" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M6 -6.5 Q8 3 6 12.5 M13 -5.5 Q15 3 13 11.5 M19 -3 Q20.5 3 19 9" stroke="#3e2723" stroke-width="3.2" fill="none"/>'
+      + '<circle cx="-8" cy="0" r="8" fill="#ffca28" stroke="#3e2723" stroke-width="1.6"/>'
+      + '<path d="M-16 -2 Q-8 -14 0 -3 Z" fill="#b0bec5" stroke="#546e7a" stroke-width="1.2" stroke-linejoin="round"/><path d="M-8 -10 L-8 -16" stroke="#e53935" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<circle cx="-11" cy="1" r="2.2" fill="#212121"/><path d="M-14 -2 L-8 -1" stroke="#212121" stroke-width="1.4" stroke-linecap="round"/>'
+      + '<path d="M-13 5 Q-10 7 -7 5" stroke="#3e2723" stroke-width="1.2" fill="none"/>'
+      + '<path d="M-4 6 L-26 12" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/><path d="M-26 12 L-31 13.5 L-25 9.5 Z" fill="#b0bec5" stroke="#546e7a" stroke-width=".8"/>'
+      + '</g>'
+      + '</svg>',
+    'tribal-wrestler': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M30 30 Q24 44 30 62 L38 60 Q34 44 38 32 Z" fill="#212121"/>'
+      + '<g fill="#a1694a" stroke="#5d3a24" stroke-width="2" stroke-linejoin="round"><rect x="40" y="74" width="12" height="18" rx="4"/><rect x="58" y="74" width="12" height="18" rx="4"/></g>'
+      + '<g fill="#c62828" stroke="#7f0000" stroke-width="1.6"><rect x="38" y="88" width="16" height="8" rx="3"/><rect x="56" y="88" width="16" height="8" rx="3"/></g>'
+      + '<path d="M36 64 L74 64 L72 78 L56 80 L54 74 L52 80 L38 78 Z" fill="#1565c0" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M34 40 Q56 30 78 40 L74 66 L36 66 Z" fill="#b87a55" stroke="#5d3a24" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M46 46 Q50 52 46 58 M64 46 Q60 52 64 58" stroke="#8d5a3b" stroke-width="1.6" fill="none"/>'
+      + '<rect x="36" y="60" width="38" height="8" rx="3" fill="#ffca28" stroke="#c77800" stroke-width="1.6"/><ellipse cx="55" cy="64" rx="8" ry="6.5" fill="#ffe082" stroke="#c77800" stroke-width="1.6"/><path d="M55 60 L56.5 63 L59.5 63 L57 65 L58 68 L55 66.2 L52 68 L53 65 L50.5 63 L53.5 63 Z" fill="#e53935"/>'
+      + '<g class="flex f1"><path d="M36 42 Q20 42 16 30" stroke="#b87a55" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="16" cy="27" r="7.5" fill="#b87a55" stroke="#5d3a24" stroke-width="2"/><path d="M20 40 L23 37 M24 41 L27 38" stroke="#c62828" stroke-width="2"/></g>'
+      + '<g class="flex f2"><path d="M76 42 Q92 42 94 30" stroke="#b87a55" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="94" cy="27" r="7.5" fill="#b87a55" stroke="#5d3a24" stroke-width="2"/></g>'
+      + '<circle cx="52" cy="24" r="14" fill="#b87a55" stroke="#5d3a24" stroke-width="2"/>'
+      + '<path d="M38 20 Q52 12 66 20" stroke="#212121" stroke-width="5" fill="none"/>'
+      + '<rect x="37" y="15" width="30" height="5" rx="2" fill="#e53935" stroke="#7f0000" stroke-width="1.2"/><path d="M40 17.5 L64 17.5" stroke="#ffeb3b" stroke-width="1.4" stroke-dasharray="2 2"/>'
+      + '<g stroke-linejoin="round" stroke-width="1.2"><path d="M44 15 Q40 2 46 -2 Q48 8 47 15 Z" fill="#fdd835" stroke="#c77800"/><path d="M52 15 Q52 0 56 -4 Q57 8 55 15 Z" fill="#e53935" stroke="#7f0000"/><path d="M60 15 Q63 2 68 0 Q66 9 62 15 Z" fill="#1e88e5" stroke="#0d47a1"/></g>'
+      + '<path d="M40 26 L46 27 M40 29 L46 30" stroke="#e53935" stroke-width="1.8" stroke-linecap="round"/><path d="M58 27 L64 26 M58 30 L64 29" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+      + '<path d="M42 21 L49 23 M62 21 L55 23" stroke="#3e2723" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<circle cx="46" cy="25" r="1.9" fill="#212121"/><circle cx="58" cy="25" r="1.9" fill="#212121"/>'
+      + '<path d="M46 32 Q52 36 58 32" stroke="#3e2723" stroke-width="2" fill="#fff" stroke-linecap="round"/></svg>',
   };
   const artHTML = (icon) => (String(icon).startsWith('svg:') ? (BATTLE_ART[icon.slice(4)] || '❓') : esc(icon));
   // 太空主題：主角坐在太空飛行船裡
@@ -528,6 +581,8 @@
     storm: { moves: [['大地之錘', '🔨'], ['旋風斬', '🌪️'], ['避雷神劍', '🗡️']], special: ['雷霆萬鈞斬', '⚡'], foeMoves: [['閃電爪', '⚡'], ['雷光衝刺', '💨'], ['雷電吼', '🌩️']] },
     savanna: { moves: [['破甲重錘', '🔨'], ['穿甲長槍', '🔱'], ['雷霆一擊', '⚡']], special: ['鋼鐵粉碎拳', '💥'], foeMoves: [['犀角衝撞', '💢'], ['鐵甲頂撞', '🛡️'], ['塵土狂奔', '💨']] },
     autumn: {},
+    meadow: { moves: [['捕蟲網', '🥅'], ['花粉旋風', '🌼'], ['蜂蜜陷阱', '🍯']], special: ['大網一網打盡', '🕸️'], foeMoves: [['毒針連刺', '💥'], ['嗡嗡突擊', '🐝'], ['蜂群包圍', '🌀']] },
+    ring: { moves: [['過肩摔', '🤼'], ['熊抱絞技', '🐻'], ['飛身壓制', '💥'], ['鎖臂技', '💪']], special: ['超級旋轉摔', '🌪️'], foeMoves: [['部落頭槌', '💢'], ['大地落地摔', '💥'], ['鐵臂絞技', '💪']] },
     arctic: { moves: [['烈焰劍', '🔥'], ['火球術', '☄️'], ['太陽光束', '☀️']], special: ['極光烈焰斬', '🔥'], foeMoves: [['冰爪拍擊', '🐾'], ['暴風雪', '🌨️'], ['冰山壓頂', '🧊']] },
     swamp: { moves: [['蘆葦飛鏢', '🎯'], ['荷葉盾擊', '🍃'], ['泥巴炸彈', '💣']], special: ['沼澤大漩渦', '🌀'], foeMoves: [['鱷魚大咬', '🦷'], ['甩尾水花', '🌊'], ['死亡翻滾', '🌀']] },
     prehistoric: { moves: [['飛石彈弓', '🪨'], ['巨木衝撞', '🪵'], ['藤蔓纏繞', '🌿']], special: ['遠古大隕石', '☄️'], foeMoves: [['恐龍大咬', '🦷'], ['甩尾重擊', '💢'], ['震地大吼', '📢']] },
@@ -550,7 +605,7 @@
     b = b || {};
     const th = BATTLE_THEMES[b.theme] || {};
     return {
-      theme: (BATTLE_THEMES[b.theme] ? b.theme : '') + (['punch', 'arrow', 'sling'].includes(b.fx) ? ' fx-' + b.fx : ''),
+      theme: (BATTLE_THEMES[b.theme] ? b.theme : '') + (['punch', 'arrow', 'sling', 'wrestle'].includes(b.fx) ? ' fx-' + b.fx : ''),
       heroHTML: th.ship ? shipHTML() : th.sub ? subHTML() : th.boat ? boatHTML() : b.fx === 'arrow' ? archerHTML() : b.fx === 'sling' ? slingHTML() : null,
       st: { moves: b.moves || th.moves || base.moves, special: b.special || th.special || base.special, foeMoves: b.foeMoves || th.foeMoves || base.foeMoves },
       foe: b.foe && b.foe.name ? { name: b.foe.name, icon: b.foe.icon || '👾' } : defFoe,
@@ -787,7 +842,8 @@
     beep('swoosh');
     const p = document.createElement('span');
     p.className = `proj ${from === 'hero' ? 'to-r' : 'to-l'} ${big ? 'big' : ''}`;
-    if (from === 'hero' && arena.classList.contains('fx-arrow')) p.innerHTML = big ? ARROW_SVG.repeat(3) : ARROW_SVG; // 射箭：真的箭，必殺技一次三支
+    if (arena.classList.contains('fx-wrestle')) { p.className = `proj impact ${from === 'hero' ? 'at-r' : 'at-l'} ${big ? 'big' : ''}`; p.textContent = fx; } // 摔角：雙方衝過去扭打，招式出現在對手身上
+    else if (from === 'hero' && arena.classList.contains('fx-arrow')) p.innerHTML = big ? ARROW_SVG.repeat(3) : ARROW_SVG; // 射箭：真的箭，必殺技一次三支
     else if (from === 'hero' && big && arena.classList.contains('fx-sling')) p.innerHTML = `<span>${fx}</span><span>${fx}</span><span>${fx}</span>`; // 彈弓必殺技：一次三顆
     else p.textContent = fx;
     arena.appendChild(p);

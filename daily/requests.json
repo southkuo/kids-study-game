@@ -104,6 +104,27 @@
           ]
         }
       }
+    },
+    "2026-12-08": {
+      "chinese": {
+        "battle": {
+          "theme": "ring",
+          "fx": "wrestle",
+          "foe": {
+            "name": "部落摔角冠軍",
+            "icon": "svg:tribal-wrestler"
+          }
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "meadow",
+          "foe": {
+            "name": "蜜蜂戰鬥軍團",
+            "icon": "svg:bee-legion"
+          }
+        }
+      }
     }
   }
 }
