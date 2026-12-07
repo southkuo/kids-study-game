@@ -450,5 +450,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "相反詞：動作和比賽",
+      "summary": "推箱子、翻卡片、看兔子和烏龜賽跑，學會推—拉、站—坐、輸—贏，也分清楚相反詞和相似詞。",
+      "file": "daily/2026-12-08/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "In the Garden",
+      "summary": "認識花園小生物的英文，學 has／have，玩找找看遊戲，練習 I can find bees in a garden.",
+      "file": "daily/2026-12-08/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "月曆：年、月、日和星期",
+      "summary": "翻月曆、用拳頭數大月小月，在 12 月月曆上往後數幾天，發現每過 7 天星期就一樣。",
+      "file": "daily/2026-12-08/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "花園好朋友：蜜蜂和花",
+      "summary": "花給蜜蜂花蜜和花粉，蜜蜂幫花搬花粉，花才能結出果實；也學會看到蜜蜂怎麼做。",
+      "file": "daily/2026-12-08/lessons/science.html"
+    }
+  ]
 }

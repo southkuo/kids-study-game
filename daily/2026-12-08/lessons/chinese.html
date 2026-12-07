@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相反詞：動作和比賽</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.ring { position: relative; width: 100%; max-width: 520px; height: 190px; border-radius: 18px; background: linear-gradient(#fff3e6, #ffe0c2); overflow: hidden; }
+.ring .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #c0573b; }
+.ring .kid { position: absolute; bottom: 30px; left: 18%; font-size: 64px; transition: left .7s; }
+.ring .box { position: absolute; bottom: 34px; left: 42%; font-size: 64px; transition: left .7s ease-in-out; }
+.ring .arrow { position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 900; color: #c0573b; min-height: 1.2em; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 130px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 22px; font-weight: 900; background: #fde4dc; box-shadow: 0 4px 0 #e0a08c; color: #8a2e17; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.flips { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.flip { min-height: 120px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; perspective: 600px; }
+.flip .in { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: transform .5s; }
+.flip.open .in { animation: turn .5s; }
+@keyframes turn { 50% { transform: rotateY(90deg); } }
+.flip .e { font-size: 32px; white-space: nowrap; }
+.flip .w { font-size: 30px; font-weight: 900; color: #c0573b; }
+.flip .w b { color: #2e7d32; }
+.flip .h { font-size: 15px; font-weight: 700; color: #8a6d4a; }
+.race { position: relative; width: 100%; max-width: 540px; height: 170px; }
+.lane { position: absolute; left: 0; right: 0; height: 64px; border-radius: 14px; background: #fff3e6; }
+.lane.a { top: 6px; } .lane.b { top: 84px; }
+.runner { position: absolute; left: 4px; font-size: 46px; transform: scaleX(-1); transition: left 2.6s linear; }
+.lane.b .runner { transition-duration: 4.2s; }
+.goal { position: absolute; right: 8px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 34px; }
+.tag { position: absolute; left: 14px; top: 14px; font-size: 26px; font-weight: 900; opacity: 0; transition: opacity .3s; }
+.tag.show { opacity: 1; }
+.pairs { display: grid; gap: 8px; width: 100%; max-width: 480px; }
+.pairs div { display: flex; justify-content: space-between; padding: 8px 16px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #f0d9b5; font-size: clamp(20px, 5.4vw, 26px); font-weight: 900; }
+.sorter .pair { font-size: clamp(40px, 11vw, 60px); font-weight: 900; color: #c0573b; text-align: center; animation: pop .4s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.1); } }
+.sorter .msg { min-height: 3em; font-size: 20px; font-weight: 900; text-align: center; line-height: 1.5; }
+.score { font-size: 18px; font-weight: 900; color: #8a6d4a; text-align: center; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="意思剛好相反的兩個詞，叫做相反詞。按推，箱子跑走了；按拉，箱子跑回來了。推和拉，就是一對相反詞！">
+    <h1>🤼 相反詞：推和拉</h1>
+    <div class="stage">
+      <div class="ring"><div class="arrow" id="rArrow">按按鈕試試看！</div><div class="kid">🧒</div><div class="box" id="rBox">📦</div><div class="floor"></div></div>
+    </div>
+    <div class="ctrl"><button id="bPush">👐 推</button><button id="bPull">🫳 拉</button></div>
+    <p class="big">推 ↔ 拉　意思剛好相反</p>
+  </section>
+
+  <section class="step" data-auto="身體做的動作，也有很多相反詞。點一點卡片，翻過來看看它的相反詞。">
+    <h1>🏃 動作的相反詞</h1>
+    <p class="small">點卡片，翻出相反詞 👇</p>
+    <div class="stage">
+      <div class="flips">
+        <button class="flip" data-a="站" data-b="坐" data-ea="🧍" data-eb="🪑" data-h="站著 ↔ 坐下"><div class="in"></div></button>
+        <button class="flip" data-a="進" data-b="出" data-ea="🚪" data-eb="🏃" data-h="走進 ↔ 走出"><div class="in"></div></button>
+        <button class="flip" data-a="拿" data-b="放" data-ea="⬆️" data-eb="⬇️" data-h="拿起 ↔ 放下"><div class="in"></div></button>
+        <button class="flip" data-a="前" data-b="後" data-ea="⏩" data-eb="⏪" data-h="往前 ↔ 往後"><div class="in"></div></button>
+        <button class="flip" data-a="上" data-b="下" data-ea="⬆️" data-eb="⬇️" data-h="跳上 ↔ 跳下"><div class="in"></div></button>
+        <button class="flip" data-a="開" data-b="關" data-ea="🔓" data-eb="🔒" data-h="開門 ↔ 關門"><div class="in"></div></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="比賽也有相反詞！按開始比賽，看看誰先到終點。">
+    <h1>🏁 比賽的相反詞</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="race">
+        <div class="lane a"><span class="runner" id="ra">🐇</span><span class="tag" id="ta" style="color:#2e7d32">快・先到・贏</span><span class="goal">🏁</span></div>
+        <div class="lane b"><span class="runner" id="rb">🐢</span><span class="tag" id="tb" style="color:#c62828">慢・後到・輸</span><span class="goal">🏁</span></div>
+      </div>
+    </div>
+    <div class="ctrl"><button id="bRace">▶️ 開始比賽</button></div>
+    <div class="stage" style="min-height:0">
+      <div class="pairs">
+        <div><span>快</span><span>↔</span><span>慢</span></div>
+        <div><span>先</span><span>↔</span><span>後</span></div>
+        <div><span>贏</span><span>↔</span><span>輸</span></div>
+        <div><span>開始</span><span>↔</span><span>結束</span></div>
+      </div>
+    </div>
+    <p class="center"><button class="say" data-say="快和慢，先和後，贏和輸，開始和結束，都是相反詞。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="小心！有些詞長得像一對，其實意思差不多，那叫做相似詞。看看這一對，是相反詞，還是相似詞？">
+    <h1>🤔 相反詞？相似詞？</h1>
+    <p class="small">意思<b style="color:#c0573b">相反</b>是相反詞；意思<b style="color:#2e7d32">差不多</b>是相似詞</p>
+    <div class="stage sorter" style="flex-direction:column">
+      <div class="pair" id="sPair"></div>
+      <div class="msg" id="sMsg"></div>
+      <div class="score" id="sScore"></div>
+    </div>
+    <div class="ctrl"><button id="bOpp">↔ 相反詞</button><button id="bSim">≈ 相似詞</button></div>
+    <div class="ctrl"><button id="bNextPair" style="background:#fff;box-shadow:0 4px 0 #d7c3ad">➡️ 下一對</button></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！拉的相反詞是哪一個？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">「拉」的相反詞是哪一個？</p>
+    <div class="quiz" data-why="拉是把東西往自己這邊拿過來，推是往前面送出去，方向剛好相反。">
+      <button>抱</button><button data-right>推</button><button>提</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！賽跑的時候，小米跑得很快，豆豆跑得很什麼？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">賽跑的時候，小米跑得很快，<br>豆豆跑得很（　）。</p>
+    <div class="quiz" data-why="快的相反詞是慢，說的都是跑步的速度。">
+      <button>高</button><button>快</button><button data-right>慢</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！下面哪一組不是相反詞，而是相似詞？">
+    <h1>✏️ 小測驗 3</h1>
+    <p class="big">哪一組<b style="color:#c0573b">不是</b>相反詞，<br>而是相似詞？</p>
+    <div class="quiz" data-why="站和立的意思差不多，可以說站立，所以是相似詞。進和出、輸和贏、上和下，意思都相反。">
+      <button>進－出</button><button data-right>站－立</button><button>輸－贏</button><button>上－下</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 第 1 頁：推和拉 */
+  var box = document.getElementById('rBox'), ar = document.getElementById('rArrow');
+  document.getElementById('bPush').onclick = function () { box.style.left = '74%'; ar.textContent = '推 ➡️ 箱子往前跑'; say('推，箱子往前面跑走了'); };
+  document.getElementById('bPull').onclick = function () { box.style.left = '32%'; ar.textContent = '⬅️ 拉 箱子回到身邊'; say('拉，箱子回到我身邊'); };
+
+  /* 第 2 頁：翻卡片 */
+  [].forEach.call(document.querySelectorAll('.flip'), function (f) {
+    var inn = f.querySelector('.in'), d = f.dataset;
+    function front() { inn.innerHTML = '<span class="e">' + d.ea + '</span><span class="w">' + d.a + '</span><span class="h">點我翻面</span>'; }
+    front();
+    f.onclick = function () {
+      f.classList.remove('open'); void f.offsetWidth; f.classList.add('open');
+      setTimeout(function () {
+        if (f.dataset.shown) { delete f.dataset.shown; front(); say(d.a); return; }
+        f.dataset.shown = 1;
+        inn.innerHTML = '<span class="e">' + d.ea + ' ' + d.eb + '</span><span class="w">' + d.a + ' ↔ <b>' + d.b + '</b></span><span class="h">' + d.h + '</span>';
+        say(d.a + '的相反詞是' + d.b + '。' + d.h.replace('↔', '，'));
+      }, 250);
+    };
+  });
+
+  /* 第 3 頁：賽跑 */
+  var ra = document.getElementById('ra'), rb = document.getElementById('rb'), ta = document.getElementById('ta'), tb = document.getElementById('tb'), rt = [];
+  function raceReset() {
+    rt.forEach(clearTimeout); rt = [];
+    [ra, rb].forEach(function (r) { r.style.transition = 'none'; r.style.left = '4px'; void r.offsetWidth; r.style.transition = ''; });
+    ta.classList.remove('show'); tb.classList.remove('show');
+  }
+  document.getElementById('bRace').onclick = function () {
+    raceReset();
+    say('預備，開始！');
+    rt.push(setTimeout(function () { ra.style.left = 'calc(100% - 100px)'; rb.style.left = 'calc(100% - 100px)'; }, 50));
+    rt.push(setTimeout(function () { ta.classList.add('show'); say('兔子跑得快，先到終點，贏了！'); }, 2700));
+    rt.push(setTimeout(function () { tb.classList.add('show'); say('烏龜跑得慢，後到終點，輸了。沒關係，下次再加油！'); }, 4400));
+  };
+
+  /* 第 4 頁：相反還是相似 */
+  var P = [['推', '拉', 1], ['站', '立', 0], ['輸', '贏', 1], ['進', '入', 0], ['跑', '奔', 0], ['坐', '站', 1], ['開始', '結束', 1], ['拿', '取', 0]];
+  var pi = 0, ok = 0, answered = false;
+  function show() {
+    var p = P[pi % P.length], el = document.getElementById('sPair');
+    el.textContent = p[0] + '　' + p[1];
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    document.getElementById('sMsg').textContent = '';
+    answered = false;
+  }
+  function pick(isOpp) {
+    if (answered) return;
+    var p = P[pi % P.length], right = (p[2] === 1) === isOpp, m = document.getElementById('sMsg');
+    var kind = p[2] ? '相反詞' : '相似詞', why = p[2] ? '意思剛好相反' : '意思差不多';
+    if (right) { answered = true; ok++; m.style.color = '#2e7d32'; m.textContent = '⭕ 對！' + p[0] + '和' + p[1] + why + '，是' + kind + '。'; say('對！' + p[0] + '和' + p[1] + why + '，是' + kind + '。'); }
+    else { m.style.color = '#c62828'; m.textContent = '再想想：' + p[0] + '和' + p[1] + '的意思是一樣，還是相反？'; say('再想想，' + p[0] + '和' + p[1] + '的意思是一樣，還是相反？'); }
+    document.getElementById('sScore').textContent = '答對 ' + ok + ' 對';
+  }
+  document.getElementById('bOpp').onclick = function () { pick(true); };
+  document.getElementById('bSim').onclick = function () { pick(false); };
+  document.getElementById('bNextPair').onclick = function () { pi++; show(); say(P[pi % P.length][0] + '，' + P[pi % P.length][1]); };
+  show();
+
+  window.onStep = function (i) { if (i === 2) raceReset(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
