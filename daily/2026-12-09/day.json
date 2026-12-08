@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-09",
+  "theme": "小狗的生日派對",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：犬字旁（犭）和虫字旁",
+      "battle": {
+        "theme": "autumn",
+        "fx": "sling",
+        "foe": {
+          "name": "狐狸魔王",
+          "icon": "svg:fox-king"
+        },
+        "moves": [
+          [
+            "部首彈弓",
+            "🪨"
+          ],
+          [
+            "橡實連發",
+            "🌰"
+          ],
+          [
+            "落葉旋風",
+            "🍂"
+          ]
+        ],
+        "special": [
+          "彈弓三連發",
+          "🪨"
+        ],
+        "foeMoves": [
+          [
+            "狐火球",
+            "🔥"
+          ],
+          [
+            "尾巴旋風",
+            "🌪️"
+          ],
+          [
+            "狡猾迷魂術",
+            "💫"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "哪一個字是「犬字旁（犭）」？",
+          "options": [
+            "狗",
+            "說",
+            "海",
+            "林"
+          ],
+          "answer": "狗",
+          "say": "哪一個字是犬字旁",
+          "explain": "「<b>狗</b>」的左邊是「犭」，叫做<b>犬字旁</b>。犬就是狗，所以很多動物的字都用犬字旁。<br>說是言字旁，海是三點水，林是木字旁。"
+        },
+        {
+          "text": "哪一個字是「虫字旁」？",
+          "options": [
+            "蛇",
+            "地",
+            "休",
+            "好"
+          ],
+          "answer": "蛇",
+          "say": "哪一個字是虫字旁",
+          "explain": "「<b>蛇</b>」的左邊是「虫」，叫做<b>虫字旁</b>。<br>地是土字旁，休是單人旁，好是女字旁。"
+        },
+        {
+          "text": "「猴」的部首是哪一個？",
+          "options": [
+            "犭",
+            "虫",
+            "亻",
+            "扌"
+          ],
+          "answer": "犭",
+          "say": "猴子的猴，部首是哪一個",
+          "explain": "「猴」左邊是「<b>犭</b>」（犬字旁）。猴子是動物，所以用犬字旁。<br>「亻」是單人旁，「扌」是提手旁，長得有點像，要看清楚喔！"
+        },
+        {
+          "text": "「蚊」的部首是哪一個？",
+          "options": [
+            "虫",
+            "文",
+            "口",
+            "木"
+          ],
+          "answer": "虫",
+          "say": "蚊子的蚊，部首是哪一個",
+          "explain": "「蚊」左邊是「<b>虫</b>」，蚊子是小昆蟲，所以用虫字旁。<br>右邊的「文」是告訴我們這個字怎麼念（ㄨㄣˊ），不是部首。"
+        },
+        {
+          "text": "選出正確的字：<br>草地上有一隻會跳的青（　）。",
+          "options": [
+            "蛙",
+            "娃",
+            "哇"
+          ],
+          "answer": "蛙",
+          "say": "草地上有一隻會跳的青什麼",
+          "explain": "青<b>蛙</b>是小動物，用<b>虫字旁</b>的「蛙」。<br>「娃」是女字旁（洋娃娃），「哇」是口字旁（哇！好棒）。"
+        },
+        {
+          "text": "選出正確的字：<br>小（　）看到主人回家，高興得搖尾巴。",
+          "options": [
+            "狗",
+            "句",
+            "夠"
+          ],
+          "answer": "狗",
+          "say": "小什麼看到主人回家，高興得搖尾巴",
+          "explain": "會搖尾巴的是小<b>狗</b>，動物用<b>犬字旁</b>。<br>「句」是句子的句，「夠」是足夠的夠。"
+        },
+        {
+          "text": "選出正確的字：<br>動物園裡的大（　）子，叫聲好大聲。",
+          "options": [
+            "獅",
+            "師",
+            "帥"
+          ],
+          "answer": "獅",
+          "say": "動物園裡的大什麼子，叫聲好大聲",
+          "explain": "獅子是動物，要用<b>犬字旁</b>的「<b>獅</b>」。<br>「師」是老師的師，「帥」是很帥的帥，都不是動物。"
+        },
+        {
+          "text": "下面哪一個字<b>不是</b>犬字旁（犭）？",
+          "options": [
+            "很",
+            "狐",
+            "狼",
+            "猴"
+          ],
+          "answer": "很",
+          "say": "下面哪一個字不是犬字旁",
+          "explain": "「<b>很</b>」的左邊是「彳」，叫做<b>雙人旁</b>，和「犭」長得有點像，但不一樣。<br>狐、狼、猴都是動物，左邊都是犬字旁「犭」。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Birthday party 生日派對",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you like to eat at a birthday party?",
+          "zh": "你在生日派對上喜歡吃什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎂 蛋糕",
+                  "en": "I like to eat cake at a birthday party.",
+                  "zh": "我在生日派對上喜歡吃蛋糕。"
+                },
+                {
+                  "pick": "🍕 披薩",
+                  "en": "I like to eat pizza at a birthday party.",
+                  "zh": "我在生日派對上喜歡吃披薩。"
+                },
+                {
+                  "pick": "🍦 冰淇淋",
+                  "en": "I like to eat ice cream at a birthday party.",
+                  "zh": "我在生日派對上喜歡吃冰淇淋。"
+                },
+                {
+                  "pick": "🍭 糖果",
+                  "en": "I like to eat candy at a birthday party.",
+                  "zh": "我在生日派對上喜歡吃糖果。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What gift do you want for your birthday?",
+          "zh": "你生日的時候想要什麼禮物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🧸 泰迪熊",
+                  "en": "I want a teddy bear for my birthday.",
+                  "zh": "我生日想要一隻泰迪熊。"
+                },
+                {
+                  "pick": "📚 故事書",
+                  "en": "I want some storybooks for my birthday.",
+                  "zh": "我生日想要一些故事書。"
+                },
+                {
+                  "pick": "🚲 腳踏車",
+                  "en": "I want a new bike for my birthday.",
+                  "zh": "我生日想要一台新腳踏車。"
+                },
+                {
+                  "pick": "🧩 拼圖",
+                  "en": "I want a puzzle for my birthday.",
+                  "zh": "我生日想要一盒拼圖。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "river",
+        "foe": {
+          "name": "水蛟龍",
+          "icon": "svg:water-dragon"
+        },
+        "moves": [
+          [
+            "水砲",
+            "💦"
+          ],
+          [
+            "漩渦攻擊",
+            "🌀"
+          ],
+          [
+            "氣球炸彈",
+            "🎈"
+          ]
+        ],
+        "special": [
+          "生日大禮包",
+          "🎁"
+        ],
+        "foeMoves": [
+          [
+            "龍捲水柱",
+            "🌊"
+          ],
+          [
+            "龍鱗飛刀",
+            "🐉"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「candle」是什麼意思？",
+          "options": [
+            "蠟燭",
+            "蛋糕",
+            "氣球",
+            "禮物"
+          ],
+          "answer": "蠟燭",
+          "say": "candle",
+          "lang": "en",
+          "explain": "candle 是<b>蠟燭</b>，生日蛋糕上會插蠟燭，許願後吹熄。<br>蛋糕是 cake，氣球是 balloon，禮物是 gift。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "balloon",
+            "gift",
+            "cake",
+            "hat"
+          ],
+          "answer": "balloon",
+          "visual": "<div style=\"font-size:64px\">🎈</div>",
+          "lang": "en",
+          "say": "What is this?",
+          "explain": "圖片是飄在空中的<b>氣球</b>，英文是 <b>balloon</b>。<br>gift 是禮物，cake 是蛋糕，hat 是帽子。"
+        },
+        {
+          "text": "選出正確的字：<br>Yesterday, Amy (　) a big cake.",
+          "options": [
+            "made",
+            "makes",
+            "make",
+            "making"
+          ],
+          "answer": "made",
+          "lang": "en",
+          "say": "Yesterday, Amy, blank, a big cake.",
+          "explain": "句子裡有 <b>Yesterday</b>（昨天），是已經發生的事，要用過去式。<br>make（做）的過去式是 <b>made</b>，意思是「Amy 昨天做了一個大蛋糕」。"
+        },
+        {
+          "text": "哪一句的順序是對的？",
+          "options": [
+            "Let's sing a birthday song.",
+            "Let's a birthday song sing.",
+            "Sing let's a birthday song.",
+            "Let's sing a song birthday."
+          ],
+          "answer": "Let's sing a birthday song.",
+          "lang": "en",
+          "explain": "Let's（我們一起）後面先接動作 <b>sing</b>（唱），再接唱什麼 <b>a birthday song</b>（一首生日歌）。<br>意思是「我們一起唱生日快樂歌吧！」"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Tom is eight years old today.",
+            "Tom is nine years old today.",
+            "Tom is eight years old tomorrow."
+          ],
+          "answer": "Tom is eight years old today.",
+          "say": "Tom is eight years old today.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 Tom is <b>eight</b> years old <b>today</b>.（Tom 今天八歲了）。<br>eight 是 8，nine 是 9；today 是今天，tomorrow 是明天。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "倍：幾的幾倍是多少",
+      "battle": {
+        "theme": "deepsea",
+        "foe": {
+          "name": "大鯊魚",
+          "icon": "svg:big-shark"
+        },
+        "moves": [
+          [
+            "倍數魚雷",
+            "🚀"
+          ],
+          [
+            "泡泡砲",
+            "🫧"
+          ],
+          [
+            "加倍漩渦",
+            "🌀"
+          ]
+        ],
+        "special": [
+          "三倍大魚雷",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "鯊魚大口",
+            "🦈"
+          ],
+          [
+            "尾巴巨浪",
+            "🌊"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "3 個蘋果是 1 份，一共有 4 份。蘋果的數量是 3 的幾倍？",
+          "options": [
+            "4 倍",
+            "3 倍",
+            "7 倍",
+            "12 倍"
+          ],
+          "answer": "4 倍",
+          "visual": "<div style=\"font-size:26px\">🍎🍎🍎　🍎🍎🍎　🍎🍎🍎　🍎🍎🍎</div>",
+          "explain": "有 4 份 3，就是 3 的 <b>4 倍</b>。<br>3 的 4 倍 = 3 × 4 = 12，口訣「三四十二」。12 是蘋果的個數，不是倍數喔！"
+        },
+        {
+          "text": "2 的 5 倍是多少？",
+          "options": [
+            "10",
+            "7",
+            "3",
+            "25"
+          ],
+          "answer": "10",
+          "explain": "2 的 5 倍就是 5 個 2：2 × 5 = <b>10</b>，口訣「二五一十」。<br>2 + 5 = 7 是加法，不對喔！"
+        },
+        {
+          "text": "6 的 3 倍是多少？",
+          "options": [
+            "18",
+            "9",
+            "16",
+            "63"
+          ],
+          "answer": "18",
+          "explain": "6 的 3 倍就是 3 個 6：6 × 3 = <b>18</b>，口訣「六三十八」。<br>也可以加起來：6 + 6 + 6 = 18。"
+        },
+        {
+          "text": "小安有 4 顆糖，小樂的糖是小安的 3 倍。小樂有幾顆糖？",
+          "options": [
+            "12 顆",
+            "7 顆",
+            "1 顆",
+            "43 顆"
+          ],
+          "answer": "12 顆",
+          "visual": "<div style=\"font-size:24px\">小安：🍬🍬🍬🍬<br>小樂：🍬🍬🍬🍬　🍬🍬🍬🍬　🍬🍬🍬🍬</div>",
+          "explain": "小樂的是小安的 3 倍，就是 3 個 4：4 × 3 = <b>12</b>，口訣「四三十二」。"
+        },
+        {
+          "text": "生日蛋糕上有 7 根蠟燭，氣球的數量是蠟燭的 2 倍。有幾個氣球？",
+          "options": [
+            "14 個",
+            "9 個",
+            "5 個",
+            "72 個"
+          ],
+          "answer": "14 個",
+          "visual": "<div style=\"font-size:26px\">🎂🕯️ × 7　🎈 × ？</div>",
+          "explain": "7 的 2 倍就是 2 個 7：7 × 2 = <b>14</b>，口訣「七二十四」。<br>7 + 2 = 9 是加法，不對喔！"
+        },
+        {
+          "text": "15 是 5 的幾倍？",
+          "options": [
+            "3 倍",
+            "5 倍",
+            "10 倍",
+            "20 倍"
+          ],
+          "answer": "3 倍",
+          "explain": "想想看：5 乘以多少等於 15？口訣「五三十五」，5 × 3 = 15。<br>所以 15 是 5 的 <b>3 倍</b>。"
+        },
+        {
+          "text": "一條緞帶長 8 公分，另一條緞帶是它的 4 倍長。另一條長幾公分？",
+          "options": [
+            "32 公分",
+            "12 公分",
+            "24 公分",
+            "36 公分"
+          ],
+          "answer": "32 公分",
+          "explain": "8 的 4 倍就是 4 個 8：8 × 4 = <b>32</b>，口訣「八四三十二」。<br>8 + 4 = 12 是加法，不對喔！"
+        },
+        {
+          "text": "小米摺了 9 隻紙鶴，豆豆摺的是小米的 3 倍。兩個人<b>一共</b>摺了幾隻？",
+          "options": [
+            "36 隻",
+            "27 隻",
+            "12 隻",
+            "39 隻"
+          ],
+          "answer": "36 隻",
+          "explain": "先算豆豆：9 的 3 倍 = 9 × 3 = 27 隻，口訣「九三二十七」。<br>再加上小米的 9 隻：27 + 9 = <b>36</b> 隻。<br>題目問「一共」，所以要把兩個人的加起來。"
+        }
+      ]
+    }
+  }
+}
