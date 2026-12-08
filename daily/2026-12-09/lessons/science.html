@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糖跑去哪裡了？溶解</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.cup { position: relative; width: 150px; height: 180px; margin: 0 auto; border: 5px solid #9cc8e8; border-top: 0; border-radius: 0 0 26px 26px; background: linear-gradient(transparent 22%, #d6eefc 22%); overflow: hidden; }
+.cup .gr { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px #c9b98a; transition: opacity 1.6s, transform 1.6s; }
+.cup .gr.sand { background: #d4a95c; box-shadow: none; border-radius: 50%; }
+.cup .gr.rock { width: 22px; height: 16px; border-radius: 40%; background: #8d8d8d; box-shadow: none; }
+.cup .spoon { position: absolute; left: 60px; top: -10px; font-size: 40px; transform-origin: 50% 0; opacity: 0; }
+.cup .spoon.stir { opacity: 1; animation: stir .5s ease-in-out infinite alternate; }
+@keyframes stir { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.lab { min-height: 1.5em; font-size: 21px; font-weight: 900; text-align: center; color: #1e6b3d; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 120px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e2f5e9; box-shadow: 0 4px 0 #8fd0a8; color: #1e6b3d; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button.on { background: #2e9d5b; color: #fff; }
+.zoom { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.zoom .lens { width: 160px; height: 160px; border-radius: 50%; border: 8px solid #6d4c41; background: #d6eefc; position: relative; overflow: hidden; }
+.zoom .lens i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #e0c070; animation: drift 3s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(18px, -14px); } }
+.race { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.race .lane { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.race .cup { width: 120px; height: 150px; }
+.race .tag { font-size: 18px; font-weight: 900; color: #1e6b3d; text-align: center; }
+.race .cup.warm { border-color: #f2a07b; background: linear-gradient(transparent 22%, #ffe6d8 22%); }
+.race .time { min-height: 1.4em; font-size: 19px; font-weight: 900; color: #e65100; }
+.steam { position: absolute; top: 4px; left: 0; right: 0; text-align: center; font-size: 22px; opacity: .7; animation: steam 1.6s ease-out infinite; }
+@keyframes steam { to { transform: translateY(-14px); opacity: 0; } }
+.plate { position: relative; width: 260px; height: 90px; margin: 0 auto; border-radius: 50%; background: #eceff1; box-shadow: 0 6px 0 #b0bec5; display: flex; align-items: center; justify-content: center; }
+.plate .water { width: 220px; height: 60px; border-radius: 50%; background: #9ed3f5; transition: transform 4s linear, opacity 4s linear; }
+.plate .water.dry { transform: scale(.05); opacity: 0; }
+.plate .salt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 18px; opacity: 0; transition: opacity 1s 3.2s; }
+.plate .salt.show { opacity: 1; }
+.plate .salt span { width: 12px; height: 12px; background: #fff; box-shadow: 0 0 0 1px #90a4ae; }
+.sun { font-size: 64px; animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tray button { min-width: 100px; min-height: 64px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.tray button:active { transform: translateY(3px); }
+.tray button.done { background: #e2f5e9; box-shadow: 0 4px 0 #8fd0a8; }
+
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qbox .big { margin-top: 4px; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="一匙糖放進水裡，攪一攪……咦？糖不見了！糖跑去哪裡了呢？">
+    <h1>🥄 糖跑去哪裡了？</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="cup" id="cup0"><span class="spoon">🥄</span></div>
+      <div class="lab" id="lab0"></div>
+    </div>
+    <p class="center"><button class="say" id="again0">🔄 再看一次</button></p>
+  </section>
+  <section class="step" data-auto="糖沒有消失！糖在水裡散開，變成很小很小的顆粒，小到眼睛看不見。喝一口，甜甜的，就知道糖還在水裡。這叫做溶解。">
+    <h1>🔍 這叫做「溶解」</h1>
+    <div class="stage zoom">
+      <div class="lens" id="lens"></div>
+      <div class="big" style="text-align:left">糖散開了，<br>變得<b style="color:#2e9d5b">很小很小</b>，<br>小到看不見。</div>
+    </div>
+    <p class="big">看不見，但是<b style="color:#e65100">還在水裡</b>！<br>喝一口：甜甜的 😋</p>
+    <p class="small">⚠️ 做實驗的東西，要問過大人才可以嚐喔。</p>
+  </section>
+  <section class="step" data-auto="哪些東西放進水裡會溶解？點一個放進杯子，再按攪一攪，看看會怎樣。">
+    <h1>🧪 會不會溶解？</h1>
+    <div class="tray" id="tray">
+      <button data-t="sugar">🍬 糖</button><button data-t="salt">🧂 鹽</button><button data-t="sand">🏖️ 沙子</button><button data-t="rock">🪨 小石頭</button>
+    </div>
+    <div class="stage" style="flex-direction:column">
+      <div class="cup" id="cup1"><span class="spoon">🥄</span></div>
+      <div class="lab" id="lab1">先選一樣東西 👆</div>
+    </div>
+  </section>
+  <section class="step" data-auto="怎樣讓糖溶得比較快？比比看：冷水不攪，冷水攪一攪，溫水攪一攪。按開始比賽！">
+    <h1>🏁 溶解大賽</h1>
+    <div class="stage">
+      <div class="race">
+        <div class="lane"><div class="cup" id="r1"></div><div class="tag">🧊 冷水<br>不攪</div><div class="time" id="t1"></div></div>
+        <div class="lane"><div class="cup" id="r2"><span class="spoon">🥄</span></div><div class="tag">🧊 冷水<br>攪一攪</div><div class="time" id="t2"></div></div>
+        <div class="lane"><div class="cup warm" id="r3"><span class="steam">♨️</span><span class="spoon">🥄</span></div><div class="tag">♨️ 溫水<br>攪一攪</div><div class="time" id="t3"></div></div>
+      </div>
+    </div>
+    <div class="ctrl"><button id="raceGo">▶ 開始比賽</button></div>
+    <p class="big">攪一攪、用溫水，糖溶得比較快！</p>
+    <p class="small">⚠️ 熱水會燙，一定要請大人幫忙。</p>
+  </section>
+  <section class="step" data-auto="把鹽水放在太陽下面。水慢慢變乾，跑到空氣裡了。盤子上留下白白的鹽！以前台灣海邊的人，就是把海水曬乾，得到鹽。">
+    <h1>☀️ 水乾了，鹽回來了</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="sun">☀️</div>
+      <div class="plate"><div class="water" id="water"></div><div class="salt" id="salt"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="lab" id="lab4"></div>
+    </div>
+    <div class="ctrl"><button id="dryGo">☀️ 曬太陽</button></div>
+    <p class="small">鹽溶在水裡看不見，水乾了，鹽就出現了。</p>
+  </section>
+  <section class="step" data-auto="小測驗！一共三題，加油！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 🏖️ 沙子放進水裡攪一攪，<br>過一會兒會怎樣？</p>
+      <p class="center"><button class="say" data-say="沙子放進水裡，攪一攪，會怎麼樣？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="沙子不會溶解，停下來以後，會沉到杯子底下。"> <button>變不見了</button><button data-right>沉在杯子底下</button><button>變成甜甜的</button> </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 怎樣做，糖會溶得<b style="color:#2e9d5b">最快</b>？</p>
+      <p class="center"><button class="say" data-say="怎樣做，糖會溶得最快？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="溫水加上攪一攪，糖溶解得最快。"> <button>冷水，不要動它</button><button data-right>溫水，攪一攪</button><button>冷水，放進冰箱</button> </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 糖溶在水裡看不見了，<br>糖還在嗎？</p>
+      <p class="center"><button class="say" data-say="糖溶在水裡，看不見了。糖還在嗎？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="糖還在！它變得很小很小看不見，喝起來甜甜的就是證據。"> <button data-right>還在，喝起來甜甜的</button><button>不在了，消失了</button> </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function fill(cup, n, cls, top) {
+    [].forEach.call(cup.querySelectorAll('.gr'), function (g) { g.remove(); });
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var g = document.createElement('span'); g.className = 'gr ' + (cls || '');
+      g.style.left = rnd(15, cup.clientWidth - 35 || 100) + 'px'; g.style.top = rnd(top || 10, (top || 10) + 20) + 'px';
+      cup.appendChild(g); out.push(g);
+    }
+    return out;
+  }
+  function sink(gs, cup) { gs.forEach(function (g) { g.style.transform = 'translateY(' + (cup.clientHeight - parseFloat(g.style.top) - 26 + rnd(0, 8)) + 'px)'; }); }
+  function vanish(gs) { gs.forEach(function (g) { g.style.transform = 'translate(' + rnd(-30, 30) + 'px,' + rnd(40, 110) + 'px) scale(.2)'; g.style.opacity = '0'; }); }
+
+  var T = [];
+  function clearT() { T.forEach(clearTimeout); T = []; }
+
+  var cup0 = document.getElementById('cup0');
+  function play0() {
+    clearT(); var sp = cup0.querySelector('.spoon'); sp.classList.remove('stir');
+    document.getElementById('lab0').textContent = '放進一匙糖……';
+    var gs = fill(cup0, 18, '', 8);
+    T.push(setTimeout(function () { sink(gs, cup0); }, 300));
+    T.push(setTimeout(function () { sp.classList.add('stir'); document.getElementById('lab0').textContent = '攪一攪……'; }, 1800));
+    T.push(setTimeout(function () { vanish(gs); }, 2400));
+    T.push(setTimeout(function () { sp.classList.remove('stir'); document.getElementById('lab0').textContent = '咦？糖不見了！🤔'; }, 4300));
+  }
+  document.getElementById('again0').onclick = function () { play0(); say('放進糖，攪一攪，糖不見了！'); };
+
+  var lens = document.getElementById('lens');
+  for (var i = 0; i < 14; i++) { var d = document.createElement('i'); d.style.left = rnd(10, 130) + 'px'; d.style.top = rnd(10, 130) + 'px'; d.style.animationDelay = rnd(0, 2) + 's'; lens.appendChild(d); }
+
+  var cup1 = document.getElementById('cup1'), INFO = {
+    sugar: ['糖', '', 16, true], salt: ['鹽', '', 16, true], sand: ['沙子', 'sand', 22, false], rock: ['小石頭', 'rock', 4, false]
+  };
+  [].forEach.call(document.querySelectorAll('#tray button'), function (b) {
+    b.onclick = function () {
+      clearT();
+      var it = INFO[b.dataset.t], lab = document.getElementById('lab1'), sp = cup1.querySelector('.spoon');
+      var gs = fill(cup1, it[2], it[1], 8); sp.classList.remove('stir');
+      lab.textContent = '放進' + it[0] + '，攪一攪……';
+      T.push(setTimeout(function () { sp.classList.add('stir'); if (it[3]) vanish(gs); else gs.forEach(function (g) { g.style.transform = 'translate(' + rnd(-20, 20) + 'px,' + rnd(30, 70) + 'px)'; }); }, 400));
+      T.push(setTimeout(function () {
+        sp.classList.remove('stir');
+        if (!it[3]) sink(gs, cup1);
+        b.classList.add('done');
+        var t = it[3] ? it[0] + '溶解了，看不見了！✅' : it[0] + '沒有溶解，沉到杯底了！❌';
+        lab.textContent = t; say(t.replace(/[✅❌]/g, ''));
+      }, 2400));
+    };
+  });
+
+  function race() {
+    clearT();
+    var spec = [['r1', 't1', 9000, false], ['r2', 't2', 4500, true], ['r3', 't3', 2200, true]];
+    spec.forEach(function (s, k) {
+      var cup = document.getElementById(s[0]), gs = fill(cup, 14, '', 8), sp = cup.querySelector('.spoon');
+      document.getElementById(s[1]).textContent = '';
+      gs.forEach(function (g) { g.style.transition = 'opacity ' + (s[2] / 1000) + 's, transform ' + (s[2] / 1000) + 's'; });
+      T.push(setTimeout(function () { sink(gs, cup); }, 100));
+      T.push(setTimeout(function () { if (sp) sp.classList.add('stir'); vanish(gs); }, 900));
+      T.push(setTimeout(function () {
+        if (sp) sp.classList.remove('stir');
+        document.getElementById(s[1]).textContent = ['🥉 第三', '🥈 第二', '🥇 第一'][k];
+        if (k === 2) say('溫水攪一攪，最快！');
+        if (k === 0) say('冷水不攪，最慢。');
+      }, 900 + s[2]));
+    });
+  }
+  document.getElementById('raceGo').onclick = race;
+
+  function dry() {
+    var w = document.getElementById('water'), s = document.getElementById('salt'), lab = document.getElementById('lab4');
+    w.classList.remove('dry'); s.classList.remove('show'); void w.offsetWidth;
+    lab.textContent = '太陽照呀照……';
+    w.classList.add('dry'); s.classList.add('show');
+    T.push(setTimeout(function () { lab.textContent = '水乾了，留下白白的鹽！🧂'; say('水乾了，留下白白的鹽！'); }, 4300));
+  }
+  document.getElementById('dryGo').onclick = function () { clearT(); dry(); };
+
+  window.onStep = function (i) {
+    clearT();
+    if (i === 0) setTimeout(play0, 50);
+    if (i === 4) { var w = document.getElementById('water'); w.classList.remove('dry'); document.getElementById('salt').classList.remove('show'); document.getElementById('lab4').textContent = ''; }
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

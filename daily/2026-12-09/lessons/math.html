@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>倍：幾的幾倍</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.grp { display: inline-flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px; padding: 8px; border: 3px dashed #2f8fd8; border-radius: 18px; background: #f2f8fd; }
+.grp.show { animation: pop .45s ease-out both; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.1); } }
+.grp .lb { width: 100%; text-align: center; font-size: 17px; font-weight: 900; color: #1b5a8f; }
+.lab { min-height: 1.5em; font-size: 22px; font-weight: 900; text-align: center; color: #1b5a8f; }
+.key { margin: 12px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cfe3f5; font-size: 21px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #e65100; }
+.pick { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.pk { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pk .t { font-size: 18px; font-weight: 900; color: #6a5536; }
+.pk .row { display: flex; align-items: center; gap: 10px; }
+.pk button { width: 58px; height: 58px; border: 0; border-radius: 50%; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; font: inherit; font-size: 30px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.pk button:active { transform: translateY(3px); }
+.pk .n { min-width: 48px; font-size: 44px; font-weight: 900; text-align: center; color: #2f8fd8; }
+.box { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.box .grp { font-size: 20px; max-width: 120px; }
+.bars { width: 100%; max-width: 600px; display: grid; gap: 14px; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar .who { width: 70px; font-size: 20px; font-weight: 900; }
+.bar .seg { display: flex; gap: 4px; }
+.bar .s { display: flex; align-items: center; justify-content: center; width: clamp(54px, 15vw, 90px); height: 44px; border-radius: 10px; font-size: 18px; font-weight: 900; }
+.bar .s.a { background: #ffcc80; box-shadow: 0 3px 0 #e69a3c; }
+.bar .s.b { background: #bbdefb; box-shadow: 0 3px 0 #64a6dc; opacity: 0; }
+.bar .s.b.show { animation: pop .45s ease-out both; opacity: 1; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 140px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.dots { display: grid; grid-template-columns: repeat(5, 46px); gap: 6px; padding: 8px; }
+.dots span { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #fff3cd; font-size: 26px; transition: background .3s; }
+.dots span.g1 { background: #ffcc80; } .dots span.g2 { background: #a5d6a7; } .dots span.g3 { background: #90caf9; } .dots span.g4 { background: #ce93d8; }
+
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qbox .big { margin-top: 4px; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="一盤有3個杯子蛋糕。1盤、2盤、3盤、4盤。4盤3個，就是3的4倍！">
+    <h1>🧁 什麼是「倍」？</h1>
+    <div class="stage" id="open"></div>
+    <div class="lab" id="openLab"></div>
+    <p class="center"><button class="say" id="openAgain">🔄 再看一次</button></p>
+  </section>
+  <section class="step" data-auto="有幾份一樣多，就是幾倍。3的4倍，就是4個3，用乘法算：3乘以4等於12，口訣三四十二。">
+    <h1>📏 幾份，就是幾倍</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="big">🧁🧁🧁 是 <b style="color:#2f8fd8">1 份</b></div>
+      <div class="big">4 份一樣多 ➜ 是 3 的 <b style="color:#e65100">4 倍</b></div>
+    </div>
+    <div class="key">3 的 4 倍 ＝ 4 個 3<br>＝ 3 × 4 ＝ <b>12</b><br>口訣：<b>三四十二</b></div>
+    <p class="small">「3 的」先說的數字放前面，口訣也是 3 在前面。</p>
+  </section>
+  <section class="step" data-auto="自己變變看！上面選一份有幾個，下面選有幾倍，看看一共有多少。">
+    <h1>🎛️ 變變看</h1>
+    <div class="pick">
+      <div class="pk"><span class="t">一份有幾個</span><div class="row"><button data-k="a" data-d="-1">－</button><span class="n" id="nA">2</span><button data-k="a" data-d="1">＋</button></div></div>
+      <div class="pk"><span class="t">幾倍</span><div class="row"><button data-k="b" data-d="-1">－</button><span class="n" id="nB">3</span><button data-k="b" data-d="1">＋</button></div></div>
+    </div>
+    <div class="stage"><div class="box" id="box"></div></div>
+    <div class="key" id="eq"></div>
+  </section>
+  <section class="step" data-auto="小安有4顆糖。小樂的糖是小安的3倍，就是3個4。4乘以3等於12，小樂有12顆糖。">
+    <h1>🍬 誰是誰的幾倍？</h1>
+    <div class="stage">
+      <div class="bars">
+        <div class="bar"><span class="who">小安</span><div class="seg"><span class="s a">4 顆</span></div></div>
+        <div class="bar"><span class="who">小樂</span><div class="seg" id="segB"><span class="s b">4 顆</span><span class="s b">4 顆</span><span class="s b">4 顆</span></div></div>
+      </div>
+    </div>
+    <div class="key">小樂是小安的 3 倍 ＝ 3 個 4<br>4 × 3 ＝ <b>12</b>（四三十二），小樂有 <b>12 顆</b></div>
+    <p class="center"><button class="say" id="barAgain">🔄 再看一次</button></p>
+  </section>
+  <section class="step" data-auto="反過來想：15是5的幾倍？按圈一圈，每次圈5個，看看可以圈幾次。">
+    <h1>⭕ 15 是 5 的幾倍？</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="dots" id="dots"></div>
+      <div class="lab" id="dLab">有 15 顆星星</div>
+    </div>
+    <div class="ctrl"><button id="ring">⭕ 圈 5 個</button><button id="ringReset">🔄 重來</button></div>
+  </section>
+  <section class="step" data-auto="小測驗！一共三題，加油！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 4 的 5 倍是多少？</p>
+      <p class="center"><button class="say" data-say="4的5倍是多少？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="4的5倍就是5個4，4乘以5等於20，口訣四五二十。"> <button>9</button><button data-right>20</button><button>45</button> </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 小米有 3 張貼紙⭐，<br>阿寶的是小米的 <b>6 倍</b>。<br>阿寶有幾張？</p>
+      <p class="center"><button class="say" data-say="小米有3張貼紙，阿寶的貼紙是小米的6倍。阿寶有幾張？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="3的6倍就是6個3，3乘以6等於18，口訣三六十八。"> <button>9 張</button><button data-right>18 張</button><button>36 張</button> </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 24 是 8 的幾倍？</p>
+      <p class="center"><button class="say" data-say="24是8的幾倍？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="8乘以3等於24，口訣八三二十四，所以24是8的3倍。"> <button data-right>3 倍</button><button>4 倍</button><button>16 倍</button> </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  /* 口訣：前面的數字（一份的數量）在前，例如 三四十二、四五二十、五二一十 */
+  function kj(a, b) {
+    var p = a * b, t = Math.floor(p / 10), u = p % 10, s;
+    if (p < 10) s = '得' + CN[p];
+    else if (p === 10) s = '一十';
+    else if (p < 20) s = '十' + CN[u];
+    else s = CN[t] + '十' + (u ? CN[u] : '');
+    return CN[a] + CN[b] + s;
+  }
+  window.kj = kj;
+
+  var open = document.getElementById('open'), ot = [];
+  function openPlay() {
+    ot.forEach(clearTimeout); ot = []; open.innerHTML = ''; document.getElementById('openLab').textContent = '';
+    for (var i = 1; i <= 4; i++) (function (i) {
+      ot.push(setTimeout(function () {
+        var g = document.createElement('div'); g.className = 'grp show'; g.style.fontSize = '40px';
+        g.innerHTML = '🧁🧁🧁<span class="lb">第 ' + i + ' 份</span>'; open.appendChild(g);
+        document.getElementById('openLab').textContent = i === 4 ? '4 份 3 個 ➜ 3 的 4 倍 ＝ 12 個' : i + ' 份';
+      }, 300 + i * 900));
+    })(i);
+  }
+  document.getElementById('openAgain').onclick = function () { openPlay(); say('1份、2份、3份、4份。3的4倍，一共12個！'); };
+
+  var A = 2, B = 3, ICON = ['', '', '🍎', '🍬', '🎈', '⭐', '🍓', '🌸', '🐟', '🍪'];
+  function draw(speak) {
+    document.getElementById('nA').textContent = A; document.getElementById('nB').textContent = B;
+    var h = '';
+    for (var i = 0; i < B; i++) { h += '<div class="grp show" style="animation-delay:' + (i * 0.08) + 's">' + new Array(A + 1).join(ICON[A]) + '</div>'; }
+    document.getElementById('box').innerHTML = h;
+    document.getElementById('eq').innerHTML = A + ' 的 ' + B + ' 倍 ＝ ' + B + ' 個 ' + A + '<br>' + A + ' × ' + B + ' ＝ <b>' + (A * B) + '</b>　口訣：<b>' + kj(A, B) + '</b>';
+    if (speak) say(A + '的' + B + '倍，等於' + (A * B) + '。' + kj(A, B));
+  }
+  [].forEach.call(document.querySelectorAll('.pk button'), function (b) {
+    b.onclick = function () {
+      var d = +b.dataset.d;
+      if (b.dataset.k === 'a') A = Math.max(2, Math.min(9, A + d)); else B = Math.max(1, Math.min(9, B + d));
+      draw(true);
+    };
+  });
+  draw();
+
+  var bt = [];
+  function barPlay() {
+    bt.forEach(clearTimeout); bt = [];
+    [].forEach.call(document.querySelectorAll('#segB .s'), function (s, i) { s.classList.remove('show'); bt.push(setTimeout(function () { s.classList.add('show'); }, 600 + i * 800)); });
+  }
+  document.getElementById('barAgain').onclick = function () { barPlay(); say('1個4、2個4、3個4，4乘以3等於12。'); };
+
+  var dots = document.getElementById('dots'), rings = 0;
+  function dotReset() { rings = 0; dots.innerHTML = new Array(16).join('<span>⭐</span>'); document.getElementById('dLab').textContent = '有 15 顆星星'; }
+  document.getElementById('ring').onclick = function () {
+    if (rings >= 3) { say('已經圈完了！15是5的3倍。'); return; }
+    rings++;
+    for (var i = (rings - 1) * 5; i < rings * 5; i++) dots.children[i].classList.add('g' + rings);
+    var t = rings < 3 ? '圈了 ' + rings + ' 次 5 個' : '圈了 3 次！5 × 3 ＝ 15（五三十五）➜ 15 是 5 的 3 倍';
+    document.getElementById('dLab').textContent = t;
+    say(rings < 3 ? '圈了' + rings + '次' : '圈了3次！5乘以3等於15，15是5的3倍。');
+  };
+  document.getElementById('ringReset').onclick = function () { dotReset(); say('重來！'); };
+  dotReset();
+
+  window.onStep = function (i) {
+    ot.forEach(clearTimeout); bt.forEach(clearTimeout);
+    if (i === 0) openPlay();
+    if (i === 3) barPlay();
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

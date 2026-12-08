@@ -444,5 +444,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "犬字旁和虫字旁",
+      "summary": "看小狗變成「犭」、小蟲變成「虫」，認識狗、猴、獅、蚊、蜂、蛙，玩送字回家，也分清楚犭、彳、亻。",
+      "file": "daily/2026-12-09/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Happy Birthday Party",
+      "summary": "吹蠟燭、學 cake、candle、balloon、gift 等派對單字，練習 How old are you? 和派對句子，認識 made、sang、ate 等過去式。",
+      "file": "daily/2026-12-09/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "倍：幾的幾倍",
+      "summary": "杯子蛋糕一份一份出現，學會「3 的 4 倍就是 4 個 3」，自己變變看倍數，用長條圖比較，再圈一圈找出 15 是 5 的幾倍。",
+      "file": "daily/2026-12-09/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "糖跑去哪裡了？溶解",
+      "summary": "看糖在水裡溶解、試試糖鹽沙子石頭會不會溶解、比賽怎樣溶得快，最後把鹽水曬乾讓鹽回來。",
+      "file": "daily/2026-12-09/lessons/science.html"
+    }
+  ]
 }
