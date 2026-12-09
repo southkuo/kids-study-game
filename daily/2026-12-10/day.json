@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-10",
+  "theme": "圖書館的大時鐘",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "形近字：門字家族（問、間、閃、開、聞）",
+      "battle": {
+        "theme": "garden",
+        "foe": {
+          "name": "螳螂王",
+          "icon": "svg:mantis-king"
+        },
+        "moves": [
+          [
+            "開門飛踢",
+            "🚪"
+          ],
+          [
+            "問號飛鏢",
+            "❓"
+          ],
+          [
+            "閃電拳",
+            "⚡"
+          ]
+        ],
+        "special": [
+          "門字大合體",
+          "🌟"
+        ],
+        "foeMoves": [
+          [
+            "鐮刀斬",
+            "🗡️"
+          ],
+          [
+            "草葉旋風",
+            "🍃"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「門」裡面有一個「口」，是哪一個字？",
+          "options": [
+            "問",
+            "間",
+            "閃",
+            "聞"
+          ],
+          "answer": "問",
+          "say": "門裡面有一個口，是哪一個字",
+          "explain": "「<b>問</b>」是門裡面一個「口」。問問題要用嘴巴（口）說，這樣就好記了！<br>間裡面是日，閃裡面是人，聞裡面是耳。"
+        },
+        {
+          "text": "「門」裡面有一個「人」，是哪一個字？",
+          "options": [
+            "閃",
+            "問",
+            "間",
+            "開"
+          ],
+          "answer": "閃",
+          "say": "門裡面有一個人，是哪一個字",
+          "explain": "「<b>閃</b>」是門裡面一個「人」。想像一個人從門口很快地閃過去！<br>問裡面是口，間裡面是日。"
+        },
+        {
+          "text": "選出正確的字：<br>我有不會的地方，就舉手（　）老師。",
+          "options": [
+            "問",
+            "間",
+            "閃"
+          ],
+          "answer": "問",
+          "say": "我有不會的地方，就舉手什麼老師",
+          "explain": "不會就要開口問，所以用門裡有「口」的「<b>問</b>」。<br>「間」是時間的間，「閃」是閃電的閃。"
+        },
+        {
+          "text": "選出正確的字：<br>下課時（　）到了，大家去操場玩。",
+          "options": [
+            "間",
+            "問",
+            "開"
+          ],
+          "answer": "間",
+          "say": "下課時什麼到了，大家去操場玩",
+          "explain": "「時<b>間</b>」的間，是門裡面有一個「日」。日就是太陽，太陽會告訴我們時間。<br>「問」是問問題的問。"
+        },
+        {
+          "text": "選出正確的字：<br>天空突然（　）電，接著就打雷了。",
+          "options": [
+            "閃",
+            "間",
+            "問"
+          ],
+          "answer": "閃",
+          "say": "天空突然什麼電，接著就打雷了",
+          "explain": "天上一亮一亮的是「<b>閃</b>電」，閃是門裡面一個「人」。<br>「間」和「問」都不對喔！"
+        },
+        {
+          "text": "選出正確的字：<br>我用鼻子（　）到好香的花。",
+          "options": [
+            "聞",
+            "問",
+            "閃"
+          ],
+          "answer": "聞",
+          "say": "我用鼻子什麼到好香的花",
+          "explain": "用鼻子聞味道，要用門裡面有「耳」的「<b>聞</b>」。<br>雖然是用鼻子，但字裡面是耳朵的「耳」，要記清楚喔！"
+        },
+        {
+          "text": "選出正確的字：<br>小樂（　）門讓小狗進來。",
+          "options": [
+            "開",
+            "閃",
+            "間"
+          ],
+          "answer": "開",
+          "say": "小樂什麼門讓小狗進來",
+          "explain": "把門打開，是「<b>開</b>門」。「開」是門裡面有一個「开」。<br>「閃」「間」都不是打開的意思。"
+        },
+        {
+          "text": "下面哪一個詞<b>寫錯了</b>？",
+          "options": [
+            "打間",
+            "房間",
+            "問題",
+            "閃亮"
+          ],
+          "answer": "打間",
+          "say": "下面哪一個詞寫錯了",
+          "explain": "把門打開要寫「打<b>開</b>」，不是「打間」。<br>房間、問題、閃亮都寫對了。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the library 圖書館",
+      "record": false,
+      "items": [
+        {
+          "q": "Where do you like to read?",
+          "zh": "你喜歡在哪裡看書？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🛏️ 房間",
+                  "en": "I like to read in my bedroom.",
+                  "zh": "我喜歡在房間看書。"
+                },
+                {
+                  "pick": "🛋️ 沙發",
+                  "en": "I like to read on the sofa.",
+                  "zh": "我喜歡在沙發上看書。"
+                },
+                {
+                  "pick": "🏛️ 圖書館",
+                  "en": "I like to read at the library.",
+                  "zh": "我喜歡在圖書館看書。"
+                },
+                {
+                  "pick": "🌳 公園",
+                  "en": "I like to read in the park.",
+                  "zh": "我喜歡在公園看書。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What animal do you like to read about?",
+          "zh": "你喜歡看關於哪種動物的書？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🦖 恐龍",
+                  "en": "I like to read about dinosaurs.",
+                  "zh": "我喜歡看恐龍的書。"
+                },
+                {
+                  "pick": "🐳 鯨魚",
+                  "en": "I like to read about whales.",
+                  "zh": "我喜歡看鯨魚的書。"
+                },
+                {
+                  "pick": "🐯 老虎",
+                  "en": "I like to read about tigers.",
+                  "zh": "我喜歡看老虎的書。"
+                },
+                {
+                  "pick": "🐧 企鵝",
+                  "en": "I like to read about penguins.",
+                  "zh": "我喜歡看企鵝的書。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "space",
+        "foe": {
+          "name": "瞌睡月亮怪",
+          "icon": "🌚"
+        },
+        "moves": [
+          [
+            "雷射光",
+            "🔦"
+          ],
+          [
+            "書本飛彈",
+            "📘"
+          ],
+          [
+            "星星砲",
+            "⭐"
+          ]
+        ],
+        "special": [
+          "圖書館大爆發",
+          "📚"
+        ],
+        "foeMoves": [
+          [
+            "瞌睡光線",
+            "💤"
+          ],
+          [
+            "月亮迴旋",
+            "🌙"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「library」是什麼意思？",
+          "options": [
+            "圖書館",
+            "書店",
+            "教室",
+            "公園"
+          ],
+          "answer": "圖書館",
+          "say": "library",
+          "lang": "en",
+          "explain": "library 是<b>圖書館</b>，可以借書、安靜看書的地方。<br>書店是 bookstore，教室是 classroom，公園是 park。"
+        },
+        {
+          "text": "圖片裡是什麼？",
+          "options": [
+            "books",
+            "bags",
+            "boxes",
+            "pencils"
+          ],
+          "answer": "books",
+          "visual": "<div style=\"font-size:64px\">📚</div>",
+          "lang": "en",
+          "say": "What are these?",
+          "explain": "圖片是一疊<b>書</b>，好幾本書是 <b>books</b>。<br>bags 是袋子，boxes 是盒子，pencils 是鉛筆。"
+        },
+        {
+          "text": "選出正確的字：<br>There (　) many books on the shelf.",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "be"
+          ],
+          "answer": "are",
+          "lang": "en",
+          "say": "There, blank, many books on the shelf.",
+          "explain": "books 是<b>很多本書</b>（複數），所以要用 <b>are</b>：There are many books.<br>只有一本書才用 is：There is a book."
+        },
+        {
+          "text": "哪一句的順序是對的？",
+          "options": [
+            "Please be quiet in the library.",
+            "Please quiet be in the library.",
+            "Be please quiet in the library.",
+            "Please be in the library quiet."
+          ],
+          "answer": "Please be quiet in the library.",
+          "lang": "en",
+          "explain": "Please（請）放前面，接著 <b>be quiet</b>（保持安靜），最後說在哪裡 <b>in the library</b>。<br>意思是「在圖書館裡請保持安靜。」"
+        },
+        {
+          "text": "讀一讀，Mia 今天找到什麼書？",
+          "options": [
+            "A book about whales.",
+            "A book about dinosaurs.",
+            "A book about cats."
+          ],
+          "answer": "A book about whales.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Mia goes to the library every Saturday. She likes books about animals. Today she found a book about whales. She will read it with her brother.</div>",
+          "explain": "短文說 Today she found a book about <b>whales</b>.（她今天找到一本鯨魚的書）。<br>found 是 find（找到）的過去式；dinosaurs 和 cats 短文裡沒有說喔！"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "時間：1 小時 = 60 分、1 天 = 24 小時",
+      "battle": {
+        "theme": "storm",
+        "foe": {
+          "name": "雷電豹",
+          "icon": "svg:thunder-leopard"
+        },
+        "moves": [
+          [
+            "時鐘飛盤",
+            "⏰"
+          ],
+          [
+            "沙漏砲",
+            "⏳"
+          ],
+          [
+            "分針劍",
+            "🕐"
+          ]
+        ],
+        "special": [
+          "六十分大爆擊",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "閃電爪",
+            "⚡"
+          ],
+          [
+            "雷霆吼",
+            "🌩️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "1 小時 = 幾分？",
+          "options": [
+            "60 分",
+            "100 分",
+            "10 分",
+            "24 分"
+          ],
+          "answer": "60 分",
+          "explain": "時鐘的長針（分針）走一整圈是 <b>60 分</b>，也就是 1 小時。<br>時間不是 100 進位喔！"
+        },
+        {
+          "text": "1 天有幾小時？",
+          "options": [
+            "24 小時",
+            "12 小時",
+            "60 小時",
+            "100 小時"
+          ],
+          "answer": "24 小時",
+          "explain": "短針（時針）一天會走<b>兩圈</b>，一圈 12 小時，12 + 12 = <b>24 小時</b>。"
+        },
+        {
+          "text": "1 小時 20 分 = 幾分？",
+          "options": [
+            "80 分",
+            "120 分",
+            "21 分",
+            "70 分"
+          ],
+          "answer": "80 分",
+          "explain": "1 小時是 60 分，再加 20 分：60 + 20 = <b>80 分</b>。"
+        },
+        {
+          "text": "90 分 = 幾小時幾分？",
+          "options": [
+            "1 小時 30 分",
+            "9 小時 0 分",
+            "2 小時 30 分"
+          ],
+          "answer": "1 小時 30 分",
+          "explain": "90 分裡面先拿出 60 分，就是 1 小時，還剩 90 − 60 = 30 分。<br>所以 90 分 = <b>1 小時 30 分</b>。"
+        },
+        {
+          "text": "一部電影演了 2 小時，是幾分？",
+          "options": [
+            "120 分",
+            "20 分",
+            "100 分",
+            "62 分"
+          ],
+          "answer": "120 分",
+          "explain": "1 小時是 60 分，2 小時就是 60 + 60 = <b>120 分</b>。"
+        },
+        {
+          "text": "小安寫功課用了 40 分，看書用了 30 分，一共用了多久？",
+          "options": [
+            "1 小時 10 分",
+            "70 小時",
+            "1 小時 30 分",
+            "7 小時"
+          ],
+          "answer": "1 小時 10 分",
+          "explain": "40 + 30 = 70 分。70 分裡先拿出 60 分是 1 小時，還剩 10 分。<br>所以是 <b>1 小時 10 分</b>。"
+        },
+        {
+          "text": "哪一個時間最長？",
+          "options": [
+            "1 小時",
+            "50 分",
+            "70 分",
+            "65 分"
+          ],
+          "answer": "70 分",
+          "explain": "先把 1 小時換成 60 分，再來比：50 分、60 分、65 分、<b>70 分</b>。<br>70 分最多，所以最長。"
+        },
+        {
+          "text": "小樂上午 10 時去圖書館，下午 4 時回家。他出去了幾小時？",
+          "options": [
+            "6 小時",
+            "14 小時",
+            "4 小時",
+            "5 小時"
+          ],
+          "answer": "6 小時",
+          "visual": "<div style=\"font-size:28px\">🕙 ➜ 🕛 ➜ 🕓</div>",
+          "explain": "上午 10 時到中午 12 時是 2 小時，中午 12 時到下午 4 時是 4 小時。<br>2 + 4 = <b>6 小時</b>。不能直接用 10 − 4 喔！"
+        }
+      ]
+    }
+  }
+}
