@@ -433,5 +433,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "門字家族：問、間、閃、聞、開",
+      "summary": "把口、日、人、耳放進門裡拼出新字，看裡面的部分記住每個字的意思。",
+      "file": "daily/2026-12-10/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Library",
+      "summary": "認識 library、shelf、borrow、quiet 等圖書館單字，練習借書的對話和 There is／There are。",
+      "file": "daily/2026-12-10/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "1 小時 = 60 分、1 天 = 24 小時",
+      "summary": "看分針走一圈就是 1 小時，動手把分換成小時，再學一天 24 小時和跨過中午算經過幾小時。",
+      "file": "daily/2026-12-10/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "月亮為什麼會變形狀？",
+      "summary": "月亮自己不會發光，繞著地球轉時被太陽照亮的部分看起來不一樣，認識新月、上弦月、滿月、下弦月。",
+      "file": "daily/2026-12-10/lessons/science.html"
+    }
+  ]
 }

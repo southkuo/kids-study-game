@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月亮為什麼會變形狀？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.sky { background: #1b2340; }
+.moonbig { width: 200px; height: 200px; }
+.lab { min-height: 1.6em; font-size: 24px; font-weight: 900; text-align: center; color: var(--c); }
+.dark .lab { color: #ffe082; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 130px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e0f4e8; box-shadow: 0 4px 0 #8fcca6; color: #1b5e36; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.lamp { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; }
+.lamp .sun { font-size: 70px; filter: grayscale(1) brightness(.6); transition: filter .4s; }
+.lamp.on .sun { filter: none; animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { transform: scale(1.12); } }
+.lamp .beam { width: 90px; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #ffd54f, rgba(255,213,79,0)); opacity: 0; transition: opacity .4s; }
+.lamp.on .beam { opacity: 1; }
+.lamp svg { width: 130px; height: 130px; }
+.lamp .lit { opacity: 0; transition: opacity .5s; }
+.lamp.on .lit { opacity: 1; }
+.orbit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.orbit svg.map { width: min(100%, 300px); height: auto; }
+.orbit .see { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 18px; background: #1b2340; }
+.orbit .see svg { width: 120px; height: 120px; }
+.orbit .see b { font-size: 22px; color: #ffe082; }
+.orbit .see small { font-size: 16px; color: #cfd8ff; font-weight: 700; }
+.range { width: min(100%, 420px); height: 44px; accent-color: #2e9d5b; }
+.ncards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.ncards .card { min-width: 0; background: #1b2340; box-shadow: 0 4px 0 #0c1124; }
+.ncards svg { width: 80px; height: 80px; }
+.ncards b { font-size: 22px; color: #ffe082; }
+.ncards small { font-size: 16px; color: #cfd8ff; font-weight: 700; }
+.ncards .card.hit { animation: pop .4s ease-out; }
+@keyframes pop { from { transform: scale(.85); } 70% { transform: scale(1.08); } }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="晚上抬頭看月亮，有時候細細彎彎的，有時候半個圓，有時候圓圓的。月亮為什麼會變形狀呢？">
+    <h1>🌙 月亮為什麼會變形狀？</h1>
+    <div class="stage dark sky" style="flex-direction:column">
+      <svg class="moonbig" id="m0" viewBox="0 0 120 120"></svg>
+      <div class="lab" id="m0Lab"></div>
+    </div>
+    <p class="big">月亮每天看起來<br>都不太一樣！</p>
+    <p class="center"><button class="say" id="m0Again">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="秘密一：月亮自己不會發光！是太陽照到月亮，月亮才看起來亮亮的。太陽照到的那一半是亮的，另一半是暗的。按按鈕試試看。">
+    <h1>☀️ 秘密一：月亮不會自己發光</h1>
+    <div class="stage dark sky" style="flex-direction:column">
+      <div class="lamp" id="lamp">
+        <span class="sun">☀️</span><span class="beam"></span>
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#3a4266"/><path class="lit" d="M60,10 A50,50 0 0 0 60,110 Z" fill="#fff3b0"/></svg>
+      </div>
+      <div class="lab" id="lLab">太陽沒有照到，月亮暗暗的</div>
+    </div>
+    <div class="ctrl"><button id="sunOn">☀️ 太陽照過來</button><button id="sunOff">🌑 關掉</button></div>
+    <p class="big" style="font-size:22px">太陽照到的那一半亮，另一半暗。</p>
+  </section>
+
+  <section class="step" data-auto="秘密二：月亮會繞著地球轉。轉到不同的地方，我們從地球看到的亮亮的部分就不一樣。拉拉看下面的滑桿！">
+    <h1>🌍 秘密二：月亮繞著地球轉</h1>
+    <div class="stage">
+      <div class="orbit">
+        <svg class="map" id="map" viewBox="0 0 300 240"></svg>
+        <div class="see"><small>從地球看到</small><svg id="see" viewBox="0 0 120 120"></svg><b id="seeName"></b></div>
+      </div>
+    </div>
+    <p class="center"><input class="range" id="rng" type="range" min="0" max="7" step="1" value="0" aria-label="月亮的位置"></p>
+    <div class="ctrl"><button id="nextPos">➡️ 月亮往前走</button></div>
+    <p class="small">（圖裡的大小和距離不是真的，只是方便看）</p>
+  </section>
+
+  <section class="step" data-auto="月亮的樣子有名字。新月，幾乎看不到。上弦月，右邊亮的半個月亮。滿月，圓圓的。下弦月，左邊亮的半個月亮。月亮的樣子，大約一個月會輪一次。點卡片聽一聽。">
+    <h1>📛 月亮的名字</h1>
+    <div class="ncards">
+      <button class="card" data-say="新月。月亮亮的那一面背對我們，幾乎看不到。"><svg data-k="0" viewBox="0 0 120 120"></svg><b>新月</b><small>幾乎看不到</small></button>
+      <button class="card" data-say="上弦月。右邊亮的半個月亮。"><svg data-k="2" viewBox="0 0 120 120"></svg><b>上弦月</b><small>右邊亮一半</small></button>
+      <button class="card" data-say="滿月。圓圓的，整個都亮。中秋節晚上的月亮，差不多就是滿月。"><svg data-k="4" viewBox="0 0 120 120"></svg><b>滿月</b><small>圓圓的</small></button>
+      <button class="card" data-say="下弦月。左邊亮的半個月亮。"><svg data-k="6" viewBox="0 0 120 120"></svg><b>下弦月</b><small>左邊亮一半</small></button>
+    </div>
+    <p class="big" style="font-size:22px">新月 ➜ 上弦月 ➜ 滿月<br>➜ 下弦月 ➜ 新月<br>大約 <b style="color:var(--c)">一個月</b> 輪一次</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！一共三題，加油！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 月亮為什麼看起來亮亮的？</p>
+      <p class="center"><button class="say" data-say="月亮為什麼看起來亮亮的？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="月亮自己不會發光，是太陽照到月亮，我們才看到亮亮的月亮。"><button>月亮自己會發光</button><button data-right>太陽照到月亮</button><button>地球照到月亮</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 圓圓的、整個都亮的月亮叫什麼？</p>
+      <p class="center"><button class="say" data-say="圓圓的、整個都亮的月亮叫什麼？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="圓圓的月亮叫滿月，亮的那一面整個對著我們。"><button>新月</button><button>上弦月</button><button data-right>滿月</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 月亮的樣子變一輪，大約要多久？</p>
+      <p class="center"><button class="say" data-say="月亮的樣子變一輪，大約要多久？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="從新月變到滿月，再變回新月，大約一個月。"><button>一天</button><button data-right>一個月</button><button>一年</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var NAMES = ['新月', '眉月', '上弦月', '凸月', '滿月', '凸月', '下弦月', '眉月'];
+  var HINT = ['幾乎看不到', '細細彎彎，右邊亮', '右邊亮一半', '快要圓了', '圓圓的', '開始變小', '左邊亮一半', '細細彎彎，左邊亮'];
+  /* 從地球看到的樣子（北半球）：k=0 新月 … k=4 滿月 … k=7 */
+  function phasePath(k, cx, cy, r) {
+    if (k === 0) return '';
+    if (k === 4) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff3b0"/>';
+    var a = k * 45 * Math.PI / 180, rx = Math.abs(Math.cos(a)) * r, top = cx + ',' + (cy - r), bot = cx + ',' + (cy + r), d;
+    if (k < 4) d = 'M' + top + ' A' + r + ',' + r + ' 0 0 1 ' + bot + ' A' + rx.toFixed(2) + ',' + r + ' 0 0 ' + (k < 2 ? 0 : 1) + ' ' + top + ' Z';
+    else d = 'M' + top + ' A' + r + ',' + r + ' 0 0 0 ' + bot + ' A' + rx.toFixed(2) + ',' + r + ' 0 0 ' + (k > 6 ? 1 : 0) + ' ' + top + ' Z';
+    if (k === 2 || k === 6) d = 'M' + top + ' A' + r + ',' + r + ' 0 0 ' + (k === 2 ? 1 : 0) + ' ' + bot + ' Z';
+    return '<path d="' + d + '" fill="#fff3b0"/>';
+  }
+  function moonSvg(el, k) { el.innerHTML = '<circle cx="60" cy="60" r="50" fill="#3a4266"/>' + phasePath(k, 60, 60, 50); }
+
+  var m0 = document.getElementById('m0'), m0Lab = document.getElementById('m0Lab'), mt = [];
+  function cyclePlay() {
+    mt.forEach(clearTimeout); mt = [];
+    for (var i = 0; i <= 8; i++) (function (i) {
+      mt.push(setTimeout(function () { var k = i % 8; moonSvg(m0, k); m0Lab.textContent = NAMES[k]; }, 300 + i * 900));
+    })(i);
+  }
+  moonSvg(m0, 0);
+  document.getElementById('m0Again').onclick = function () { cyclePlay(); say('新月、眉月、上弦月、凸月、滿月、凸月、下弦月、眉月，又回到新月。'); };
+
+  var lamp = document.getElementById('lamp');
+  document.getElementById('sunOn').onclick = function () { lamp.classList.add('on'); document.getElementById('lLab').textContent = '太陽照到的那一半，亮起來了！'; say('太陽照到的那一半，亮起來了！'); };
+  document.getElementById('sunOff').onclick = function () { lamp.classList.remove('on'); document.getElementById('lLab').textContent = '太陽沒有照到，月亮暗暗的'; say('沒有太陽照，月亮就暗暗的。'); };
+
+  /* 地圖：太陽在左邊，地球在中間，月亮從左邊（新月）往下、往右（滿月）、往上繞 */
+  var map = document.getElementById('map'), see = document.getElementById('see'), rng = document.getElementById('rng');
+  function drawMap(k) {
+    var cx = 180, cy = 120, R = 82, ph = (180 + k * 45) * Math.PI / 180;
+    var mx = cx + R * Math.cos(ph), my = cy - R * Math.sin(ph), h = '';
+    h += '<rect width="300" height="240" rx="18" fill="#1b2340"/>';
+    for (var y = 40; y <= 200; y += 40) h += '<line x1="46" y1="' + y + '" x2="80" y2="' + y + '" stroke="#ffd54f" stroke-width="3" stroke-dasharray="6 5"/>';
+    h += '<text x="22" y="130" font-size="34" text-anchor="middle">☀️</text><text x="22" y="162" font-size="13" fill="#ffe082" text-anchor="middle" font-weight="900">太陽</text>';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#8892c6" stroke-width="2" stroke-dasharray="5 6"/>';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="22" fill="#3d8bfd"/><path d="M' + cx + ',' + (cy - 22) + ' A22,22 0 0 1 ' + cx + ',' + (cy + 22) + ' Z" fill="rgba(0,0,30,.45)"/>';
+    h += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="13" fill="#fff" text-anchor="middle" font-weight="900">地球</text>';
+    h += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="14" fill="#3a4266" stroke="#ffe082" stroke-width="2"/>';
+    h += '<path d="M' + mx.toFixed(1) + ',' + (my - 14).toFixed(1) + ' A14,14 0 0 0 ' + mx.toFixed(1) + ',' + (my + 14).toFixed(1) + ' Z" fill="#fff3b0"/>';
+    map.innerHTML = h;
+    moonSvg(see, k);
+    document.getElementById('seeName').textContent = NAMES[k] + '：' + HINT[k];
+  }
+  rng.oninput = function () { var k = +rng.value; drawMap(k); say(NAMES[k] + '，' + HINT[k]); };
+  document.getElementById('nextPos').onclick = function () { var k = (+rng.value + 1) % 8; rng.value = k; drawMap(k); say(NAMES[k] + '，' + HINT[k]); };
+  drawMap(0);
+
+  [].forEach.call(document.querySelectorAll('.ncards svg'), function (s) { moonSvg(s, +s.dataset.k); });
+  document.addEventListener('click', function (e) { var c = e.target.closest('.ncards .card'); if (!c) return; c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); });
+
+  window.onStep = function (i) { mt.forEach(clearTimeout); if (i === 0) cyclePlay(); if (i === 1) { lamp.classList.remove('on'); } };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

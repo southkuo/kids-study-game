@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>門字家族</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.door { position: relative; width: 210px; height: 210px; }
+.door .mn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 200px; line-height: 1; color: var(--c); font-weight: 900; }
+.door .in { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); font-size: 70px; font-weight: 900; color: #1565c0; opacity: 0; }
+.door .in.fly { animation: flyIn .8s ease-out forwards; }
+@keyframes flyIn { from { opacity: 0; transform: translate(-50%, -260%) scale(1.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.lab { min-height: 1.6em; font-size: 24px; font-weight: 900; text-align: center; color: var(--c); }
+.parts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.parts button { width: 76px; height: 76px; border: 0; border-radius: 20px; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; font: inherit; font-size: 44px; font-weight: 900; color: #1565c0; cursor: pointer; }
+.parts button:active { transform: translateY(3px); }
+.parts button.used { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; }
+.made { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 60px; margin-top: 8px; }
+.made span { padding: 4px 14px; border-radius: 14px; background: #fff3e0; font-size: 34px; font-weight: 900; color: var(--c); animation: pop .4s ease-out; }
+@keyframes pop { from { transform: scale(.3); } 70% { transform: scale(1.15); } }
+.wcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+.wcards .card { min-width: 0; }
+.wcards .z { font-size: 58px; font-weight: 900; color: var(--c); line-height: 1.1; }
+.wcards .e { font-size: 34px; }
+.wcards .w { font-size: 19px; font-weight: 900; color: #6a5536; }
+.wcards .card.hit { animation: pop .4s ease-out; background: #fff0d6; }
+.gate { position: relative; width: 240px; height: 190px; perspective: 600px; }
+.gate .room { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 80px; background: #fff8d6; border-radius: 12px; }
+.gate .lf, .gate .rt { position: absolute; top: 0; width: 50%; height: 100%; background: #b5651d; border: 5px solid #7a3f0e; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #ffe0a3; transition: transform 1s ease; }
+.gate .lf { left: 0; transform-origin: left center; border-radius: 12px 0 0 12px; }
+.gate .rt { right: 0; transform-origin: right center; border-radius: 0 12px 12px 0; }
+.gate.open .lf { transform: rotateY(-75deg); }
+.gate.open .rt { transform: rotateY(75deg); }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.ctrl button { min-width: 150px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #ffe9e2; box-shadow: 0 4px 0 #e5a08c; color: #8a2f17; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="這是一扇門。門裡面放進不同的東西，就會變成不同的字！放進口，變成問；放進日，變成間；放進人，變成閃；放進耳，變成聞。">
+    <h1>🚪 門字家族</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="door"><div class="mn">門</div><div class="in" id="oIn"></div></div>
+      <div class="lab" id="oLab"></div>
+    </div>
+    <p class="big">門裡面放進不同的東西，<br>就變成不同的字！</p>
+    <p class="center"><button class="say" id="oAgain">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="自己拼拼看！點下面的小字，把它放進門裡面，看看會變成什麼字。">
+    <h1>🧩 拼拼看</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="door" style="width:180px;height:180px"><div class="mn" style="font-size:170px">門</div><div class="in" id="bIn"></div></div>
+      <div class="lab" id="bLab">點下面的小字 👇</div>
+    </div>
+    <div class="parts" id="parts">
+      <button data-p="口">口</button><button data-p="日">日</button><button data-p="人">人</button><button data-p="耳">耳</button>
+    </div>
+    <div class="made" id="made"></div>
+  </section>
+
+  <section class="step" data-auto="用裡面的東西幫忙記。問問題要開口，所以問裡面是口。太陽從門縫照進來，是時間的間。一個人從門口很快地跑過去，是閃。聞到香味的聞，裡面是耳朵的耳。點卡片聽聽看。">
+    <h1>💡 看裡面，記意思</h1>
+    <div class="wcards">
+      <button class="card" data-say="問，裡面是口。開口問問題，問問題的問。"><span class="z">問</span><span class="e">👄❓</span><span class="w">開口問問題</span></button>
+      <button class="card" data-say="間，裡面是日。想像太陽從門縫照進來。時間的間，房間的間。"><span class="z">間</span><span class="e">☀️🕰️</span><span class="w">時間、房間</span></button>
+      <button class="card" data-say="閃，裡面是人。一個人從門口很快地閃過去。閃電的閃。"><span class="z">閃</span><span class="e">🏃⚡</span><span class="w">閃電、閃開</span></button>
+      <button class="card" data-say="聞，裡面是耳。聞到香味的聞，還有新聞的聞。"><span class="z">聞</span><span class="e">👃🌸</span><span class="w">聞到香味、新聞</span></button>
+    </div>
+    <p class="small">👆 點卡片聽一聽</p>
+  </section>
+
+  <section class="step" data-auto="還有一個好朋友：開。把門打開的開。按按鈕，把門打開！和開相反的是關，關門的關。">
+    <h1>🔑 開門的「開」</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="gate" id="gate"><div class="room">📚</div><div class="lf">門</div><div class="rt">門</div></div>
+      <div class="lab" id="gLab">門關著</div>
+    </div>
+    <div class="ctrl"><button id="gOpen">🔓 開門</button><button id="gShut">🔒 關門</button></div>
+    <p class="big"><b style="color:var(--c)">開</b>門、打<b style="color:var(--c)">開</b>、<b style="color:var(--c)">開</b>心</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！選出正確的字，一共三題，加油！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 看到天上有（　）電，<br>趕快躲進屋子裡。</p>
+      <p class="center"><button class="say" data-say="看到天上有什麼電，趕快躲進屋子裡？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="閃電一下子就亮過去，門裡面有一個人很快地閃過去，是閃。"><button>問</button><button data-right>閃</button><button>聞</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 我的房（　）有一張書桌。</p>
+      <p class="center"><button class="say" data-say="我的房什麼有一張書桌？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="房間的間，門裡面是日。"><button data-right>間</button><button>問</button><button>開</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 哪一個字的門裡面是「耳」？</p>
+      <p class="center"><button class="say" data-say="哪一個字的門裡面是耳朵的耳？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="聞的門裡面是耳，聞到香味的聞。"><button>閃</button><button>間</button><button data-right>聞</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var MAP = { '口': '問', '日': '間', '人': '閃', '耳': '聞' };
+  var WORD = { '問': '問問題的問', '間': '時間的間', '閃': '閃電的閃', '聞': '聞到香味的聞' };
+  var oIn = document.getElementById('oIn'), oLab = document.getElementById('oLab'), ot = [];
+  function fly(el, p) { el.classList.remove('fly'); void el.offsetWidth; el.textContent = p; el.classList.add('fly'); }
+  function openPlay() {
+    ot.forEach(clearTimeout); ot = []; oIn.textContent = ''; oIn.classList.remove('fly'); oLab.textContent = '';
+    ['口', '日', '人', '耳'].forEach(function (p, i) {
+      ot.push(setTimeout(function () { fly(oIn, p); oLab.textContent = '門 ＋ ' + p + ' ➜ ' + MAP[p]; }, 600 + i * 2200));
+    });
+  }
+  document.getElementById('oAgain').onclick = function () { openPlay(); say('門加口是問，門加日是間，門加人是閃，門加耳是聞。'); };
+
+  var bIn = document.getElementById('bIn'), bLab = document.getElementById('bLab'), made = document.getElementById('made'), got = {};
+  [].forEach.call(document.querySelectorAll('#parts button'), function (b) {
+    b.onclick = function () {
+      var p = b.dataset.p, z = MAP[p];
+      fly(bIn, p); b.classList.add('used');
+      bLab.textContent = '門 ＋ ' + p + ' ➜ ' + z + '（' + WORD[z] + '）';
+      say('門加' + p + '，變成' + z + '。' + WORD[z]);
+      if (!got[z]) { got[z] = 1; var s = document.createElement('span'); s.textContent = z; made.appendChild(s); }
+      if (Object.keys(got).length === 4) setTimeout(function () { bLab.textContent = '🎉 四個字都拼出來了！'; }, 2600);
+    };
+  });
+
+  var gate = document.getElementById('gate'), gLab = document.getElementById('gLab');
+  document.getElementById('gOpen').onclick = function () { gate.classList.add('open'); gLab.textContent = '門開了！裡面是圖書館 📚'; say('開門！門打開了。'); };
+  document.getElementById('gShut').onclick = function () { gate.classList.remove('open'); gLab.textContent = '門關著'; say('關門。開的相反是關。'); };
+
+  window.onStep = function (i) {
+    ot.forEach(clearTimeout);
+    if (i === 0) openPlay();
+    if (i === 3) { gate.classList.remove('open'); gLab.textContent = '門關著'; }
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
