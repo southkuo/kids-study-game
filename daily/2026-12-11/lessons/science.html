@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加熱讓東西變一變</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.ov { position: relative; width: 220px; height: 180px; border-radius: 24px; background: #b0bec5; box-shadow: inset 0 0 0 8px #90a4ae; display: grid; place-items: center; }
+.ov .win { width: 150px; height: 100px; border-radius: 14px; background: radial-gradient(#ffe0b2, #ff9800); display: grid; place-items: center; font-size: 50px; animation: heat 1.4s ease-in-out infinite; }
+@keyframes heat { 50% { background: radial-gradient(#fff3e0, #ff5722); } }
+.wave { position: absolute; top: -34px; font-size: 30px; animation: up 2s ease-in infinite; opacity: 0; }
+.wave:nth-child(2) { left: 40px; animation-delay: .7s; } .wave:nth-child(3) { right: 40px; animation-delay: 1.4s; }
+@keyframes up { 0% { transform: translateY(30px); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-40px); opacity: 0; } }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pick .card { min-width: 88px; }
+.pick .card span { font-size: 40px; }
+.pick .card b { font-size: 18px; color: #2e9d5b; }
+.pick .card.on { background: #dff3e6; box-shadow: 0 4px 0 #2e9d5b; }
+.lab { flex-direction: column; }
+.pan { position: relative; width: 220px; height: 130px; display: grid; place-items: center; border-bottom: 10px solid #78909c; border-radius: 0 0 20px 20px; }
+.thing { font-size: 80px; transition: transform 1.2s, filter 1.2s; }
+.thing.melt { transform: scaleY(.35) scaleX(1.5) translateY(60px); filter: saturate(1.4); }
+.thing.grow { transform: scale(1.45); filter: sepia(.6) saturate(1.6); }
+.flame { font-size: 34px; min-height: 44px; }
+.heatBtn { min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: linear-gradient(#ff8a65, #e64a19); box-shadow: 0 4px 0 #a63412; color: #fff; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; }
+.result { min-height: 3.2em; font-size: 19px; font-weight: 900; text-align: center; color: #2e7d32; line-height: 1.6; }
+.back { display: grid; gap: 10px; width: 100%; }
+.back .card { flex-direction: row; justify-content: space-between; gap: 10px; text-align: left; }
+.back .card b { font-size: 19px; }
+.back .card span { font-size: 34px; flex: none; }
+.back .card em { font-style: normal; font-size: 16px; font-weight: 900; color: #6a5536; }
+.back .card.yes { background: #dff3e6; box-shadow: 0 4px 0 #2e9d5b; }
+.back .card.no { background: #ffe9e0; box-shadow: 0 4px 0 #e57373; }
+.safe { display: grid; gap: 10px; width: 100%; }
+.safe div { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: #fff3e0; font-size: 20px; font-weight: 900; animation: slide .5s ease-out backwards; }
+.safe div:nth-child(2) { animation-delay: .4s; } .safe div:nth-child(3) { animation-delay: .8s; }
+.safe span { font-size: 40px; }
+@keyframes slide { from { transform: translateX(-60px); opacity: 0; } }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="東西放進烤箱或鍋子加熱，會變身喔！今天來看看，加熱會讓東西變成什麼樣子。">
+    <h1>🔥 加熱讓東西變一變</h1>
+    <div class="stage"><div class="ov"><span class="wave">〰️</span><span class="wave">〰️</span><span class="wave">〰️</span><div class="win" id="ovWin">🍞</div></div></div>
+    <p class="big">東西變熱了，<br>樣子也會跟著改變！</p>
+    <p class="center"><button class="say" data-say="東西變熱了，樣子也會跟著改變！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="選一樣東西，再按加熱，看看它變成什麼樣子。">
+    <h1>🧪 加熱看看</h1>
+    <div class="stage lab">
+      <div class="pick" id="pick">
+        <button class="card on" data-k="0"><span>🧈</span><b>奶油</b></button>
+        <button class="card" data-k="1"><span>🍫</span><b>巧克力</b></button>
+        <button class="card" data-k="2"><span>🥚</span><b>生雞蛋</b></button>
+        <button class="card" data-k="3"><span>🫓</span><b>麵團</b></button>
+      </div>
+      <div class="pan"><span class="thing" id="thing">🧈</span></div>
+      <div class="flame" id="flame"></div>
+      <button class="heatBtn" id="heatBtn">🔥 加熱</button>
+      <div class="result" id="result">奶油：冷冷的時候硬硬的。</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="加熱以後，變得回來嗎？點一點卡片看答案。">
+    <h1>🔄 變得回來嗎？</h1>
+    <div class="stage"><div class="back" id="back">
+      <button class="card" data-ok="1" data-say="冰塊融化變成水，放進冷凍庫，又會變回冰塊。可以變回來！"><div><b>冰塊融化成水</b><br><em>點我看答案</em></div><span>🧊</span></button>
+      <button class="card" data-ok="1" data-say="奶油融化了，放進冰箱冷一冷，又會變硬。可以變回來！"><div><b>奶油融化了</b><br><em>點我看答案</em></div><span>🧈</span></button>
+      <button class="card" data-ok="0" data-say="生雞蛋煮熟了，蛋白變白變硬，不能再變回生雞蛋。變不回來！"><div><b>雞蛋煮熟了</b><br><em>點我看答案</em></div><span>🍳</span></button>
+      <button class="card" data-ok="0" data-say="麵團烤成麵包，不能再變回麵團。變不回來！"><div><b>麵團烤成麵包</b><br><em>點我看答案</em></div><span>🍞</span></button>
+    </div></div>
+    <p class="small">有些變化可以變回來，<br>有些變化變不回來。</p>
+  </section>
+
+  <section class="step" data-auto="烤箱、熱鍋子和熱水都很燙！要請大人幫忙，戴隔熱手套，不要用手直接摸。">
+    <h1>⚠️ 小心燙！</h1>
+    <div class="stage"><div class="safe">
+      <div data-say="烤箱和熱鍋子很燙，不要用手直接摸。"><span>🚫✋</span>不要用手直接摸烤箱和熱鍋子</div>
+      <div data-say="拿熱的烤盤，要戴隔熱手套。"><span>🧤</span>拿熱的烤盤要戴隔熱手套</div>
+      <div data-say="用烤箱和瓦斯爐，一定要請大人陪著。"><span>👩‍🍳</span>用烤箱、瓦斯爐要請大人陪</div>
+    </div></div>
+    <p class="small">點一點，聽聽看。</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！哪一個變化，變不回原來的樣子？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">哪一個<b>變不回</b>原來的樣子？</p>
+    <div class="quiz" data-why="荷包蛋煎熟了，蛋白變白變硬，再也變不回生雞蛋。冰塊和奶油融化後，冷一冷就能變回來。">
+      <button>融化的冰塊</button>
+      <button data-right>煎熟的荷包蛋</button>
+      <button>融化的奶油</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！剛從烤箱出來的烤盤，要怎麼拿？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">剛從烤箱出來的烤盤，<br>要怎麼拿？</p>
+    <div class="quiz" data-why="烤盤剛烤完非常燙，要請大人戴上隔熱手套來拿，才不會燙傷。">
+      <button>用手直接拿</button>
+      <button>吹一吹就可以拿</button>
+      <button data-right>請大人戴隔熱手套拿</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var D = [
+    { e: '🧈', a: '🧈', cls: 'melt', before: '奶油：冷冷的時候硬硬的。', after: '奶油加熱以後融化了，變成會流動的液體！' },
+    { e: '🍫', a: '🍫', cls: 'melt', before: '巧克力：冷冷的時候硬硬的。', after: '巧克力加熱以後融化了，軟軟的、會流動！' },
+    { e: '🥚', a: '🍳', cls: '', before: '生雞蛋：打開來，蛋白透明透明的，會流動。', after: '雞蛋加熱以後熟了，蛋白變白、變硬了！' },
+    { e: '🫓', a: '🍞', cls: 'grow', before: '麵團：軟軟的、白白的。', after: '麵團烤了以後變大、變硬，變成金黃色、香香的麵包！' }
+  ];
+  var k = 0, thing = document.getElementById('thing'), res = document.getElementById('result'), flame = document.getElementById('flame'), pick = document.getElementById('pick'), timer;
+  function reset() {
+    clearTimeout(timer); thing.className = 'thing'; thing.textContent = D[k].e; flame.textContent = ''; res.textContent = D[k].before;
+  }
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('.card'); if (!b) return;
+    k = +b.dataset.k; [].forEach.call(pick.children, function (c) { c.classList.toggle('on', c === b); });
+    reset(); say(D[k].before);
+  });
+  document.getElementById('heatBtn').addEventListener('click', function () {
+    reset(); flame.textContent = '🔥🔥🔥'; res.textContent = '加熱中……';
+    timer = setTimeout(function () {
+      thing.textContent = D[k].a; if (D[k].cls) thing.classList.add(D[k].cls);
+      res.textContent = D[k].after; say(D[k].after);
+    }, 1300);
+  });
+  document.getElementById('back').addEventListener('click', function (e) {
+    var b = e.target.closest('.card'); if (!b) return;
+    var ok = b.dataset.ok === '1';
+    b.classList.add(ok ? 'yes' : 'no');
+    b.querySelector('em').textContent = ok ? '✅ 可以變回來' : '❌ 變不回來';
+  });
+  var seq = ['🫓', '🍞'], si = 0, ov = document.getElementById('ovWin');
+  setInterval(function () { si = 1 - si; ov.textContent = seq[si]; }, 1600);
+  window.onStep = function (i) { if (i === 1) reset(); };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

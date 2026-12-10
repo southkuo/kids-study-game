@@ -378,5 +378,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "讀短文找答案",
+      "summary": "讀「小樂做鬆餅」，用誰、什麼時候、在哪裡、做什麼、為什麼的小鑰匙找答案，再排出先、再、最後的順序。",
+      "file": "daily/2026-12-11/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Let's Bake Cookies!",
+      "summary": "認識 oven、fridge、flour、cookie 等廚房單字，跟著步驟烤餅乾，練習 My mom bakes 的 s 和 Can you help me…?",
+      "file": "daily/2026-12-11/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "買東西：乘法算錢、找錢",
+      "summary": "一個幾元買幾個就用乘法，自己當小顧客算錢，再學先乘後減算找錢、比一比哪邊比較貴。",
+      "file": "daily/2026-12-11/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "加熱讓東西變一變",
+      "summary": "看奶油、巧克力融化，雞蛋煮熟、麵團烤成麵包，分辨哪些變化變得回來，也學會小心燙。",
+      "file": "daily/2026-12-11/lessons/science.html"
+    }
+  ]
 }

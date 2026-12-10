@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>買東西：乘法算錢、找錢</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.shelf { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.tag { display: flex; flex-direction: column; align-items: center; padding: 10px 14px; border-radius: 18px; background: #e3f2fd; animation: drop .6s ease-out backwards; }
+.tag span { font-size: 54px; }
+.tag b { font-size: 22px; color: #2f8fd8; }
+.tag:nth-child(2) { animation-delay: .4s; } .tag:nth-child(3) { animation-delay: .8s; } .tag:nth-child(4) { animation-delay: 1.2s; }
+@keyframes drop { from { transform: translateY(-80px); opacity: 0; } }
+.coin { display: inline-grid; place-items: center; width: 46px; height: 46px; margin: 3px; border-radius: 50%; background: radial-gradient(#ffe082, #ffb300); box-shadow: inset 0 0 0 3px #e09a12; font-size: 18px; font-weight: 900; color: #6d4c00; animation: coin .4s ease-out backwards; }
+@keyframes coin { from { transform: scale(0) rotate(-180deg); } }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.eq { font-size: clamp(24px, 6.5vw, 34px); font-weight: 900; text-align: center; color: #2b2112; width: 100%; }
+.eq b { color: #2f8fd8; }
+.kj { font-size: 22px; font-weight: 900; color: #e5484d; text-align: center; width: 100%; min-height: 1.5em; }
+.items { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.items .card { min-width: 90px; }
+.items .card span { font-size: 40px; }
+.items .card b { font-size: 18px; color: #2f8fd8; }
+.items .card.on { background: #d6ebfb; box-shadow: 0 4px 0 #2f8fd8; }
+.cnt { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.cnt button { width: 60px; height: 60px; border: 0; border-radius: 50%; background: #2f8fd8; color: #fff; font: inherit; font-size: 32px; font-weight: 900; box-shadow: 0 4px 0 #1b5e98; cursor: pointer; }
+.cnt b { font-size: 30px; min-width: 90px; text-align: center; }
+.basket { min-height: 60px; font-size: 38px; text-align: center; width: 100%; }
+.basket span { display: inline-block; animation: coin .35s ease-out; }
+.steps { display: grid; gap: 10px; width: 100%; }
+.steps div { padding: 12px; border-radius: 16px; background: #e3f2fd; font-size: clamp(19px, 5vw, 24px); font-weight: 900; text-align: center; opacity: .15; transition: opacity .5s, transform .5s; transform: scale(.95); }
+.steps div.show { opacity: 1; transform: none; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.vs div { padding: 12px 8px; border-radius: 18px; background: #f5f9ff; text-align: center; font-size: 20px; font-weight: 900; }
+.vs div span { font-size: 28px; line-height: 1.3; word-break: break-all; }
+.vs div.win { background: #fff3c4; box-shadow: 0 0 0 4px #ffb300; }
+.vs div i { display: block; font-style: normal; color: #2f8fd8; font-size: 22px; opacity: 0; transition: opacity .5s; }
+.vs.show div i { opacity: 1; }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="去麵包店買東西！買好幾個一樣的東西，用乘法算錢最快。">
+    <h1>🛒 麵包店買東西</h1>
+    <div class="stage"><div class="shelf">
+      <div class="tag"><span>🍮</span><b>5 元</b></div>
+      <div class="tag"><span>🍩</span><b>6 元</b></div>
+      <div class="tag"><span>🥐</span><b>8 元</b></div>
+      <div class="tag"><span>🧁</span><b>9 元</b></div>
+    </div></div>
+    <p class="big">買好幾個一樣的東西，<br>用<b style="color:#2f8fd8">乘法</b>算錢最快！</p>
+    <p class="center"><button class="say" data-say="買好幾個一樣的東西，用乘法算錢最快！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="一個甜甜圈 6 元，買 3 個，就是 3 個 6 元，六乘以三，六三十八，要付 18 元。">
+    <h1>🍩 幾元 × 幾個</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="row"><span style="font-size:44px">🍩🍩🍩</span></div>
+      <div class="row" id="coins6"></div>
+      <div class="eq">6 + 6 + 6 = 18</div>
+      <div class="eq"><b>6 元 × 3 個</b> = 18 元</div>
+      <div class="kj">口訣：六三十八</div>
+    </div>
+    <p class="small">一個的價錢寫前面，買幾個寫後面。</p>
+  </section>
+
+  <section class="step" data-auto="自己來買買看！選一樣點心，再按加號和減號，看看要付多少錢。">
+    <h1>🧺 我是小顧客</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="items" id="items">
+        <button class="card on" data-p="5" data-e="🍮"><span>🍮</span><b>5 元</b></button>
+        <button class="card" data-p="6" data-e="🍩"><span>🍩</span><b>6 元</b></button>
+        <button class="card" data-p="8" data-e="🥐"><span>🥐</span><b>8 元</b></button>
+        <button class="card" data-p="9" data-e="🧁"><span>🧁</span><b>9 元</b></button>
+      </div>
+      <div class="cnt"><button id="minus" aria-label="少一個">−</button><b id="num">2 個</b><button id="plus" aria-label="多一個">+</button></div>
+      <div class="basket" id="basket"></div>
+      <div class="eq" id="shopEq"></div>
+      <div class="kj" id="shopKj"></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小安有 50 元，買了 3 個三明治，一個 9 元。可以找回多少元？按按鈕，一步一步算。">
+    <h1>💰 找回多少錢？</h1>
+    <p class="big" style="font-size:22px">小安有 <b>50 元</b>，買 3 個 🥪，<br>一個 9 元，可以找回多少元？</p>
+    <div class="stage">
+      <div class="steps" id="steps">
+        <div>① 先算要付多少：9 × 3 = 27 元（九三二十七）</div>
+        <div>② 再算找回多少：50 − 27 = 23 元</div>
+        <div>🎉 可以找回 <b style="color:#2f8fd8">23 元</b>！</div>
+      </div>
+    </div>
+    <p class="center"><button class="say" id="stepBtn">👉 下一步算式</button></p>
+  </section>
+
+  <section class="step" data-auto="一樣是買東西，哪一邊比較貴呢？兩邊都先算出來，再比一比。">
+    <h1>⚖️ 哪一邊比較貴？</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="vs" id="vs">
+        <div id="vsA"><span>🍩🍩🍩🍩🍩</span><br>6 元買 5 個<i>6 × 5 = 30 元<br>六五三十</i></div>
+        <div id="vsB"><span>🍪🍪🍪🍪</span><br>7 元買 4 個<i>7 × 4 = 28 元<br>七四二十八</i></div>
+      </div>
+    </div>
+    <p class="center"><button class="say" id="vsBtn" data-say="6 乘以 5 等於 30 元，7 乘以 4 等於 28 元。30 比 28 多，所以 5 個甜甜圈比較貴。一個比較便宜，買得多也可能比較貴喔！">🔍 算算看</button></p>
+    <p class="small" id="vsTip">一個比較便宜，買得多也可能比較貴喔！</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！一枝鉛筆 7 元，買 4 枝要付多少元？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">一枝鉛筆 7 元，<br>買 4 枝要付多少元？</p>
+    <div class="quiz" data-why="4 枝 7 元，就是 7 乘以 4，七四二十八，要付 28 元。">
+      <button>11 元</button>
+      <button>24 元</button>
+      <button data-right>28 元</button>
+      <button>32 元</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！豆豆有 60 元，買了 5 個蛋塔，一個 9 元，可以找回多少元？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">豆豆有 60 元，買了 5 個蛋塔，<br>一個 9 元，可以找回多少元？</p>
+    <div class="quiz" data-why="先算 9 乘以 5，九五四十五，要付 45 元。再算 60 減 45，等於 15，可以找回 15 元。">
+      <button>45 元</button>
+      <button data-right>15 元</button>
+      <button>25 元</button>
+      <button>14 元</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var CN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function koujue(a, b) {
+  var p = a * b, r;
+  if (p < 10) r = '得' + CN[p];
+  else if (p === 10) r = '一十';
+  else if (p < 20) r = '十' + CN[p % 10];
+  else r = CN[Math.floor(p / 10)] + '十' + CN[p % 10];
+  return CN[a] + CN[b] + r;
+}
+(function () {
+  var price = 5, emo = '🍮', n = 2;
+  var items = document.getElementById('items');
+  function show(speak) {
+    document.getElementById('num').textContent = n + ' 個';
+    var bk = document.getElementById('basket'); bk.innerHTML = '';
+    for (var i = 0; i < n; i++) { var s = document.createElement('span'); s.textContent = emo; bk.appendChild(s); }
+    document.getElementById('shopEq').innerHTML = '<b>' + price + ' 元 × ' + n + ' 個</b> = ' + price * n + ' 元';
+    var k = koujue(price, n);
+    document.getElementById('shopKj').textContent = '口訣：' + k;
+    if (speak) say(n + ' 個 ' + price + ' 元，' + k + '，要付 ' + price * n + ' 元。');
+  }
+  items.addEventListener('click', function (e) {
+    var b = e.target.closest('.card'); if (!b) return;
+    price = +b.dataset.p; emo = b.dataset.e;
+    [].forEach.call(items.children, function (c) { c.classList.toggle('on', c === b); });
+    show(true);
+  });
+  document.getElementById('plus').onclick = function () { if (n < 9) { n++; show(true); } };
+  document.getElementById('minus').onclick = function () { if (n > 1) { n--; show(true); } };
+  var st = 0, steps = document.getElementById('steps').children;
+  var lines = ['先算要付多少：9 乘以 3，九三二十七，要付 27 元。', '再算找回多少：50 減 27，等於 23 元。', '可以找回 23 元！'];
+  document.getElementById('stepBtn').addEventListener('click', function () {
+    if (st >= steps.length) return;
+    steps[st].classList.add('show'); say(lines[st]); st++;
+    if (st >= steps.length) this.textContent = '🎉 算完了';
+  });
+  document.getElementById('vsBtn').addEventListener('click', function () {
+    document.getElementById('vs').classList.add('show'); document.getElementById('vsA').classList.add('win');
+  });
+  window.onStep = function (i) {
+    if (i === 1) {
+      var c = document.getElementById('coins6'); c.innerHTML = '';
+      for (var g = 0; g < 3; g++) { var grp = document.createElement('span'); grp.style.marginRight = '10px';
+        for (var j = 0; j < 6; j++) { var x = document.createElement('span'); x.className = 'coin'; x.textContent = '1'; x.style.animationDelay = (g * .6 + j * .08) + 's'; x.style.width = x.style.height = '30px'; x.style.fontSize = '13px'; grp.appendChild(x); }
+        c.appendChild(grp); }
+    }
+    if (i === 2) show(false);
+    if (i === 3) { st = 0; [].forEach.call(steps, function (s) { s.classList.remove('show'); }); document.getElementById('stepBtn').textContent = '👉 下一步算式'; }
+    if (i === 4) { document.getElementById('vs').classList.remove('show'); document.getElementById('vsA').classList.remove('win'); }
+  };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
