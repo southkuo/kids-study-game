@@ -526,6 +526,82 @@
       + '<path d="M42 21 L49 23 M62 21 L55 23" stroke="#3e2723" stroke-width="2.2" stroke-linecap="round"/>'
       + '<circle cx="46" cy="25" r="1.9" fill="#212121"/><circle cx="58" cy="25" r="1.9" fill="#212121"/>'
       + '<path d="M46 32 Q52 36 58 32" stroke="#3e2723" stroke-width="2" fill="#fff" stroke-linecap="round"/></svg>',
+    'wind-general': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M34 40 Q56 32 78 40 L88 96 Q56 100 24 96 Z" fill="#004d40" stroke="#00251a" stroke-width="2" stroke-linejoin="round"/>'
+      + '<g fill="#00695c" stroke="#212121" stroke-width="1.6"><rect x="42" y="74" width="10" height="18" rx="3"/><rect x="60" y="74" width="10" height="18" rx="3"/></g>'
+      + '<g fill="#37474f" stroke="#212121" stroke-width="1.4"><rect x="39" y="88" width="15" height="7" rx="2.5"/><rect x="58" y="88" width="15" height="7" rx="2.5"/></g>'
+      + '<path d="M38 44 Q56 38 74 44 L72 76 L40 76 Z" fill="#26a69a" stroke="#00695c" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M46 48 L66 48 L62 62 L50 62 Z" fill="#00695c" stroke="#212121" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M50 54 Q56 50 60 54 Q62 58 56 58 Q52 58 54 55" stroke="#b2ebf2" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+      + '<rect x="40" y="68" width="32" height="5" rx="2" fill="#5d4037"/><circle cx="56" cy="70.5" r="3" fill="#ffca28" stroke="#c77800" stroke-width="1"/>'
+      + '<path d="M30 46 Q36 36 44 42 L40 50 Z M82 46 Q76 36 68 42 L72 50 Z" fill="#00695c" stroke="#212121" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M33 40 L30 32 L37 38 Z M79 40 L82 32 L75 38 Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="1"/>'
+      + '<path d="M74 50 Q80 60 76 70" stroke="#a5d6a7" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="76" cy="71" r="4" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.4"/>'
+      + '<ellipse cx="56" cy="26" rx="13" ry="14" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>'
+      + '<path d="M44 22 Q56 4 68 22 Q62 16 56 16 Q50 16 44 22 Z" fill="#00695c" stroke="#212121" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<path d="M46 16 Q38 8 40 -2 Q44 8 50 13 Z M66 16 Q74 8 72 -2 Q68 8 62 13 Z" fill="#eceff1" stroke="#78909c" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M47 24 L54 27 M65 24 L58 27" stroke="#212121" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<ellipse cx="50" cy="29" rx="3" ry="2.4" fill="#212121"/><ellipse cx="62" cy="29" rx="3" ry="2.4" fill="#212121"/>'
+      + '<circle class="glow" cx="50" cy="29" r="1.6" fill="#64ffda"/><circle class="glow" cx="62" cy="29" r="1.6" fill="#64ffda"/>'
+      + '<path d="M50 35 Q56 39 62 35" stroke="#212121" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M52 35.5 L53 38 L54 36 M58 36 L59 38 L60 35.5" stroke="#fff" stroke-width="1" fill="#fff"/>'
+      + '<path d="M38 50 Q30 58 32 64" stroke="#a5d6a7" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="4" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.4"/>'
+      + '<path d="M30 66 L33 62" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/><path d="M27 61 L37 66" stroke="#ffca28" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M31 61 Q8 50 12 16 Q20 42 37 58 Z" fill="#eceff1" stroke="#78909c" stroke-width="1.6" stroke-linejoin="round"/><path d="M28 56 Q16 44 15 24" stroke="#fff" stroke-width="1.4" fill="none"/>'
+      + '<g class="gust" fill="none" stroke="#80deea" stroke-width="2.2" stroke-linecap="round"><path d="M4 40 Q10 34 4 28 Q-2 24 4 20"/><path d="M8 76 Q18 72 26 78 Q32 82 40 78"/><path d="M86 18 Q94 14 98 20"/></g>'
+      + '</svg>',
+    'fire-general': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M34 40 Q56 32 78 40 L88 96 Q56 100 24 96 Z" fill="#4a0000" stroke="#210000" stroke-width="2" stroke-linejoin="round"/>'
+      + '<g fill="#8e0000" stroke="#212121" stroke-width="1.6"><rect x="42" y="74" width="10" height="18" rx="3"/><rect x="60" y="74" width="10" height="18" rx="3"/></g>'
+      + '<g fill="#37474f" stroke="#212121" stroke-width="1.4"><rect x="39" y="88" width="15" height="7" rx="2.5"/><rect x="58" y="88" width="15" height="7" rx="2.5"/></g>'
+      + '<path d="M38 44 Q56 38 74 44 L72 76 L40 76 Z" fill="#e53935" stroke="#8e0000" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M46 48 L66 48 L62 62 L50 62 Z" fill="#8e0000" stroke="#212121" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M56 51 Q61 55 59 60 Q57 62 56 59 Q55 62 53 60 Q51 55 56 51 Z" fill="#ffca28"/>'
+      + '<rect x="40" y="68" width="32" height="5" rx="2" fill="#5d4037"/><circle cx="56" cy="70.5" r="3" fill="#ffca28" stroke="#c77800" stroke-width="1"/>'
+      + '<path d="M30 46 Q36 36 44 42 L40 50 Z M82 46 Q76 36 68 42 L72 50 Z" fill="#8e0000" stroke="#212121" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M33 40 L30 32 L37 38 Z M79 40 L82 32 L75 38 Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="1"/>'
+      + '<path d="M74 50 Q80 60 76 70" stroke="#ef9a9a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="76" cy="71" r="4" fill="#ef9a9a" stroke="#b71c1c" stroke-width="1.4"/>'
+      + '<ellipse cx="56" cy="26" rx="13" ry="14" fill="#ef9a9a" stroke="#b71c1c" stroke-width="2"/>'
+      + '<path d="M44 22 Q56 4 68 22 Q62 16 56 16 Q50 16 44 22 Z" fill="#8e0000" stroke="#212121" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<path d="M46 16 Q38 8 40 -2 Q44 8 50 13 Z M66 16 Q74 8 72 -2 Q68 8 62 13 Z" fill="#eceff1" stroke="#78909c" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M47 24 L54 27 M65 24 L58 27" stroke="#212121" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<ellipse cx="50" cy="29" rx="3" ry="2.4" fill="#212121"/><ellipse cx="62" cy="29" rx="3" ry="2.4" fill="#212121"/>'
+      + '<circle class="glow" cx="50" cy="29" r="1.6" fill="#ffea00"/><circle class="glow" cx="62" cy="29" r="1.6" fill="#ffea00"/>'
+      + '<path d="M50 35 Q56 39 62 35" stroke="#212121" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M52 35.5 L53 38 L54 36 M58 36 L59 38 L60 35.5" stroke="#fff" stroke-width="1" fill="#fff"/>'
+      + '<path d="M38 50 Q30 58 32 64" stroke="#ef9a9a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="4" fill="#ef9a9a" stroke="#b71c1c" stroke-width="1.4"/>'
+      + '<path d="M30 66 L33 61" stroke="#4e342e" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<path class="whip" d="M30 64 Q16 74 10 60 Q4 46 14 40 Q24 34 16 24 Q10 16 18 8" stroke="#ff7043" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+      + '<path class="whip" d="M30 64 Q16 74 10 60 Q4 46 14 40 Q24 34 16 24 Q10 16 18 8" stroke="#ffeb3b" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="3 5"/>'
+      + '<path class="flame" d="M18 8 Q12 2 18 -4 Q20 2 24 0 Q24 6 18 8 Z" fill="#ff9800"/>'
+      + '</svg>',
+    'earth-general': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<path d="M34 40 Q56 32 78 40 L88 96 Q56 100 24 96 Z" fill="#3e2723" stroke="#1b0f0a" stroke-width="2" stroke-linejoin="round"/>'
+      + '<g fill="#4e342e" stroke="#212121" stroke-width="1.6"><rect x="42" y="74" width="10" height="18" rx="3"/><rect x="60" y="74" width="10" height="18" rx="3"/></g>'
+      + '<g fill="#37474f" stroke="#212121" stroke-width="1.4"><rect x="39" y="88" width="15" height="7" rx="2.5"/><rect x="58" y="88" width="15" height="7" rx="2.5"/></g>'
+      + '<path d="M38 44 Q56 38 74 44 L72 76 L40 76 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M46 48 L66 48 L62 62 L50 62 Z" fill="#4e342e" stroke="#212121" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M51 58 L56 51 L61 58 Z" fill="#c5e1a5" stroke="#33691e" stroke-width="1"/>'
+      + '<rect x="40" y="68" width="32" height="5" rx="2" fill="#5d4037"/><circle cx="56" cy="70.5" r="3" fill="#ffca28" stroke="#c77800" stroke-width="1"/>'
+      + '<path d="M30 46 Q36 36 44 42 L40 50 Z M82 46 Q76 36 68 42 L72 50 Z" fill="#4e342e" stroke="#212121" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M33 40 L30 32 L37 38 Z M79 40 L82 32 L75 38 Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="1"/>'
+      + '<path d="M74 50 Q80 60 76 70" stroke="#bcaaa4" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="76" cy="71" r="4" fill="#bcaaa4" stroke="#4e342e" stroke-width="1.4"/>'
+      + '<ellipse cx="56" cy="26" rx="13" ry="14" fill="#bcaaa4" stroke="#4e342e" stroke-width="2"/>'
+      + '<path d="M44 22 Q56 4 68 22 Q62 16 56 16 Q50 16 44 22 Z" fill="#4e342e" stroke="#212121" stroke-width="1.6" stroke-linejoin="round"/>'
+      + '<path d="M46 16 Q38 8 40 -2 Q44 8 50 13 Z M66 16 Q74 8 72 -2 Q68 8 62 13 Z" fill="#eceff1" stroke="#78909c" stroke-width="1.2" stroke-linejoin="round"/>'
+      + '<path d="M47 24 L54 27 M65 24 L58 27" stroke="#212121" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<ellipse cx="50" cy="29" rx="3" ry="2.4" fill="#212121"/><ellipse cx="62" cy="29" rx="3" ry="2.4" fill="#212121"/>'
+      + '<circle class="glow" cx="50" cy="29" r="1.6" fill="#ffab40"/><circle class="glow" cx="62" cy="29" r="1.6" fill="#ffab40"/>'
+      + '<path d="M50 35 Q56 39 62 35" stroke="#212121" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M52 35.5 L53 38 L54 36 M58 36 L59 38 L60 35.5" stroke="#fff" stroke-width="1" fill="#fff"/>'
+      + '<g class="shieldg"><path d="M14 44 L40 40 L42 66 Q30 84 16 72 Q8 60 14 44 Z" fill="#8d6e63" stroke="#3e2723" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<path d="M18 48 L37 45 L38 64 Q29 77 19 69 Q13 60 18 48 Z" fill="#a1887f" stroke="#5d4037" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M22 54 L28 50 L34 55 L32 63 L25 65 Z" fill="#78909c" stroke="#455a64" stroke-width="1.4" stroke-linejoin="round"/><path d="M26 56 L30 58 M28 60 L31 61" stroke="#cfd8dc" stroke-width="1"/>'
+      + '<g fill="#ffca28" stroke="#c77800" stroke-width=".8"><circle cx="17" cy="47" r="1.6"/><circle cx="38" cy="43" r="1.6"/><circle cx="39" cy="64" r="1.6"/><circle cx="18" cy="68" r="1.6"/></g></g>'
+      + '</svg>',
+  };
+  // 有些敵人有專屬招式：只要這個敵人出場，就用它的招式（除非當天另外指定 foeMoves）
+  const ART_MOVES = {
+    'wind-general': [['風刀斬', '💨'], ['旋風彎刀', '🌀'], ['疾風千刃', '🍃']],
+    'fire-general': [['火鞭抽擊', '🔥'], ['烈焰鞭舞', '🌋'], ['火龍鞭', '☄️']],
+    'earth-general': [['大地之拳', '👊'], ['岩石巨拳', '🪨'], ['震地拳', '💥']],
   };
   const artHTML = (icon) => (String(icon).startsWith('svg:') ? (BATTLE_ART[icon.slice(4)] || '❓') : esc(icon));
   // 太空主題：主角坐在太空飛行船裡
@@ -581,6 +657,8 @@
     storm: { moves: [['大地之錘', '🔨'], ['旋風斬', '🌪️'], ['避雷神劍', '🗡️']], special: ['雷霆萬鈞斬', '⚡'], foeMoves: [['閃電爪', '⚡'], ['雷光衝刺', '💨'], ['雷電吼', '🌩️']] },
     savanna: { moves: [['破甲重錘', '🔨'], ['穿甲長槍', '🔱'], ['雷霆一擊', '⚡']], special: ['鋼鐵粉碎拳', '💥'], foeMoves: [['犀角衝撞', '💢'], ['鐵甲頂撞', '🛡️'], ['塵土狂奔', '💨']] },
     autumn: {},
+    gale: { moves: [['大地屏障', '🛡️'], ['逆風神劍', '🗡️'], ['定風鎖鏈', '⛓️']], special: ['風止天晴斬', '☀️'] },
+    canyon: { moves: [['破岩重錘', '🔨'], ['雷霆一擊', '⚡'], ['穿石長槍', '🔱']], special: ['開山大劈', '💥'] },
     meadow: { moves: [['捕蟲網', '🥅'], ['花粉旋風', '🌼'], ['蜂蜜陷阱', '🍯']], special: ['大網一網打盡', '🕸️'], foeMoves: [['毒針連刺', '💥'], ['嗡嗡突擊', '🐝'], ['蜂群包圍', '🌀']] },
     ring: { moves: [['過肩摔', '🤼'], ['熊抱絞技', '🐻'], ['飛身壓制', '💥'], ['鎖臂技', '💪']], special: ['超級旋轉摔', '🌪️'], foeMoves: [['部落頭槌', '💢'], ['大地落地摔', '💥'], ['鐵臂絞技', '💪']] },
     arctic: { moves: [['烈焰劍', '🔥'], ['火球術', '☄️'], ['太陽光束', '☀️']], special: ['極光烈焰斬', '🔥'], foeMoves: [['冰爪拍擊', '🐾'], ['暴風雪', '🌨️'], ['冰山壓頂', '🧊']] },
@@ -607,7 +685,7 @@
     return {
       theme: (BATTLE_THEMES[b.theme] ? b.theme : '') + (['punch', 'arrow', 'sling', 'wrestle'].includes(b.fx) ? ' fx-' + b.fx : ''),
       heroHTML: th.ship ? shipHTML() : th.sub ? subHTML() : th.boat ? boatHTML() : b.fx === 'arrow' ? archerHTML() : b.fx === 'sling' ? slingHTML() : null,
-      st: { moves: b.moves || th.moves || base.moves, special: b.special || th.special || base.special, foeMoves: b.foeMoves || th.foeMoves || base.foeMoves },
+      st: { moves: b.moves || th.moves || base.moves, special: b.special || th.special || base.special, foeMoves: b.foeMoves || (b.foe && b.foe.icon && ART_MOVES[String(b.foe.icon).replace(/^svg:/, '')]) || th.foeMoves || base.foeMoves },
       foe: b.foe && b.foe.name ? { name: b.foe.name, icon: b.foe.icon || '👾' } : defFoe,
     };
   }
