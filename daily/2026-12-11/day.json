@@ -1,0 +1,382 @@
+{
+  "date": "2026-12-11",
+  "theme": "烘焙坊的香香點心",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "短文閱讀：阿寶做餅乾",
+      "battle": {
+        "theme": "gale",
+        "foe": {
+          "name": "風之妖神將軍",
+          "icon": "svg:wind-general"
+        },
+        "moves": [
+          [
+            "讀書旋風拳",
+            "📖"
+          ],
+          [
+            "餅乾飛盤",
+            "🍪"
+          ],
+          [
+            "擀麵棍敲敲",
+            "🥖"
+          ]
+        ],
+        "special": [
+          "香噴噴大爆發",
+          "🌟"
+        ]
+      },
+      "questions": [
+        {
+          "text": "阿寶在什麼時候做餅乾？",
+          "options": [
+            "星期六早上",
+            "星期六晚上",
+            "星期日早上"
+          ],
+          "answer": "星期六早上",
+          "say": "阿寶在什麼時候做餅乾？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "短文第一句就說了：「<b>星期六早上</b>，阿寶和媽媽一起做餅乾。」<br>找「什麼時候」，就去找有星期、早上、晚上的地方。"
+        },
+        {
+          "text": "阿寶和誰一起做餅乾？",
+          "options": [
+            "媽媽",
+            "爸爸",
+            "奶奶"
+          ],
+          "answer": "媽媽",
+          "say": "阿寶和誰一起做餅乾？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "短文說「阿寶和<b>媽媽</b>一起做餅乾」。<br>奶奶是後來收到餅乾的人，不是一起做的人喔！"
+        },
+        {
+          "text": "做餅乾的時候，阿寶<b>先</b>做什麼？",
+          "options": [
+            "把麵粉和雞蛋拌一拌",
+            "把麵團放進烤箱",
+            "把餅乾裝進小盒子"
+          ],
+          "answer": "把麵粉和雞蛋拌一拌",
+          "say": "做餅乾的時候，阿寶先做什麼？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "短文說「阿寶<b>先</b>把麵粉和雞蛋拌一拌，媽媽<b>再</b>把麵團放進烤箱」。<br>看到「先」，就知道這是第一件事。"
+        },
+        {
+          "text": "是誰把麵團放進烤箱？",
+          "options": [
+            "媽媽",
+            "阿寶",
+            "奶奶"
+          ],
+          "answer": "媽媽",
+          "say": "是誰把麵團放進烤箱？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "「<b>媽媽</b>再把麵團放進烤箱」。烤箱很燙，所以是媽媽來放，阿寶負責攪拌。"
+        },
+        {
+          "text": "餅乾烤了多久，廚房就香噴噴的？",
+          "options": [
+            "二十分鐘",
+            "十分鐘",
+            "一個小時"
+          ],
+          "answer": "二十分鐘",
+          "say": "餅乾烤了多久，廚房就香噴噴的？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "短文說「過了<b>二十分鐘</b>，廚房裡香噴噴的」。<br>問「多久」，就找有分鐘、小時的地方。"
+        },
+        {
+          "text": "「香噴噴」是用哪裡感覺到的？",
+          "options": [
+            "鼻子",
+            "耳朵",
+            "眼睛"
+          ],
+          "answer": "鼻子",
+          "say": "「香噴噴」是用哪裡感覺到的？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "香香的味道要用<b>鼻子</b>聞。<br>耳朵是聽聲音，眼睛是看東西，都聞不到香味喔！"
+        },
+        {
+          "text": "阿寶把餅乾送給誰？",
+          "options": [
+            "隔壁的奶奶",
+            "媽媽",
+            "班上的同學"
+          ],
+          "answer": "隔壁的奶奶",
+          "say": "阿寶把餅乾送給誰？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "短文說阿寶把餅乾裝進小盒子，「送給<b>隔壁的奶奶</b>」。"
+        },
+        {
+          "text": "阿寶<b>為什麼</b>要送餅乾給奶奶？",
+          "options": [
+            "因為奶奶常常請他吃水果",
+            "因為今天是奶奶的生日",
+            "因為奶奶不會做餅乾"
+          ],
+          "answer": "因為奶奶常常請他吃水果",
+          "say": "阿寶為什麼要送餅乾給奶奶？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六早上，阿寶和媽媽一起做餅乾。阿寶先把麵粉和雞蛋拌一拌，媽媽再把麵團放進烤箱。過了二十分鐘，廚房裡香噴噴的。阿寶把餅乾裝進小盒子，送給隔壁的奶奶，因為奶奶常常請他吃水果。</div>",
+          "explain": "問「為什麼」，就找「<b>因為</b>」後面的話：「因為奶奶常常請他吃水果」。<br>奶奶對阿寶好，阿寶也想回送禮物謝謝她。短文沒有說到生日喔！"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Snack time 點心時間",
+      "record": false,
+      "items": [
+        {
+          "q": "Do you like to help cook in the kitchen?",
+          "zh": "你喜歡在廚房幫忙煮東西嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👍 喜歡",
+                  "en": "Yes, I do. I like to help my mom cook.",
+                  "zh": "喜歡，我喜歡幫媽媽煮東西。"
+                },
+                {
+                  "pick": "👀 喜歡在旁邊看",
+                  "en": "No, I don't. I like to watch.",
+                  "zh": "不喜歡，我喜歡在旁邊看。"
+                },
+                {
+                  "pick": "🥚 打蛋",
+                  "en": "Yes, I do. I can crack the eggs.",
+                  "zh": "喜歡，我會打蛋。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What snack do you like after school?",
+          "zh": "放學後你喜歡吃什麼點心？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍪 餅乾",
+                  "en": "I like to eat cookies after school.",
+                  "zh": "放學後我喜歡吃餅乾。"
+                },
+                {
+                  "pick": "🍰 蛋糕",
+                  "en": "I like to eat cake after school.",
+                  "zh": "放學後我喜歡吃蛋糕。"
+                },
+                {
+                  "pick": "🍎 水果",
+                  "en": "I like to eat fruit after school.",
+                  "zh": "放學後我喜歡吃水果。"
+                },
+                {
+                  "pick": "🍠 地瓜",
+                  "en": "I like to eat sweet potatoes after school.",
+                  "zh": "放學後我喜歡吃地瓜。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「oven」是什麼意思？",
+          "options": [
+            "烤箱",
+            "冰箱",
+            "水槽",
+            "餐桌"
+          ],
+          "answer": "烤箱",
+          "say": "oven",
+          "lang": "en",
+          "explain": "oven 是<b>烤箱</b>，烤餅乾、烤蛋糕都要用它。<br>冰箱是 fridge，水槽是 sink，餐桌是 table。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "cookie",
+            "cake",
+            "candy",
+            "bread"
+          ],
+          "answer": "cookie",
+          "visual": "<div style=\"font-size:64px\">🍪</div>",
+          "lang": "en",
+          "explain": "圓圓的、上面有巧克力豆的是 <b>cookie</b>（餅乾）。<br>cake 是蛋糕，candy 是糖果，bread 是麵包。"
+        },
+        {
+          "text": "選出正確的字：<br>My mom ___ cookies every Sunday.",
+          "options": [
+            "bakes",
+            "bake",
+            "baking"
+          ],
+          "answer": "bakes",
+          "say": "My mom, blank, cookies every Sunday.",
+          "lang": "en",
+          "explain": "主詞是 My mom（她，一個人），每天、每週常做的事，動詞要加 s：<b>bakes</b>。<br>I bake、We bake 才不用加 s。"
+        },
+        {
+          "text": "哪一句的順序是對的？",
+          "options": [
+            "Can you help me wash the cups?",
+            "Can help you me wash the cups?",
+            "You can help me wash the cups?",
+            "Can you me help wash the cups?"
+          ],
+          "answer": "Can you help me wash the cups?",
+          "lang": "en",
+          "explain": "問別人「你可以……嗎？」要用 <b>Can you</b> 開頭，再接 help me（幫我）、wash the cups（洗杯子）。<br>Can you help me wash the cups? 意思是「你可以幫我洗杯子嗎？」"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Please put the cake in the fridge.",
+            "Please put the cake in the oven.",
+            "Please put the cookies in the fridge."
+          ],
+          "answer": "Please put the cake in the fridge.",
+          "say": "Please put the cake in the fridge.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 Please put the cake in the <b>fridge</b>.（請把蛋糕放進冰箱。）<br>fridge 是冰箱，oven 是烤箱；cake 是蛋糕，cookies 是餅乾。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "乘法和錢幣：買幾個要付多少、找回多少",
+      "battle": {
+        "theme": "canyon",
+        "foe": {
+          "name": "大地妖神將軍",
+          "icon": "svg:earth-general"
+        },
+        "moves": [
+          [
+            "金幣飛彈",
+            "🪙"
+          ],
+          [
+            "麵包回力鏢",
+            "🥐"
+          ],
+          [
+            "乘法閃電",
+            "⚡"
+          ]
+        ],
+        "special": [
+          "九九乘法大砲",
+          "💥"
+        ]
+      },
+      "questions": [
+        {
+          "text": "一個布丁 5 元，買 4 個要付多少元？",
+          "options": [
+            "20",
+            "9",
+            "25",
+            "15"
+          ],
+          "answer": "20",
+          "explain": "4 個 5 元，就是 5 × 4。口訣「五四二十」，所以要付 <b>20</b> 元。<br>不是 5 + 4 = 9 喔，買 4 個要把 4 個 5 元合起來。",
+          "visual": "<div style=\"font-size:30px\">🍮🍮🍮🍮</div>"
+        },
+        {
+          "text": "一個紅豆麵包 8 元，買 3 個要付多少元？",
+          "options": [
+            "24",
+            "11",
+            "32",
+            "21"
+          ],
+          "answer": "24",
+          "explain": "3 個 8 元是 8 × 3，口訣「八三二十四」，所以要付 <b>24</b> 元。"
+        },
+        {
+          "text": "一包餅乾 9 元，媽媽買了 6 包，一共要付多少元？",
+          "options": [
+            "54",
+            "15",
+            "45",
+            "63"
+          ],
+          "answer": "54",
+          "explain": "6 包 9 元是 9 × 6，口訣「九六五十四」，所以要付 <b>54</b> 元。<br>45 是 9 × 5，63 是 9 × 7，數量要看清楚喔！"
+        },
+        {
+          "text": "一杯豆漿 15 元，一個饅頭 6 元。<br>買 1 杯豆漿和 2 個饅頭，一共要付多少元？",
+          "options": [
+            "27",
+            "21",
+            "33",
+            "42"
+          ],
+          "answer": "27",
+          "explain": "先算 2 個饅頭：6 × 2 = 12 元（六二十二）。<br>再加上豆漿：15 + 12 = <b>27</b> 元。<br>21 是只算了 1 個饅頭喔！"
+        },
+        {
+          "text": "小安有 50 元，買了 3 個甜甜圈，一個 7 元。<br>可以找回多少元？",
+          "options": [
+            "29",
+            "21",
+            "31",
+            "43"
+          ],
+          "answer": "29",
+          "explain": "先算甜甜圈要付多少：7 × 3 = 21 元（七三二十一）。<br>再算找回：50 − 21 = <b>29</b> 元。<br>21 是要付的錢，不是找回的錢喔！"
+        },
+        {
+          "text": "一個菠蘿麵包 8 元，一個奶油麵包 9 元。<br>買 5 個菠蘿麵包和買 4 個奶油麵包，哪一個比較貴？",
+          "options": [
+            "5 個菠蘿麵包比較貴",
+            "4 個奶油麵包比較貴",
+            "一樣貴"
+          ],
+          "answer": "5 個菠蘿麵包比較貴",
+          "explain": "5 個菠蘿麵包：8 × 5 = 40 元（八五四十）。<br>4 個奶油麵包：9 × 4 = 36 元（九四三十六）。<br>40 比 36 大，所以 <b>5 個菠蘿麵包比較貴</b>。一個比較便宜，買得多也可能比較貴喔！"
+        },
+        {
+          "text": "爸爸拿 100 元，買了 7 個小蛋糕，一個 9 元。<br>可以找回多少元？",
+          "options": [
+            "37",
+            "47",
+            "63",
+            "33"
+          ],
+          "answer": "37",
+          "explain": "先算 7 個小蛋糕：9 × 7 = 63 元（九七六十三）。<br>再算找回：100 − 63 = <b>37</b> 元。<br>100 − 63 要退位：個位 0 不夠減 3，要向十位借喔！"
+        },
+        {
+          "text": "小米有 1 個 50 元硬幣和 3 個 10 元硬幣。<br>她買了 9 顆糖果，一顆 8 元，還剩多少元？",
+          "options": [
+            "8",
+            "18",
+            "72",
+            "2"
+          ],
+          "answer": "8",
+          "explain": "先數小米的錢：50 + 10 + 10 + 10 = 80 元。<br>再算糖果：8 × 9 = 72 元（八九七十二）。<br>最後 80 − 72 = <b>8</b> 元。",
+          "visual": "<div style=\"font-size:30px\">🪙50　🪙10　🪙10　🪙10</div>"
+        }
+      ]
+    }
+  }
+}
