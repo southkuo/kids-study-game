@@ -397,5 +397,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "週末複習：野餐籃裡的字",
+      "summary": "複習土、石、衤、礻、犭、虫六個部首，玩送字回家、門字家族、相反詞翻翻卡，再當閱讀小偵探。",
+      "file": "daily/2026-12-12/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Let's Have a Picnic!",
+      "summary": "學野餐單字（basket、blanket、sandwich…），打包野餐籃，練習 There is / There are 和 under、on、in、next to。",
+      "file": "daily/2026-12-12/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "週末複習：公園野餐闖關",
+      "summary": "四個闖關站複習千以內的數、分裝、倍、月曆和時間，最後用乘法和減法算找錢。",
+      "file": "daily/2026-12-12/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "螞蟻來野餐",
+      "summary": "認識螞蟻的頭、胸、腹和觸角，看螞蟻怎麼跟著氣味排成一條線，參觀地底下的蟻窩。",
+      "file": "daily/2026-12-12/lessons/science.html"
+    }
+  ]
 }

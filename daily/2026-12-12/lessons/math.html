@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末複習：公園野餐闖關</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.map { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+.map div { padding: 14px 8px; border-radius: 18px; background: #e3f2fd; text-align: center; font-size: 20px; font-weight: 900; color: #1b5e98; opacity: 0; }
+.map div span { display: block; font-size: 46px; }
+.stage.go .map div { animation: rise .6s ease-out forwards; }
+.map div:nth-child(2) { animation-delay: .4s !important; } .map div:nth-child(3) { animation-delay: .8s !important; } .map div:nth-child(4) { animation-delay: 1.2s !important; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.8); } to { opacity: 1; transform: none; } }
+.pv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.pv > div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border-radius: 16px; background: #f5f9ff; }
+.pv h3 { margin: 0; font-size: 20px; color: #1b5e98; }
+.pv .d { font-size: 40px; font-weight: 900; }
+.pv .ctl { display: flex; gap: 6px; }
+.pv .ctl button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #2f8fd8; color: #fff; font: inherit; font-size: 26px; font-weight: 900; box-shadow: 0 3px 0 #1b5e98; cursor: pointer; }
+.blocks { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 40px; }
+.b100 { width: 26px; height: 26px; border-radius: 4px; background: repeating-linear-gradient(90deg, #2f8fd8 0 2px, #7cc0f2 2px 5.2px); }
+.b10 { width: 6px; height: 26px; border-radius: 2px; background: #f39c12; }
+.b1 { width: 8px; height: 8px; border-radius: 2px; background: #e5484d; }
+.numbig { width: 100%; text-align: center; font-size: clamp(34px, 9vw, 50px); font-weight: 900; color: #1b5e98; }
+.numbig small { display: block; font-size: 22px; color: #2b2112; }
+.sizes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.sizes button { min-width: 96px; min-height: 52px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; font: inherit; font-size: 19px; font-weight: 900; color: #1b5e98; cursor: pointer; }
+.sizes button.on { background: #2f8fd8; color: #fff; box-shadow: 0 4px 0 #1b5e98; }
+.bags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; min-height: 80px; }
+.bag { padding: 6px 8px; border-radius: 12px 12px 18px 18px; border: 3px dashed #2f8fd8; background: #f5f9ff; font-size: 24px; line-height: 1.2; max-width: 130px; text-align: center; animation: rise .4s ease-out backwards; }
+.eq { font-size: clamp(22px, 6vw, 30px); font-weight: 900; text-align: center; width: 100%; }
+.eq b { color: #2f8fd8; }
+.kj { font-size: 22px; font-weight: 900; color: #e5484d; text-align: center; width: 100%; min-height: 1.5em; }
+.rows { width: 100%; display: grid; gap: 6px; }
+.rows div { font-size: 30px; text-align: center; padding: 4px; border-radius: 12px; background: #f5f9ff; animation: rise .35s ease-out backwards; }
+.rows div b { font-size: 17px; color: #1b5e98; margin-left: 6px; vertical-align: middle; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; max-width: 420px; }
+.cal div { display: grid; place-items: center; height: 40px; border-radius: 10px; font-size: 18px; font-weight: 900; background: #f5f9ff; }
+.cal .h { background: none; color: #1b5e98; }
+.cal .h:first-child, .cal .h:last-child { color: #e5484d; }
+.cal .e { background: none; }
+.cal .today { background: #ffe38a; box-shadow: 0 0 0 3px #e09a12; }
+.cal .pass { background: #cfe8fb; }
+.cal .at { background: #2f8fd8; color: #fff; animation: rise .3s ease-out; }
+.timebox { width: 100%; padding: 12px; border-radius: 16px; background: #fff3c4; text-align: center; font-size: clamp(19px, 5vw, 23px); font-weight: 900; }
+.qbox { margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="週末去公園野餐！一路上有四個闖關站：數字站、分裝站、倍數站、月曆時間站。我們一站一站闖過去！">
+    <h1>🧺 公園野餐闖關</h1>
+    <div class="stage" id="open">
+      <div class="map">
+        <div><span>🔢</span>① 數字站</div>
+        <div><span>🍓</span>② 分裝站</div>
+        <div><span>🍙</span>③ 倍數站</div>
+        <div><span>📅</span>④ 月曆時間站</div>
+      </div>
+    </div>
+    <p class="big">複習這個星期學過的數學，<br>一站一站闖過去！</p>
+    <p class="center"><button class="say" data-say="複習這個星期學過的數學，一站一站闖過去！">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="第一站，數字站。按加號和減號，改變百位、十位、個位，看看會變成什麼數。十位沒有的時候，要寫 0 喔！">
+    <h1>🔢 ① 數字站</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="pv" id="pv">
+        <div><h3>百位</h3><div class="d">4</div><div class="ctl"><button data-i="0" data-d="-1" aria-label="百位減一">−</button><button data-i="0" data-d="1" aria-label="百位加一">+</button></div><div class="blocks"></div></div>
+        <div><h3>十位</h3><div class="d">0</div><div class="ctl"><button data-i="1" data-d="-1" aria-label="十位減一">−</button><button data-i="1" data-d="1" aria-label="十位加一">+</button></div><div class="blocks"></div></div>
+        <div><h3>個位</h3><div class="d">7</div><div class="ctl"><button data-i="2" data-d="-1" aria-label="個位減一">−</button><button data-i="2" data-d="1" aria-label="個位加一">+</button></div><div class="blocks"></div></div>
+      </div>
+      <div class="numbig" id="pvNum"></div>
+    </div>
+    <p class="small">🟦 一百　🟧 一十　🟥 一</p>
+  </section>
+
+  <section class="step" data-auto="第二站，分裝站。24 顆草莓，每幾顆裝一袋，可以裝幾袋？選一選每袋裝幾顆。">
+    <h1>🍓 ② 分裝站</h1>
+    <div class="stage" style="flex-direction:column">
+      <p class="small" style="margin:0">一共有 <b style="color:#e5484d">24 顆</b>草莓，每袋裝幾顆？</p>
+      <div class="sizes" id="sizes">
+        <button data-n="3">每袋 3 顆</button><button data-n="4" class="on">每袋 4 顆</button><button data-n="6">每袋 6 顆</button><button data-n="8">每袋 8 顆</button>
+      </div>
+      <div class="bags" id="bags"></div>
+      <div class="eq" id="bagEq"></div>
+      <div class="kj" id="bagKj"></div>
+    </div>
+    <p class="small">想一想：每袋幾顆 × 幾袋 = 24</p>
+  </section>
+
+  <section class="step" data-auto="第三站，倍數站。小樂有 3 個飯糰。小安的飯糰是小樂的幾倍？按按鈕看看。">
+    <h1>🍙 ③ 倍數站</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="sizes" id="times">
+        <button data-n="2">2 倍</button><button data-n="3">3 倍</button><button data-n="4" class="on">4 倍</button><button data-n="5">5 倍</button>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="eq" id="tEq"></div>
+      <div class="kj" id="tKj"></div>
+    </div>
+    <p class="small">3 的 4 倍，就是 4 個 3，用乘法算，不是 3 + 4！</p>
+  </section>
+
+  <section class="step" data-auto="第四站，月曆時間站。今天是 12 月 12 日星期六。按再過 1 天，看看是幾月幾日、星期幾。">
+    <h1>📅 ④ 月曆時間站</h1>
+    <div class="stage" style="flex-direction:column">
+      <div style="font-size:22px;font-weight:900;color:#1b5e98">2026 年 12 月</div>
+      <div class="cal" id="cal"></div>
+      <div class="eq" id="calTxt" style="font-size:22px"></div>
+      <p class="center" style="margin:0"><button class="say" id="dayPlus">➕ 再過 1 天</button><button class="say" id="dayReset">🔄 回到今天</button></p>
+      <div class="timebox" data-say="1 小時是 60 分。1 小時 15 分，就是 60 加 15，等於 75 分。1 小時不是 100 分喔！">⏰ 1 小時 = 60 分<br>1 小時 15 分 = 60 + 15 = <b style="color:#2f8fd8">75 分</b></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="終點小測驗！先想一想要用乘法還是減法，再選答案。">
+    <h1>🏁 終點小測驗</h1>
+    <div class="qbox">
+      <p class="big">1. 32 顆葡萄，每 4 顆裝一袋，<br>可以裝幾袋？</p>
+      <div class="quiz" data-why="四八三十二，4 乘以 8 等於 32，所以可以裝 8 袋。">
+        <button>6 袋</button>
+        <button data-right>8 袋</button>
+        <button>28 袋</button>
+        <button>36 袋</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">2. 一個熱狗 8 元，買 3 個，<br>付 50 元，可以找回多少元？</p>
+      <div class="quiz" data-why="先算 8 乘以 3，八三二十四，要付 24 元。再算 50 減 24，等於 26，可以找回 26 元。">
+        <button>24 元</button>
+        <button>34 元</button>
+        <button data-right>26 元</button>
+        <button>16 元</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var CN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function koujue(a, b) {
+  var p = a * b, r;
+  if (p < 10) r = '得' + CN[p];
+  else if (p === 10) r = '一十';
+  else if (p < 20) r = '十' + CN[p % 10];
+  else r = CN[Math.floor(p / 10)] + '十' + CN[p % 10];
+  return CN[a] + CN[b] + r;
+}
+function readNum(h, t, o) {
+  if (!h && !t && !o) return '零';
+  var s = '';
+  if (h) s += CN[h] + '百';
+  if (t) s += (!h && t === 1 ? '' : CN[t]) + '十';
+  else if (h && o) s += '零';
+  if (o) s += CN[o];
+  return s;
+}
+(function () {
+  var pv = [4, 0, 7], cols = document.getElementById('pv').children;
+  function showPv(speak) {
+    for (var i = 0; i < 3; i++) {
+      cols[i].querySelector('.d').textContent = pv[i];
+      var bl = cols[i].querySelector('.blocks'); bl.innerHTML = '';
+      for (var j = 0; j < pv[i]; j++) { var x = document.createElement('i'); x.className = ['b100', 'b10', 'b1'][i]; bl.appendChild(x); }
+    }
+    var n = pv[0] * 100 + pv[1] * 10 + pv[2], r = readNum(pv[0], pv[1], pv[2]);
+    document.getElementById('pvNum').innerHTML = n + '<small>' + pv[0] + ' 個百、' + pv[1] + ' 個十、' + pv[2] + ' 個一<br>讀作「' + r + '」</small>';
+    if (speak) say(pv[0] + '個百，' + pv[1] + '個十，' + pv[2] + '個一，是' + r + '。');
+  }
+  document.getElementById('pv').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var i = +b.dataset.i, v = pv[i] + (+b.dataset.d);
+    if (v < 0 || v > 9) return;
+    pv[i] = v; showPv(true);
+  });
+  var size = 4;
+  function showBags(speak) {
+    var n = 24 / size, bags = document.getElementById('bags'); bags.innerHTML = '';
+    for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.className = 'bag'; d.style.animationDelay = i * .12 + 's'; d.textContent = new Array(size + 1).join('🍓'); bags.appendChild(d); }
+    document.getElementById('bagEq').innerHTML = '每袋 ' + size + ' 顆，可以裝 <b>' + n + ' 袋</b>';
+    var k = koujue(size, n);
+    document.getElementById('bagKj').textContent = '口訣：' + k + '（' + size + ' × ' + n + ' = 24）';
+    [].forEach.call(document.getElementById('sizes').children, function (c) { c.classList.toggle('on', +c.dataset.n === size); });
+    if (speak) say('每袋裝' + size + '顆，' + k + '，可以裝' + n + '袋。');
+  }
+  document.getElementById('sizes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; size = +b.dataset.n; showBags(true);
+  });
+  var times = 4;
+  function showTimes(speak) {
+    var rows = document.getElementById('rows'); rows.innerHTML = '';
+    var a = document.createElement('div'); a.innerHTML = '🍙🍙🍙<b>小樂 3 個</b>'; rows.appendChild(a);
+    var bb = document.createElement('div'); bb.style.animationDelay = '.2s';
+    var t = ''; for (var i = 0; i < times; i++) t += '🍙🍙🍙 ';
+    bb.innerHTML = t + '<b>小安</b>'; rows.appendChild(bb);
+    var k = koujue(3, times);
+    document.getElementById('tEq').innerHTML = '3 的 ' + times + ' 倍 = <b>3 × ' + times + ' = ' + 3 * times + '</b>';
+    document.getElementById('tKj').textContent = '口訣：' + k;
+    [].forEach.call(document.getElementById('times').children, function (c) { c.classList.toggle('on', +c.dataset.n === times); });
+    if (speak) say('3 的 ' + times + ' 倍，就是 ' + times + ' 個 3，' + k + '，小安有 ' + 3 * times + ' 個飯糰。');
+  }
+  document.getElementById('times').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; times = +b.dataset.n; showTimes(true);
+  });
+  var WK = ['日', '一', '二', '三', '四', '五', '六'], day = 12, cal = document.getElementById('cal');
+  function showCal(speak) {
+    cal.innerHTML = '';
+    WK.forEach(function (w) { var h = document.createElement('div'); h.className = 'h'; h.textContent = w; cal.appendChild(h); });
+    for (var e = 0; e < 2; e++) { var x = document.createElement('div'); x.className = 'e'; cal.appendChild(x); }
+    for (var d = 1; d <= 31; d++) {
+      var c = document.createElement('div'); c.textContent = d;
+      if (d === 12) c.className = 'today';
+      if (d > 12 && d < day) c.className = 'pass';
+      if (d === day && d !== 12) c.className = 'at';
+      cal.appendChild(c);
+    }
+    var w = WK[(day - 1 + 2) % 7], txt;
+    if (day === 12) txt = '今天：12 月 12 日 星期六';
+    else txt = '再過 ' + (day - 12) + ' 天：12 月 ' + day + ' 日 星期' + w;
+    document.getElementById('calTxt').textContent = txt;
+    if (speak) say(day === 12 ? '今天是 12 月 12 日，星期六。' : '再過' + (day - 12) + '天，是 12 月 ' + day + ' 日，星期' + w + '。');
+  }
+  document.getElementById('dayPlus').onclick = function () { if (day < 19) { day++; showCal(true); } else say('我們看到這裡就好，回到今天再試一次吧！'); };
+  document.getElementById('dayReset').onclick = function () { day = 12; showCal(true); };
+  window.onStep = function (i) {
+    if (i === 0) { var st = document.getElementById('open'); st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); }
+    if (i === 1) { pv = [4, 0, 7]; showPv(false); }
+    if (i === 2) { size = 4; showBags(false); }
+    if (i === 3) { times = 4; showTimes(false); }
+    if (i === 4) { day = 12; showCal(false); }
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

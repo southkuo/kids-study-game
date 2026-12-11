@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>螞蟻來野餐</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.field { position: relative; width: 100%; height: 230px; border-radius: 18px; background: #a9dc8f; overflow: hidden; }
+.field .crumb { position: absolute; left: 8%; top: 42%; font-size: 52px; }
+.field .ant { position: absolute; top: 50%; left: 100%; font-size: 30px; animation: march 6s linear infinite; }
+@keyframes march { from { left: 100%; } to { left: 18%; } }
+.field .ant:nth-child(3) { animation-delay: 1.2s; } .field .ant:nth-child(4) { animation-delay: 2.4s; } .field .ant:nth-child(5) { animation-delay: 3.6s; } .field .ant:nth-child(6) { animation-delay: 4.8s; }
+.antsvg { width: 100%; max-width: 420px; height: auto; }
+.antsvg .pt { transition: fill .3s; }
+.antsvg .hl .pt { fill: #ffb300 !important; stroke: #ffb300 !important; }
+.labels { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.labels button, .act { min-height: 52px; padding: 6px 16px; border: 0; border-radius: 999px; background: #2e9d5b; box-shadow: 0 4px 0 #1b6b3c; font: inherit; font-size: 19px; font-weight: 900; color: #fff; cursor: pointer; }
+.labels button.on { background: #ffb300; box-shadow: 0 4px 0 #b37400; color: #3a2208; }
+.note { width: 100%; min-height: 2.8em; text-align: center; font-size: clamp(19px, 5vw, 23px); font-weight: 900; color: #1b6b3c; }
+.trail { position: relative; width: 100%; height: 260px; border-radius: 18px; background: #b9e3a2; overflow: hidden; cursor: pointer; }
+.trail .nest { position: absolute; left: 4%; bottom: 0; width: 110px; height: 60px; border-radius: 60px 60px 0 0; background: #9c6b3f; color: #fff; font-size: 17px; font-weight: 900; display: grid; place-items: center; }
+.trail svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trail .walker { position: absolute; font-size: 28px; line-height: 1; margin: -14px 0 0 -14px; transition: left 1.6s linear, top 1.6s linear; z-index: 2; }
+.trail .food { position: absolute; font-size: 40px; line-height: 1; margin: -20px 0 0 -20px; animation: pop .4s ease-out; }
+@keyframes pop { from { transform: scale(0); } }
+.nestx { position: relative; width: 100%; height: 280px; border-radius: 18px; background: linear-gradient(#bfe3ff 0 14%, #7cc46a 14% 18%, #b07a4c 18%); overflow: hidden; }
+.nestx .tun { position: absolute; background: #e2c49e; border-radius: 12px; }
+.room { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: #e2c49e; font: inherit; font-size: 30px; cursor: pointer; box-shadow: inset 0 -4px 0 #c9a678; }
+.room.on { box-shadow: 0 0 0 4px #ffb300; }
+.room small { display: block; font-size: 15px; font-weight: 900; color: #5a3a1a; }
+.mess { position: relative; width: 100%; height: 230px; border-radius: 18px; background: #a9dc8f; overflow: hidden; }
+.mess .blk { position: absolute; left: 20%; top: 18%; width: 60%; height: 64%; border-radius: 10px; background: repeating-conic-gradient(#e5484d 0 25%, #fff 0 50%) 0 0 / 30px 30px; }
+.mess .bit { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border: 0; border-radius: 50%; background: rgba(255,255,255,.75); font-size: 26px; cursor: pointer; z-index: 3; }
+.mess .bit.gone { animation: poof .4s forwards; pointer-events: none; }
+@keyframes poof { to { transform: scale(0); opacity: 0; } }
+.mess .ma { position: absolute; font-size: 26px; transition: left 1.2s ease-in-out, top 1.2s ease-in-out; z-index: 2; }
+.qbox { margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="野餐的時候，掉了一塊餅乾，一隻、兩隻、三隻……螞蟻排成一條線來搬了！螞蟻是怎麼找到食物的呢？">
+    <h1>🐜 螞蟻來野餐</h1>
+    <div class="stage" style="padding:8px">
+      <div class="field"><span class="crumb">🍪</span><span class="ant">🐜</span><span class="ant">🐜</span><span class="ant">🐜</span><span class="ant">🐜</span><span class="ant">🐜</span></div>
+    </div>
+    <p class="big">螞蟻排成一條線，<br>是怎麼找到食物的呢？</p>
+    <p class="center"><button class="say" data-say="螞蟻排成一條線，是怎麼找到食物的呢？">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="螞蟻是昆蟲。身體分成頭、胸、腹三個部分，有六隻腳，頭上有兩根觸角。點按鈕看看在哪裡。">
+    <h1>🔍 螞蟻的身體</h1>
+    <div class="stage" style="flex-direction:column">
+      <svg class="antsvg" id="antsvg" viewBox="0 0 400 220" role="img" aria-label="螞蟻的身體">
+        <g id="p-ant" fill="none" stroke-linecap="round">
+          <path class="pt" d="M95 92 Q70 50 40 40 M95 128 Q70 170 40 180" stroke="#3b2a1e" stroke-width="5"/>
+        </g>
+        <g id="p-leg" fill="none" stroke-linecap="round">
+          <path class="pt" d="M175 100 L150 60 L130 40 M190 98 L195 50 L190 25 M205 100 L235 60 L260 40 M175 120 L150 160 L130 180 M190 122 L195 170 L190 195 M205 120 L235 160 L260 180" stroke="#3b2a1e" stroke-width="6"/>
+        </g>
+        <g id="p-head"><ellipse class="pt" cx="115" cy="110" rx="34" ry="30" fill="#5b3b28"/><circle cx="104" cy="96" r="5" fill="#fff"/><circle cx="104" cy="124" r="5" fill="#fff"/></g>
+        <g id="p-chest"><ellipse class="pt" cx="190" cy="110" rx="38" ry="22" fill="#6b4630"/></g>
+        <g id="p-belly"><ellipse class="pt" cx="290" cy="110" rx="62" ry="44" fill="#5b3b28"/></g>
+      </svg>
+      <div class="labels" id="labels">
+        <button data-p="p-head" data-t="頭：有眼睛、嘴巴，還有觸角。">頭</button>
+        <button data-p="p-chest" data-t="胸：六隻腳都長在胸上。">胸</button>
+        <button data-p="p-belly" data-t="腹：身體後面最大的一節。">腹</button>
+        <button data-p="p-leg" data-t="六隻腳：左邊三隻、右邊三隻。">6 隻腳</button>
+        <button data-p="p-ant" data-t="兩根觸角：可以聞味道、摸東西。">2 根觸角</button>
+      </div>
+      <div class="note" id="antNote">頭、胸、腹，六隻腳，是昆蟲！</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="找到食物的螞蟻，回家的時候會在路上留下氣味。其他螞蟻用觸角聞，跟著氣味走。點草地放一塊餅乾，看看會發生什麼事！">
+    <h1>👃 跟著氣味走</h1>
+    <div class="stage" style="flex-direction:column;padding:8px">
+      <div class="trail" id="trail">
+        <div class="nest">蟻窩</div>
+        <svg><path id="smell" d="" fill="none" stroke="#7a4fd0" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" opacity="0"/></svg>
+      </div>
+      <div class="note" id="trailNote">👆 點草地，放一塊餅乾！</div>
+    </div>
+    <p class="small">紫色的點點是我們看不到的「氣味路線」。</p>
+  </section>
+
+  <section class="step" data-auto="螞蟻一家人住在地底下的蟻窩，裡面有好多房間和通道。點一點房間，看看裡面有誰。">
+    <h1>🏠 地底下的蟻窩</h1>
+    <div class="stage" style="flex-direction:column;padding:8px">
+      <div class="nestx">
+        <div class="tun" style="left:47%;top:16%;width:6%;height:30%"></div>
+        <div class="tun" style="left:20%;top:42%;width:60%;height:6%"></div>
+        <div class="tun" style="left:47%;top:44%;width:6%;height:36%"></div>
+        <div class="tun" style="left:30%;top:74%;width:40%;height:6%"></div>
+        <button class="room" style="left:6%;top:32%;width:96px;height:96px" data-t="蟻后房：蟻后專門生蛋，是螞蟻家族的媽媽。">👑<small>蟻后</small></button>
+        <button class="room" style="right:6%;top:32%;width:96px;height:96px" data-t="寶寶房：放螞蟻的蛋和寶寶，工蟻會照顧牠們。">🥚<small>寶寶</small></button>
+        <button class="room" style="left:18%;top:64%;width:90px;height:90px" data-t="食物房：工蟻把找到的食物搬回來放。">🍪<small>食物</small></button>
+        <button class="room" style="right:18%;top:64%;width:90px;height:90px" data-t="工蟻：找食物、照顧寶寶、挖通道，每天都很忙！">🐜<small>工蟻</small></button>
+      </div>
+      <div class="note" id="roomNote">👆 點一點房間！</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="野餐好習慣！螞蟻很喜歡甜甜的食物碎屑。點一點毯子上的碎屑，把它們收乾淨，看看螞蟻會怎麼樣。">
+    <h1>🧹 野餐好習慣</h1>
+    <div class="stage" style="flex-direction:column;padding:8px">
+      <div class="mess" id="mess"><div class="blk"></div></div>
+      <div class="note" id="messNote">👆 點碎屑，收乾淨！</div>
+    </div>
+    <p class="small">螞蟻很有力氣，可以搬起比自己身體還重的東西喔！</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想螞蟻的身體和牠們怎麼找路。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big">1. 螞蟻有幾隻腳？</p>
+      <div class="quiz" data-why="螞蟻是昆蟲，昆蟲有六隻腳，都長在胸上。">
+        <button>4 隻</button>
+        <button data-right>6 隻</button>
+        <button>8 隻</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big">2. 螞蟻為什麼會排成一條線走？</p>
+      <div class="quiz" data-why="找到食物的螞蟻會留下氣味，其他螞蟻用觸角聞，跟著氣味走，就排成一條線了。">
+        <button>因為牠們在玩火車遊戲</button>
+        <button data-right>跟著同伴留下的氣味走</button>
+        <button>因為牠們看得很遠</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var labels = document.getElementById('labels'), svg = document.getElementById('antsvg');
+  labels.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(labels.children, function (c) { c.classList.toggle('on', c === b); });
+    [].forEach.call(svg.querySelectorAll('g'), function (g) { g.classList.toggle('hl', g.id === b.dataset.p); });
+    document.getElementById('antNote').textContent = b.dataset.t; say(b.dataset.t);
+  });
+  var trail = document.getElementById('trail'), smell = document.getElementById('smell'), tNote = document.getElementById('trailNote'), busy = false, timers = [];
+  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+  function clearTrail() {
+    timers.forEach(clearTimeout); timers = []; busy = false;
+    [].forEach.call(trail.querySelectorAll('.walker,.food'), function (x) { x.remove(); });
+    smell.setAttribute('d', ''); smell.setAttribute('opacity', '0');
+    tNote.textContent = '👆 點草地，放一塊餅乾！';
+  }
+  function ant(x, y) { var a = document.createElement('span'); a.className = 'walker'; a.textContent = '🐜'; a.style.left = x + 'px'; a.style.top = y + 'px'; trail.appendChild(a); return a; }
+  trail.addEventListener('click', function (e) {
+    if (busy) return;
+    var r = trail.getBoundingClientRect(), fx = e.clientX - r.left, fy = e.clientY - r.top;
+    if (fx < 140 && fy > r.height - 80) return;
+    clearTrail(); busy = true;
+    var nx = 60, ny = r.height - 40;
+    var f = document.createElement('span'); f.className = 'food'; f.textContent = '🍪'; f.style.left = fx + 'px'; f.style.top = fy + 'px'; trail.appendChild(f);
+    tNote.textContent = '一隻螞蟻出門找食物……'; say('一隻螞蟻出門找食物。');
+    var s = ant(nx, ny);
+    later(function () { s.style.left = fx + 'px'; s.style.top = fy + 'px'; }, 50);
+    later(function () {
+      tNote.textContent = '找到了！回家時一路留下氣味。'; say('找到了！回家的時候，一路留下氣味。');
+      s.style.left = nx + 'px'; s.style.top = ny + 'px';
+      smell.setAttribute('d', 'M' + fx + ' ' + fy + ' L' + nx + ' ' + ny);
+      smell.setAttribute('opacity', '1');
+    }, 1800);
+    later(function () {
+      tNote.textContent = '大家用觸角聞，跟著氣味排隊走！'; say('其他螞蟻用觸角聞，跟著氣味，排成一條線走過去！');
+      for (var i = 0; i < 6; i++) (function (i) {
+        later(function () { var a = ant(nx, ny); later(function () { a.style.left = fx + 'px'; a.style.top = fy + 'px'; }, 50); }, i * 400);
+      })(i);
+    }, 3600);
+    later(function () { busy = false; tNote.textContent = '🎉 螞蟻排成一條線了！可以再點一次。'; }, 3600 + 6 * 400 + 1800);
+  });
+  var rooms = document.querySelectorAll('.room');
+  [].forEach.call(rooms, function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(rooms, function (c) { c.classList.toggle('on', c === b); });
+      document.getElementById('roomNote').textContent = b.dataset.t; say(b.dataset.t);
+    });
+  });
+  var mess = document.getElementById('mess'), mNote = document.getElementById('messNote');
+  var BITS = [[30, 30, '🍰'], [62, 26, '🍪'], [45, 55, '🍞'], [72, 64, '🍬'], [32, 72, '🧁']];
+  var ANTS = [[96, 10], [96, 40], [96, 70], [2, 88]];
+  function setupMess() {
+    [].forEach.call(mess.querySelectorAll('.bit,.ma'), function (x) { x.remove(); });
+    mNote.textContent = '👆 點碎屑，收乾淨！';
+    BITS.forEach(function (p) {
+      var b = document.createElement('button'); b.className = 'bit'; b.textContent = p[2]; b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; b.setAttribute('aria-label', '收掉碎屑'); mess.appendChild(b);
+    });
+    ANTS.forEach(function (p, i) {
+      var a = document.createElement('span'); a.className = 'ma'; a.textContent = '🐜'; a.style.left = p[0] + '%'; a.style.top = p[1] + '%'; mess.appendChild(a);
+      setTimeout(function () { a.style.left = (BITS[i][0] + 4) + '%'; a.style.top = (BITS[i][1] + 6) + '%'; }, 300);
+    });
+  }
+  mess.addEventListener('click', function (e) {
+    var b = e.target.closest('.bit'); if (!b) return;
+    b.classList.add('gone');
+    var left = mess.querySelectorAll('.bit:not(.gone)').length;
+    if (left) { mNote.textContent = '還有 ' + left + ' 個碎屑！'; say('收好了，還有' + left + '個。'); }
+    else {
+      mNote.textContent = '🎉 收乾淨了，螞蟻回家了！';
+      say('收乾淨了！沒有碎屑，螞蟻就回家了。吃完把碎屑收好、食物蓋好，是野餐好習慣。');
+      [].forEach.call(mess.querySelectorAll('.ma'), function (a) { a.style.left = '105%'; a.style.top = '50%'; });
+    }
+  });
+  window.onStep = function (i) {
+    if (i === 1) { [].forEach.call(labels.children, function (c) { c.classList.remove('on'); }); [].forEach.call(svg.querySelectorAll('g'), function (g) { g.classList.remove('hl'); }); document.getElementById('antNote').textContent = '頭、胸、腹，六隻腳，是昆蟲！'; }
+    if (i === 2) clearTrail(); else { timers.forEach(clearTimeout); timers = []; busy = false; }
+    if (i === 3) { [].forEach.call(rooms, function (c) { c.classList.remove('on'); }); document.getElementById('roomNote').textContent = '👆 點一點房間！'; }
+    if (i === 4) setupMess();
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
