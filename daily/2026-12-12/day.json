@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-12",
+  "theme": "週末複習：公園野餐日",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "本週複習：部首（土、石、衤、礻、犭、虫）、相反詞、門字家族、短文閱讀",
+      "battle": {
+        "theme": "volcano",
+        "foe": {
+          "name": "火之妖神將軍",
+          "icon": "svg:fire-general"
+        },
+        "moves": [
+          [
+            "冰晶飛鏢",
+            "❄️"
+          ],
+          [
+            "大水球",
+            "💧"
+          ],
+          [
+            "部首旋風",
+            "🌀"
+          ]
+        ],
+        "special": [
+          "寒冰大浪",
+          "🌊"
+        ]
+      },
+      "questions": [
+        {
+          "text": "「坡」的部首是哪一個？",
+          "options": [
+            "土",
+            "皮",
+            "石"
+          ],
+          "answer": "土",
+          "say": "山坡的坡，部首是哪一個？",
+          "explain": "「坡」的左邊是<b>土</b>，山坡是土做的斜斜的地。<br>右邊的「皮」是告訴我們怎麼念的，不是部首喔！"
+        },
+        {
+          "text": "哪一個字是石字旁？",
+          "options": [
+            "碰",
+            "坪",
+            "捧"
+          ],
+          "answer": "碰",
+          "explain": "「<b>碰</b>」的左邊是「石」，所以是石字旁。<br>「坪」的左邊是土字旁，「捧」的左邊是提手旁（扌）。"
+        },
+        {
+          "text": "選出正確的字：<br>小米穿上新（　）子去野餐。",
+          "options": [
+            "裙",
+            "群",
+            "君"
+          ],
+          "answer": "裙",
+          "say": "小米穿上新裙子去野餐。",
+          "explain": "裙子是衣服，所以要用衣字旁（衤）的「<b>裙</b>」。<br>「群」是一群小鳥的群，「君」沒有偏旁。"
+        },
+        {
+          "text": "「開」的相反詞是哪一個？",
+          "options": [
+            "關",
+            "問",
+            "閃",
+            "門"
+          ],
+          "answer": "關",
+          "explain": "開門的相反是關門，所以「開」的相反詞是「<b>關</b>」。<br>問、閃也是門字家族，但它們不是「開」的相反喔！"
+        },
+        {
+          "text": "選出正確的字：<br>花叢裡有一隻（　）蝶飛來飛去。",
+          "options": [
+            "蝴",
+            "湖",
+            "糊"
+          ],
+          "answer": "蝴",
+          "say": "花叢裡有一隻蝴蝶飛來飛去。",
+          "explain": "蝴蝶是小昆蟲，所以用虫字旁的「<b>蝴</b>」。<br>「湖」是三點水，和水有關；「糊」是米字旁。"
+        },
+        {
+          "text": "選出正確的字：<br>爸爸每天晚上看新（　）。",
+          "options": [
+            "聞",
+            "問",
+            "間"
+          ],
+          "answer": "聞",
+          "say": "爸爸每天晚上看新聞。",
+          "explain": "「新<b>聞</b>」的聞，門裡面有一個「耳」。<br>新聞是用耳朵聽、用眼睛看的消息。「問」裡面是口，「間」裡面是日。"
+        },
+        {
+          "text": "小樂和爸爸坐在哪裡野餐？",
+          "options": [
+            "大樹下",
+            "溜滑梯旁邊",
+            "小河邊"
+          ],
+          "answer": "大樹下",
+          "say": "小樂和爸爸坐在哪裡野餐？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六，小樂和爸爸去公園野餐。他們坐在大樹下，吃三明治、喝果汁。一隻小狗跑過來，小樂分給牠一小塊麵包。吃完以後，他們把垃圾帶回家，因為公園要保持乾淨。</div>",
+          "explain": "短文說「他們坐在<b>大樹下</b>」。<br>問「在哪裡」，就找有地方的句子。"
+        },
+        {
+          "text": "短文裡的哪一個字是犬字旁（犭）？",
+          "options": [
+            "狗",
+            "樹",
+            "跑"
+          ],
+          "answer": "狗",
+          "say": "短文裡的哪一個字是犬字旁？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六，小樂和爸爸去公園野餐。他們坐在大樹下，吃三明治、喝果汁。一隻小狗跑過來，小樂分給牠一小塊麵包。吃完以後，他們把垃圾帶回家，因為公園要保持乾淨。</div>",
+          "explain": "「小<b>狗</b>」的狗，左邊是犬字旁（犭），和動物有關。<br>「樹」是木字旁，「跑」是足字旁。"
+        },
+        {
+          "text": "小樂和爸爸<b>為什麼</b>要把垃圾帶回家？",
+          "options": [
+            "因為公園要保持乾淨",
+            "因為垃圾還可以吃",
+            "因為小狗想要垃圾"
+          ],
+          "answer": "因為公園要保持乾淨",
+          "say": "小樂和爸爸為什麼要把垃圾帶回家？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 星期六，小樂和爸爸去公園野餐。他們坐在大樹下，吃三明治、喝果汁。一隻小狗跑過來，小樂分給牠一小塊麵包。吃完以後，他們把垃圾帶回家，因為公園要保持乾淨。</div>",
+          "explain": "問「為什麼」，就找「<b>因為</b>」後面的話：「因為公園要保持乾淨」。<br>出去玩的時候，把垃圾帶走，大家都能享受乾淨的公園。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Picnic day 野餐日",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you want to bring on a picnic?",
+          "zh": "去野餐你想帶什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🥪 三明治",
+                  "en": "I want to bring sandwiches.",
+                  "zh": "我想帶三明治。"
+                },
+                {
+                  "pick": "🍎 水果",
+                  "en": "I want to bring some fruit.",
+                  "zh": "我想帶一些水果。"
+                },
+                {
+                  "pick": "🧃 果汁",
+                  "en": "I want to bring some juice.",
+                  "zh": "我想帶一些果汁。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you like to eat outside?",
+          "zh": "你喜歡在戶外吃東西嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👍 喜歡",
+                  "en": "Yes, I do. It is fun to eat under the trees.",
+                  "zh": "喜歡，在樹下吃東西很好玩。"
+                },
+                {
+                  "pick": "🐜 不喜歡",
+                  "en": "No, I don't. There are too many bugs.",
+                  "zh": "不喜歡，蟲太多了。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "jungle",
+        "foe": {
+          "name": "鋼牙虎",
+          "icon": "svg:steel-tiger"
+        },
+        "moves": [
+          [
+            "ABC 飛彈",
+            "🔤"
+          ],
+          [
+            "野餐籃回力鏢",
+            "🧺"
+          ],
+          [
+            "單字閃電",
+            "⚡"
+          ]
+        ],
+        "special": [
+          "英文超級光束",
+          "🌟"
+        ]
+      },
+      "questions": [
+        {
+          "text": "「blanket」是什麼意思？",
+          "options": [
+            "毯子",
+            "枕頭",
+            "籃子",
+            "帽子"
+          ],
+          "answer": "毯子",
+          "say": "blanket",
+          "lang": "en",
+          "explain": "blanket 是<b>毯子</b>，野餐時可以鋪在草地上坐。<br>枕頭是 pillow，籃子是 basket，帽子是 hat。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "basket",
+            "bucket",
+            "box",
+            "bag"
+          ],
+          "answer": "basket",
+          "visual": "<div style=\"font-size:64px\">🧺</div>",
+          "lang": "en",
+          "explain": "用來裝食物去野餐的籃子是 <b>basket</b>。<br>bucket 是水桶，box 是盒子，bag 是袋子。"
+        },
+        {
+          "text": "選出正確的字：<br>There ___ three sandwiches in the basket.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "are",
+          "say": "There, blank, three sandwiches in the basket.",
+          "lang": "en",
+          "explain": "three sandwiches 是三個（很多個），要用 <b>are</b>。<br>只有一個的時候才用 is，例如 There is an apple."
+        },
+        {
+          "text": "哪一句的順序是對的？",
+          "options": [
+            "Let's sit under the big tree.",
+            "Let's under sit the big tree.",
+            "Let's sit the big under tree.",
+            "Sit let's under the big tree."
+          ],
+          "answer": "Let's sit under the big tree.",
+          "lang": "en",
+          "explain": "Let's（我們一起）後面先接動作 sit（坐），再接地方 under the big tree（在大樹下）。<br>Let's sit under the big tree. 意思是「我們坐在大樹下吧。」"
+        },
+        {
+          "text": "讀一讀，他們吃完東西以後做什麼？",
+          "options": [
+            "They fly a kite.",
+            "They go swimming.",
+            "They read books."
+          ],
+          "answer": "They fly a kite.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">It is sunny today. Sam and his dad go to the park. They eat sandwiches and drink juice. Then they fly a kite.</div>",
+          "explain": "短文最後說 Then they <b>fly a kite</b>.（然後他們放風箏。）<br>Then 是「然後、接著」，告訴我們吃完以後做的事。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "本週複習：千以內的數、分裝、倍、月曆、時間、乘法和錢幣",
+      "battle": {
+        "theme": "prehistoric",
+        "fx": "sling",
+        "foe": {
+          "name": "暴龍",
+          "icon": "svg:trex"
+        },
+        "moves": [
+          [
+            "彈弓石子",
+            "🪨"
+          ],
+          [
+            "椰子砲",
+            "🥥"
+          ],
+          [
+            "算數流星",
+            "☄️"
+          ]
+        ],
+        "special": [
+          "彈弓三連發",
+          "🪨"
+        ]
+      },
+      "questions": [
+        {
+          "text": "4 個百、0 個十、7 個一，合起來是多少？",
+          "options": [
+            "407",
+            "470",
+            "47",
+            "4007"
+          ],
+          "answer": "407",
+          "explain": "百位寫 4，十位沒有就寫 0，個位寫 7，合起來是 <b>407</b>。<br>十位的 0 不能省略喔，不然會變成 47。"
+        },
+        {
+          "text": "比 799 多 1 的數是多少？",
+          "options": [
+            "800",
+            "790",
+            "7910",
+            "700"
+          ],
+          "answer": "800",
+          "explain": "799 再多 1：個位 9 + 1 = 10 進位，十位 9 + 1 = 10 又進位，百位 7 變成 8，所以是 <b>800</b>。"
+        },
+        {
+          "text": "28 個飯糰，每 4 個裝一盒，可以裝幾盒？",
+          "options": [
+            "7 盒",
+            "6 盒",
+            "24 盒",
+            "32 盒"
+          ],
+          "answer": "7 盒",
+          "explain": "想想 4 的乘法：四七二十八，4 × 7 = 28。<br>所以 28 個飯糰每 4 個裝一盒，可以裝 <b>7 盒</b>。"
+        },
+        {
+          "text": "小樂有 5 張貼紙，小安的貼紙是小樂的 4 倍。<br>小安有幾張貼紙？",
+          "options": [
+            "20 張",
+            "9 張",
+            "1 張",
+            "54 張"
+          ],
+          "answer": "20 張",
+          "explain": "5 的 4 倍就是 4 個 5，5 × 4 = 20（五四二十）。<br>所以小安有 <b>20 張</b>。不是 5 + 4 喔！"
+        },
+        {
+          "text": "今天是 12 月 12 日星期六。<br>再過 3 天是星期幾？",
+          "options": [
+            "星期二",
+            "星期一",
+            "星期三",
+            "星期日"
+          ],
+          "answer": "星期二",
+          "explain": "從星期六往後數 3 天：星期日（1 天）、星期一（2 天）、<b>星期二</b>（3 天）。<br>星期六過完就是星期日，接著又從星期一開始。"
+        },
+        {
+          "text": "1 小時 15 分 = 幾分？",
+          "options": [
+            "75 分",
+            "115 分",
+            "65 分",
+            "16 分"
+          ],
+          "answer": "75 分",
+          "explain": "1 小時是 60 分，60 + 15 = <b>75 分</b>。<br>不是 115 分喔，1 小時不是 100 分。"
+        },
+        {
+          "text": "一瓶果汁 9 元，小安買了 4 瓶，付了 50 元。<br>可以找回多少元？<br><span style=\"color:#e67e22\">💡 提示：先算 4 瓶果汁要付多少（乘法），再用 50 元去減。</span>",
+          "options": [
+            "14",
+            "36",
+            "24",
+            "16"
+          ],
+          "answer": "14",
+          "explain": "先算果汁：9 × 4 = 36 元（九四三十六）。<br>再算找回：50 − 36 = <b>14</b> 元。<br>36 是要付的錢，不是找回的錢喔！"
+        },
+        {
+          "text": "小米帶了 3 盒草莓，每盒 8 顆。<br>每 4 顆裝一小袋，可以裝幾小袋？<br><span style=\"color:#e67e22\">💡 提示：先算一共有幾顆草莓（乘法），再算每 4 顆裝一袋，可以裝幾袋。</span>",
+          "options": [
+            "6 小袋",
+            "7 小袋",
+            "24 小袋",
+            "5 小袋"
+          ],
+          "answer": "6 小袋",
+          "explain": "先算草莓：8 × 3 = 24 顆（八三二十四）。<br>再分裝：四六二十四，4 × 6 = 24，所以可以裝 <b>6 小袋</b>。"
+        }
+      ]
+    }
+  }
+}
