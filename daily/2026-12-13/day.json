@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-13",
+  "theme": "長大以後的夢想",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "形近字：「巴」字家族（巴、爸、把、爬、吧）",
+      "battle": {
+        "theme": "canyon",
+        "foe": {
+          "name": "大地妖神將軍",
+          "icon": "svg:earth-general"
+        },
+        "moves": [
+          [
+            "攀岩飛踢",
+            "🧗"
+          ],
+          [
+            "字卡飛鏢",
+            "🃏"
+          ],
+          [
+            "石頭拳",
+            "✊"
+          ]
+        ],
+        "special": [
+          "巴家族大合體",
+          "🌟"
+        ]
+      },
+      "questions": [
+        {
+          "text": "「爸」的部首是什麼？",
+          "options": [
+            "父",
+            "巴",
+            "八"
+          ],
+          "answer": "父",
+          "say": "爸爸的爸，部首是什麼？",
+          "visual": "<div style=\"font-size:64px\">爸</div>",
+          "explain": "「爸」上面是「父」，下面是「巴」。<br>「父」就是爸爸的意思，所以部首是<b>父</b>，「巴」是用來表示讀音的。"
+        },
+        {
+          "text": "「爬」的部首是什麼？",
+          "options": [
+            "爪",
+            "巴",
+            "手"
+          ],
+          "answer": "爪",
+          "say": "爬山的爬，部首是什麼？",
+          "visual": "<div style=\"font-size:64px\">爬</div>",
+          "explain": "「爬」左邊是「<b>爪</b>」。小動物用爪子抓著往上爬，所以爬的部首是爪。"
+        },
+        {
+          "text": "「把」的部首是什麼？",
+          "options": [
+            "扌（提手旁）",
+            "巴",
+            "木"
+          ],
+          "answer": "扌（提手旁）",
+          "say": "把東西拿好的把，部首是什麼？",
+          "visual": "<div style=\"font-size:64px\">把</div>",
+          "explain": "「把」左邊是<b>提手旁</b>「扌」，表示用手拿、用手握。"
+        },
+        {
+          "text": "小狗（　）上了沙發。",
+          "options": [
+            "爬",
+            "把",
+            "吧",
+            "爸"
+          ],
+          "answer": "爬",
+          "say": "小狗，什麼，上了沙發？",
+          "visual": "<div style=\"font-size:48px\">🐶🛋️</div>",
+          "explain": "小狗用腳一步一步往上，是<b>爬</b>。<br>「爬」有爪，和手腳往上的動作有關。"
+        },
+        {
+          "text": "請你（　）門關上。",
+          "options": [
+            "把",
+            "爬",
+            "吧",
+            "巴"
+          ],
+          "answer": "把",
+          "say": "請你，什麼，門關上？",
+          "visual": "<div style=\"font-size:48px\">🚪✋</div>",
+          "explain": "關門要用手，所以是有提手旁的<b>把</b>。<br>「把門關上」「把書放好」都用這個字。"
+        },
+        {
+          "text": "我們一起去公園玩（　）！",
+          "options": [
+            "吧",
+            "把",
+            "巴",
+            "爸"
+          ],
+          "answer": "吧",
+          "say": "我們一起去公園玩，什麼？",
+          "explain": "句子最後用來約別人、商量的字是有口字旁的<b>吧</b>，因為它是說話的語氣。<br>例如「走吧！」「好吧！」"
+        },
+        {
+          "text": "小兔子的尾（　）短短的。",
+          "options": [
+            "巴",
+            "吧",
+            "把",
+            "爸"
+          ],
+          "answer": "巴",
+          "say": "小兔子的尾，什麼，短短的？",
+          "visual": "<div style=\"font-size:48px\">🐰</div>",
+          "explain": "「尾巴」「嘴巴」都用沒有加偏旁的<b>巴</b>。"
+        },
+        {
+          "text": "哪一句的字全部都用對了？",
+          "options": [
+            "爸爸把書放進書包。",
+            "小貓把到樹上了。",
+            "我們一起唱歌巴！"
+          ],
+          "answer": "爸爸把書放進書包。",
+          "explain": "「爸爸<b>把</b>書放進書包」用手放書，用「把」是對的。<br>小貓往上要用「<b>爬</b>」：小貓爬到樹上了。<br>約大家唱歌要用「<b>吧</b>」：我們一起唱歌吧！"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "When I grow up 長大以後",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you want to be when you grow up?",
+          "zh": "你長大以後想做什麼工作？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🧑‍⚕️ 醫生",
+                  "en": "I want to be a doctor.",
+                  "zh": "我想當醫生。"
+                },
+                {
+                  "pick": "🧑‍🏫 老師",
+                  "en": "I want to be a teacher.",
+                  "zh": "我想當老師。"
+                },
+                {
+                  "pick": "🧑‍🚀 太空人",
+                  "en": "I want to be an astronaut.",
+                  "zh": "我想當太空人。"
+                },
+                {
+                  "pick": "🧑‍🍳 廚師",
+                  "en": "I want to be a chef.",
+                  "zh": "我想當廚師。"
+                },
+                {
+                  "pick": "🧑‍🚒 消防員",
+                  "en": "I want to be a firefighter.",
+                  "zh": "我想當消防員。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Why do you want to do that job?",
+          "zh": "你為什麼想做那個工作？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🤝 幫助別人",
+                  "en": "Because I want to help people.",
+                  "zh": "因為我想幫助別人。"
+                },
+                {
+                  "pick": "😄 很好玩",
+                  "en": "Because it looks like a lot of fun.",
+                  "zh": "因為它看起來很好玩。"
+                },
+                {
+                  "pick": "⭐ 很酷",
+                  "en": "Because I think it is really cool.",
+                  "zh": "因為我覺得它很酷。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "arctic",
+        "foe": {
+          "name": "北極熊王",
+          "icon": "svg:polar-bear-king"
+        }
+      },
+      "questions": [
+        {
+          "text": "「firefighter」是什麼意思？",
+          "options": [
+            "消防員",
+            "警察",
+            "醫生",
+            "廚師"
+          ],
+          "answer": "消防員",
+          "say": "firefighter",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🚒</div>",
+          "explain": "fire 是「火」，fighter 是「打鬥的人」。和火打鬥的人就是<b>消防員</b>。<br>警察是 police officer，醫生是 doctor，廚師是 chef。"
+        },
+        {
+          "text": "圖裡的人是做什麼工作的？",
+          "options": [
+            "chef",
+            "farmer",
+            "pilot",
+            "nurse"
+          ],
+          "answer": "chef",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🧑‍🍳</div>",
+          "explain": "他戴著白色高高的廚師帽，是 <b>chef</b>（廚師）。<br>farmer 是農夫，pilot 是飛行員，nurse 是護理師。"
+        },
+        {
+          "text": "A farmer ___ vegetables on a farm.",
+          "options": [
+            "grows",
+            "grow",
+            "growing"
+          ],
+          "answer": "grows",
+          "lang": "en",
+          "say": "A farmer, blank, vegetables on a farm.",
+          "visual": "<div style=\"font-size:48px\">👩‍🌾🥕🥬</div>",
+          "explain": "主詞 A farmer 是「一個人」（他／她），現在式的動詞後面要加 s。<br>所以是 A farmer <b>grows</b> vegetables.（農夫種蔬菜。）"
+        },
+        {
+          "text": "把 what／does／your father／do 排好，正確的問句是哪一句？",
+          "options": [
+            "What does your father do?",
+            "What your father does do?",
+            "Does what your father do?"
+          ],
+          "answer": "What does your father do?",
+          "lang": "en",
+          "explain": "問句的順序是：疑問詞 What → 助動詞 does → 主詞 your father → 動詞 do。<br><b>What does your father do?</b> 意思是「你爸爸做什麼工作？」"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The pilot flies a plane.",
+            "The pilot drives a bus.",
+            "The driver flies a plane."
+          ],
+          "answer": "The pilot flies a plane.",
+          "say": "The pilot flies a plane.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 <b>The pilot flies a plane.</b>（飛行員開飛機。）<br>pilot 是飛行員，driver 是司機；flies a plane 是開飛機，drives a bus 是開公車。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "長度：公尺和公分的換算（幾公尺幾公分）",
+      "battle": {
+        "theme": "river",
+        "foe": {
+          "name": "水蛟龍",
+          "icon": "svg:water-dragon"
+        },
+        "moves": [
+          [
+            "量尺飛刀",
+            "📏"
+          ],
+          [
+            "水砲",
+            "💦"
+          ],
+          [
+            "捲尺套索",
+            "🌀"
+          ]
+        ],
+        "special": [
+          "公尺大浪",
+          "🌊"
+        ]
+      },
+      "questions": [
+        {
+          "text": "1 公尺 20 公分 = ？ 公分",
+          "options": [
+            "120",
+            "102",
+            "21"
+          ],
+          "answer": "120",
+          "visual": "<div style=\"font-size:40px\">📏</div>",
+          "explain": "1 公尺 = 100 公分。<br>1 公尺 20 公分 = 100 公分 + 20 公分 = <b>120 公分</b>。"
+        },
+        {
+          "text": "2 公尺 = ？ 公分",
+          "options": [
+            "200",
+            "20",
+            "2000"
+          ],
+          "answer": "200",
+          "explain": "1 公尺是 100 公分，2 公尺就是 2 個 100 公分。<br>100 + 100 = <b>200 公分</b>。"
+        },
+        {
+          "text": "1 公尺 5 公分 = ？ 公分",
+          "options": [
+            "105",
+            "150",
+            "15"
+          ],
+          "answer": "105",
+          "explain": "1 公尺 = 100 公分，再多 5 公分。<br>100 + 5 = <b>105 公分</b>。<br>小心！5 公分只有 5 個一，要放在個位，不是 150 喔。"
+        },
+        {
+          "text": "160 公分 = ？",
+          "options": [
+            "1 公尺 60 公分",
+            "16 公尺",
+            "1 公尺 6 公分"
+          ],
+          "answer": "1 公尺 60 公分",
+          "explain": "160 公分裡面有 1 個 100 公分，100 公分就是 1 公尺，還剩下 60 公分。<br>所以 160 公分 = <b>1 公尺 60 公分</b>。"
+        },
+        {
+          "text": "哪一個比較長？",
+          "options": [
+            "1 公尺 30 公分",
+            "103 公分",
+            "一樣長"
+          ],
+          "answer": "1 公尺 30 公分",
+          "explain": "先把單位換成一樣的：1 公尺 30 公分 = 130 公分。<br>130 公分比 103 公分長，所以 <b>1 公尺 30 公分</b> 比較長。"
+        },
+        {
+          "text": "小安跳遠跳了 1 公尺 15 公分，小樂跳了 98 公分。<br>小安比小樂多跳幾公分？<br><span style=\"color:#e67e22\">💡 提示：先把 1 公尺 15 公分換成公分，再用減法。</span>",
+          "options": [
+            "17",
+            "27",
+            "23"
+          ],
+          "answer": "17",
+          "explain": "1 公尺 15 公分 = 115 公分。<br>115 − 98 = <b>17</b>（個位 5 不夠減 8，要向十位借 1）。<br>所以小安多跳 17 公分。"
+        },
+        {
+          "text": "一條緞帶長 1 公尺 40 公分，用掉 60 公分。<br>還剩幾公分？<br><span style=\"color:#e67e22\">💡 提示：先把 1 公尺 40 公分換成公分，再用減法。</span>",
+          "options": [
+            "80",
+            "120",
+            "200"
+          ],
+          "answer": "80",
+          "explain": "1 公尺 40 公分 = 140 公分。<br>140 − 60 = <b>80</b>，所以還剩 80 公分。"
+        },
+        {
+          "text": "小樂身高 1 公尺 25 公分，他站在 30 公分高的小椅子上。<br>從地板到他的頭頂有多高？",
+          "options": [
+            "1 公尺 55 公分",
+            "1 公尺 28 公分",
+            "4 公尺 25 公分"
+          ],
+          "answer": "1 公尺 55 公分",
+          "visual": "<div style=\"font-size:40px\">🧒🪑</div>",
+          "explain": "公分和公分加：25 公分 + 30 公分 = 55 公分，公尺不變。<br>所以是 <b>1 公尺 55 公分</b>（也就是 155 公分）。<br>30 公分不是 3 公尺，不能加到公尺上喔！"
+        }
+      ]
+    }
+  }
+}
