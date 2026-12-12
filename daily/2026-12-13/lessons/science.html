@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鏡子和光的反射</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.scene { width: 100%; max-width: 560px; height: auto; }
+.beam { stroke: #ffb300; stroke-width: 7; stroke-linecap: round; fill: none; }
+.beamA { stroke-dasharray: 260; stroke-dashoffset: 260; }
+.beamB { stroke-dasharray: 260; stroke-dashoffset: 260; }
+.play .beamA { animation: draw 1s linear forwards; }
+.play .beamB { animation: draw 1s linear 1s forwards; }
+.play .star { animation: shine .6s ease-out 2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes shine { 50% { transform: scale(1.5); } 100% { transform: scale(1.2); } }
+.star { transform-box: fill-box; transform-origin: center; }
+.lab { width: 100%; min-height: 1.6em; font-size: 22px; font-weight: 900; text-align: center; color: #1d6b3d; }
+input[type=range] { width: 100%; max-width: 520px; height: 48px; accent-color: #2e9d5b; }
+.key { margin: 12px auto 0; max-width: 580px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #c9e8d4; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #e65100; }
+.card .em { font-size: 52px; line-height: 1.1; }
+.card .nm { font-size: 18px; font-weight: 900; color: #2b2112; }
+.card .ans { min-height: 1.4em; font-size: 17px; font-weight: 900; }
+.card.yes { background: #dff5e7; box-shadow: 0 4px 0 #2e9d5b; }
+.card.no { background: #f3eee6; box-shadow: 0 4px 0 #bfae92; }
+.mirror { display: flex; align-items: stretch; justify-content: center; gap: 0; width: 100%; max-width: 560px; }
+.side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 4px; }
+.side.glass { background: linear-gradient(135deg, #e6f4ff, #f8fcff 60%, #d9ecfb); border-left: 6px solid #9cc7e8; border-radius: 0 18px 18px 0; }
+.side .tag { font-size: 17px; font-weight: 900; color: #6a5536; }
+.side .who { font-size: 80px; line-height: 1; transition: transform .4s; }
+.side .wd { font-size: 34px; font-weight: 900; color: #2e9d5b; }
+.flip { transform: scaleX(-1); display: inline-block; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 130px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e3f5ea; box-shadow: 0 4px 0 #8fd1a8; color: #1d6b3d; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="手電筒的光，照到鏡子上，會怎麼樣？光會彈回來！這叫做光的反射。">
+    <h1>🔦 光會彈回來！</h1>
+    <div class="stage">
+      <svg class="scene" id="intro" viewBox="0 0 400 230">
+        <rect x="0" y="0" width="400" height="230" fill="#14213d" rx="16"/>
+        <text x="28" y="196" font-size="44">🔦</text>
+        <path class="beam beamA" d="M78 182 L200 60"/>
+        <path class="beam beamB" d="M200 60 L322 182"/>
+        <line x1="150" y1="40" x2="250" y2="40" stroke="#bfe3ff" stroke-width="10" stroke-linecap="round"/>
+        <text x="200" y="28" font-size="18" font-weight="900" fill="#bfe3ff" text-anchor="middle">鏡子</text>
+        <text class="star" x="304" y="214" font-size="42">⭐</text>
+      </svg>
+    </div>
+    <p class="big">光碰到鏡子，會<b style="color:#e65100">彈回來</b>，<br>這叫做「光的反射」。</p>
+    <p class="center"><button class="say" id="introAgain">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="轉轉鏡子！拉滑桿改變鏡子的方向，讓手電筒的光反射到星星上。">
+    <h1>🪞 轉鏡子，照星星</h1>
+    <div class="stage" style="flex-direction:column">
+      <svg class="scene" id="lab" viewBox="0 0 400 260">
+        <rect x="0" y="0" width="400" height="260" fill="#14213d" rx="16"/>
+        <text x="6" y="188" font-size="40">🔦</text>
+        <line class="beam" x1="52" y1="175" x2="220" y2="175"/>
+        <line class="beam" id="ref" x1="220" y1="175" x2="220" y2="20"/>
+        <line id="mir" x1="220" y1="130" x2="220" y2="220" stroke="#bfe3ff" stroke-width="10" stroke-linecap="round"/>
+        <text id="tStar" x="200" y="44" font-size="40" class="star">⭐</text>
+      </svg>
+      <input type="range" id="ang" min="-80" max="80" value="20" aria-label="鏡子的角度">
+      <div class="lab" id="aLab">拉滑桿轉鏡子</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="什麼東西可以像鏡子一樣，照出我們的樣子？點點看。光滑、亮亮的東西，才照得清楚。">
+    <h1>✨ 照得出樣子嗎？</h1>
+    <div class="stage" id="objs"></div>
+    <div class="key">表面<b>光滑、亮亮的</b>東西，才能清楚照出我們的樣子。</div>
+  </section>
+
+  <section class="step" data-auto="照鏡子的時候，衣服上的字會怎麼樣？字會左右反過來！舉起右手，鏡子裡的人看起來像舉左手。鏡子裡的樣子，左右是相反的！">
+    <h1>👕 鏡子裡左右相反</h1>
+    <div class="stage">
+      <div class="mirror">
+        <div class="side"><span class="tag">我</span><span class="who">🧒</span><span class="wd">小安 ABC</span><span class="tag" id="meHand">&nbsp;</span></div>
+        <div class="side glass"><span class="tag">鏡子裡</span><span class="who flip">🧒</span><span class="wd"><span class="flip">小安 ABC</span></span><span class="tag" id="youHand">&nbsp;</span></div>
+      </div>
+    </div>
+    <div class="ctrl"><button id="wave">✋ 舉右手</button></div>
+    <div class="lab" id="wLab">衣服上的字，在鏡子裡左右反過來了！</div>
+  </section>
+
+  <section class="step" data-auto="生活中，哪裡用到鏡子？點點看。">
+    <h1>🚗 生活中的鏡子</h1>
+    <div class="stage">
+      <button class="card" data-say="汽車的後照鏡。開車的人不用轉頭，就能看到後面的車。"><span class="em">🚗</span><span class="nm">後照鏡</span><span class="ans">看到後面的車</span></button>
+      <button class="card" data-say="牙醫用的小鏡子。可以看到牙齒的後面。"><span class="em">🦷</span><span class="nm">牙醫的小鏡子</span><span class="ans">看到牙齒後面</span></button>
+      <button class="card" data-say="浴室的鏡子。刷牙、洗臉時看看自己。"><span class="em">🪥</span><span class="nm">浴室的鏡子</span><span class="ans">刷牙看自己</span></button>
+    </div>
+    <div class="key">鏡子把光<b>反射</b>過來，我們就能看到原本看不到的地方。</div>
+  </section>
+
+  <section class="step" data-auto="小測驗！一共三題，加油！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 光照到鏡子上，會怎麼樣？</p>
+      <p class="center"><button class="say" data-say="光照到鏡子上，會怎麼樣？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="光碰到鏡子會彈回來，這叫做光的反射。"><button>光會消失不見</button><button data-right>光會彈回來</button><button>光會變成水</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 哪一個最能清楚照出你的樣子？</p>
+      <p class="center"><button class="say" data-say="哪一個最能清楚照出你的樣子？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="亮亮的湯匙表面光滑，可以照出樣子；紙箱和毛巾都照不出來。"><button>📦 紙箱</button><button>🧣 毛巾</button><button data-right>🥄 亮亮的湯匙</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 你對著鏡子舉右手，<br>鏡子裡的人舉起的手看起來像哪一隻？</p>
+      <p class="center"><button class="say" data-say="你對著鏡子舉右手，鏡子裡的人舉起的手，看起來像哪一隻？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="鏡子裡左右相反，所以你舉右手，鏡子裡的人看起來像舉左手。"><button data-right>左手</button><button>右手</button><button>兩隻手</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  function introPlay() { intro.classList.remove('play'); void intro.getBoundingClientRect(); intro.classList.add('play'); }
+  document.getElementById('introAgain').onclick = function () { introPlay(); say('光碰到鏡子，會彈回來，這叫做光的反射。'); };
+
+  /* 轉鏡子：入射光往右（1,0），鏡面方向 (cos t, sin t)，反射方向 = (cos 2t, sin 2t) */
+  var ang = document.getElementById('ang'), mir = document.getElementById('mir'), ref = document.getElementById('ref'), aLab = document.getElementById('aLab'), star = document.getElementById('tStar');
+  var CX = 220, CY = 175, hit = false;
+  function drawM() {
+    var a = +ang.value, t = (a - 90) * Math.PI / 180; /* 滑桿 0 = 直立的鏡子 */
+    var mx = Math.cos(t) * 45, my = Math.sin(t) * 45;
+    mir.setAttribute('x1', (CX - mx).toFixed(1)); mir.setAttribute('y1', (CY - my).toFixed(1));
+    mir.setAttribute('x2', (CX + mx).toFixed(1)); mir.setAttribute('y2', (CY + my).toFixed(1));
+    var rx = Math.cos(2 * t), ry = Math.sin(2 * t), L = 400;
+    ref.setAttribute('x2', (CX + rx * L).toFixed(1)); ref.setAttribute('y2', (CY + ry * L).toFixed(1));
+    var on = Math.abs(a - 45) <= 4;
+    star.style.transform = on ? 'scale(1.4)' : '';
+    aLab.textContent = on ? '🎉 照到星星了！光反射到上面去了！' : '光反射到別的地方了，再轉轉看';
+    if (on && !hit) say('照到星星了！');
+    hit = on;
+  }
+  ang.oninput = drawM;
+  drawM();
+
+  /* 照得出樣子嗎 */
+  var O = [['🪞', '鏡子', 1], ['🥄', '亮亮的湯匙', 1], ['🏞️', '平靜的湖面', 1], ['📦', '紙箱', 0], ['🧸', '絨毛娃娃', 0], ['🪵', '木頭', 0]];
+  var objs = document.getElementById('objs');
+  O.forEach(function (o) {
+    var b = document.createElement('button'); b.className = 'card';
+    b.innerHTML = '<span class="em">' + o[0] + '</span><span class="nm">' + o[1] + '</span><span class="ans"></span>';
+    b.onclick = function () {
+      b.classList.add(o[2] ? 'yes' : 'no');
+      b.querySelector('.ans').textContent = o[2] ? '✅ 照得出來' : '❌ 照不出來';
+      say(o[1] + (o[2] ? '，光滑亮亮的，照得出樣子。' : '，表面不光滑，照不出樣子。'));
+    };
+    objs.appendChild(b);
+  });
+
+  /* 舉右手 */
+  document.getElementById('wave').onclick = function () {
+    document.getElementById('meHand').textContent = '✋ 我舉右手';
+    document.getElementById('youHand').textContent = '看起來像舉左手';
+    document.getElementById('wLab').textContent = '鏡子裡的樣子，左右是相反的！';
+    say('我舉右手，鏡子裡的人，看起來像舉左手！');
+  };
+
+  window.onStep = function (i) { if (i === 0) introPlay(); };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

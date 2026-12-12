@@ -385,5 +385,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "「巴」字家族",
+      "summary": "巴加上父、扌、爪、口變成爸、把、爬、吧，用組字機看懂每個字的意思。",
+      "file": "daily/2026-12-13/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "When I Grow Up",
+      "summary": "認識 doctor、chef、pilot 等職業，猜工具是誰用的，再說 I want to be a/an …。",
+      "file": "daily/2026-12-13/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "公尺和公分換一換",
+      "summary": "1 公尺 = 100 公分，接長條、拉滑桿練習幾公尺幾公分和公分互換。",
+      "file": "daily/2026-12-13/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "鏡子和光的反射",
+      "summary": "光碰到鏡子會彈回來，轉鏡子讓光照到星星，再看看鏡子裡為什麼左右相反。",
+      "file": "daily/2026-12-13/lessons/science.html"
+    }
+  ]
 }
