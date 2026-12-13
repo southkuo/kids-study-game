@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-14",
+  "theme": "動物園一日遊",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "量詞（二）：座、頂、面、片、條、架、顆",
+      "battle": {
+        "theme": "arctic",
+        "foe": {
+          "name": "北極熊王",
+          "icon": "svg:polar-bear-king"
+        },
+        "moves": [
+          [
+            "量詞火球",
+            "🔥"
+          ],
+          [
+            "字卡飛鏢",
+            "🃏"
+          ],
+          [
+            "暖陽光束",
+            "☀️"
+          ]
+        ],
+        "special": [
+          "量詞大爆發",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "冰晶風暴",
+            "❄️"
+          ],
+          [
+            "冰柱雨",
+            "🧊"
+          ],
+          [
+            "雪人重擊",
+            "⛄"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "選出正確的量詞：<br>一（　）山",
+          "options": [
+            "座",
+            "頂",
+            "片"
+          ],
+          "answer": "座",
+          "say": "一什麼山？",
+          "visual": "<div style=\"font-size:56px\">⛰️</div>",
+          "explain": "山又高又大，穩穩的站在地上，用「<b>座</b>」：一座山。<br>一座橋、一座動物園也用「座」。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）帽子",
+          "options": [
+            "頂",
+            "座",
+            "條"
+          ],
+          "answer": "頂",
+          "say": "一什麼帽子？",
+          "visual": "<div style=\"font-size:56px\">🧢</div>",
+          "explain": "帽子是戴在頭「頂」上的，用「<b>頂</b>」：一頂帽子。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）鏡子",
+          "options": [
+            "面",
+            "條",
+            "頂"
+          ],
+          "answer": "面",
+          "say": "一什麼鏡子？",
+          "visual": "<div style=\"font-size:56px\">🪞</div>",
+          "explain": "鏡子是平平的一大塊，可以照出臉，用「<b>面</b>」：一面鏡子。<br>一面國旗也用「面」。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）樹葉",
+          "options": [
+            "片",
+            "座",
+            "架"
+          ],
+          "answer": "片",
+          "say": "一什麼樹葉？",
+          "visual": "<div style=\"font-size:56px\">🍃</div>",
+          "explain": "樹葉又薄又平，用「<b>片</b>」：一片樹葉。<br>一片餅乾、一片草地也用「片」。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）河",
+          "options": [
+            "條",
+            "面",
+            "頂"
+          ],
+          "answer": "條",
+          "say": "一什麼河？",
+          "visual": "<div style=\"font-size:56px\">🏞️</div>",
+          "explain": "河又細又長，彎彎的流，用「<b>條</b>」：一條河。<br>一條路、一條繩子也用「條」。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）飛機",
+          "options": [
+            "架",
+            "片",
+            "面"
+          ],
+          "answer": "架",
+          "say": "一什麼飛機？",
+          "visual": "<div style=\"font-size:56px\">✈️</div>",
+          "explain": "飛機用「<b>架</b>」：一架飛機。<br>帽子用「頂」，樹葉用「片」，都不能用在飛機上。"
+        },
+        {
+          "text": "選出正確的量詞：<br>一（　）星星",
+          "options": [
+            "顆",
+            "條",
+            "座"
+          ],
+          "answer": "顆",
+          "say": "一什麼星星？",
+          "visual": "<div style=\"font-size:56px\">⭐</div>",
+          "explain": "星星看起來小小圓圓的一點一點，用「<b>顆</b>」：一顆星星。<br>一顆球、一顆糖果也用「顆」。"
+        },
+        {
+          "text": "哪一個量詞用<b>錯</b>了？",
+          "options": [
+            "一面帽子",
+            "一座山",
+            "一片樹葉"
+          ],
+          "answer": "一面帽子",
+          "say": "哪一個量詞用錯了？",
+          "explain": "帽子要說「一<b>頂</b>帽子」，「面」是用在鏡子、國旗這種平平的東西。<br>一座山、一片樹葉都是對的。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the zoo 動物園",
+      "record": false,
+      "items": [
+        {
+          "q": "What animals can you see at the zoo?",
+          "zh": "在動物園你可以看到哪些動物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐘🐒 大象、猴子",
+                  "en": "I can see elephants and monkeys.",
+                  "zh": "我可以看到大象和猴子。"
+                },
+                {
+                  "pick": "🐼🦒 熊貓、長頸鹿",
+                  "en": "I can see pandas and giraffes.",
+                  "zh": "我可以看到熊貓和長頸鹿。"
+                },
+                {
+                  "pick": "🦁🐯 獅子、老虎",
+                  "en": "I can see lions and tigers.",
+                  "zh": "我可以看到獅子和老虎。"
+                },
+                {
+                  "pick": "🐧🦓 企鵝、斑馬",
+                  "en": "I can see penguins and zebras.",
+                  "zh": "我可以看到企鵝和斑馬。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "How do you get to the zoo?",
+          "zh": "你怎麼去動物園？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🚇 捷運",
+                  "en": "I get to the zoo by MRT.",
+                  "zh": "我搭捷運去動物園。"
+                },
+                {
+                  "pick": "🚗 汽車",
+                  "en": "I get to the zoo by car.",
+                  "zh": "我坐車去動物園。"
+                },
+                {
+                  "pick": "🚌 公車",
+                  "en": "I get to the zoo by bus.",
+                  "zh": "我搭公車去動物園。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「zookeeper」是什麼意思？",
+          "options": [
+            "動物管理員",
+            "獸醫",
+            "售票員",
+            "導遊"
+          ],
+          "answer": "動物管理員",
+          "say": "zookeeper",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🐘🪣</div>",
+          "explain": "zoo 是動物園，keeper 是照顧、看管的人。<br>在動物園照顧動物的人就是 <b>zookeeper</b>（動物管理員）。<br>獸醫是 vet，導遊是 tour guide。"
+        },
+        {
+          "text": "看圖選單字：這是什麼動物？",
+          "options": [
+            "zebra",
+            "horse",
+            "giraffe",
+            "tiger"
+          ],
+          "answer": "zebra",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🦓</div>",
+          "explain": "身上有黑白條紋的是 <b>zebra</b>（斑馬）。<br>horse 是馬，giraffe 是長頸鹿，tiger 是老虎（老虎是橘色和黑色的條紋）。"
+        },
+        {
+          "text": "選出正確的字：<br>An elephant is ___ than a monkey.",
+          "options": [
+            "bigger",
+            "big",
+            "biggest"
+          ],
+          "answer": "bigger",
+          "lang": "en",
+          "say": "An elephant is, blank, than a monkey.",
+          "visual": "<div style=\"font-size:56px\">🐘🐒</div>",
+          "explain": "句子裡有 <b>than</b>（比），是在比較兩個東西，要用比較級。<br>big 的比較級是 <b>bigger</b>（要多寫一個 g 再加 er）。<br>An elephant is bigger than a monkey.（大象比猴子大。）"
+        },
+        {
+          "text": "把 are／sleeping／the／pandas 排好，哪一句的順序是對的？",
+          "options": [
+            "The pandas are sleeping.",
+            "The pandas sleeping are.",
+            "Sleeping the pandas are."
+          ],
+          "answer": "The pandas are sleeping.",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🐼💤</div>",
+          "explain": "英文句子的順序是：誰（The pandas）→ are → 正在做什麼（sleeping）。<br><b>The pandas are sleeping.</b> 意思是「熊貓正在睡覺。」"
+        },
+        {
+          "text": "讀一讀，Mia 為什麼最喜歡猴子？",
+          "options": [
+            "Because they are funny.",
+            "Because they are big.",
+            "Because they can swim."
+          ],
+          "answer": "Because they are funny.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Mia and her dad go to the zoo on Sunday. First, they see the penguins. Then they eat lunch under a big tree. Mia likes the monkeys best because they are funny.</div>",
+          "explain": "短文最後一句說：Mia likes the monkeys best <b>because they are funny</b>.<br>funny 是「好笑、有趣」，所以答案是 Because they are funny.（因為牠們很好笑。）"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "加減互逆：用加法驗算減法、找出 □ 裡的數",
+      "battle": {
+        "theme": "space",
+        "foe": {
+          "name": "問號外星人",
+          "icon": "👽"
+        },
+        "moves": [
+          [
+            "驗算雷射",
+            "🔫"
+          ],
+          [
+            "加法飛彈",
+            "🚀"
+          ],
+          [
+            "星星光束",
+            "🌟"
+          ]
+        ],
+        "special": [
+          "□ 破解大砲",
+          "💥"
+        ],
+        "foeMoves": [
+          [
+            "問號光線",
+            "❓"
+          ],
+          [
+            "數字隕石",
+            "☄️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "352 + 125 = 477，<br>那麼 477 − 125 = ？",
+          "options": [
+            "352",
+            "602",
+            "227"
+          ],
+          "answer": "352",
+          "explain": "加法和減法是一家人：352 + 125 = 477，<br>倒回來 477 − 125 就回到 <b>352</b>，不用重算！"
+        },
+        {
+          "text": "640 − 215 = 425<br>要檢查算得對不對，可以用哪一個算式？",
+          "options": [
+            "425 + 215",
+            "425 − 215",
+            "640 + 215"
+          ],
+          "answer": "425 + 215",
+          "explain": "減法用加法驗算：把「答案」加上「減掉的數」，要回到原來的數。<br>425 + 215 = 640，等於 640，所以算對了！"
+        },
+        {
+          "text": "□ + 230 = 580<br>□ 是多少？",
+          "options": [
+            "350",
+            "810",
+            "250"
+          ],
+          "answer": "350",
+          "explain": "□ 加上 230 會變成 580，所以用減法找 □：<br>580 − 230 = <b>350</b>。<br>驗算：350 + 230 = 580 ✔",
+          "say": "什麼加 230 等於 580？"
+        },
+        {
+          "text": "300 + □ = 725<br>□ 是多少？",
+          "options": [
+            "425",
+            "1025",
+            "435"
+          ],
+          "answer": "425",
+          "explain": "725 − 300 = <b>425</b>。<br>驗算：300 + 425 = 725 ✔",
+          "say": "300 加什麼等於 725？"
+        },
+        {
+          "text": "□ − 140 = 360<br>□ 是多少？",
+          "options": [
+            "500",
+            "220",
+            "400"
+          ],
+          "answer": "500",
+          "explain": "□ 拿走 140 以後剩 360，所以原來的數比 360 多 140：<br>360 + 140 = <b>500</b>。<br>小心！這題要用<b>加法</b>，不是減法。",
+          "say": "什麼減 140 等於 360？"
+        },
+        {
+          "text": "800 − □ = 345<br>□ 是多少？",
+          "options": [
+            "455",
+            "545",
+            "1145"
+          ],
+          "answer": "455",
+          "explain": "800 拿走 □ 剩 345，所以 □ = 800 − 345 = <b>455</b>（記得連續退位）。<br>驗算：800 − 455 = 345 ✔",
+          "say": "800 減什麼等於 345？"
+        },
+        {
+          "text": "小安有一些貼紙，送給小樂 125 張以後，還剩 278 張。<br>小安原來有幾張貼紙？",
+          "options": [
+            "403",
+            "153",
+            "393"
+          ],
+          "answer": "403",
+          "explain": "原來的貼紙 − 125 = 278，所以原來的 = 278 + 125 = <b>403</b> 張。<br>送出去的要「加回來」才是原來的數量。",
+          "visual": "<div style=\"font-size:56px\">🌟📒</div>"
+        },
+        {
+          "text": "阿寶在動物園買了一盒餅乾和一瓶 165 元的果汁，一共付了 400 元。<br>餅乾多少元？",
+          "options": [
+            "235",
+            "565",
+            "245"
+          ],
+          "answer": "235",
+          "explain": "餅乾 + 165 = 400，所以餅乾 = 400 − 165 = <b>235</b> 元。<br>驗算：235 + 165 = 400 ✔",
+          "visual": "<div style=\"font-size:56px\">🍪🧃</div>"
+        }
+      ]
+    }
+  }
+}
