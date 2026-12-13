@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加減是一家人：驗算和找 □</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.tri { position: relative; width: 260px; height: 220px; }
+.tri svg { position: absolute; inset: 0; }
+.tri .n { position: absolute; display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 50%; font-size: 30px; font-weight: 900; opacity: 0; transform: scale(.3); }
+.tri.go .n { animation: pin .5s ease-out forwards; }
+.tri .top { left: 84px; top: 0; background: #ffcc80; color: #8a4b00; }
+.tri .l { left: 0; bottom: 0; background: #bbdefb; color: #0d47a1; animation-delay: .5s !important; }
+.tri .r { right: 0; bottom: 0; background: #c8e6c9; color: #1b5e20; animation-delay: 1s !important; }
+@keyframes pin { 70% { opacity: 1; transform: scale(1.15); } to { opacity: 1; transform: scale(1); } }
+.eqs { width: 100%; text-align: center; font-size: clamp(22px, 5.6vw, 28px); font-weight: 900; line-height: 1.7; }
+.eqs div { opacity: 0; }
+.eqs div.in { animation: up .5s ease-out forwards; }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.bar { display: flex; width: 100%; max-width: 600px; height: 58px; border-radius: 12px; overflow: hidden; font-size: 22px; font-weight: 900; }
+.bar div { display: flex; align-items: center; justify-content: center; transition: filter .3s, transform .3s; }
+.bar .a { background: #bbdefb; color: #0d47a1; }
+.bar .b { background: #c8e6c9; color: #1b5e20; }
+.bar .dim { filter: grayscale(1) opacity(.35); }
+.whole { width: 100%; max-width: 600px; height: 50px; border-radius: 12px; background: #ffcc80; color: #8a4b00; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; }
+.lab { width: 100%; min-height: 1.6em; font-size: 26px; font-weight: 900; text-align: center; color: #1b5a8f; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 120px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button.on { background: #2f8fd8; color: #fff; box-shadow: 0 4px 0 #1b5a8f; }
+.checks { display: grid; gap: 12px; width: 100%; max-width: 560px; }
+.chk { padding: 10px 12px; border-radius: 18px; background: #f2f8fd; box-shadow: 0 4px 0 #90caf9; text-align: center; }
+.chk .q { font-size: 26px; font-weight: 900; }
+.chk button { min-height: 50px; margin-top: 6px; padding: 0 18px; border: 0; border-radius: 999px; background: #2f8fd8; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
+.chk .res { min-height: 1.4em; font-size: 21px; font-weight: 900; }
+.chk.ok { background: #e6f7ea; box-shadow: 0 4px 0 #2fb35a; }
+.chk.bad { background: #ffecec; box-shadow: 0 4px 0 #e5484d; animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.box { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 50px; padding: 0 6px; border: 3px dashed #e65100; border-radius: 10px; color: #e65100; }
+.steps { width: 100%; max-width: 560px; min-height: 5.2em; font-size: 22px; font-weight: 900; line-height: 1.7; text-align: center; }
+.steps b { color: #e65100; }
+.key { margin: 12px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cfe3f5; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #e65100; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="這三個數字是一家人！230加350等於580，580減350等於230，580減230等於350。加法和減法，是一家人！">
+    <h1>👨‍👩‍👦 數字三兄弟</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="tri" id="tri">
+        <svg viewBox="0 0 260 220"><path d="M130 46 L46 174 L214 174 Z" fill="none" stroke="#90caf9" stroke-width="6" stroke-linejoin="round"/></svg>
+        <div class="n top">580</div><div class="n l">230</div><div class="n r">350</div>
+      </div>
+      <div class="eqs" id="eqs">
+        <div>230 ＋ 350 ＝ 580</div>
+        <div>580 － 350 ＝ 230</div>
+        <div>580 － 230 ＝ 350</div>
+      </div>
+    </div>
+    <p class="big">加法和減法是<b style="color:#e65100">一家人</b>！</p>
+    <p class="center"><button class="say" id="triAgain">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="看長條圖！上面橘色是全部，下面是兩個部分。點按鈕看看三個算式。">
+    <h1>📊 全部和部分</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="whole">全部 580</div>
+      <div class="bar"><div class="a" id="pA" style="width:39.7%">230</div><div class="b" id="pB" style="width:60.3%">350</div></div>
+      <div class="lab" id="bLab">部分 ＋ 部分 ＝ 全部</div>
+    </div>
+    <div class="ctrl" id="bBtns">
+      <button data-i="0">230 ＋ 350</button>
+      <button data-i="1">580 － 350</button>
+      <button data-i="2">580 － 230</button>
+    </div>
+    <div class="key">兩個部分合起來 ➜ 用<b>加法</b>找全部<br>全部拿走一部分 ➜ 用<b>減法</b>找另一部分</div>
+  </section>
+
+  <section class="step" data-auto="減法算好了，要怎麼知道對不對？用加法驗算！把答案加上減掉的數，要回到原來的數。按驗算按鈕試試看。">
+    <h1>🔎 用加法驗算減法</h1>
+    <div class="stage" style="min-height:0">
+      <div class="checks" id="checks">
+        <div class="chk" data-a="500" data-b="178" data-c="322"><div class="q">500 － 178 ＝ 322</div><button>🔎 驗算</button><div class="res"></div></div>
+        <div class="chk" data-a="703" data-b="256" data-c="457"><div class="q">703 － 256 ＝ 457</div><button>🔎 驗算</button><div class="res"></div></div>
+        <div class="chk" data-a="820" data-b="365" data-c="455"><div class="q">820 － 365 ＝ 455</div><button>🔎 驗算</button><div class="res"></div></div>
+      </div>
+    </div>
+    <div class="key">答案 ＋ 減掉的數 ＝ 原來的數 ➜ <b>算對了</b>！</div>
+  </section>
+
+  <section class="step" data-auto="找找看方格裡的數！先想一想，方格是全部，還是部分？點一題看看怎麼算。">
+    <h1>🟧 □ 裡是多少？</h1>
+    <div class="ctrl" id="fBtns">
+      <button data-i="0">□ ＋ 150 ＝ 420</button>
+      <button data-i="1">□ － 120 ＝ 300</button>
+      <button data-i="2">600 － □ ＝ 250</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="whole" id="fWhole">全部</div>
+      <div class="bar"><div class="a" id="fA" style="width:50%">？</div><div class="b" id="fB" style="width:50%">？</div></div>
+      <div class="steps" id="fSteps">先點上面一題！</div>
+    </div>
+    <div class="key">□ 是<b>全部</b> ➜ 用加法　□ 是<b>部分</b> ➜ 用減法</div>
+  </section>
+
+  <section class="step" data-auto="小測驗！一共三題，算完記得驗算喔！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> □ ＋ 245 ＝ 600，□ 是多少？</p>
+      <p class="center"><button class="say" data-say="什麼加245等於600？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="□是部分，用減法：600減245等於355。驗算：355加245等於600。"><button>845</button><button data-right>355</button><button>365</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> □ － 180 ＝ 420，□ 是多少？</p>
+      <p class="center"><button class="say" data-say="什麼減180等於420？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="□是全部，拿走180還剩420，所以用加法：420加180等於600。"><button>240</button><button>500</button><button data-right>600</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 小米有一些彈珠，送給阿寶 136 顆，還剩 264 顆。小米原來有幾顆？</p>
+      <p class="center"><button class="say" data-say="小米有一些彈珠，送給阿寶136顆，還剩264顆。小米原來有幾顆？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="原來的是全部，送出去的要加回來：264加136等於400顆。"><button>128</button><button data-right>400</button><button>390</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 第 1 頁：三兄弟出場 */
+  var tri = document.getElementById('tri'), eqs = [].slice.call(document.querySelectorAll('#eqs div')), timers = [];
+  function playTri() {
+    timers.forEach(clearTimeout); timers = [];
+    tri.classList.remove('go'); void tri.offsetWidth; tri.classList.add('go');
+    eqs.forEach(function (d, i) { d.classList.remove('in'); timers.push(setTimeout(function () { d.classList.add('in'); }, 1700 + i * 900)); });
+  }
+  document.getElementById('triAgain').onclick = function () { playTri(); say('230加350等於580，580減350等於230，580減230等於350。'); };
+
+  /* 第 2 頁：長條圖亮哪一塊 */
+  var B = [['230 ＋ 350 ＝ 580', '', '', '230加350等於580，兩個部分合起來是全部。'],
+           ['580 － 350 ＝ 230', '', 'dim', '580減350等於230，全部拿走350，剩下230。'],
+           ['580 － 230 ＝ 350', 'dim', '', '580減230等於350，全部拿走230，剩下350。']];
+  var bBtns = document.getElementById('bBtns');
+  bBtns.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var v = B[+b.dataset.i];
+    [].forEach.call(bBtns.children, function (x) { x.classList.toggle('on', x === b); });
+    document.getElementById('pA').className = 'a ' + v[1];
+    document.getElementById('pB').className = 'b ' + v[2];
+    document.getElementById('bLab').textContent = v[0];
+    say(v[3]);
+  });
+
+  /* 第 3 頁：驗算機 */
+  document.getElementById('checks').addEventListener('click', function (e) {
+    var btn = e.target.closest('button'); if (!btn) return;
+    var c = btn.parentNode, a = +c.dataset.a, b = +c.dataset.b, ans = +c.dataset.c, sum = ans + b, ok = sum === a;
+    c.classList.remove('ok', 'bad'); void c.offsetWidth; c.classList.add(ok ? 'ok' : 'bad');
+    c.querySelector('.res').textContent = ans + ' ＋ ' + b + ' ＝ ' + sum + (ok ? '，回到 ' + a + ' ✔ 算對了！' : '，不是 ' + a + ' ✘ 算錯了！正確是 ' + (a - b));
+    say(ans + '加' + b + '等於' + sum + (ok ? '，回到' + a + '，算對了！' : '，不是' + a + '，算錯了！正確答案是' + (a - b) + '。'));
+  });
+
+  /* 第 4 頁：找 □ */
+  var F = [{ w: '全部 420', a: '□', b: '150', pa: 64, s: '□ 是<b>部分</b>，用減法：<br>420 － 150 ＝ <b>270</b><br>驗算：270 ＋ 150 ＝ 420 ✔', t: '方格是部分，用減法。420減150等於270。驗算，270加150等於420，對了！', ans: '270', box: 'a' },
+           { w: '全部 □', a: '120', b: '300', pa: 29, s: '□ 是<b>全部</b>，用加法：<br>300 ＋ 120 ＝ <b>420</b><br>驗算：420 － 120 ＝ 300 ✔', t: '方格是全部，拿走120剩300，要用加法。300加120等於420。驗算，420減120等於300，對了！', ans: '420', box: 'w' },
+           { w: '全部 600', a: '□', b: '250', pa: 58, s: '□ 是<b>部分</b>，用減法：<br>600 － 250 ＝ <b>350</b><br>驗算：600 － 350 ＝ 250 ✔', t: '方格是拿走的部分，用減法。600減250等於350。驗算，600減350等於250，對了！', ans: '350', box: 'a' }];
+  var fBtns = document.getElementById('fBtns'), fT = null;
+  fBtns.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var f = F[+b.dataset.i], W = document.getElementById('fWhole'), A = document.getElementById('fA'), Bp = document.getElementById('fB'), S = document.getElementById('fSteps');
+    [].forEach.call(fBtns.children, function (x) { x.classList.toggle('on', x === b); });
+    W.textContent = f.w; A.textContent = f.a; Bp.textContent = f.b;
+    A.style.width = f.pa + '%'; Bp.style.width = (100 - f.pa) + '%';
+    S.innerHTML = '想一想：□ 是全部，還是部分？';
+    clearTimeout(fT);
+    fT = setTimeout(function () {
+      S.innerHTML = f.s;
+      if (f.box === 'w') W.textContent = '全部 ' + f.ans; else A.textContent = f.ans;
+    }, 1500);
+    say(f.t);
+  });
+
+  window.onStep = function (i) { if (i === 0) playTri(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

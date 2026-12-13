@@ -399,5 +399,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "量詞（二）：座、頂、面、片、條、架、顆",
+      "summary": "看東西的樣子選量詞：高大穩穩的用座、細長的用條、薄薄的用片，玩配對遊戲再幫小樂的動物園短文填空。",
+      "file": "daily/2026-12-14/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Zoo 動物園",
+      "summary": "認識動物園的動物單字，學會用 bigger／taller 比一比、用 are sleeping 說動物正在做什麼，還有 by bus 說怎麼去動物園。",
+      "file": "daily/2026-12-14/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "加減是一家人：驗算和找 □",
+      "summary": "用數字三兄弟和長條圖看懂加減互逆，學會用加法驗算減法，並判斷 □ 是全部還是部分來找答案。",
+      "file": "daily/2026-12-14/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "動物吃什麼？草食、肉食、雜食",
+      "summary": "動物園餵食時間！認識只吃植物的草食動物、吃肉的肉食動物和什麼都吃的雜食動物，看看牠們的牙齒有什麼不一樣。",
+      "file": "daily/2026-12-14/lessons/science.html"
+    }
+  ]
 }
