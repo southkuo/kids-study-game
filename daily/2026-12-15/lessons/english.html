@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Farm 農場</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.farm { position: relative; width: 100%; max-width: 580px; height: 240px; border-radius: 20px; background: linear-gradient(#bfe6ff 0 58%, #8fd16a 58%); overflow: hidden; }
+.farm .sunup { position: absolute; left: 18px; font-size: 48px; animation: rise 2.2s ease-out forwards; top: 160px; }
+@keyframes rise { to { top: 12px; } }
+.farm .barn { position: absolute; right: 14px; bottom: 54px; font-size: 96px; }
+.farm .walk { position: absolute; bottom: 26px; left: -70px; font-size: 52px; }
+.farm.go .walk { animation: walkin 2.6s ease-out forwards; }
+@keyframes walkin { 0% { left: -70px; } 100% { left: var(--to); } }
+.farm .walk span { display: inline-block; animation: hop .5s ease-in-out infinite alternate; }
+@keyframes hop { to { transform: translateY(-8px); } }
+.hello { font-size: clamp(28px, 7vw, 40px); font-weight: 900; color: var(--c); text-align: center; opacity: 0; }
+.hello.in { animation: up .6s ease-out forwards; }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.ani { min-height: 140px; }
+.ani .e { font-size: 58px; line-height: 1.1; }
+.ani .w { font-size: 26px; font-weight: 900; color: #1f3f99; }
+.ani .s { font-size: 18px; font-weight: 800; color: #6a5536; min-height: 1.3em; }
+.ani.wig .e { animation: wig .5s 2; }
+@keyframes wig { 25% { transform: rotate(-12deg) scale(1.1); } 75% { transform: rotate(12deg) scale(1.1); } }
+.fam { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 520px; padding: 8px; border: 0; border-radius: 20px; background: #eef3ff; box-shadow: 0 4px 0 #b6c8f5; font: inherit; cursor: pointer; }
+.fam .m, .fam .b { flex: 1; text-align: center; }
+.fam .m .e { font-size: 50px; }
+.fam .b .e { font-size: 34px; }
+.fam .w { font-size: 22px; font-weight: 900; color: #1f3f99; }
+.fam .b { opacity: 0; transform: scale(.4); transition: .45s; }
+.fam.open .b { opacity: 1; transform: none; }
+.fam .h { font-size: 28px; }
+.jobs { display: grid; gap: 12px; width: 100%; max-width: 560px; }
+.job { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; text-align: left; cursor: pointer; }
+.job .e { font-size: 44px; }
+.job .en { font-size: clamp(20px, 5vw, 25px); font-weight: 900; }
+.job .en u { color: #e65100; text-decoration: none; border-bottom: 4px solid #ffb74d; }
+.job .zh { font-size: 17px; font-weight: 800; color: #6a5536; }
+.job.lit { background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; }
+.note { margin: 12px auto 0; max-width: 580px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #c8d6f8; font-size: 19px; font-weight: 800; line-height: 1.6; text-align: center; }
+.note b { color: #e65100; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="Good morning! Welcome to the farm!" data-lang="en-US">
+    <h1>🚜 On the Farm</h1>
+    <div class="stage" style="flex-direction:column;padding:10px">
+      <div class="farm" id="farm">
+        <div class="sunup">🌞</div>
+        <div class="barn">🛖</div>
+        <div class="walk" style="--to:6%"><span>🐄</span></div>
+        <div class="walk" style="--to:26%;animation-delay:.3s"><span style="animation-delay:.1s">🐖</span></div>
+        <div class="walk" style="--to:44%;animation-delay:.6s"><span style="animation-delay:.2s">🐑</span></div>
+        <div class="walk" style="--to:60%;animation-delay:.9s"><span style="animation-delay:.3s">🐔</span></div>
+      </div>
+      <div class="hello" id="hello">Welcome to the farm!</div>
+    </div>
+    <p class="big">今天去農場玩！<br>認識農場的動物和農夫的工作。</p>
+    <p class="center"><button class="say" data-say="Good morning! Welcome to the farm!" data-lang="en-US">🔊 Welcome!</button><button class="say" id="replay">🔄 再看一次</button></p>
+  </section>
+
+  <section class="step" data-auto="Who lives on the farm? Tap the animals!" data-lang="en-US">
+    <h1>🐮 Farm Animals</h1>
+    <p class="small">點動物，聽單字和牠的叫聲！</p>
+    <div class="stage" style="min-height:0">
+      <div class="grid" id="anis">
+        <button class="card ani" data-w="cow" data-s="Moo!"><span class="e">🐄</span><span class="w">cow</span><span class="s">牛</span></button>
+        <button class="card ani" data-w="pig" data-s="Oink!"><span class="e">🐖</span><span class="w">pig</span><span class="s">豬</span></button>
+        <button class="card ani" data-w="sheep" data-s="Baa!"><span class="e">🐑</span><span class="w">sheep</span><span class="s">綿羊</span></button>
+        <button class="card ani" data-w="duck" data-s="Quack!"><span class="e">🦆</span><span class="w">duck</span><span class="s">鴨子</span></button>
+        <button class="card ani" data-w="hen" data-s="Cluck!"><span class="e">🐔</span><span class="w">hen</span><span class="s">母雞</span></button>
+        <button class="card ani" data-w="horse" data-s="Neigh!"><span class="e">🐴</span><span class="w">horse</span><span class="s">馬</span></button>
+      </div>
+    </div>
+    <div class="note">一隻是 one <b>sheep</b>，三隻還是 three <b>sheep</b>，不用加 s 喔！</div>
+  </section>
+
+  <section class="step" data-auto="Animal moms and babies! Tap a mom to see her baby." data-lang="en-US">
+    <h1>👶 Moms and Babies</h1>
+    <p class="small">點媽媽，看看寶寶叫什麼！</p>
+    <div class="stage" style="flex-direction:column;min-height:0" id="fams">
+      <button class="fam" data-say="A hen and a chick." data-lang="en-US"><div class="m"><div class="e">🐔</div><div class="w">hen</div></div><div class="h">➜</div><div class="b"><div class="e">🐥</div><div class="w">chick 小雞</div></div></button>
+      <button class="fam" data-say="A cow and a calf." data-lang="en-US"><div class="m"><div class="e">🐄</div><div class="w">cow</div></div><div class="h">➜</div><div class="b"><div class="e">🐄</div><div class="w">calf 小牛</div></div></button>
+      <button class="fam" data-say="A sheep and a lamb." data-lang="en-US"><div class="m"><div class="e">🐑</div><div class="w">sheep</div></div><div class="h">➜</div><div class="b"><div class="e">🐑</div><div class="w">lamb 小羊</div></div></button>
+      <button class="fam" data-say="A pig and a piglet." data-lang="en-US"><div class="m"><div class="e">🐖</div><div class="w">pig</div></div><div class="h">➜</div><div class="b"><div class="e">🐷</div><div class="w">piglet 小豬</div></div></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="What does the farmer do every day? Tap and listen." data-lang="en-US">
+    <h1>👨‍🌾 The Farmer's Day</h1>
+    <p class="small">點句子聽一聽，注意動詞後面的 s！</p>
+    <div class="stage" style="min-height:0">
+      <div class="jobs" id="jobs">
+        <button class="job" data-say="The farmer feeds the hens." data-lang="en-US"><span class="e">🌽</span><span><div class="en">He feed<u>s</u> the hens.</div><div class="zh">他餵母雞。</div></span></button>
+        <button class="job" data-say="The farmer milks the cows." data-lang="en-US"><span class="e">🥛</span><span><div class="en">He milk<u>s</u> the cows.</div><div class="zh">他擠牛奶。</div></span></button>
+        <button class="job" data-say="The farmer drives the tractor." data-lang="en-US"><span class="e">🚜</span><span><div class="en">He drive<u>s</u> the tractor.</div><div class="zh">他開拖拉機。</div></span></button>
+        <button class="job" data-say="The farmer picks apples." data-lang="en-US"><span class="e">🍎</span><span><div class="en">He pick<u>s</u> apples.</div><div class="zh">他採蘋果。</div></span></button>
+      </div>
+    </div>
+    <div class="note"><b>He</b>、<b>She</b>、<b>The farmer</b>（一個人）每天做的事，動詞要加 <b>s</b>。<br>I feed… ／ He feed<b>s</b>…</div>
+  </section>
+
+  <section class="step" data-auto="Quiz time! Let's try three questions." data-lang="en-US">
+    <h1>✏️ Quiz</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> Which animal says “Moo”?</p>
+      <p class="center"><button class="say" data-say="Which animal says moo?" data-lang="en-US">🔊 聽題目</button></p>
+      <div class="quiz" data-why="cow 牛會 moo moo 叫。豬是 oink，鴨子是 quack。"><button>🐖 pig</button><button data-right>🐄 cow</button><button>🦆 duck</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> I see three ___. 🐑🐑🐑</p>
+      <p class="center"><button class="say" data-say="I see three, blank." data-lang="en-US">🔊 聽題目</button></p>
+      <div class="quiz" data-why="sheep 一隻、很多隻都一樣寫 sheep，不加 s。"><button>sheeps</button><button data-right>sheep</button><button>sheepes</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> The farmer ___ the hens every morning.</p>
+      <p class="center"><button class="say" data-say="The farmer, blank, the hens every morning." data-lang="en-US">🔊 聽題目</button></p>
+      <div class="quiz" data-why="The farmer 是一個人，每天早上都做，動詞加 s：feeds。"><button>feed</button><button data-right>feeds</button><button>feeding</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 第 1 頁：太陽升起、動物走進農場 */
+  var farm = document.getElementById('farm'), hello = document.getElementById('hello'), t = null;
+  function play() {
+    farm.classList.remove('go'); hello.classList.remove('in');
+    var sun = farm.querySelector('.sunup'); sun.style.animation = 'none'; void farm.offsetWidth; sun.style.animation = '';
+    farm.classList.add('go');
+    clearTimeout(t); t = setTimeout(function () { hello.classList.add('in'); }, 2600);
+  }
+  document.getElementById('replay').onclick = function () { play(); say('Welcome to the farm!', 'en-US'); };
+
+  /* 第 2 頁：動物卡 */
+  document.getElementById('anis').addEventListener('click', function (e) {
+    var c = e.target.closest('.ani'); if (!c) return;
+    c.classList.remove('wig'); void c.offsetWidth; c.classList.add('wig');
+    say(c.dataset.w + '. ' + c.dataset.s, 'en-US');
+  });
+
+  /* 第 3 頁：媽媽和寶寶 */
+  document.getElementById('fams').addEventListener('click', function (e) { var f = e.target.closest('.fam'); if (f) f.classList.add('open'); });
+
+  /* 第 4 頁：亮起來 */
+  document.getElementById('jobs').addEventListener('click', function (e) {
+    var j = e.target.closest('.job'); if (!j) return;
+    [].forEach.call(this.children, function (x) { x.classList.toggle('lit', x === j); });
+  });
+
+  window.onStep = function (i) { if (i === 0) play(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

@@ -378,5 +378,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "米字旁和禾字旁",
+      "summary": "從田裡的稻子（禾）到碗裡的米，認識禾字旁和米字旁的字，學會看「頭上一撇」和「上面兩點」分辨，再玩分分看遊戲。",
+      "file": "daily/2026-12-15/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "On the Farm 農場",
+      "summary": "認識農場動物的單字和叫聲、動物媽媽和寶寶的名字（chick、calf、lamb、piglet），並學會 The farmer feeds the hens. 動詞加 s 的句子。",
+      "file": "daily/2026-12-15/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "時間往後走、往前倒數",
+      "summary": "長針走一圈是 60 分鐘；用「先湊到整點」的方法算再過多久、往前倒數和經過多久，還有可以自己撥的時鐘遊樂場。",
+      "file": "daily/2026-12-15/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "泥土裡的小幫手：蚯蚓",
+      "summary": "認識蚯蚓一節一節、用皮膚呼吸、沒有腳也能伸縮爬行的身體，看牠怎麼鬆土、讓泥土變肥，成為農夫的好朋友。",
+      "file": "daily/2026-12-15/lessons/science.html"
+    }
+  ]
 }

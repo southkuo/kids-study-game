@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時間往後走、往前倒數</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.clock { width: 230px; height: 230px; }
+.clock .face { fill: #fff; stroke: #2f8fd8; stroke-width: 8; }
+.clock .num { font-size: 20px; font-weight: 900; fill: #2b2112; text-anchor: middle; dominant-baseline: central; }
+.clock .hh { stroke: #e65100; stroke-width: 9; stroke-linecap: round; }
+.clock .mh { stroke: #1b5a8f; stroke-width: 6; stroke-linecap: round; }
+.clock .hand { transition: transform .9s ease-in-out; transform-origin: 115px 115px; }
+.clock .trail { fill: rgba(255,193,7,.35); }
+.digi { min-width: 220px; padding: 6px 16px; border-radius: 16px; background: #10304f; color: #7fe3ff; font-size: clamp(28px, 7vw, 36px); font-weight: 900; text-align: center; letter-spacing: 1px; }
+.side { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.passed { font-size: 21px; font-weight: 900; color: #e65100; min-height: 1.4em; text-align: center; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 110px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button.on { background: #2f8fd8; color: #fff; box-shadow: 0 4px 0 #1b5a8f; }
+.ctrl button.back { background: #fff3e0; box-shadow: 0 4px 0 #ffb74d; color: #8a4b00; }
+.line { position: relative; width: 100%; max-width: 600px; height: 130px; margin-top: 14px; }
+.line .bar { position: absolute; left: 4%; right: 4%; top: 58px; height: 8px; border-radius: 4px; background: #90caf9; }
+.line .tick { position: absolute; top: 46px; width: 4px; height: 32px; margin-left: -2px; background: #1b5a8f; border-radius: 2px; }
+.line .tl { position: absolute; top: 84px; transform: translateX(-50%); font-size: 18px; font-weight: 900; white-space: nowrap; color: #10304f; }
+.line .hop { position: absolute; top: 8px; height: 50px; border: 4px solid #e65100; border-bottom: 0; border-radius: 60px 60px 0 0; opacity: 0; }
+.line .hop.b { border-color: #2fb35a; }
+.line .hop.in { animation: hopin .5s ease-out forwards; }
+.line .hl { position: absolute; top: -30px; padding: 0 6px; border-radius: 8px; background: #fff; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 900; color: #e65100; white-space: nowrap; }
+.line .hop.b .hl { color: #1e8a44; }
+@keyframes hopin { from { opacity: 0; transform: scaleY(.2); } to { opacity: 1; transform: none; } }
+.steps { width: 100%; max-width: 560px; min-height: 4.4em; font-size: 21px; font-weight: 900; line-height: 1.7; text-align: center; }
+.steps b { color: #e65100; }
+.key { margin: 12px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cfe3f5; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #e65100; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="看！長針走一整圈，是60分鐘，也就是1小時。這時候短針剛好走到下一個數字。">
+    <h1>⏰ 長針走一圈</h1>
+    <div class="stage">
+      <svg class="clock" id="c0" viewBox="0 0 230 230"></svg>
+      <div class="side">
+        <div class="digi" id="d0">7 時 00 分</div>
+        <div class="passed" id="p0"></div>
+      </div>
+    </div>
+    <p class="big">長針走一圈 ＝ <b style="color:#e65100">60 分鐘</b> ＝ 1 小時</p>
+    <p class="center"><button class="say" id="spin">🔄 再轉一次</button></p>
+  </section>
+
+  <section class="step" data-auto="分鐘加分鐘，小時加小時，分開算就好。點按鈕看看。">
+    <h1>➕ 分開算：時加時、分加分</h1>
+    <div class="ctrl" id="aBtns">
+      <button data-i="0">7 時 15 分 再過 40 分</button>
+      <button data-i="1">9 時 25 分 再過 2 小時</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="steps" id="aSteps">先點上面一題！</div>
+    </div>
+    <div class="key">分加起來<b>還沒滿 60</b> ➜ 時不變</div>
+  </section>
+
+  <section class="step" data-auto="如果分鐘加起來超過60，就要用湊整點的方法！先算還要幾分鐘到整點，跳到整點，再把剩下的分鐘加上去。">
+    <h1>🦘 先跳到整點</h1>
+    <div class="ctrl" id="jBtns">
+      <button data-i="0">9 時 50 分 再過 20 分</button>
+      <button data-i="1">2 時 35 分 再過 45 分</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:220px">
+      <div class="line" id="jLine"></div>
+      <div class="steps" id="jSteps">先點上面一題！</div>
+    </div>
+    <div class="key">滿 60 分就進 1 小時，<b>沒有「70 分」</b>喔！</div>
+  </section>
+
+  <section class="step" data-auto="自己轉轉看！按按鈕讓時鐘往後走，或是往前倒回去。看看會不會跨過整點。">
+    <h1>🕹️ 時鐘遊樂場</h1>
+    <div class="stage">
+      <svg class="clock" id="c1" viewBox="0 0 230 230"></svg>
+      <div class="side">
+        <div class="digi" id="d1">8 時 00 分</div>
+        <div class="passed" id="p1">從 8 時 00 分出發</div>
+      </div>
+    </div>
+    <div class="ctrl" id="pBtns">
+      <button data-m="5">＋5 分</button>
+      <button data-m="10">＋10 分</button>
+      <button data-m="30">＋30 分</button>
+      <button data-m="60">＋1 小時</button>
+      <button class="back" data-m="-10">－10 分</button>
+      <button class="back" data-m="-30">－30 分</button>
+      <button class="back" data-m="0">↺ 重來</button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="往前倒數也是一樣！先倒回整點，再往前倒剩下的分鐘。算完記得用加法驗算。">
+    <h1>⏪ 往前倒數和經過多久</h1>
+    <div class="ctrl" id="bBtns">
+      <button class="back" data-i="0">4 時 10 分 的 30 分鐘前</button>
+      <button data-i="1">1 時 45 分 到 2 時 20 分</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:220px">
+      <div class="line" id="bLine"></div>
+      <div class="steps" id="bSteps">先點上面一題！</div>
+    </div>
+    <div class="key">倒數：先<b>倒回整點</b>，再倒剩下的<br>經過多久：到整點的分鐘 ＋ 整點以後的分鐘</div>
+  </section>
+
+  <section class="step" data-auto="小測驗！一共四題，記得先湊整點喔！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 6 時 30 分 再過 20 分鐘，是幾時幾分？</p>
+      <p class="center"><button class="say" data-say="6時30分，再過20分鐘，是幾時幾分？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="30分加20分等於50分，還沒滿60，時不變，是6時50分。"><button>7 時 50 分</button><button data-right>6 時 50 分</button><button>6 時 32 分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 5 時 45 分 再過 30 分鐘，是幾時幾分？</p>
+      <p class="center"><button class="say" data-say="5時45分，再過30分鐘，是幾時幾分？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="5時45分再15分鐘就到6時，30分鐘還剩15分鐘，所以是6時15分。"><button>5 時 75 分</button><button>6 時 45 分</button><button data-right>6 時 15 分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 2 時 10 分 的 25 分鐘前，是幾時幾分？</p>
+      <p class="center"><button class="say" data-say="2時10分的25分鐘前，是幾時幾分？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="先倒回2時，用了10分鐘；還要再倒15分鐘，2時往前15分鐘是1時45分。驗算：1時45分加25分鐘等於2時10分。"><button data-right>1 時 45 分</button><button>2 時 35 分</button><button>1 時 15 分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">4</span> 從 10 時 50 分 到 11 時 30 分，經過幾分鐘？</p>
+      <p class="center"><button class="say" data-say="從10時50分到11時30分，經過幾分鐘？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="10時50分到11時是10分鐘，11時到11時30分是30分鐘，10加30等於40分鐘。"><button>20 分鐘</button><button data-right>40 分鐘</button><button>80 分鐘</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function makeClock(svg) {
+    el('circle', { cx: 115, cy: 115, r: 106, 'class': 'face' }, svg);
+    var trail = el('path', { 'class': 'trail', d: '' }, svg);
+    for (var i = 0; i < 60; i++) {
+      var a = i * Math.PI / 30, r1 = i % 5 ? 98 : 92;
+      el('line', { x1: 115 + r1 * Math.sin(a), y1: 115 - r1 * Math.cos(a), x2: 115 + 102 * Math.sin(a), y2: 115 - 102 * Math.cos(a), stroke: '#90a4ae', 'stroke-width': i % 5 ? 2 : 4 }, svg);
+    }
+    for (var n = 1; n <= 12; n++) { var b = n * Math.PI / 6, t = el('text', { x: 115 + 76 * Math.sin(b), y: 115 - 76 * Math.cos(b), 'class': 'num' }, svg); t.textContent = n; }
+    var hg = el('g', { 'class': 'hand' }, svg); el('line', { x1: 115, y1: 115, x2: 115, y2: 62, 'class': 'hh' }, hg);
+    var mg = el('g', { 'class': 'hand' }, svg); el('line', { x1: 115, y1: 115, x2: 115, y2: 34, 'class': 'mh' }, mg);
+    el('circle', { cx: 115, cy: 115, r: 8, fill: '#10304f' }, svg);
+    return { h: hg, m: mg, trail: trail };
+  }
+  function fmt(t) { t = ((t % 720) + 720) % 720; var h = Math.floor(t / 60), m = t % 60; return (h === 0 ? 12 : h) + ' 時 ' + (m < 10 ? '0' : '') + m + ' 分'; }
+  function setHands(c, t) { c.m.style.transform = 'rotate(' + (t * 6) + 'deg)'; c.h.style.transform = 'rotate(' + (t * 0.5) + 'deg)'; }
+  function sayTime(t) { t = ((t % 720) + 720) % 720; var h = Math.floor(t / 60), m = t % 60; return (h === 0 ? 12 : h) + '時' + (m ? m + '分' : '整'); }
+
+  /* 第 1 頁：長針轉一圈 */
+  var c0 = makeClock(document.getElementById('c0')), sp = [];
+  function spin() {
+    sp.forEach(clearTimeout); sp = [];
+    c0.m.style.transition = 'none'; c0.h.style.transition = 'none'; setHands(c0, 420); void c0.m.getBoundingClientRect();
+    c0.m.style.transition = ''; c0.h.style.transition = '';
+    document.getElementById('d0').textContent = fmt(420); document.getElementById('p0').textContent = '';
+    for (var k = 1; k <= 12; k++) (function (k) {
+      sp.push(setTimeout(function () {
+        setHands(c0, 420 + k * 5);
+        document.getElementById('d0').textContent = fmt(420 + k * 5);
+        document.getElementById('p0').textContent = '經過 ' + (k * 5) + ' 分鐘' + (k === 12 ? ' ＝ 1 小時！' : '');
+      }, 500 + k * 450));
+    })(k);
+  }
+  document.getElementById('spin').onclick = function () { spin(); say('長針走一整圈，是60分鐘，也就是1小時。'); };
+
+  /* 第 2 頁：時加時、分加分 */
+  var A = [{ s: '時：7 時 → <b>7 時</b>（不變）<br>分：15 ＋ 40 ＝ <b>55</b>，還沒滿 60<br>答案：<b>7 時 55 分</b>', t: '15分加40分等於55分，還沒滿60，時不變，是7時55分。' },
+           { s: '時：9 ＋ 2 ＝ <b>11</b><br>分：<b>25</b>（不變）<br>答案：<b>11 時 25 分</b>', t: '9時加2小時等於11時，分不變，是11時25分。' }];
+  var aBtns = document.getElementById('aBtns');
+  aBtns.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(aBtns.children, function (x) { x.classList.toggle('on', x === b); });
+    var v = A[+b.dataset.i]; document.getElementById('aSteps').innerHTML = v.s; say(v.t);
+  });
+
+  /* 數線：畫刻度和跳躍 */
+  function drawLine(box, ticks, hops) {
+    box.innerHTML = '<div class="bar"></div>';
+    var L = 4, R = 96, t0 = ticks[0][0], t1 = ticks[ticks.length - 1][0];
+    function x(t) { return L + (R - L) * (t - t0) / (t1 - t0); }
+    ticks.forEach(function (tk) {
+      var d = document.createElement('div'); d.className = 'tick'; d.style.left = x(tk[0]) + '%'; box.appendChild(d);
+      var l = document.createElement('div'); l.className = 'tl'; l.style.left = x(tk[0]) + '%'; l.textContent = tk[1]; box.appendChild(l);
+    });
+    hops.forEach(function (h, i) {
+      var d = document.createElement('div'); d.className = 'hop' + (i ? ' b' : '');
+      var a = Math.min(x(h[0]), x(h[1])), w = Math.abs(x(h[1]) - x(h[0]));
+      d.style.left = a + '%'; d.style.width = w + '%';
+      d.innerHTML = '<span class="hl">' + h[2] + '</span>'; box.appendChild(d);
+      setTimeout(function () { d.classList.add('in'); }, 400 + i * 1100);
+    });
+  }
+  function lineDemo(btns, lineId, stepsId, DATA) {
+    btns.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      [].forEach.call(btns.children, function (x) { x.classList.toggle('on', x === b); });
+      var v = DATA[+b.dataset.i];
+      drawLine(document.getElementById(lineId), v.ticks, v.hops);
+      var S = document.getElementById(stepsId); S.innerHTML = v.s[0];
+      setTimeout(function () { S.innerHTML = v.s.join('<br>'); }, 1700);
+      say(v.t);
+    });
+  }
+  /* 第 3 頁：湊整點（時間用「從 0 時起的分鐘數」） */
+  lineDemo(document.getElementById('jBtns'), 'jLine', 'jSteps', [
+    { ticks: [[590, '9:50'], [600, '10:00'], [610, '10:10']], hops: [[590, 600, '＋10'], [600, 610, '＋10']],
+      s: ['9 時 50 分 再 <b>10 分</b> 就到 10 時', '20 － 10 ＝ 10，還剩 <b>10 分</b>', '答案：<b>10 時 10 分</b>'], t: '9時50分，再10分鐘就到10時。20分鐘用掉10分鐘，還剩10分鐘，所以是10時10分。' },
+    { ticks: [[155, '2:35'], [180, '3:00'], [200, '3:20']], hops: [[155, 180, '＋25'], [180, 200, '＋20']],
+      s: ['2 時 35 分 再 <b>25 分</b> 就到 3 時', '45 － 25 ＝ 20，還剩 <b>20 分</b>', '答案：<b>3 時 20 分</b>'], t: '2時35分，再25分鐘就到3時。45分鐘用掉25分鐘，還剩20分鐘，所以是3時20分。' }
+  ]);
+  /* 第 5 頁：往前倒數、經過多久 */
+  lineDemo(document.getElementById('bBtns'), 'bLine', 'bSteps', [
+    { ticks: [[220, '3:40'], [240, '4:00'], [250, '4:10']], hops: [[250, 240, '－10'], [240, 220, '－20']],
+      s: ['4 時 10 分 先倒回 4 時，用了 <b>10 分</b>', '30 － 10 ＝ 20，4 時再往前 <b>20 分</b>', '答案：<b>3 時 40 分</b>（驗算：3 時 40 分 ＋ 30 分 ＝ 4 時 10 分 ✔）'], t: '4時10分先倒回4時，用了10分鐘。還要再倒20分鐘，4時往前20分鐘是3時40分。' },
+    { ticks: [[105, '1:45'], [120, '2:00'], [140, '2:20']], hops: [[105, 120, '15 分'], [120, 140, '20 分']],
+      s: ['1 時 45 分 → 2 時：<b>15 分鐘</b>', '2 時 → 2 時 20 分：<b>20 分鐘</b>', '15 ＋ 20 ＝ <b>35 分鐘</b>'], t: '1時45分到2時是15分鐘，2時到2時20分是20分鐘，15加20，一共35分鐘。' }
+  ]);
+
+  /* 第 4 頁：時鐘遊樂場 */
+  var c1 = makeClock(document.getElementById('c1')), START = 480, now = START;
+  setHands(c1, now);
+  document.getElementById('pBtns').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var m = +b.dataset.m, before = now;
+    if (m === 0) now = START; else now += m;
+    if (now < 0) now = 0;
+    setHands(c1, now);
+    document.getElementById('d1').textContent = fmt(now);
+    var diff = now - START, P = document.getElementById('p1');
+    P.textContent = diff === 0 ? '從 8 時 00 分出發' : (diff > 0 ? '比 8 時 00 分 晚 ' : '比 8 時 00 分 早 ') + (Math.abs(diff) >= 60 ? Math.floor(Math.abs(diff) / 60) + ' 小時 ' : '') + (Math.abs(diff) % 60 ? Math.abs(diff) % 60 + ' 分' : '');
+    var cross = m !== 0 && Math.floor(before / 60) !== Math.floor(now / 60) && m !== 60;
+    say((cross ? '跨過整點了！' : '') + '現在是' + sayTime(now));
+  });
+
+  window.onStep = function (i) { if (i === 0) spin(); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

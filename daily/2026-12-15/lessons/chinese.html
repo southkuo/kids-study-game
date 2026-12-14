@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米字旁和禾字旁</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.field { position: relative; width: 100%; max-width: 560px; height: 250px; border-radius: 20px; background: linear-gradient(#cfeeff 0 62%, #c9a86a 62%); overflow: hidden; }
+.sun { position: absolute; right: 22px; top: 14px; font-size: 46px; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rice { position: absolute; bottom: 82px; font-size: 64px; transform-origin: 50% 100%; animation: sway 2.4s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(-7deg); } }
+.bowl { position: absolute; bottom: 10px; left: 50%; margin-left: -40px; font-size: 64px; }
+.grain { position: absolute; width: 12px; height: 18px; border-radius: 50%; background: #fffbe6; box-shadow: 0 0 0 2px #e0c98a; opacity: 0; }
+.grain.fall { animation: fall 1.2s ease-in forwards; }
+@keyframes fall { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 1; transform: translate(var(--dx), var(--dy)); } }
+.morph { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: clamp(60px, 16vw, 96px); font-weight: 900; }
+.morph span { color: var(--c); }
+.morph .arrow { font-size: 40px; color: #b59a6a; }
+.pair { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+.big-char { width: 150px; padding: 8px 0 10px; border: 0; border-radius: 22px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; text-align: center; }
+.big-char svg { width: 120px; height: 120px; }
+.big-char div { font-size: 19px; font-weight: 900; color: #6a5536; }
+.pie { stroke: #c0573b !important; animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { stroke: #ffb199 !important; opacity: .55; } }
+.words { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.word { min-width: 132px; min-height: 96px; }
+.word .z { font-size: 44px; font-weight: 900; line-height: 1.1; }
+.word .z b { color: var(--c); }
+.word .e { font-size: 30px; }
+.word .t { font-size: 18px; font-weight: 800; color: #6a5536; }
+.word.pop { animation: pop .4s; }
+@keyframes pop { 50% { transform: scale(1.12); } }
+.note { margin: 12px auto 0; max-width: 580px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #f0d9b5; font-size: 19px; font-weight: 800; line-height: 1.6; text-align: center; }
+.note b { color: var(--c); }
+.game { flex-direction: column; }
+.now { width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; border-radius: 28px; background: #fff7ec; box-shadow: 0 5px 0 #f0d9b5; font-size: 92px; font-weight: 900; }
+.now.ok { animation: pop .4s; background: #d8f7e1; box-shadow: 0 5px 0 #2fb35a; }
+.now.bad { animation: shake .4s; background: #ffe1e1; box-shadow: 0 5px 0 #e5484d; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.bins { display: flex; gap: 14px; justify-content: center; width: 100%; }
+.bin { flex: 1; max-width: 230px; min-height: 150px; padding: 10px; border: 0; border-radius: 22px; font: inherit; cursor: pointer; }
+.bin .h { font-size: 24px; font-weight: 900; }
+.bin .got { min-height: 50px; font-size: 32px; font-weight: 900; letter-spacing: 4px; }
+.bin.mi { background: #fff3d6; box-shadow: 0 5px 0 #e3b85c; color: #7a5200; }
+.bin.he { background: #e4f6d9; box-shadow: 0 5px 0 #7cbc54; color: #2e5f12; }
+.bin:active { transform: translateY(3px); }
+.msg { min-height: 2.8em; font-size: 20px; font-weight: 900; text-align: center; color: #6a5536; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="秋天的田裡，稻子成熟了！稻子就是禾。把稻穀打下來、去掉外殼，就變成我們吃的米。按一下收成按鈕看看！">
+    <h1>🌾 從禾到米</h1>
+    <div class="stage" style="padding:10px">
+      <div class="field" id="field">
+        <div class="sun">☀️</div>
+        <div class="rice" style="left:8%">🌾</div><div class="rice" style="left:30%;animation-delay:.4s">🌾</div><div class="rice" style="left:54%;animation-delay:.8s">🌾</div><div class="rice" style="left:76%;animation-delay:.2s">🌾</div>
+        <div class="bowl">🥣</div>
+      </div>
+    </div>
+    <div class="morph"><span>禾</span><b class="arrow">➜</b><span>米</span></div>
+    <p class="big">田裡的稻子是「禾」，<br>打下來去殼就是「米」。</p>
+    <p class="center"><button class="say" id="harvest">🌾 收成！</button></p>
+  </section>
+
+  <section class="step" data-auto="禾字旁的字，常常跟稻子、農作物有關係。禾和木很像，可是禾的頭上多了一撇，好像稻穗彎彎的垂下來。點點看下面的字！">
+    <h1>🌾 禾字旁</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="pair">
+        <button class="big-char" data-say="禾，頭上有一撇，像稻穗垂下來。">
+          <svg viewBox="0 0 120 120"><g fill="none" stroke="#2b2112" stroke-width="9" stroke-linecap="round"><path class="pie" d="M78 14 Q60 24 38 28"/><path d="M22 48 H98"/><path d="M60 26 V110"/><path d="M58 52 Q44 78 20 92"/><path d="M62 52 Q78 76 100 90"/></g></svg>
+          <div>禾：頭上有一撇</div>
+        </button>
+        <button class="big-char" data-say="木，頭上沒有一撇。">
+          <svg viewBox="0 0 120 120"><g fill="none" stroke="#2b2112" stroke-width="9" stroke-linecap="round"><path d="M22 40 H98"/><path d="M60 12 V110"/><path d="M58 44 Q44 74 20 92"/><path d="M62 44 Q78 72 100 90"/></g></svg>
+          <div>木：沒有一撇</div>
+        </button>
+      </div>
+      <div class="words">
+        <button class="card word" data-say="秋天的秋。秋天稻子成熟了。"><span class="e">🍂</span><span class="z"><b>秋</b></span><span class="t">秋天</span></button>
+        <button class="card word" data-say="種田的種。把秧苗種到田裡。"><span class="e">👨‍🌾</span><span class="z"><b>種</b></span><span class="t">種田</span></button>
+        <button class="card word" data-say="稻子的稻。"><span class="e">🌾</span><span class="z"><b>稻</b></span><span class="t">稻子</span></button>
+        <button class="card word" data-say="一秒鐘的秒。"><span class="e">⏱️</span><span class="z"><b>秒</b></span><span class="t">一秒</span></button>
+        <button class="card word" data-say="科學的科。"><span class="e">🔬</span><span class="z"><b>科</b></span><span class="t">科學</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="米字旁的字，常常跟米、麵粉做的東西，或是小小一粒一粒的東西有關係。米的頭上有兩個點，像米粒蹦出來。點點看下面的字！">
+    <h1>🍚 米字旁</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="pair">
+        <button class="big-char" data-say="米，上面兩個點，像米粒蹦出來。">
+          <svg viewBox="0 0 120 120"><g fill="none" stroke="#2b2112" stroke-width="9" stroke-linecap="round"><path class="pie" d="M38 18 L48 36"/><path class="pie" d="M84 16 L72 36"/><path d="M20 50 H100"/><path d="M60 12 V110"/><path d="M58 54 Q44 80 20 96"/><path d="M62 54 Q78 80 100 94"/></g></svg>
+          <div>米：上面兩個點</div>
+        </button>
+      </div>
+      <div class="words">
+        <button class="card word" data-say="麵粉的粉。"><span class="e">🌾</span><span class="z"><b>粉</b></span><span class="t">麵粉</span></button>
+        <button class="card word" data-say="米粒的粒。一粒一粒小小的。"><span class="e">🍚</span><span class="z"><b>粒</b></span><span class="t">米粒</span></button>
+        <button class="card word" data-say="蛋糕的糕。"><span class="e">🍰</span><span class="z"><b>糕</b></span><span class="t">蛋糕</span></button>
+        <button class="card word" data-say="粽子的粽。粽子是用糯米包的。"><span class="e">🍙</span><span class="z"><b>粽</b></span><span class="t">粽子</span></button>
+        <button class="card word" data-say="糖果的糖。"><span class="e">🍬</span><span class="z"><b>糖</b></span><span class="t">糖果</span></button>
+      </div>
+    </div>
+    <div class="note">看<b>左邊</b>：上面有兩點的是<b>米</b>，頭上一撇的是<b>禾</b>。</div>
+  </section>
+
+  <section class="step" data-auto="分分看！看看中間的字，左邊是米，還是禾？按下面的米碗或是稻田。">
+    <h1>🎯 分分看</h1>
+    <div class="stage game">
+      <div class="now" id="now">粉</div>
+      <div class="msg" id="msg">左邊是米？還是禾？</div>
+      <div class="bins">
+        <button class="bin mi" data-k="米"><div class="h">🍚 米字旁</div><div class="got" id="gotMi"></div></button>
+        <button class="bin he" data-k="禾"><div class="h">🌾 禾字旁</div><div class="got" id="gotHe"></div></button>
+      </div>
+    </div>
+    <p class="center"><button class="say" id="again">🔄 再玩一次</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！一共三題，看清楚字的左邊喔！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 哪一個字是<b style="color:#c0573b">禾字旁</b>？</p>
+      <p class="center"><button class="say" data-say="哪一個字是禾字旁？種、粉、林。">🔊 聽題目</button></p>
+      <div class="quiz" data-why="「種」的左邊是禾，種田的種。「粉」是米字旁，「林」是木字旁。"><button data-right>種</button><button>粉</button><button>林</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 做麵包要用麵（　）。</p>
+      <p class="center"><button class="say" data-say="做麵包要用麵什麼？份、粉、紛。">🔊 聽題目</button></p>
+      <div class="quiz" data-why="麵粉是把麥子磨成細細的粉，要用米字旁的「粉」。「份」是單人旁，「紛」是糸字旁。"><button>份</button><button data-right>粉</button><button>紛</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 端午節要吃（　）子。</p>
+      <p class="center"><button class="say" data-say="端午節要吃什麼子？綜、棕、粽。">🔊 聽題目</button></p>
+      <div class="quiz" data-why="粽子是用糯米包的，所以是米字旁的「粽」。「棕」是木字旁，「綜」是糸字旁。"><button>綜</button><button>棕</button><button data-right>粽</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 第 1 頁：收成，米粒掉進碗裡 */
+  var field = document.getElementById('field');
+  function harvest() {
+    [].forEach.call(field.querySelectorAll('.grain'), function (g) { g.remove(); });
+    var W = field.clientWidth;
+    for (var i = 0; i < 14; i++) {
+      var g = document.createElement('div'); g.className = 'grain';
+      var x = (0.12 + 0.68 * Math.random()) * W, y = 70 + Math.random() * 30;
+      g.style.left = x + 'px'; g.style.top = y + 'px';
+      g.style.setProperty('--dx', (W / 2 - x - 6 + (Math.random() * 30 - 15)) + 'px');
+      g.style.setProperty('--dy', (250 - 52 - y) + 'px');
+      g.style.animationDelay = (i * 0.12) + 's';
+      field.appendChild(g);
+      (function (el) { requestAnimationFrame(function () { el.classList.add('fall'); }); })(g);
+    }
+  }
+  document.getElementById('harvest').onclick = function () { harvest(); say('收成了！稻穀去殼，變成白白的米，掉進碗裡。'); };
+
+  /* 第 2、3 頁：字卡跳一下 */
+  document.addEventListener('click', function (e) { var w = e.target.closest('.word'); if (w) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); } });
+
+  /* 第 4 頁：分分看 */
+  var LIST = [['粉', '米', '麵粉'], ['秋', '禾', '秋天'], ['粒', '米', '米粒'], ['種', '禾', '種田'], ['糖', '米', '糖果'], ['稻', '禾', '稻子'], ['糕', '米', '蛋糕'], ['秒', '禾', '一秒']];
+  var k = 0, now = document.getElementById('now'), msg = document.getElementById('msg');
+  function show() {
+    now.className = 'now';
+    if (k >= LIST.length) { now.textContent = '🏆'; msg.textContent = '全部分好了！好厲害！'; say('全部分好了！好厲害！'); return; }
+    now.textContent = LIST[k][0]; msg.textContent = '左邊是米？還是禾？';
+  }
+  document.querySelector('.bins').addEventListener('click', function (e) {
+    var b = e.target.closest('.bin'); if (!b || k >= LIST.length) return;
+    var it = LIST[k];
+    void now.offsetWidth;
+    if (b.dataset.k === it[1]) {
+      now.className = 'now ok';
+      document.getElementById(it[1] === '米' ? 'gotMi' : 'gotHe').textContent += it[0];
+      msg.textContent = '對！' + it[2] + '的「' + it[0] + '」是' + it[1] + '字旁。';
+      say('對！' + it[2] + '的' + it[0] + '，是' + it[1] + '字旁。');
+      k++; setTimeout(show, 1600);
+    } else {
+      now.className = 'now bad';
+      msg.textContent = '再看看左邊：' + (it[1] === '米' ? '上面有兩點嗎？' : '頭上有一撇嗎？');
+      say('再看看左邊。');
+    }
+  });
+  document.getElementById('again').onclick = function () { k = 0; document.getElementById('gotMi').textContent = ''; document.getElementById('gotHe').textContent = ''; show(); say('再玩一次！'); };
+
+  window.onStep = function (i) { if (i === 0) setTimeout(harvest, 600); };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
