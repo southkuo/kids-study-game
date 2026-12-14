@@ -1,0 +1,382 @@
+{
+  "date": "2026-12-15",
+  "theme": "農場的一天",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：米字旁和禾字旁",
+      "battle": {
+        "theme": "sky",
+        "fx": "arrow",
+        "foe": {
+          "name": "老鷹",
+          "icon": "svg:eagle"
+        },
+        "foeMoves": [
+          [
+            "俯衝攻擊",
+            "🦅"
+          ],
+          [
+            "羽毛飛鏢",
+            "🪶"
+          ],
+          [
+            "大翅膀旋風",
+            "🌪️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「粉」的左邊是什麼部首？",
+          "options": [
+            "米",
+            "禾",
+            "木"
+          ],
+          "answer": "米",
+          "say": "麵粉的粉，左邊是什麼部首？",
+          "visual": "<div style=\"font-size:56px\">粉</div>",
+          "explain": "「粉」的左邊是「<b>米</b>」，叫做米字旁。<br>麵粉、米粉都是把米或麥子磨成細細的粉，所以跟米有關。"
+        },
+        {
+          "text": "「秋」的左邊是什麼部首？",
+          "options": [
+            "禾",
+            "米",
+            "木"
+          ],
+          "answer": "禾",
+          "say": "秋天的秋，左邊是什麼部首？",
+          "visual": "<div style=\"font-size:56px\">秋</div>",
+          "explain": "「秋」的左邊是「<b>禾</b>」，叫做禾字旁。<br>禾就是稻子，秋天稻子成熟，可以收割了。<br>禾和木很像，但禾的上面多了一撇，像稻穗垂下來。"
+        },
+        {
+          "text": "下面哪一個字是<b>米字旁</b>？",
+          "options": [
+            "糖",
+            "秋",
+            "樹"
+          ],
+          "answer": "糖",
+          "say": "下面哪一個字是米字旁？糖、秋、樹",
+          "explain": "「<b>糖</b>」的左邊是米。<br>「秋」的左邊是禾，「樹」的左邊是木。"
+        },
+        {
+          "text": "下面哪一個字是<b>禾字旁</b>？",
+          "options": [
+            "稻",
+            "粒",
+            "松"
+          ],
+          "answer": "稻",
+          "say": "下面哪一個字是禾字旁？稻、粒、松",
+          "explain": "「<b>稻</b>」是稻子，左邊是禾字旁。<br>「粒」的左邊是米，「松」的左邊是木。"
+        },
+        {
+          "text": "選出正確的字：<br>一（　）米",
+          "options": [
+            "粒",
+            "位",
+            "拉"
+          ],
+          "answer": "粒",
+          "say": "一什麼米？",
+          "visual": "<div style=\"font-size:56px\">🍚</div>",
+          "explain": "米一顆一顆小小的，要用米字旁的「<b>粒</b>」：一粒米。<br>「位」是單人旁，用在人：一位老師。「拉」是提手旁，是用手拉。"
+        },
+        {
+          "text": "選出正確的字：<br>春天到了，農夫在田裡（　）稻子。",
+          "options": [
+            "種",
+            "鐘",
+            "重"
+          ],
+          "answer": "種",
+          "say": "春天到了，農夫在田裡什麼稻子？",
+          "visual": "<div style=\"font-size:56px\">👨‍🌾🌾</div>",
+          "explain": "把秧苗插進田裡，是「<b>種</b>」稻子。種跟農作物有關，所以是禾字旁。<br>「鐘」是金字旁，是時鐘的鐘；「重」是很重的重。"
+        },
+        {
+          "text": "選出正確的字：<br>媽媽做了香香的蛋（　）。",
+          "options": [
+            "糕",
+            "搞",
+            "高"
+          ],
+          "answer": "糕",
+          "say": "媽媽做了香香的蛋什麼？",
+          "visual": "<div style=\"font-size:56px\">🍰</div>",
+          "explain": "蛋糕要用麵粉來做，所以是米字旁的「<b>糕</b>」。<br>「搞」是提手旁，「高」是高矮的高。"
+        },
+        {
+          "text": "選出正確的字：<br>1 分鐘有 60（　）。",
+          "options": [
+            "秒",
+            "抄",
+            "炒"
+          ],
+          "answer": "秒",
+          "say": "1 分鐘有 60 什麼？",
+          "visual": "<div style=\"font-size:56px\">⏱️</div>",
+          "explain": "時間的單位是「<b>秒</b>」，1 分鐘 = 60 秒，是禾字旁。<br>「抄」是提手旁，抄寫的抄；「炒」是火字旁，炒菜的炒。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "On the farm 農場",
+      "record": false,
+      "items": [
+        {
+          "q": "Which farm animal do you like best?",
+          "zh": "你最喜歡哪一種農場動物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐄 牛",
+                  "en": "I like cows best.",
+                  "zh": "我最喜歡牛。"
+                },
+                {
+                  "pick": "🐷 豬",
+                  "en": "I like pigs best.",
+                  "zh": "我最喜歡豬。"
+                },
+                {
+                  "pick": "🐑 羊",
+                  "en": "I like sheep best.",
+                  "zh": "我最喜歡綿羊。"
+                },
+                {
+                  "pick": "🐔 雞",
+                  "en": "I like chickens best.",
+                  "zh": "我最喜歡雞。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What would you like to do on a farm?",
+          "zh": "你想在農場做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐐 餵動物",
+                  "en": "I would like to feed the animals.",
+                  "zh": "我想餵動物。"
+                },
+                {
+                  "pick": "🍓 採草莓",
+                  "en": "I would like to pick strawberries.",
+                  "zh": "我想採草莓。"
+                },
+                {
+                  "pick": "🚜 坐拖拉機",
+                  "en": "I would like to ride a tractor.",
+                  "zh": "我想坐拖拉機。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "garden"
+      },
+      "questions": [
+        {
+          "text": "「farmer」是什麼意思？",
+          "options": [
+            "農夫",
+            "廚師",
+            "醫生",
+            "司機"
+          ],
+          "answer": "農夫",
+          "say": "farmer",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">👨‍🌾</div>",
+          "explain": "farm 是農場，farmer 就是在農場工作的人：<b>農夫</b>。<br>廚師是 cook，醫生是 doctor，司機是 driver。"
+        },
+        {
+          "text": "看圖選單字：這是什麼動物？",
+          "options": [
+            "goat",
+            "sheep",
+            "horse",
+            "duck"
+          ],
+          "answer": "goat",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🐐</div>",
+          "explain": "有鬍子、頭上有角的是 <b>goat</b>（山羊）。<br>sheep 是毛很捲很白的綿羊，horse 是馬，duck 是鴨子。"
+        },
+        {
+          "text": "選出正確的字：<br>The farmer ___ the cows every morning.",
+          "options": [
+            "milks",
+            "milk",
+            "milking"
+          ],
+          "answer": "milks",
+          "lang": "en",
+          "say": "The farmer, blank, the cows every morning.",
+          "visual": "<div style=\"font-size:56px\">🧑‍🌾🐄🥛</div>",
+          "explain": "主詞 The farmer 是「一個人」（他），又是每天都做的事（every morning），動詞要加 s。<br>所以是 <b>milks</b>：The farmer milks the cows every morning.（農夫每天早上擠牛奶。）"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The hens are in the barn.",
+            "The hens are on the barn.",
+            "The pigs are in the barn."
+          ],
+          "answer": "The hens are in the barn.",
+          "say": "The hens are in the barn.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 <b>The hens are in the barn.</b>（母雞在穀倉裡面。）<br>hen 是母雞，pig 是豬；in 是「在裡面」，on 是「在上面」。"
+        },
+        {
+          "text": "讀一讀，Tom 在農場的早上先做什麼？",
+          "options": [
+            "He feeds the chickens.",
+            "He picks apples.",
+            "He rides a horse."
+          ],
+          "answer": "He feeds the chickens.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Tom visits his grandpa's farm. In the morning, he feeds the chickens first. Then he picks apples with Grandpa. In the afternoon, he rides a horse.</div>",
+          "explain": "短文說：In the morning, he <b>feeds the chickens first</b>.（早上他先餵雞。）<br>first 是「先、第一個」。採蘋果是 Then（然後），騎馬是下午。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "時間：再過多久是幾時幾分、往前倒數",
+      "battle": {
+        "theme": "meadow",
+        "foe": {
+          "name": "蜜蜂戰鬥軍團",
+          "icon": "svg:bee-legion"
+        },
+        "foeMoves": [
+          [
+            "蜂針突擊",
+            "🐝"
+          ],
+          [
+            "嗡嗡震波",
+            "〰️"
+          ],
+          [
+            "蜂蜜黏黏彈",
+            "🍯"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "小安早上 7 時到農場餵雞，<br>做了 2 小時，做完是幾時？",
+          "options": [
+            "9 時",
+            "5 時",
+            "7 時 2 分"
+          ],
+          "answer": "9 時",
+          "visual": "<div style=\"font-size:56px\">🐔⏰</div>",
+          "explain": "從 7 時往後數 2 小時：7 時 → 8 時 → <b>9 時</b>。<br>「2 小時」是長針走 2 圈，不是 2 分鐘喔！"
+        },
+        {
+          "text": "小樂 8 時 10 分開始拔蘿蔔，<br>拔了 30 分鐘，拔完是幾時幾分？",
+          "options": [
+            "8 時 40 分",
+            "9 時 10 分",
+            "8 時 13 分"
+          ],
+          "answer": "8 時 40 分",
+          "visual": "<div style=\"font-size:56px\">🥕</div>",
+          "explain": "分鐘加分鐘：10 分 + 30 分 = 40 分，時不變。<br>所以是 <b>8 時 40 分</b>。"
+        },
+        {
+          "text": "阿寶 9 時 15 分開始幫忙擠牛奶，<br>經過 1 小時 20 分，是幾時幾分？",
+          "options": [
+            "10 時 35 分",
+            "9 時 35 分",
+            "10 時 20 分",
+            "11 時 15 分"
+          ],
+          "answer": "10 時 35 分",
+          "visual": "<div style=\"font-size:56px\">🐄🥛</div>",
+          "explain": "時和分分開算：<br>9 時 + 1 小時 = 10 時；15 分 + 20 分 = 35 分。<br>合起來是 <b>10 時 35 分</b>。"
+        },
+        {
+          "text": "下午 2 時開始採草莓，<br>下午 4 時 30 分採完，一共採了多久？",
+          "options": [
+            "2 小時 30 分",
+            "2 小時",
+            "4 小時 30 分",
+            "30 分鐘"
+          ],
+          "answer": "2 小時 30 分",
+          "visual": "<div style=\"font-size:56px\">🍓🧺</div>",
+          "explain": "2 時 → 4 時 是 2 小時，再從 4 時 → 4 時 30 分 是 30 分鐘。<br>合起來是 <b>2 小時 30 分</b>。"
+        },
+        {
+          "text": "小米 10 時 40 分開始幫小羊梳毛，<br>梳了 30 分鐘，梳完是幾時幾分？<br><span style=\"color:#e67e22\">💡 提示：先算還要幾分鐘到 11 時，剩下的分鐘再往後數。</span>",
+          "options": [
+            "11 時 10 分",
+            "10 時 70 分",
+            "11 時 30 分",
+            "10 時 10 分"
+          ],
+          "answer": "11 時 10 分",
+          "visual": "<div style=\"font-size:56px\">🐑</div>",
+          "explain": "10 時 40 分再過 20 分鐘就是 11 時（1 小時 = 60 分）。<br>30 分鐘用掉 20 分鐘，還剩 10 分鐘，所以是 <b>11 時 10 分</b>。<br>沒有「70 分」喔，滿 60 分就要進 1 小時。"
+        },
+        {
+          "text": "豆豆 3 時 50 分開始餵小豬，<br>4 時 15 分餵完，一共花了幾分鐘？<br><span style=\"color:#e67e22\">💡 提示：先算到 4 時要幾分鐘，再加上 4 時以後的分鐘。</span>",
+          "options": [
+            "25 分鐘",
+            "35 分鐘",
+            "65 分鐘",
+            "15 分鐘"
+          ],
+          "answer": "25 分鐘",
+          "visual": "<div style=\"font-size:56px\">🐷</div>",
+          "explain": "3 時 50 分 → 4 時：10 分鐘。<br>4 時 → 4 時 15 分：15 分鐘。<br>10 + 15 = <b>25 分鐘</b>。"
+        },
+        {
+          "text": "坐拖拉機繞農場一圈要 40 分鐘，<br>小安 11 時 20 分坐完，他是幾時幾分出發的？<br><span style=\"color:#e67e22\">💡 提示：從 11 時 20 分往前倒數，先倒回 11 時，再往前倒剩下的分鐘。</span>",
+          "options": [
+            "10 時 40 分",
+            "11 時 60 分",
+            "10 時 20 分",
+            "12 時"
+          ],
+          "answer": "10 時 40 分",
+          "visual": "<div style=\"font-size:56px\">🚜</div>",
+          "explain": "往前倒數：11 時 20 分倒回 11 時用了 20 分鐘，<br>還要再倒 20 分鐘：11 時往前 20 分鐘是 10 時 40 分。<br>驗算：10 時 40 分 + 40 分鐘 = 11 時 20 分 ✔️ 答案是 <b>10 時 40 分</b>。"
+        },
+        {
+          "text": "小樂 1 時 30 分到 2 時 10 分在種菜，<br>阿寶 1 時 45 分到 2 時 30 分在種菜，<br>誰種得比較久？",
+          "options": [
+            "阿寶",
+            "小樂",
+            "一樣久"
+          ],
+          "answer": "阿寶",
+          "visual": "<div style=\"font-size:56px\">🌱🌱</div>",
+          "explain": "小樂：1 時 30 分 → 2 時 10 分，是 30 + 10 = 40 分鐘。<br>阿寶：1 時 45 分 → 2 時 30 分，是 15 + 30 = 45 分鐘。<br>45 分鐘比 40 分鐘多，所以 <b>阿寶</b> 種得比較久。"
+        }
+      ]
+    }
+  }
+}
