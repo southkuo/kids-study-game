@@ -372,5 +372,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "同音字（二）：已和以、坐和座、他和她",
+      "summary": "搭上同音字列車，分清楚「已經」和「以後」、坐下的「坐」和座位的「座」、男生的「他」和女生的「她」，再玩選字上車。",
+      "file": "daily/2026-12-16/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Taking the Train 搭火車",
+      "summary": "認識 train、station、ticket、seat 等單字，練習買車票的對話和月台安全用語，再把單字排成 What time does the train leave? 等句子。",
+      "file": "daily/2026-12-16/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "乘法的規律：交換、多一組少一組",
+      "summary": "把點點陣列轉一轉，發現 4 × 6 = 6 × 4；用火車車廂看多一組就加、少一組就減；再找 8、5、9 的乘法答案規律。",
+      "file": "daily/2026-12-16/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "電池和燈泡：電要繞一圈",
+      "summary": "認識電池、電線和燈泡，按開關看電繞一圈燈就亮，當導電小偵探找出會讓電通過的金屬，也學會用電安全。",
+      "file": "daily/2026-12-16/lessons/science.html"
+    }
+  ]
 }

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電池和燈泡</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.circ { width: 100%; max-width: 420px; height: auto; }
+.wire { fill: none; stroke: #8d6e63; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.flow { fill: none; stroke: #ffd600; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 22; opacity: 0; }
+.lit .flow { opacity: 1; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.glass { fill: #eceff1; stroke: #90a4ae; stroke-width: 4; transition: fill .3s; }
+.lit .glass { fill: #fff176; }
+.halo { fill: #ffeb3b; opacity: 0; transition: opacity .3s; }
+.lit .halo { opacity: .55; animation: glow 1.2s ease-in-out infinite alternate; }
+@keyframes glow { to { opacity: .25; } }
+.sw { transition: transform .4s ease; transform-origin: 250px 40px; }
+.lit .sw { transform: rotate(0deg) !important; }
+.lbl { font-size: 18px; font-weight: 900; fill: #2b2112; text-anchor: middle; }
+.state { font-size: 22px; font-weight: 900; text-align: center; min-height: 1.5em; }
+.parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.parts .card { min-width: 140px; min-height: 140px; justify-content: center; }
+.parts .card .e { font-size: 54px; line-height: 1.1; }
+.parts .card b { font-size: 22px; color: #2e9d5b; }
+.parts .card small { font-size: 17px; font-weight: 700; color: #6a5536; }
+.items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.items button { display: flex; flex-direction: column; align-items: center; min-width: 96px; min-height: 90px; padding: 6px 8px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #b9dfc6; font: inherit; font-size: 17px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.items button span { font-size: 36px; }
+.items button.yes { background: #fff9c4; box-shadow: 0 4px 0 #fbc02d; }
+.items button.no { background: #eceff1; box-shadow: 0 4px 0 #90a4ae; }
+.items button.sel { outline: 4px solid #2e9d5b; }
+.gapitem { font-size: 34px; }
+.key { margin: 12px auto 0; max-width: 580px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #b9dfc6; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #2e9d5b; }
+.safe { display: grid; gap: 10px; }
+.safe button { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 0; border-radius: 18px; font: inherit; font-size: 20px; font-weight: 900; text-align: left; cursor: pointer; }
+.safe button span { font-size: 34px; }
+.safe .ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.safe .ng { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="手電筒、玩具車，按下開關就會亮、會動。小小的燈泡為什麼會亮呢？今天來認識電池、電線和燈泡！">
+    <h1>💡 燈泡為什麼會亮？</h1>
+    <div class="stage" id="c0box"></div>
+    <p class="big">電要<b style="color:#2e9d5b">繞一圈</b>，燈泡才會亮！</p>
+    <p class="center"><button class="say" data-say="電要繞一圈，燈泡才會亮。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="點亮燈泡，需要三個好朋友：電池、電線和燈泡。點點看每一張卡片。">
+    <h1>🔋 三個好朋友</h1>
+    <div class="parts">
+      <button class="card" data-say="電池。電池有兩頭，一頭是正極，一頭是負極。它就像電的家。"><span class="e">🔋</span><b>電池</b><small>有 ＋ 和 － 兩頭</small></button>
+      <button class="card" data-say="電線。電線裡面是銅做的金屬線，讓電可以跑過去，像一條電的路。"><span class="e">〰️</span><b>電線</b><small>電走的路</small></button>
+      <button class="card" data-say="燈泡。電跑過燈泡，燈泡就會發光。"><span class="e">💡</span><b>燈泡</b><small>電跑過就發光</small></button>
+    </div>
+    <div class="key">電池的 <b>＋</b> 頭 ➜ 電線 ➜ 燈泡 ➜ 電線 ➜ 電池的 <b>－</b> 頭</div>
+  </section>
+
+  <section class="step" data-auto="開關可以把路接起來，或是打開。按按看開關，看燈泡會不會亮。">
+    <h1>🔌 開關：接起來、打開</h1>
+    <div class="stage" id="c1box" style="flex-direction:column"></div>
+    <div class="state" id="s1">開關打開了，路斷了，燈不亮</div>
+    <p class="center"><button class="say" id="tog">👆 按開關</button></p>
+    <div class="key">路<b>接成一圈</b> ➜ 燈亮 💡<br>中間<b>斷一個地方</b> ➜ 燈不亮</div>
+  </section>
+
+  <section class="step" data-auto="導電小偵探！電線中間有一個缺口。把東西放進缺口，看看電能不能通過。">
+    <h1>🕵️ 導電小偵探</h1>
+    <div class="stage" id="c2box" style="flex-direction:column"></div>
+    <div class="state" id="s2">點下面的東西，放進缺口試試看</div>
+    <div class="items" id="items">
+      <button data-ok="1" data-n="鐵湯匙"><span>🥄</span>鐵湯匙</button>
+      <button data-ok="0" data-n="塑膠尺"><span>📏</span>塑膠尺</button>
+      <button data-ok="1" data-n="迴紋針"><span>📎</span>迴紋針</button>
+      <button data-ok="0" data-n="紙"><span>📄</span>紙</button>
+      <button data-ok="1" data-n="鐵螺絲"><span>🔩</span>鐵螺絲</button>
+      <button data-ok="0" data-n="木頭筷子"><span>🥢</span>木頭筷子</button>
+    </div>
+    <div class="key">鐵、銅這些<b>金屬</b>會讓電通過（電線裡面就是銅）<br>塑膠、紙、木頭<b>不會</b>讓電通過</div>
+  </section>
+
+  <section class="step" data-auto="家裡插座的電很強，很危險！做電的實驗只能用乾電池，還要有大人陪。點點看，哪些是安全的做法。">
+    <h1>⚠️ 用電要安全</h1>
+    <div class="safe">
+      <button class="ok" data-say="做實驗只用乾電池，還要有大人陪。這樣是安全的。"><span>✅</span>做實驗只用乾電池，還要有大人陪</button>
+      <button class="ng" data-say="插座的電很強，絕對不可以把東西插進插座！"><span>🚫</span>把東西插進插座</button>
+      <button class="ng" data-say="手濕濕的時候，不可以碰插頭和電器。"><span>🚫</span>濕濕的手摸插頭</button>
+      <button class="ng" data-say="火車上面的電線電很強，絕對不能靠近。"><span>🚫</span>靠近火車上方的電線</button>
+    </div>
+    <p class="small" style="margin-top:12px">很多火車是用電跑的，電從上方的電線來，所以那些電線非常危險喔！</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，選出正確的答案。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 怎樣做，燈泡才會亮？</p>
+      <p class="center"><button class="say" data-say="怎樣做，燈泡才會亮？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="電要從電池出發，經過電線和燈泡，再回到電池，接成一圈，燈泡才會亮。"><button>只要拿著燈泡就好</button><button data-right>電池、電線、燈泡接成一圈</button><button>把電線剪斷一個地方</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 哪一個放進缺口，燈泡會亮？</p>
+      <p class="center"><button class="say" data-say="哪一個放進缺口，燈泡會亮？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="迴紋針是金屬做的，會讓電通過。塑膠和紙不會讓電通過。"><button>📏 塑膠尺</button><button>📄 紙</button><button data-right>📎 迴紋針</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 哪一個做法是安全的？</p>
+      <p class="center"><button class="say" data-say="哪一個做法是安全的？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="插座的電很強很危險，做實驗只能用乾電池，而且要有大人陪。"><button data-right>和大人一起用乾電池做實驗</button><button>用髮夾去碰插座</button><button>洗完手沒擦乾就拔插頭</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 畫電路：mode 'plain' 一直接通、'switch' 有開關、'gap' 有缺口 */
+  function circuit(box, mode) {
+    var top = mode === 'switch' ? 'M60 40 H225 M275 40 H360' : mode === 'gap' ? 'M60 40 H185 M255 40 H360' : 'M60 40 H360';
+    var flowTop = 'M60 40 H360';
+    var svg = '<svg class="circ" viewBox="0 0 420 260">' +
+      '<path class="wire" d="' + top + ' V120 M360 170 V230 H60 V190 M60 120 V40"/>' +
+      '<path class="flow" d="M60 120 V40 H360 V120 M360 170 V230 H60 V190"/>' +
+      /* 燈泡（右邊） */
+      '<circle class="halo" cx="360" cy="140" r="48"/>' +
+      '<circle class="glass" cx="360" cy="140" r="26"/>' +
+      '<path d="M350 150 L355 132 L360 146 L365 132 L370 150" fill="none" stroke="#e65100" stroke-width="3"/>' +
+      '<rect x="348" y="164" width="24" height="12" rx="3" fill="#90a4ae"/>' +
+      '<text class="lbl" x="303" y="146">燈泡</text>' +
+      /* 電池（左邊，直立） */
+      '<rect x="36" y="120" width="48" height="70" rx="8" fill="#43a047"/>' +
+      '<rect x="36" y="120" width="48" height="22" rx="8" fill="#212121"/>' +
+      '<rect x="52" y="112" width="16" height="10" rx="2" fill="#bdbdbd"/>' +
+      '<text x="60" y="137" fill="#fff" font-size="18" font-weight="900" text-anchor="middle">＋</text>' +
+      '<text x="60" y="182" fill="#fff" font-size="20" font-weight="900" text-anchor="middle">－</text>' +
+      '<text class="lbl" x="120" y="160">電池</text>';
+    if (mode === 'switch') svg += '<circle cx="225" cy="40" r="7" fill="#5d4037"/><circle cx="275" cy="40" r="7" fill="#5d4037"/>' +
+      '<g class="sw" style="transform:rotate(-35deg);transform-origin:225px 40px"><line x1="225" y1="40" x2="275" y2="40" stroke="#5d4037" stroke-width="8" stroke-linecap="round"/></g>' +
+      '<text class="lbl" x="250" y="80">開關</text>';
+    if (mode === 'gap') svg += '<circle cx="185" cy="40" r="7" fill="#5d4037"/><circle cx="255" cy="40" r="7" fill="#5d4037"/>' +
+      '<rect id="gapR" x="190" y="18" width="60" height="44" rx="10" fill="none" stroke="#2e9d5b" stroke-width="3" stroke-dasharray="6 5"/>' +
+      '<text id="gapT" class="gapitem" x="220" y="52" text-anchor="middle">❔</text><text class="lbl" x="220" y="90">缺口</text>';
+    box.innerHTML = svg + '</svg>';
+    return box;
+  }
+  var b0 = circuit(document.getElementById('c0box'), 'plain');
+  var b1 = circuit(document.getElementById('c1box'), 'switch');
+  var b2 = circuit(document.getElementById('c2box'), 'gap');
+  var t0;
+  /* 第 1 頁：一進來先暗，再亮起來 */
+  window.onStep = function (i) {
+    clearTimeout(t0);
+    if (i === 0) { b0.classList.remove('lit'); t0 = setTimeout(function () { b0.classList.add('lit'); }, 1200); }
+  };
+  /* 第 3 頁：開關 */
+  var s1 = document.getElementById('s1');
+  function toggle() {
+    var on = b1.classList.toggle('lit');
+    s1.textContent = on ? '開關接起來了，電繞一圈，燈亮了！💡' : '開關打開了，路斷了，燈不亮';
+    say(on ? '開關接起來，電繞一圈，燈亮了！' : '開關打開，路斷了，燈就不亮。');
+  }
+  document.getElementById('tog').onclick = toggle;
+  document.getElementById('c1box').addEventListener('click', toggle);
+  /* 第 4 頁：導電小偵探 */
+  var items = document.getElementById('items'), s2 = document.getElementById('s2');
+  items.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(items.children, function (x) { x.classList.toggle('sel', x === b); });
+    var ok = b.dataset.ok === '1', n = b.dataset.n;
+    document.getElementById('gapT').textContent = b.querySelector('span').textContent;
+    b2.classList.toggle('lit', ok);
+    b.classList.add(ok ? 'yes' : 'no');
+    s2.textContent = ok ? n + '：燈亮了！💡 會導電' : n + '：燈不亮 🌑 不會導電';
+    say(ok ? n + '放進去，燈亮了！' + n + '是金屬，會讓電通過。' : n + '放進去，燈不亮。' + n + '不會讓電通過。');
+  });
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

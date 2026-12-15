@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同音字列車</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.rail { position: absolute; left: 0; right: 0; bottom: 26px; height: 8px; background: repeating-linear-gradient(90deg, #8d6e63 0 14px, transparent 14px 26px); border-top: 4px solid #6d4c41; }
+.train { display: flex; align-items: flex-end; gap: 6px; animation: chug 2.6s cubic-bezier(.2,.8,.3,1) both; margin-bottom: 26px; }
+@keyframes chug { from { transform: translateX(110%); } }
+.loco { font-size: 64px; line-height: 1; transform: scaleX(-1); }
+.car { display: flex; gap: 6px; padding: 10px 10px 14px; border-radius: 14px 14px 6px 6px; background: #c0573b; box-shadow: inset 0 -6px 0 rgba(0,0,0,.15); position: relative; }
+.car::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -14px; height: 14px; background: radial-gradient(circle at 25% 50%, #333 6px, transparent 7px), radial-gradient(circle at 75% 50%, #333 6px, transparent 7px); }
+.car button { width: 52px; height: 58px; border: 0; border-radius: 10px; background: #fff8e1; font: inherit; font-size: 34px; font-weight: 900; color: #7a2e1b; cursor: pointer; }
+.car button:active { transform: translateY(2px); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.pc { padding: 12px; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; text-align: center; }
+.pc .ch { font-size: 76px; font-weight: 900; line-height: 1.1; color: #c0573b; }
+.pc .mean { font-size: 19px; font-weight: 900; margin: 4px 0 8px; }
+.pc .w { display: inline-block; margin: 4px; padding: 8px 12px; min-height: 48px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #e2c9a3; font: inherit; font-size: 21px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.pc .w b { color: #c0573b; }
+.tip { margin: 10px auto 0; max-width: 600px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #f3cdbf; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.tip b { color: #c0573b; }
+.done { display: inline-block; animation: pop .6s .8s both; }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.3); } }
+.seat { display: flex; align-items: flex-end; justify-content: center; gap: 30px; min-height: 150px; }
+.kid { font-size: 64px; transition: transform 1s ease; }
+.kid.sit { transform: translate(78px, 22px) scale(.92); }
+.chair { font-size: 64px; }
+.lab { font-size: 20px; font-weight: 900; text-align: center; color: #7a2e1b; min-height: 1.5em; }
+.gk { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.gk button { min-width: 140px; min-height: 120px; border: 0; border-radius: 22px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.gk button span { display: block; font-size: 54px; }
+.gk button b { display: block; font-size: 40px; color: #c0573b; }
+.gk button.on { background: #ffe0d6; box-shadow: 0 4px 0 #c0573b; }
+.sent { font-size: clamp(22px, 5.8vw, 30px); font-weight: 900; text-align: center; line-height: 1.6; min-height: 1.6em; }
+.sent .blank { display: inline-block; min-width: 1.6em; border-bottom: 4px solid #c0573b; color: #c0573b; }
+.pick { display: flex; gap: 14px; justify-content: center; margin-top: 10px; }
+.pick button { width: 96px; height: 86px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: 46px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.pick button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; }
+.pick button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; }
+.mytrain { display: flex; align-items: flex-end; gap: 4px; min-height: 70px; justify-content: center; flex-wrap: wrap; }
+.mytrain .c2 { width: 48px; height: 40px; border-radius: 10px 10px 4px 4px; background: #c0573b; color: #fff; font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center; animation: pop .5s both; }
+.msg { font-size: 20px; font-weight: 900; text-align: center; min-height: 1.6em; color: #0e6b2e; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+.quiz.two { grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="嘟嘟！同音字列車進站了！已和以、坐和座、他和她，念起來一樣，可是意思不一樣，寫法也不一樣。點點看車廂裡的字。">
+    <h1>🚂 同音字列車</h1>
+    <div class="stage" style="min-height:220px;align-items:flex-end">
+      <div class="rail"></div>
+      <div class="train">
+        <span class="loco">🚂</span>
+        <div class="car"><button data-say="已，已經的已">已</button><button data-say="以，以後的以">以</button></div>
+        <div class="car"><button data-say="坐，坐下來的坐">坐</button><button data-say="座，座位的座">座</button></div>
+        <div class="car"><button data-say="他，男生的他">他</button><button data-say="她，女生的她">她</button></div>
+      </div>
+    </div>
+    <p class="big">念起來<b style="color:#c0573b">一樣</b>，意思<b style="color:#c0573b">不一樣</b>！</p>
+    <p class="center"><button class="say" data-say="已和以、坐和座、他和她，念起來一樣，意思不一樣。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="已，是已經的已，表示事情做完了。以，用在以後、以前、可以、所以。點點看下面的詞。">
+    <h1>已 和 以</h1>
+    <div class="pair">
+      <div class="pc">
+        <div class="ch">已</div>
+        <div class="mean">事情做完了 <span class="done">✅</span></div>
+        <button class="w" data-say="已經">已經</button>
+        <button class="w" data-say="我已經吃飽了。">我<b>已</b>經吃飽了</button>
+      </div>
+      <div class="pc">
+        <div class="ch">以</div>
+        <div class="mean">以後、以前、可以、所以</div>
+        <button class="w" data-say="以後">以後</button>
+        <button class="w" data-say="以前">以前</button>
+        <button class="w" data-say="可以">可以</button>
+        <button class="w" data-say="所以">所以</button>
+      </div>
+    </div>
+    <div class="tip">看到「<b>經</b>」，前面用「<b>已</b>」：已經<br>「已」和自己的「己」長得很像，寫的時候要看仔細！</div>
+  </section>
+
+  <section class="step" data-auto="坐，是動作，人坐下來。座，上面有一個屋頂，是給人坐的位子，像座位。一座山、一座橋，也用有屋頂的座。">
+    <h1>坐 和 座</h1>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="seat"><span class="kid" id="kid">🧒</span><span class="chair">🪑</span></div>
+      <div class="lab" id="kidLab">點下面的按鈕，讓小安坐下來</div>
+      <button class="say" id="sitBtn">🪑 請坐下</button>
+    </div>
+    <div class="pair">
+      <div class="pc">
+        <div class="ch">坐</div>
+        <div class="mean">動作：坐下來</div>
+        <button class="w" data-say="坐下">坐下</button>
+        <button class="w" data-say="坐火車">坐火車</button>
+      </div>
+      <div class="pc">
+        <div class="ch">座</div>
+        <div class="mean">有屋頂🏠，是「位子」</div>
+        <button class="w" data-say="座位">座位</button>
+        <button class="w" data-say="一座山">一座山</button>
+      </div>
+    </div>
+    <div class="tip">做動作用「<b>坐</b>」；坐的地方（座位）和量詞「一座山」用「<b>座</b>」。</div>
+  </section>
+
+  <section class="step" data-auto="他和她，都是在說別人。男生用單人旁的他，女生用女字旁的她。點點看男生和女生。">
+    <h1>他 和 她</h1>
+    <div class="gk" id="gk">
+      <button data-g="0"><span>👦</span><b>他</b></button>
+      <button data-g="1"><span>👧</span><b>她</b></button>
+    </div>
+    <div class="stage" style="min-height:120px;flex-direction:column">
+      <div class="sent" id="gSent">點上面的男生或女生</div>
+    </div>
+    <div class="tip">男生：單人旁「<b>亻</b>」→ 他<br>女生：女字旁「<b>女</b>」→ 她</div>
+  </section>
+
+  <section class="step" data-auto="選字上車！每答對一題，你的火車就多一節車廂。">
+    <h1>🚃 選字上車</h1>
+    <div class="stage" style="flex-direction:column;min-height:230px">
+      <div class="sent" id="pSent"></div>
+      <div class="pick" id="pick"></div>
+      <div class="msg" id="pMsg"></div>
+    </div>
+    <div class="mytrain" id="mytrain"><span style="font-size:44px;transform:scaleX(-1)">🚂</span></div>
+    <p class="center"><button class="say" id="pSay">🔊 再聽一次</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！想一想，每個括號裡要填哪一個字？">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 我（　）前住在鄉下。</p>
+      <p class="center"><button class="say" data-say="我，以前，住在鄉下。">🔊 聽題目</button></p>
+      <div class="quiz two" data-why="「以前」用的是以。已是用在已經。"><button>已</button><button data-right>以</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 河上有一（　）長長的橋。</p>
+      <p class="center"><button class="say" data-say="河上有一座長長的橋。">🔊 聽題目</button></p>
+      <div class="quiz two" data-why="一座橋、一座山，量詞要用有屋頂的座。"><button data-right>座</button><button>坐</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 姐姐跑得很快，（　）是跑步高手。</p>
+      <p class="center"><button class="say" data-say="姐姐跑得很快，她是跑步高手。">🔊 聽題目</button></p>
+      <div class="quiz two" data-why="姐姐是女生，要用女字旁的她。"><button>他</button><button data-right>她</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">4</span> 火車（　）經開走了，我們等下一班。</p>
+      <p class="center"><button class="say" data-say="火車已經開走了，我們等下一班。">🔊 聽題目</button></p>
+      <div class="quiz two" data-why="已經表示事情發生過了，用已。"><button data-right>已</button><button>以</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  /* 坐下來 */
+  var kid = document.getElementById('kid'), lab = document.getElementById('kidLab');
+  document.getElementById('sitBtn').onclick = function () {
+    var s = kid.classList.toggle('sit');
+    lab.textContent = s ? '小安「坐」在「座」位上 😊' : '小安站起來了';
+    this.textContent = s ? '🧍 站起來' : '🪑 請坐下';
+    say(s ? '小安坐在座位上。坐是動作，座位是坐的地方。' : '小安站起來了。');
+  };
+  /* 他和她 */
+  var G = [['阿寶是男生，<span class="blank">他</span>喜歡畫畫。', '阿寶是男生，他喜歡畫畫。男生用單人旁的他。'],
+           ['小米是女生，<span class="blank">她</span>喜歡唱歌。', '小米是女生，她喜歡唱歌。女生用女字旁的她。']];
+  var gk = document.getElementById('gk');
+  gk.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(gk.children, function (x) { x.classList.toggle('on', x === b); });
+    var g = G[+b.dataset.g]; document.getElementById('gSent').innerHTML = g[0]; say(g[1]);
+  });
+  /* 選字上車 */
+  var Q = [['弟弟', '經睡著了。', '已', '以', '弟弟已經睡著了。'],
+           ['吃完飯', '後，我們去散步。', '以', '已', '吃完飯以後，我們去散步。'],
+           ['請大家', '下來。', '坐', '座', '請大家坐下來。'],
+           ['這是我的', '位。', '座', '坐', '這是我的座位。'],
+           ['豆豆是男生，', '喜歡踢球。', '他', '她', '豆豆是男生，他喜歡踢球。'],
+           ['媽媽說', '今天要坐火車。', '她', '他', '媽媽說她今天要坐火車。']];
+  var qi = 0, busy = false, sent = document.getElementById('pSent'), pick = document.getElementById('pick'), msg = document.getElementById('pMsg'), mt = document.getElementById('mytrain');
+  function show() {
+    busy = false; msg.textContent = '';
+    if (qi >= Q.length) { sent.innerHTML = '🎉 六節車廂都上車了！'; pick.innerHTML = ''; say('六節車廂都上車了！你好厲害！'); return; }
+    var q = Q[qi], o = qi % 2 ? [q[3], q[2]] : [q[2], q[3]];
+    sent.innerHTML = q[0] + '<span class="blank">　</span>' + q[1];
+    pick.innerHTML = '<button>' + o[0] + '</button><button>' + o[1] + '</button>';
+  }
+  function speakQ() { if (qi < Q.length) say(Q[qi][0] + '，什麼，' + Q[qi][1]); }
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || busy) return;
+    var q = Q[qi];
+    if (b.textContent === q[2]) {
+      busy = true; b.classList.add('right');
+      sent.innerHTML = q[0] + '<span class="blank">' + q[2] + '</span>' + q[1];
+      msg.style.color = '#0e6b2e'; msg.textContent = '答對了！上車囉 🚃';
+      var c = document.createElement('div'); c.className = 'c2'; c.textContent = q[2]; mt.appendChild(c);
+      say('答對了！' + q[4]);
+      qi++; setTimeout(function () { show(); }, 2600);
+    } else { b.classList.add('wrong'); msg.style.color = '#a0161b'; msg.textContent = '再想想看！'; say('再想想看'); }
+  });
+  document.getElementById('pSay').onclick = speakQ;
+  show();
+  window.onStep = function (i) { if (i === 4 && qi < Q.length) setTimeout(speakQ, 3000); };
+})();
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
