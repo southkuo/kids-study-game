@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-16",
+  "theme": "搭火車去旅行",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "同音字（二）：已和以、坐和座、他和她",
+      "battle": {
+        "theme": "jungle",
+        "foe": {
+          "name": "鋼牙虎",
+          "icon": "svg:steel-tiger"
+        },
+        "foeMoves": [
+          [
+            "鋼牙咬咬",
+            "🦷"
+          ],
+          [
+            "老虎爪爪",
+            "🐾"
+          ],
+          [
+            "山林大吼",
+            "💨"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "我（　）經吃飽了。<br>（　）裡要填哪一個字？",
+          "options": [
+            "已",
+            "以"
+          ],
+          "answer": "已",
+          "say": "我已經吃飽了。",
+          "explain": "「已經」的意思是事情做完了、發生過了，要用「<b>已</b>」。<br>記法：已經的「已」，和自己的「己」長得很像，寫的時候要看仔細。"
+        },
+        {
+          "text": "下課（　）後，我們去操場玩。<br>（　）裡要填哪一個字？",
+          "options": [
+            "以",
+            "已"
+          ],
+          "answer": "以",
+          "say": "下課以後，我們去操場玩。",
+          "explain": "「以後」「以前」用的是「<b>以</b>」。<br>「已」是用在「已經」，表示做完了。"
+        },
+        {
+          "text": "你可（　）幫我開門嗎？<br>（　）裡要填哪一個字？",
+          "options": [
+            "以",
+            "已"
+          ],
+          "answer": "以",
+          "say": "你可以幫我開門嗎？",
+          "explain": "「可以」用的是「<b>以</b>」。<br>記法：可以、以後、以前，都是「以」；只有「已經」是「已」。"
+        },
+        {
+          "text": "火車要開了，請大家（　）好。<br>（　）裡要填哪一個字？",
+          "options": [
+            "坐",
+            "座"
+          ],
+          "answer": "坐",
+          "say": "火車要開了，請大家坐好。",
+          "explain": "「坐」是一個動作：屁股放在椅子上。<br>「坐」字像兩個人（人人）坐在土上，所以動作要用「<b>坐</b>」。"
+        },
+        {
+          "text": "我的（　）位在窗戶旁邊。<br>（　）裡要填哪一個字？",
+          "options": [
+            "座",
+            "坐"
+          ],
+          "answer": "座",
+          "say": "我的座位在窗戶旁邊。",
+          "explain": "「座位」是給人坐的<b>地方</b>，不是動作，所以用「<b>座</b>」。<br>「座」比「坐」多了上面的「广」，像一個屋頂，表示一個位置。"
+        },
+        {
+          "text": "遠遠的地方有一（　）高山。<br>（　）裡要填哪一個字？",
+          "options": [
+            "座",
+            "坐"
+          ],
+          "answer": "座",
+          "say": "遠遠的地方有一座高山。",
+          "explain": "一座山、一座橋、一座城堡，量詞用「<b>座</b>」。<br>「坐」是坐下來的動作，不能當量詞。"
+        },
+        {
+          "text": "小樂是男生，（　）很喜歡踢足球。<br>（　）裡要填哪一個字？",
+          "options": [
+            "他",
+            "她"
+          ],
+          "answer": "他",
+          "say": "小樂是男生，他很喜歡踢足球。",
+          "explain": "說的是男生，要用單人旁的「<b>他</b>」。<br>女字旁的「她」是用在女生身上。"
+        },
+        {
+          "text": "小米是女生，（　）的頭髮長長的。<br>（　）裡要填哪一個字？",
+          "options": [
+            "她",
+            "他"
+          ],
+          "answer": "她",
+          "say": "小米是女生，她的頭髮長長的。",
+          "explain": "說的是女生，要用女字旁的「<b>她</b>」。<br>「他」用在男生身上。"
+        },
+        {
+          "text": "哪一句的字全部都寫對了？",
+          "options": [
+            "火車已經開走了。",
+            "火車以經開走了。",
+            "我可已坐這裡嗎？"
+          ],
+          "answer": "火車已經開走了。",
+          "explain": "「已經」要用「已」，所以第一句對。<br>第二句「以經」寫錯了；第三句應該是「我可<b>以</b>坐這裡嗎？」，「可以」要用「以」。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Taking the train 搭火車",
+      "record": false,
+      "items": [
+        {
+          "q": "Where would you like to go by train?",
+          "zh": "你想搭火車去哪裡？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🏖️ 海邊",
+                  "en": "I would like to go to the beach.",
+                  "zh": "我想去海邊。"
+                },
+                {
+                  "pick": "⛰️ 山上",
+                  "en": "I would like to go to the mountains.",
+                  "zh": "我想去山上。"
+                },
+                {
+                  "pick": "👵 奶奶家",
+                  "en": "I would like to go to my grandma's house.",
+                  "zh": "我想去奶奶家。"
+                },
+                {
+                  "pick": "🦁 動物園",
+                  "en": "I would like to go to the zoo.",
+                  "zh": "我想去動物園。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you like to do on a long ride?",
+          "zh": "坐很久的車時，你喜歡做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🪟 看窗外",
+                  "en": "I like to look out the window.",
+                  "zh": "我喜歡看窗外。"
+                },
+                {
+                  "pick": "📖 看書",
+                  "en": "I like to read a book.",
+                  "zh": "我喜歡看書。"
+                },
+                {
+                  "pick": "🍪 吃點心",
+                  "en": "I like to eat snacks.",
+                  "zh": "我喜歡吃點心。"
+                },
+                {
+                  "pick": "😴 睡覺",
+                  "en": "I like to take a nap.",
+                  "zh": "我喜歡小睡一下。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "sky"
+      },
+      "questions": [
+        {
+          "text": "「ticket」是什麼意思？",
+          "options": [
+            "車票",
+            "座位",
+            "行李",
+            "車站"
+          ],
+          "answer": "車票",
+          "say": "ticket",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🎫</div>",
+          "explain": "ticket 是<b>票</b>，搭火車要先買 train ticket（火車票）。<br>座位是 seat，行李是 luggage，車站是 station。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "suitcase",
+            "umbrella",
+            "backpack",
+            "wallet"
+          ],
+          "answer": "suitcase",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🧳</div>",
+          "explain": "有輪子、可以拉著走、裝衣服去旅行的是 <b>suitcase</b>（行李箱）。<br>umbrella 是雨傘，backpack 是背包，wallet 是錢包。"
+        },
+        {
+          "text": "選出正確的字：<br>The train ___ at the station ten minutes ago.",
+          "options": [
+            "arrived",
+            "arrives",
+            "arriving"
+          ],
+          "answer": "arrived",
+          "lang": "en",
+          "say": "The train, blank, at the station ten minutes ago.",
+          "visual": "<div style=\"font-size:56px\">🚆⏰</div>",
+          "explain": "ten minutes ago 是「十分鐘<b>以前</b>」，已經發生的事要用過去式。<br>arrive 的過去式是 <b>arrived</b>：The train arrived at the station ten minutes ago.（火車十分鐘前到站了。）"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "What time does the train leave?",
+            "What time the train does leave?",
+            "What does time the train leave?"
+          ],
+          "answer": "What time does the train leave?",
+          "lang": "en",
+          "explain": "問問題時，<b>does</b> 要放在主詞 the train 前面：<br>What time + does + the train + leave?（火車幾點開？）"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Please wait behind the yellow line.",
+            "Please wait behind the white line.",
+            "Please sit behind the yellow line."
+          ],
+          "answer": "Please wait behind the yellow line.",
+          "say": "Please wait behind the yellow line.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 <b>Please wait behind the yellow line.</b>（請在黃線後面等候。）<br>wait 是「等」，sit 是「坐」；yellow 是黃色，white 是白色。在月台上等車，一定要站在黃線後面喔！"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "乘法的規律：交換、多一組少一組、找規律",
+      "battle": {
+        "theme": "swamp",
+        "foe": {
+          "name": "鱷魚王",
+          "icon": "svg:croc-king"
+        },
+        "foeMoves": [
+          [
+            "鱷魚大嘴",
+            "🐊"
+          ],
+          [
+            "泥巴炸彈",
+            "💩"
+          ],
+          [
+            "尾巴橫掃",
+            "🌀"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "4 × 6 和下面哪一個算式的答案一樣？",
+          "options": [
+            "6 × 4",
+            "4 + 6",
+            "6 × 6",
+            "4 × 4"
+          ],
+          "answer": "6 × 4",
+          "explain": "4 × 6 是「四六二十四」，6 × 4 是「六四二十四」，答案都是 24。<br>兩個數字<b>交換位置</b>，乘出來的答案不變。<br>4 + 6 = 10、6 × 6 = 36、4 × 4 = 16，都不一樣。"
+        },
+        {
+          "text": "5 × 1、5 × 2、5 × 3、5 × 4……<br>這些答案的個位數字，只會是哪兩種？",
+          "options": [
+            "0 和 5",
+            "1 和 5",
+            "0 和 2"
+          ],
+          "answer": "0 和 5",
+          "explain": "5、10、15、20、25、30……<br>5 的乘法答案，個位不是 <b>5</b> 就是 <b>0</b>，一個一個輪流出現。"
+        },
+        {
+          "text": "3 × 7 = 21，那 3 × 8 = ？",
+          "options": [
+            "24",
+            "22",
+            "29",
+            "21"
+          ],
+          "answer": "24",
+          "explain": "3 × 8 比 3 × 7 <b>多一組 3</b>，所以 21 + 3 = 24。<br>口訣「三八二十四」也對得上。"
+        },
+        {
+          "text": "6 × 5 = 30，那 6 × 4 = ？",
+          "options": [
+            "24",
+            "26",
+            "29",
+            "36"
+          ],
+          "answer": "24",
+          "explain": "6 × 4 比 6 × 5 <b>少一組 6</b>，所以 30 − 6 = 24。<br>口訣「六四二十四」。"
+        },
+        {
+          "text": "找規律：8、16、24、32、（　）<br>（　）裡是多少？",
+          "options": [
+            "40",
+            "36",
+            "48",
+            "34"
+          ],
+          "answer": "40",
+          "explain": "每次都多 8，這是 8 的乘法：八一得八、八二十六、八三二十四、八四三十二、<b>八五四十</b>。<br>32 + 8 = 40。"
+        },
+        {
+          "text": "□ × 7 = 7 × 4<br>□ 裡是多少？",
+          "options": [
+            "4",
+            "7",
+            "28",
+            "3"
+          ],
+          "answer": "4",
+          "explain": "兩個數字交換位置，答案不變：4 × 7 = 7 × 4 = 28。<br>所以 □ 是 <b>4</b>。（28 是乘出來的答案，不是 □。）"
+        },
+        {
+          "text": "一列火車有 7 節車廂，每節有 9 個窗戶。<br>一共有幾個窗戶？",
+          "options": [
+            "63",
+            "56",
+            "72",
+            "16"
+          ],
+          "answer": "63",
+          "visual": "<div style=\"font-size:30px\">🚂🚃🚃🚃🚃🚃🚃🚃</div>",
+          "explain": "7 節，每節 9 個，就是 7 個 9：7 × 9。<br>口訣「七九六十三」，一共 <b>63</b> 個窗戶。"
+        },
+        {
+          "text": "火車每節車廂可以坐 8 個人。有 4 節坐滿了，另外一節坐了 5 個人。<br>一共坐了幾個人？<br><span style=\"color:#e67e22\">💡 提示：先算坐滿的 4 節一共有幾個人（乘法），再加上最後一節的人。</span>",
+          "options": [
+            "37",
+            "45",
+            "17",
+            "32"
+          ],
+          "answer": "37",
+          "explain": "坐滿的 4 節：8 × 4，口訣「八四三十二」，是 32 人。<br>再加上另外一節的 5 人：32 + 5 = <b>37</b> 人。"
+        }
+      ]
+    }
+  }
+}
