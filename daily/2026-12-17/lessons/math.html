@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長度加減</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.rib { display: flex; align-items: center; height: 34px; margin: 6px 0; }
+.rib i { display: block; height: 26px; border-radius: 6px; margin-right: 2px; animation: grow .8s both; transform-origin: left; }
+.rib i.m { background: #2f8fd8; }
+.rib i.c { background: #ff9800; }
+.rib i.c2 { background: #8bc34a; }
+@keyframes grow { from { transform: scaleX(0); } }
+.ribwrap { width: 100%; max-width: 600px; }
+.lab { font-size: 19px; font-weight: 900; color: #10304f; }
+.eq { font-size: clamp(22px, 6vw, 32px); font-weight: 900; text-align: center; min-height: 1.5em; }
+.eq b { color: #e65100; }
+.board { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; max-width: 460px; width: 100%; margin: 0 auto; font-size: clamp(20px, 5.4vw, 27px); font-weight: 900; text-align: center; }
+.board div { padding: 8px 4px; border-radius: 12px; background: #e3f2fd; }
+.board .h { background: #2f8fd8; color: #fff; font-size: 19px; }
+.board .h2 { background: #ff9800; color: #fff; font-size: 19px; }
+.board .o { background: transparent; }
+.board .ans { background: #fff59d; animation: pop .5s both; }
+.board .hide { visibility: hidden; }
+@keyframes pop { from { transform: scale(0); } }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 100px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button.back { background: #fff3e0; box-shadow: 0 4px 0 #ffb74d; color: #8a4b00; }
+.key { margin: 12px auto 0; max-width: 580px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cfe3f5; font-size: 20px; font-weight: 900; line-height: 1.6; text-align: center; }
+.key b { color: #e65100; }
+.meter { position: relative; width: 100%; max-width: 560px; height: 40px; border-radius: 10px; background: repeating-linear-gradient(90deg, #fff 0 calc(10% - 2px), #90caf9 calc(10% - 2px) 10%); box-shadow: inset 0 0 0 3px #2f8fd8; overflow: hidden; }
+.meter .fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,152,0,.75); transition: width .4s; }
+.meter.full { animation: flash .6s 2; }
+@keyframes flash { 50% { box-shadow: inset 0 0 0 6px #e65100; } }
+.mrow { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 40px; }
+.mrow span { padding: 4px 12px; border-radius: 10px; background: #2f8fd8; color: #fff; font-size: 19px; font-weight: 900; animation: pop .5s both; }
+.msg { font-size: 21px; font-weight: 900; text-align: center; color: #e65100; min-height: 1.5em; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="小樂有兩條緞帶，要接起來綁禮物。一條長1公尺20公分，一條長1公尺30公分。接起來有多長呢？">
+    <h1>🎀 緞帶接起來</h1>
+    <div class="stage" style="flex-direction:column;min-height:240px">
+      <div class="ribwrap" id="rib0"></div>
+      <div class="eq" id="e0"></div>
+    </div>
+    <p class="center"><button class="say" id="join">🔗 接起來</button></p>
+  </section>
+
+  <section class="step" data-auto="長度相加，公尺加公尺，公分加公分。不一樣的單位不能加在一起喔！">
+    <h1>➕ 公尺加公尺、公分加公分</h1>
+    <div class="stage" style="flex-direction:column;min-height:240px">
+      <div class="board" id="bd1"></div>
+    </div>
+    <div class="ctrl"><button id="go1">▶ 一步一步算</button></div>
+    <div class="key">1 公尺 20 公分 ＋ 1 公尺 30 公分<br><b>公尺</b>：1 ＋ 1 ＝ 2　<b>公分</b>：20 ＋ 30 ＝ 50<br>＝ <b>2 公尺 50 公分</b></div>
+  </section>
+
+  <section class="step" data-auto="100公分等於1公尺。公分加起來滿100，就要換成1公尺。按按鈕，每次加10公分，看看會發生什麼事！">
+    <h1>🔄 滿 100 公分，換 1 公尺</h1>
+    <div class="stage" style="flex-direction:column;min-height:250px">
+      <div class="mrow" id="mrow"></div>
+      <div class="meter" id="meter"><div class="fill" id="fill"></div></div>
+      <div class="eq" id="e2"></div>
+      <div class="msg" id="m2"></div>
+    </div>
+    <div class="ctrl"><button id="add10">＋ 10 公分</button><button class="back" id="rst2">🔄 重來</button></div>
+    <div class="key"><b>100 公分 ＝ 1 公尺</b><br>1 公尺 70 公分 ＋ 50 公分 ＝ 1 公尺 120 公分 ＝ <b>2 公尺 20 公分</b></div>
+  </section>
+
+  <section class="step" data-auto="長度相減，也是公尺減公尺，公分減公分。如果公分不夠減，就先全部換成公分再減。">
+    <h1>➖ 長度相減</h1>
+    <div class="ctrl" id="pick">
+      <button data-i="0">3 公尺 80 公分 − 1 公尺 50 公分</button>
+      <button data-i="1">2 公尺 10 公分 − 1 公尺 30 公分</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:200px">
+      <div class="board" id="bd3"></div>
+      <div class="msg" id="m3">先點上面一題！</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！記得：公尺和公尺算，公分和公分算，100公分等於1公尺。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 2 公尺 15 公分 ＋ 1 公尺 40 公分 ＝ ？</p>
+      <p class="center"><button class="say" data-say="2公尺15公分，加1公尺40公分，等於多少？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="公尺：2加1等於3。公分：15加40等於55。答案是3公尺55公分。"><button>3 公尺 45 公分</button><button data-right>3 公尺 55 公分</button><button>2 公尺 55 公分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> 4 公尺 90 公分 − 2 公尺 60 公分 ＝ ？</p>
+      <p class="center"><button class="say" data-say="4公尺90公分，減2公尺60公分，等於多少？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="公尺：4減2等於2。公分：90減60等於30。答案是2公尺30公分。"><button data-right>2 公尺 30 公分</button><button>2 公尺 50 公分</button><button>6 公尺 30 公分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> 1 公尺 60 公分 ＋ 60 公分 ＝ ？</p>
+      <p class="center"><button class="say" data-say="1公尺60公分，加60公分，等於多少？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="60加60等於120公分，120公分是1公尺20公分。再加原本的1公尺，等於2公尺20公分。"><button>1 公尺 120 公分</button><button>1 公尺 20 公分</button><button data-right>2 公尺 20 公分</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">4</span> 一條繩子長 2 公尺，用掉 70 公分，還剩多少？</p>
+      <p class="center"><button class="say" data-say="一條繩子長2公尺，用掉70公分，還剩多少？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="2公尺等於200公分，200減70等於130公分，就是1公尺30公分。"><button data-right>1 公尺 30 公分</button><button>1 公尺 70 公分</button><button>2 公尺 30 公分</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  function fmt(cm) { var m = Math.floor(cm / 100), c = cm % 100; return (m ? m + ' 公尺' : '') + (m && c ? ' ' : '') + (c || !m ? c + ' 公分' : ''); }
+  function sayFmt(cm) { var m = Math.floor(cm / 100), c = cm % 100; return (m ? m + '公尺' : '') + (c || !m ? c + '公分' : ''); }
+  /* 第 1 頁：每 10 公分一格，寬度用百分比（最長 300 公分） */
+  function bar(cls, cm, d) { return '<i class="' + cls + '" style="width:' + (cm / 300 * 100) + '%;animation-delay:' + d + 's"></i>'; }
+  var rib0 = document.getElementById('rib0'), e0 = document.getElementById('e0');
+  function p0(joined) {
+    if (!joined) {
+      rib0.innerHTML = '<div class="lab">紅緞帶：1 公尺 20 公分</div><div class="rib">' + bar('m', 100, 0) + bar('c', 20, .3) + '</div><div class="lab">藍緞帶：1 公尺 30 公分</div><div class="rib">' + bar('m', 100, .5) + bar('c2', 30, .8) + '</div>';
+      e0.innerHTML = '接起來有多長？';
+    } else {
+      rib0.innerHTML = '<div class="lab">接起來：</div><div class="rib">' + bar('m', 100, 0) + bar('m', 100, .3) + bar('c', 20, .6) + bar('c2', 30, .8) + '</div><div class="small">藍色是公尺，橘色和綠色是公分</div>';
+      e0.innerHTML = '2 公尺 ＋ 50 公分 ＝ <b>2 公尺 50 公分</b>';
+      say('公尺和公尺放在一起，是2公尺。公分和公分放在一起，20加30是50公分。接起來是2公尺50公分。');
+    }
+  }
+  document.getElementById('join').onclick = function () { p0(true); };
+  /* 第 2 頁：直式板 */
+  var bd1 = document.getElementById('bd1'), t1 = [];
+  function board(el, a, b, op, showM, showC) {
+    var r = op === '+' ? a + b : a - b, A = [Math.floor(a / 100), a % 100], B = [Math.floor(b / 100), b % 100], Rr = [Math.floor(r / 100), r % 100];
+    el.innerHTML = '<div class="o"></div><div class="h">公尺</div><div class="h2">公分</div>' +
+      '<div class="o"></div><div>' + A[0] + '</div><div>' + A[1] + '</div>' +
+      '<div class="o">' + (op === '+' ? '＋' : '－') + '</div><div>' + B[0] + '</div><div>' + B[1] + '</div>' +
+      '<div class="o">＝</div><div class="ans' + (showM ? '' : ' hide') + '">' + Rr[0] + '</div><div class="ans' + (showC ? '' : ' hide') + '">' + Rr[1] + '</div>';
+  }
+  function p1() {
+    t1.forEach(clearTimeout); t1 = [];
+    board(bd1, 120, 130, '+', false, false);
+    say('先算公分，20加30等於50公分。');
+    t1.push(setTimeout(function () { board(bd1, 120, 130, '+', false, true); }, 1500));
+    t1.push(setTimeout(function () { board(bd1, 120, 130, '+', true, true); say('再算公尺，1加1等於2公尺。答案是2公尺50公分。'); }, 4200));
+  }
+  document.getElementById('go1').onclick = p1;
+  /* 第 3 頁：加 10 公分 */
+  var cm = 170, start = 170, mrow = document.getElementById('mrow'), fill = document.getElementById('fill'), meter = document.getElementById('meter'), e2 = document.getElementById('e2'), m2 = document.getElementById('m2');
+  function p2(msg) {
+    var m = Math.floor(cm / 100), c = cm % 100, h = '';
+    for (var i = 0; i < m; i++) h += '<span>1 公尺</span>';
+    mrow.innerHTML = h; fill.style.width = c + '%';
+    e2.innerHTML = '加了 ' + (cm - start) + ' 公分：<b>' + fmt(cm) + '</b>';
+    m2.textContent = msg || '';
+  }
+  document.getElementById('add10').onclick = function () {
+    if (cm - start >= 100) { say('加很多了！按重來再試一次。'); return; }
+    var before = cm % 100; cm += 10;
+    if (before === 90) {
+      fill.style.width = '100%'; meter.classList.remove('full'); void meter.offsetWidth; meter.classList.add('full');
+      e2.innerHTML = '公分滿 100 了！'; say('公分滿100了，換成1公尺！');
+      setTimeout(function () { p2('100 公分換成 1 公尺！公尺多 1 個'); }, 1300);
+    } else { p2(); say('現在是' + sayFmt(cm)); }
+  };
+  document.getElementById('rst2').onclick = function () { cm = start; p2(); say('重來！從1公尺70公分開始。'); };
+  /* 第 4 頁：減法 */
+  var bd3 = document.getElementById('bd3'), m3 = document.getElementById('m3'), pick = document.getElementById('pick'), t3 = [];
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    t3.forEach(clearTimeout); t3 = [];
+    if (b.dataset.i === '0') {
+      board(bd3, 380, 150, '-', false, false); m3.textContent = '公分：80 − 50 ＝ 30';
+      say('公分減公分，80減50等於30。');
+      t3.push(setTimeout(function () { board(bd3, 380, 150, '-', false, true); }, 1200));
+      t3.push(setTimeout(function () { board(bd3, 380, 150, '-', true, true); m3.textContent = '公尺：3 − 1 ＝ 2，答案 2 公尺 30 公分'; say('公尺減公尺，3減1等於2。答案是2公尺30公分。'); }, 3600));
+    } else {
+      bd3.innerHTML = '<div class="o"></div><div class="h2" style="grid-column:span 2">全部換成公分</div><div class="o"></div><div style="grid-column:span 2">2 公尺 10 公分 ＝ 210</div><div class="o">－</div><div style="grid-column:span 2">1 公尺 30 公分 ＝ 130</div><div class="o">＝</div><div class="ans hide" id="r3" style="grid-column:span 2">80 公分</div>';
+      m3.textContent = '10 公分不夠減 30 公分！';
+      say('10公分不夠減30公分。先把它們都換成公分：210公分減130公分。');
+      t3.push(setTimeout(function () { var r = document.getElementById('r3'); if (r) r.classList.remove('hide'); m3.textContent = '210 − 130 ＝ 80，答案 80 公分'; say('210減130等於80，答案是80公分。'); }, 5200));
+    }
+  });
+  window.onStep = function (i) {
+    t1.forEach(clearTimeout); t3.forEach(clearTimeout);
+    if (i === 0) p0(false);
+    if (i === 1) board(bd1, 120, 130, '+', false, false);
+    if (i === 2) { cm = start; p2(); }
+    if (i === 3) { bd3.innerHTML = ''; m3.textContent = '先點上面一題！'; }
+  };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

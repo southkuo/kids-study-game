@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas!</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.tree { position: relative; width: 240px; height: 270px; }
+.tree svg { width: 100%; height: 100%; }
+.tree .orn { position: absolute; font-size: 30px; transform: translate(-50%, -50%); animation: pop .45s both; }
+.tree .orn.lt { font-size: 20px; animation: pop .45s both, blink 1s .5s infinite alternate; }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0); } }
+@keyframes blink { to { opacity: .35; } }
+.snow { position: absolute; top: -20px; color: #b3c7f7; font-size: 18px; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(320px); } }
+.hello { font-size: clamp(30px, 8vw, 44px); font-weight: 900; color: #c62828; text-align: center; animation: wave 1.6s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: scale(1.08); } }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.words .card { min-width: 0; }
+.words .card i { font-style: normal; font-size: 46px; line-height: 1.1; }
+.words .card b { font-size: 23px; color: #1d3f99; }
+.words .card span { font-size: 17px; font-weight: 700; color: #6a5536; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 96px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e8eefc; box-shadow: 0 4px 0 #9fb4ee; color: #1d3f99; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button.back { background: #fff3e0; box-shadow: 0 4px 0 #ffb74d; color: #8a4b00; }
+.sent { font-size: clamp(21px, 5.4vw, 28px); font-weight: 900; text-align: center; color: #1d3f99; min-height: 1.5em; }
+.sent b { color: #c62828; }
+.zh { font-size: 18px; font-weight: 700; text-align: center; color: #6a5536; min-height: 1.4em; }
+.gifts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 70px; font-size: 54px; }
+.gifts span { animation: drop .4s both; }
+@keyframes drop { from { transform: translateY(-60px); opacity: 0; } }
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.rule div { padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #cdd8f5; text-align: center; font-size: 19px; font-weight: 900; line-height: 1.5; }
+.rule div.on { background: #e8eefc; outline: 3px solid #3f6fe0; }
+.rule b { color: #c62828; font-size: 24px; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-lang="en-US" data-auto="Merry Christmas! Look at the Christmas tree. It is so pretty!">
+    <h1>🎄 Merry Christmas!</h1>
+    <div class="stage" id="s0" style="min-height:300px">
+      <div class="tree" id="tree0"></div>
+    </div>
+    <p class="hello" data-say="Merry Christmas!" data-lang="en-US">Merry Christmas!</p>
+    <p class="small">聖誕快樂！12 月 25 日是聖誕節。</p>
+    <p class="center"><button class="say" data-say="Merry Christmas! Look at the Christmas tree. It is so pretty!" data-lang="en-US">🔊 Listen</button></p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Let's learn Christmas words. Tap a card and listen.">
+    <h1>🎁 Christmas Words</h1>
+    <p class="small">點卡片聽發音</p>
+    <div class="words">
+      <button class="card" data-say="tree. a Christmas tree." data-lang="en-US"><i>🎄</i><b>tree</b><span>樹</span></button>
+      <button class="card" data-say="star. a big star." data-lang="en-US"><i>⭐</i><b>star</b><span>星星</span></button>
+      <button class="card" data-say="bell. ring, ring, the bell." data-lang="en-US"><i>🔔</i><b>bell</b><span>鈴鐺</span></button>
+      <button class="card" data-say="present. a present for you." data-lang="en-US"><i>🎁</i><b>present</b><span>禮物</span></button>
+      <button class="card" data-say="Santa. Santa has a big red bag." data-lang="en-US"><i>🎅</i><b>Santa</b><span>聖誕老公公</span></button>
+      <button class="card" data-say="stocking. a red stocking." data-lang="en-US"><i>🧦</i><b>stocking</b><span>聖誕襪</span></button>
+      <button class="card" data-say="candy cane. a sweet candy cane." data-lang="en-US"><i>🍭</i><b>candy cane</b><span>拐杖糖</span></button>
+      <button class="card" data-say="snowman. a happy snowman." data-lang="en-US"><i>⛄</i><b>snowman</b><span>雪人</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Let's decorate the tree! Tap a button to put something on the tree.">
+    <h1>✨ Decorate the Tree</h1>
+    <p class="small">decorate ＝ 裝飾。點按鈕，把東西放上樹！</p>
+    <div class="stage" style="flex-direction:column;min-height:330px">
+      <div class="tree" id="tree1"></div>
+      <div class="sent" id="dsent"></div>
+      <div class="zh" id="dzh"></div>
+    </div>
+    <div class="ctrl" id="deco">
+      <button data-k="star">⭐ a star</button>
+      <button data-k="bells">🔔 bells</button>
+      <button data-k="lights">💡 lights</button>
+      <button data-k="canes">🍭 candy canes</button>
+      <button class="back" data-k="clear">🔄 重來</button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="How many presents are under the tree? One present, there is. Many presents, there are.">
+    <h1>🎁 There is / There are</h1>
+    <div class="stage" style="flex-direction:column;min-height:220px">
+      <div style="font-size:60px">🎄</div>
+      <div class="gifts" id="gifts"></div>
+      <div class="sent" id="gsent"></div>
+      <div class="zh" id="gzh"></div>
+    </div>
+    <div class="ctrl">
+      <button id="gAdd">＋ 1 🎁</button>
+      <button class="back" id="gSub">－ 1 🎁</button>
+    </div>
+    <div class="rule">
+      <div id="rIs">1 個<br>There <b>is</b> …</div>
+      <div id="rAre">2 個以上<br>There <b>are</b> …s</div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！英文題目可以按喇叭聽。">
+    <h1>✏️ Quiz</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> 🧦 這是什麼？</p>
+      <div class="quiz" data-why="stocking 是聖誕襪，掛起來等禮物。"><button>snowman</button><button data-right>stocking</button><button>star</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> There ___ a star on the tree.</p>
+      <p class="center"><button class="say" data-say="There, blank, a star on the tree." data-lang="en-US">🔊 Listen</button></p>
+      <div class="quiz" data-why="只有一顆星星 a star，用 is。"><button data-right>is</button><button>are</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> There ___ three bells.</p>
+      <p class="center"><button class="say" data-say="There, blank, three bells." data-lang="en-US">🔊 Listen</button></p>
+      <div class="quiz" data-why="three bells 是三個鈴鐺，很多個用 are。"><button>is</button><button data-right>are</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">4</span> 聽聽看，Santa 有什麼？</p>
+      <p class="center"><button class="say" data-say="Santa has a big red bag." data-lang="en-US">🔊 Listen</button></p>
+      <div class="quiz" data-why="Santa has a big red bag. 聖誕老公公有一個大大的紅袋子。"><button>a red hat</button><button data-right>a big red bag</button><button>a small red bag</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+  var SVG = '<svg viewBox="0 0 240 270" aria-hidden="true"><polygon points="120,30 40,130 80,130 20,220 220,220 160,130 200,130" fill="#2e8b57"/><rect x="105" y="220" width="30" height="40" rx="4" fill="#8d5a3b"/></svg>';
+  function tree(el) { el.innerHTML = SVG; }
+  function orn(el, txt, x, y, cls, d) { var s = document.createElement('span'); s.className = 'orn' + (cls ? ' ' + cls : ''); s.textContent = txt; s.style.left = x + '%'; s.style.top = y + '%'; s.style.animationDelay = (d || 0) + 's' + (cls ? ', ' + ((d || 0) + .5) + 's' : ''); el.appendChild(s); }
+  var t0 = document.getElementById('tree0'), s0 = document.getElementById('s0');
+  function intro() {
+    tree(t0);
+    orn(t0, '⭐', 50, 10, '', .3);
+    [[40, 42], [60, 45], [35, 70], [55, 66], [70, 74], [45, 52]].forEach(function (p, i) { orn(t0, '💡', p[0], p[1], 'lt', .6 + i * .15); });
+    orn(t0, '🎁', 25, 92, '', 1.6); orn(t0, '🎁', 75, 92, '', 1.8);
+    [].forEach.call(s0.querySelectorAll('.snow'), function (x) { x.remove(); });
+    for (var i = 0; i < 10; i++) { var f = document.createElement('span'); f.className = 'snow'; f.textContent = '❄'; f.style.left = (i * 10 + 3) + '%'; f.style.animationDuration = (4 + (i % 4)) + 's'; f.style.animationDelay = (-i * .7) + 's'; s0.appendChild(f); }
+  }
+  var t1 = document.getElementById('tree1'), ds = document.getElementById('dsent'), dz = document.getElementById('dzh');
+  var DECO = {
+    star: ['I put <b>a star</b> on the tree.', 'I put a star on the tree.', '我在樹上放一顆星星。', [['⭐', 50, 10]]],
+    bells: ['I put <b>some bells</b> on the tree.', 'I put some bells on the tree.', '我在樹上放一些鈴鐺。', [['🔔', 38, 48], ['🔔', 62, 48], ['🔔', 50, 72]]],
+    lights: ['I put <b>some lights</b> on the tree.', 'I put some lights on the tree.', '我在樹上放一些小燈。', [['💡', 45, 35], ['💡', 56, 40], ['💡', 30, 62], ['💡', 68, 62], ['💡', 42, 78], ['💡', 60, 78]]],
+    canes: ['I put <b>some candy canes</b> on the tree.', 'I put some candy canes on the tree.', '我在樹上放一些拐杖糖。', [['🍭', 33, 74], ['🍭', 70, 72], ['🍭', 52, 56]]]
+  };
+  var used = {};
+  function resetTree() { tree(t1); used = {}; ds.innerHTML = 'Let’s decorate!'; dz.textContent = '一起來裝飾聖誕樹！'; }
+  document.getElementById('deco').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.k;
+    if (k === 'clear') { resetTree(); say('Let us decorate the tree again!', 'en-US'); return; }
+    var d = DECO[k];
+    if (!used[k]) { used[k] = 1; d[3].forEach(function (p, i) { orn(t1, p[0], p[1], p[2], k === 'lights' ? 'lt' : '', i * .12); }); }
+    ds.innerHTML = d[0]; dz.textContent = d[2]; say(d[1], 'en-US');
+    if (Object.keys(used).length === 4) setTimeout(function () { ds.innerHTML = 'What a pretty tree! 🎉'; dz.textContent = '好漂亮的樹！'; say('What a pretty tree!', 'en-US'); }, 2600);
+  });
+  var NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'], g = 1;
+  var gifts = document.getElementById('gifts'), gs = document.getElementById('gsent'), gz = document.getElementById('gzh');
+  function drawGifts(speak) {
+    var h = ''; for (var i = 0; i < g; i++) h += '<span style="animation-delay:' + (i * .08) + 's">🎁</span>'; gifts.innerHTML = h;
+    var one = g === 1, en = one ? 'There is one present under the tree.' : 'There are ' + NUM[g] + ' presents under the tree.';
+    gs.innerHTML = one ? 'There <b>is</b> one present.' : 'There <b>are</b> ' + NUM[g] + ' present<b>s</b>.';
+    gz.textContent = '樹下有 ' + g + ' 個禮物。';
+    document.getElementById('rIs').classList.toggle('on', one); document.getElementById('rAre').classList.toggle('on', !one);
+    if (speak) say(en, 'en-US');
+  }
+  document.getElementById('gAdd').onclick = function () { if (g >= 6) { say('Wow, so many presents!', 'en-US'); return; } g++; drawGifts(true); };
+  document.getElementById('gSub').onclick = function () { if (g <= 1) { say('At least one present!', 'en-US'); return; } g--; drawGifts(true); };
+  window.onStep = function (i) { if (i === 0) intro(); if (i === 2) resetTree(); if (i === 3) { g = 1; drawGifts(false); } };
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

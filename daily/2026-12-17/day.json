@@ -382,5 +382,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "寶蓋頭（宀）和立刀旁（刂）",
+      "summary": "看屋頂「宀」掉下來變成「安」，認識像屋頂的寶蓋頭和站起來的刀「刂」，再到組字工廠拼出家、室、別、到，最後把字分進兩個盒子。",
+      "file": "daily/2026-12-17/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Merry Christmas! 聖誕節",
+      "summary": "點卡片學 tree、star、bell、present、stocking 等聖誕單字，用 I put … on the tree. 裝飾聖誕樹，再數禮物分清楚 There is 和 There are。",
+      "file": "daily/2026-12-17/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "長度加減：公尺和公分",
+      "summary": "把緞帶接起來，學會公尺加公尺、公分加公分；每次加 10 公分看滿 100 公分換 1 公尺；公分不夠減時先換成公分再減。",
+      "file": "daily/2026-12-17/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "洗手打敗細菌",
+      "summary": "知道什麼時候要洗手，學會「濕、搓、沖、捧、擦」五步驟和「內外夾弓大立腕」搓手七字訣，跟著計時器搓手 20 秒。",
+      "file": "daily/2026-12-17/lessons/science.html"
+    }
+  ]
 }
