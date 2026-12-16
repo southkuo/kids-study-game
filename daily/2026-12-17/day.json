@@ -1,0 +1,386 @@
+{
+  "date": "2026-12-17",
+  "theme": "聖誕節的小禮物",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：寶蓋頭（宀）和立刀旁（刂）",
+      "battle": {
+        "theme": "forest",
+        "foe": {
+          "name": "千年樹妖",
+          "icon": "svg:tree-demon"
+        },
+        "foeMoves": [
+          [
+            "樹根纏纏",
+            "🌿"
+          ],
+          [
+            "落葉旋風",
+            "🍂"
+          ],
+          [
+            "松果炸彈",
+            "🌰"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "哪一個字的部首是寶蓋頭（宀）？",
+          "options": [
+            "家",
+            "林",
+            "河",
+            "媽"
+          ],
+          "answer": "家",
+          "explain": "「家」上面有一個「<b>宀</b>」，像房子的屋頂。<br>林是木字旁，河是三點水，媽是女字旁。",
+          "visual": "<div style=\"font-size:40px\">🏠</div>"
+        },
+        {
+          "text": "哪一個字有立刀旁（刂）？",
+          "options": [
+            "別",
+            "他",
+            "明",
+            "指"
+          ],
+          "answer": "別",
+          "explain": "「別」的右邊是「<b>刂</b>」，就是立刀旁。<br>他是單人旁，明是日字旁，指是提手旁。"
+        },
+        {
+          "text": "「室」的部首是哪一個？",
+          "options": [
+            "宀",
+            "土",
+            "至"
+          ],
+          "answer": "宀",
+          "explain": "「室」上面是寶蓋頭「<b>宀</b>」。教室、臥室都是房間，和房子有關，所以部首是宀。"
+        },
+        {
+          "text": "「刻」的部首是哪一個？",
+          "options": [
+            "刂",
+            "口",
+            "亥"
+          ],
+          "answer": "刂",
+          "explain": "「刻」右邊的「<b>刂</b>」是刀的意思。用刀在木頭上挖出圖案叫做「刻」，所以部首是立刀旁。"
+        },
+        {
+          "text": "哪一組字的部首「都是」寶蓋頭（宀）？",
+          "options": [
+            "安、室、客",
+            "安、林、客",
+            "家、河、完"
+          ],
+          "answer": "安、室、客",
+          "explain": "安、室、客，上面都有「宀」。<br>第二組的「林」是木字旁；第三組的「河」是三點水。"
+        },
+        {
+          "text": "哪一組字「都有」立刀旁（刂）？",
+          "options": [
+            "到、利、刷",
+            "到、和、刷",
+            "別、林、刻"
+          ],
+          "answer": "到、利、刷",
+          "explain": "到、利、刷，右邊都有「刂」。<br>第二組的「和」右邊是口；第三組的「林」是木字旁。"
+        },
+        {
+          "text": "我們在教（　）上課。<br>（　）裡要填哪一個字？",
+          "options": [
+            "室",
+            "是",
+            "事"
+          ],
+          "answer": "室",
+          "explain": "「教室」是上課的房間，和房子有關，要用寶蓋頭的「<b>室</b>」。<br>是、事念起來一樣，但意思不同。",
+          "say": "我們在教室上課。"
+        },
+        {
+          "text": "這兩枝鉛筆一模一樣，沒有差（　）。<br>（　）裡要填哪一個字？",
+          "options": [
+            "別",
+            "列",
+            "利"
+          ],
+          "answer": "別",
+          "explain": "「差別」是不一樣的地方，要用「<b>別</b>」。<br>列、利也有立刀旁，可是「差列」「差利」不是詞語。",
+          "say": "這兩枝鉛筆一模一樣，沒有差別。"
+        },
+        {
+          "text": "寶蓋頭（宀）的字，常常和什麼有關？",
+          "options": [
+            "房子",
+            "水",
+            "樹木",
+            "說話"
+          ],
+          "answer": "房子",
+          "explain": "「宀」像房子的屋頂，所以家、室、客、安常常和房子、住的地方有關。<br>和水有關的是三點水，樹木是木字旁，說話是言字旁。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Christmas 聖誕節到了",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you want to put on the Christmas tree?",
+          "zh": "你想在聖誕樹上放什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "⭐ 星星",
+                  "en": "I want to put a star on the tree.",
+                  "zh": "我想在樹上放一顆星星。"
+                },
+                {
+                  "pick": "🔔 鈴鐺",
+                  "en": "I want to put some bells on the tree.",
+                  "zh": "我想在樹上放一些鈴鐺。"
+                },
+                {
+                  "pick": "💡 小燈",
+                  "en": "I want to put some lights on the tree.",
+                  "zh": "我想在樹上放一些小燈。"
+                },
+                {
+                  "pick": "🍭 拐杖糖",
+                  "en": "I want to put some candy canes on the tree.",
+                  "zh": "我想在樹上放一些拐杖糖。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What would you like to give your friend this Christmas?",
+          "zh": "今年聖誕節，你想送朋友什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "💌 卡片",
+                  "en": "I would like to give my friend a card.",
+                  "zh": "我想送朋友一張卡片。"
+                },
+                {
+                  "pick": "🍪 餅乾",
+                  "en": "I would like to give my friend some cookies.",
+                  "zh": "我想送朋友一些餅乾。"
+                },
+                {
+                  "pick": "🖍️ 一幅畫",
+                  "en": "I would like to give my friend a drawing.",
+                  "zh": "我想送朋友一張我畫的圖。"
+                },
+                {
+                  "pick": "🧸 玩具",
+                  "en": "I would like to give my friend a toy.",
+                  "zh": "我想送朋友一個玩具。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "arctic"
+      },
+      "questions": [
+        {
+          "text": "「decorate」是什麼意思？",
+          "options": [
+            "裝飾",
+            "包裝",
+            "唱歌",
+            "打開"
+          ],
+          "answer": "裝飾",
+          "say": "decorate",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🎄</div>",
+          "explain": "decorate 是<b>裝飾</b>，例如 decorate the tree（裝飾聖誕樹）。<br>包裝是 wrap，唱歌是 sing，打開是 open。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "bell",
+            "ball",
+            "bowl",
+            "belt"
+          ],
+          "answer": "bell",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">🔔</div>",
+          "explain": "會叮叮噹噹響的是 <b>bell</b>（鈴鐺）。<br>ball 是球，bowl 是碗，belt 是皮帶，拼字很像要看仔細喔！"
+        },
+        {
+          "text": "選出正確的字：<br>There ___ many presents under the tree.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "are",
+          "lang": "en",
+          "say": "There, blank, many presents under the tree.",
+          "visual": "<div style=\"font-size:56px\">🎄🎁🎁🎁</div>",
+          "explain": "presents 是很多個禮物（複數），要用 <b>are</b>：<br>There are many presents under the tree.（樹下有很多禮物。）<br>只有一個的時候才用 is。"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "We sing songs on Christmas Eve.",
+            "We songs sing on Christmas Eve.",
+            "Sing we songs on Christmas Eve."
+          ],
+          "answer": "We sing songs on Christmas Eve.",
+          "lang": "en",
+          "explain": "英文句子的順序是：誰（We）＋做什麼（sing）＋什麼東西（songs）。<br>We sing songs on Christmas Eve.（我們在平安夜唱歌。）"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Santa has a big red bag.",
+            "Santa has a big red hat.",
+            "Santa has a small red bag."
+          ],
+          "answer": "Santa has a big red bag.",
+          "say": "Santa has a big red bag.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 Santa has a big red bag.（聖誕老公公有一個大大的紅袋子。）<br>bag 是袋子，hat 是帽子；big 是大，small 是小。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "長度加減：幾公尺幾公分的加法和減法",
+      "battle": {
+        "theme": "arctic",
+        "foe": {
+          "name": "北極熊王",
+          "icon": "svg:polar-bear-king"
+        },
+        "foeMoves": [
+          [
+            "冰雪熊掌",
+            "🐾"
+          ],
+          [
+            "暴風雪",
+            "❄️"
+          ],
+          [
+            "冰柱雨",
+            "🧊"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "1 公尺 20 公分 + 30 公分 = ？",
+          "options": [
+            "1 公尺 50 公分",
+            "1 公尺 23 公分",
+            "4 公尺 20 公分",
+            "50 公分"
+          ],
+          "answer": "1 公尺 50 公分",
+          "explain": "公分和公分相加：20 + 30 = 50 公分，公尺不變，還是 1 公尺。<br>所以是 <b>1 公尺 50 公分</b>。",
+          "visual": "<div style=\"font-size:30px\">📏➕📏</div>"
+        },
+        {
+          "text": "2 公尺 60 公分 − 40 公分 = ？",
+          "options": [
+            "2 公尺 20 公分",
+            "2 公尺 100 公分",
+            "20 公分",
+            "2 公尺 56 公分"
+          ],
+          "answer": "2 公尺 20 公分",
+          "explain": "公分和公分相減：60 − 40 = 20 公分，公尺不變，還是 2 公尺。<br>所以是 <b>2 公尺 20 公分</b>。"
+        },
+        {
+          "text": "1 公尺 35 公分 + 2 公尺 40 公分 = ？",
+          "options": [
+            "3 公尺 75 公分",
+            "1 公尺 75 公分",
+            "3 公尺 57 公分",
+            "2 公尺 75 公分"
+          ],
+          "answer": "3 公尺 75 公分",
+          "explain": "公尺加公尺：1 + 2 = 3 公尺；<br>公分加公分：35 + 40 = 75 公分。<br>合起來是 <b>3 公尺 75 公分</b>。"
+        },
+        {
+          "text": "3 公尺 80 公分 − 1 公尺 50 公分 = ？",
+          "options": [
+            "2 公尺 30 公分",
+            "4 公尺 30 公分",
+            "1 公尺 30 公分",
+            "2 公尺 50 公分"
+          ],
+          "answer": "2 公尺 30 公分",
+          "explain": "公尺減公尺：3 − 1 = 2 公尺；<br>公分減公分：80 − 50 = 30 公分。<br>合起來是 <b>2 公尺 30 公分</b>。"
+        },
+        {
+          "text": "1 公尺 70 公分 + 50 公分 = ？<br><span style=\"color:#e67e22\">💡 提示：70 公分加 50 公分會超過 100 公分，100 公分要換成 1 公尺。</span>",
+          "options": [
+            "2 公尺 20 公分",
+            "1 公尺 20 公分",
+            "2 公尺 70 公分",
+            "1 公尺 75 公分"
+          ],
+          "answer": "2 公尺 20 公分",
+          "explain": "70 + 50 = 120 公分，120 公分 = 1 公尺 20 公分。<br>原本的 1 公尺再加 1 公尺，變成 2 公尺。<br>所以是 <b>2 公尺 20 公分</b>。"
+        },
+        {
+          "text": "小樂的紅繩子長 1 公尺 40 公分，藍繩子長 1 公尺 25 公分。<br>兩條接起來（不重疊）一共長多少？",
+          "options": [
+            "2 公尺 65 公分",
+            "2 公尺 15 公分",
+            "1 公尺 65 公分",
+            "3 公尺 65 公分"
+          ],
+          "answer": "2 公尺 65 公分",
+          "explain": "「一共」用加法：<br>公尺：1 + 1 = 2 公尺；公分：40 + 25 = 65 公分。<br>一共是 <b>2 公尺 65 公分</b>。",
+          "visual": "<div style=\"font-size:30px\">🟥🟥🟦🟦</div>"
+        },
+        {
+          "text": "小米家的門高 2 公尺 10 公分，阿寶身高 1 公尺 30 公分。<br>門比阿寶高多少？<br><span style=\"color:#e67e22\">💡 提示：10 公分不夠減 30 公分，先把兩個長度都換成公分，再用減法。</span>",
+          "options": [
+            "80 公分",
+            "1 公尺 20 公分",
+            "1 公尺 80 公分",
+            "90 公分"
+          ],
+          "answer": "80 公分",
+          "explain": "2 公尺 10 公分 = 210 公分，1 公尺 30 公分 = 130 公分。<br>210 − 130 = 80，所以門比阿寶高 <b>80 公分</b>。<br>如果寫 1 公尺 20 公分，是把 30 − 10 倒過來減了喔！",
+          "visual": "<div style=\"font-size:30px\">🚪🧒</div>"
+        },
+        {
+          "text": "一條緞帶長 3 公尺，剪下 1 公尺 45 公分綁禮物。<br>還剩多少？<br><span style=\"color:#e67e22\">💡 提示：先把 3 公尺換成公分，再減去剪下的長度。</span>",
+          "options": [
+            "1 公尺 55 公分",
+            "2 公尺 55 公分",
+            "2 公尺 45 公分",
+            "1 公尺 65 公分"
+          ],
+          "answer": "1 公尺 55 公分",
+          "explain": "3 公尺 = 300 公分，1 公尺 45 公分 = 145 公分。<br>300 − 145 = 155 公分 = <b>1 公尺 55 公分</b>。",
+          "visual": "<div style=\"font-size:30px\">🎀🎁</div>"
+        }
+      ]
+    }
+  }
+}
