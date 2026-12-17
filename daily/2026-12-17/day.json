@@ -192,6 +192,18 @@
           ]
         }
       ],
+      "writing": [
+        {
+          "en": "We sing songs on Christmas Eve.",
+          "zh": "我們在平安夜唱歌。",
+          "emoji": "🎶🎄"
+        },
+        {
+          "en": "I want to put a star on the tree.",
+          "zh": "我想在樹上放一顆星星。",
+          "emoji": "⭐🎄"
+        }
+      ],
       "quizTitle": "英文作業",
       "battle": {
         "theme": "arctic"

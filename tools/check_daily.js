@@ -77,6 +77,7 @@ function checkEnglish(where, dir, hw) {
       try { (JSON.parse(fs.readFileSync(path.join(ROOT, 'daily', d, 'day.json'), 'utf8')).homework.english.items || []).forEach((it) => used.set(it.q.trim().toLowerCase(), d)); } catch (e) { /* 那天沒有英文 */ }
     });
     hw.items.forEach((it, i) => { const k = String(it.q || '').trim().toLowerCase(); if (used.has(k)) err(`${where} Q${i + 1}`, `「${it.q}」${used.get(k)} 已經出過了，口說題每天要不同`); });
+    if (day >= '2026-12-17') checkWriting(where, day, hw.writing);
   } else if (day >= '2026-11-10') { if (hw.items.length !== 5) err(where, `題數 ${hw.items.length}，英文口說作業固定 5 題`); }
   else if (hw.items.length < 5 || hw.items.length > 15) err(where, `題數 ${hw.items.length}，應該在 5～15 題之間`);
   hw.items.forEach((it, i) => {
@@ -97,6 +98,28 @@ function checkEnglish(where, dir, hw) {
     if (!rel.startsWith(`daily/${path.basename(dir)}/`)) err(where, `questionAudio 應該是 daily/${path.basename(dir)}/audio/`);
     hw.items.forEach((_, i) => { if (!fs.existsSync(path.join(ROOT, rel, `q${i + 1}.m4a`))) err(where, `找不到題目語音 ${rel}q${i + 1}.m4a`); });
   } else if (hw.record !== false) warn(where, '沒有 questionAudio（合併錄音時只能用爸媽錄的題目）');
+}
+
+function checkWriting(where, day, W) {
+  // 家長指定（2026-12-17 起）：英文手寫 2 題，Ivan 照著寫在自己的紙上
+  if (!Array.isArray(W) || W.length !== 2) return err(where, '從 2026-12-17 起要有 2 題英文手寫（writing），格式見 teachers/question-teacher.md');
+  const used = new Map();
+  fs.readdirSync(path.join(ROOT, 'daily')).filter((d) => DATE_RE.test(d) && d < day).forEach((d) => {
+    try { (JSON.parse(fs.readFileSync(path.join(ROOT, 'daily', d, 'day.json'), 'utf8')).homework.english.writing || []).forEach((it) => used.set(String(it.en).trim().toLowerCase(), d)); } catch (e) { /* 那天沒有手寫 */ }
+  });
+  W.forEach((it, i) => {
+    const w = `${where} 手寫 W${i + 1}`;
+    if (!it || !isStr(it.en) || !isStr(it.zh)) return err(w, '需要 en（要照著寫的英文句子）和 zh（中文意思）');
+    const en = it.en.trim(), n = en.split(/\s+/).length;
+    if (!/^[A-Z]/.test(en)) err(w, '句子的第一個字母要大寫');
+    if (!/[.?!]$/.test(en)) err(w, '句子最後要有 . ? 或 !');
+    if (/[^A-Za-z ,.?!']/.test(en)) err(w, `只能用英文字母、空格和 , . ? ! '（不要數字、引號或其他符號）：${en}`);
+    if (/\s{2,}/.test(en)) err(w, '字和字中間只能空一格');
+    if (n < 3 || n > 9) err(w, `${n} 個字，手寫句子要 3～9 個字（二年級寫太長會累）`);
+    if (it.emoji != null && (typeof it.emoji !== 'string' || it.emoji.length > 16)) err(w, 'emoji 只能放 1～3 個 emoji');
+    if (used.has(en.toLowerCase())) err(w, `「${en}」${used.get(en.toLowerCase())} 已經寫過了，換一句`);
+  });
+  if (W.length === 2 && isStr(W[0].en) && W[0].en.trim() === String(W[1].en).trim()) err(where, '兩題手寫的句子一樣');
 }
 
 function checkLesson(where, dir, ls) {

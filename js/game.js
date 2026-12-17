@@ -708,6 +708,8 @@
       const n = hw.english.items.length, done = hwDone(window.HOMEWORK);
       tasks.push(`<button class="task ${done >= n ? 'ok' : ''}" data-t="english" style="--c:${SUBJ.english.color}"><span>${SUBJ.english.hw}</span><b>英文口說</b><small>${done >= n ? '✅ 完成' : `${done}/${n} 題`}</small></button>`);
       if (hw.english.questions && hw.english.questions.length) tasks.push(`<button class="task ${st.english ? 'ok' : ''}" data-t="english-quiz" style="--c:${SUBJ.english.color}"><span>🔤</span><b>${esc(hw.english.quizTitle || '英文作業')}</b><small>${st.english ? '★'.repeat(st.english) + '☆'.repeat(3 - st.english) : `${hw.english.questions.length} 題`}</small></button>`);
+      const W = hw.english.writing, wd = W && W.length ? wrDone(DAY.date).length : 0;
+      if (W && W.length) tasks.push(`<button class="task ${wd >= W.length ? 'ok' : ''}" data-t="english-write" style="--c:${SUBJ.english.color}"><span>✍️</span><b>英文手寫</b><small>${wd >= W.length ? '✅ 完成' : `${wd}/${W.length} 題`}</small></button>`);
     }
     ['chinese', 'math'].forEach((k) => { if (hw[k]) tasks.push(`<button class="task ${st[k] ? 'ok' : ''}" data-t="${k}" style="--c:${SUBJ[k].color}"><span>${SUBJ[k].hw}</span><b>${SUBJ[k].name}作業</b><small>${st[k] ? '★'.repeat(st[k]) + '☆'.repeat(3 - st[k]) : `${hw[k].questions.length} 題`}</small></button>`); });
     const lessons = (d.lessons || []).map((ls, j) => { const sj = SUBJ[ls.subject] || SUBJ.science; return `<button class="lessonbtn ${st.lessons[ls.subject] ? 'ok' : ''}" data-l="${j}" style="--c:${sj.color}"><span>${sj.icon}</span><b>${sj.name}</b><small>${esc(ls.title)}</small>${st.lessons[ls.subject] ? '<i>✅</i>' : ''}</button>`; }).join('');
@@ -718,7 +720,7 @@
     </div>`;
   }
   function bindTodayPanel() {
-    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') { setSub('en'); showHomework(0); } else startDailyHomework(b.dataset.t === 'english-quiz' ? 'english' : b.dataset.t); });
+    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') { setSub('en'); showHomework(0); } else if (b.dataset.t === 'english-write') { setSub('en'); showWriting(0); } else startDailyHomework(b.dataset.t === 'english-quiz' ? 'english' : b.dataset.t); });
     $app.querySelectorAll('.lessonbtn').forEach((b) => b.onclick = () => { beep('tap'); showLesson(DAY.data.lessons[+b.dataset.l]); });
     const dy = $app.querySelector('#days');
     if (dy) dy.onclick = () => {
@@ -1063,6 +1065,94 @@
     $app.querySelector('#back').onclick = () => { P = null; if (custom) { showHome(); return; } showMap(true); if (!r.final && !(boss && win)) showRegion(i); };
   }
 
+
+  // ---------- 今日作業：英文手寫（家長指定，2026-12-17 起每天 2 題，Ivan 在自己的紙上照著寫） ----------
+  const WR_FONT = '"Chalkboard SE", "Comic Sans MS", "Comic Neue", "Andika", "Arial Rounded MT Bold", sans-serif';
+  const wrDone = (date) => { const st = dailyState(date); return st.wr || (st.wr = []); };
+  function wrRows(text, width) { // 量字型，算出四線格的位置，把句子排成好幾行
+    const c = document.createElement('canvas').getContext('2d');
+    let fs = Math.round(Math.max(34, Math.min(60, width / 11)));
+    const m = (font) => { c.font = font; };
+    m(`${fs}px ${WR_FONT}`);
+    const box = (s) => c.measureText(s);
+    const cap = box('H').actualBoundingBoxAscent || fs * 0.72, xh = box('x').actualBoundingBoxAscent || fs * 0.5, desc = box('gjpqy').actualBoundingBoxDescent || fs * 0.24;
+    const ls = fs * 0.05, gap = fs * 0.62, pad = 10;
+    const wW = (w) => box(w).width + ls * (w.length - 1);
+    const words = text.trim().split(/\s+/), rows = [];
+    let row = [], x = pad;
+    words.forEach((w) => { const ww = wW(w); if (row.length && x + ww > width - pad) { rows.push(row); row = []; x = pad; } row.push({ w, x, ww }); x += ww + gap; });
+    if (row.length) rows.push(row);
+    const top = fs * 0.3, base = top + cap, h = Math.ceil(base + desc + fs * 0.3);
+    return rows.map((r) => {
+      const ln = (y, cls) => `<line x1="0" x2="${width}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="${cls}"/>`;
+      return `<svg class="wrrow" viewBox="0 0 ${width} ${h}" width="${width}" height="${h}" aria-hidden="true">
+        ${ln(top, 'l1')}${ln(base - xh, 'l2')}${ln(base, 'l3')}${ln(base + desc, 'l4')}
+        ${r.map((o) => `<text x="${o.x.toFixed(1)}" y="${base.toFixed(1)}" font-size="${fs}" letter-spacing="${ls.toFixed(1)}" data-w="${esc(o.w)}">${esc(o.w)}</text>`).join('')}</svg>`;
+    }).join('');
+  }
+  function showWriting(k) {
+    hush(); P = null;
+    const W = DAY.data.homework.english.writing, n = W.length, done = wrDone(DAY.date);
+    if (k >= n) return showWritingDone();
+    const it = W[k];
+    $app.innerHTML = `
+      <section class="hw wr" style="--c:#3f6fe0">
+        <header class="ptop"><button class="icon" id="wrx" title="回今日任務">✕</button><span class="pt">✍️ 英文手寫</span><span class="cnt">${k + 1}/${n}</span></header>
+        <div class="hwprog">${W.map((_, j) => `<i class="${done.includes(j) ? 'did' : ''} ${j === k ? 'now' : ''}" data-j="${j}"></i>`).join('')}</div>
+        <div class="hwnote"><span class="hwhero">${S.player.avatar}</span><span>📝 拿出紙和鉛筆，照著下面的句子寫一次！<br>先聽一聽，再一個字一個字慢慢寫。</span></div>
+        <div class="card wrcard">
+          <div class="hwnum">W${k + 1}</div>${it.emoji ? `<div class="wremo">${esc(it.emoji)}</div>` : ''}
+          <div class="wrpaper" id="wrp"></div>
+          <div class="zh">${esc(it.zh)}</div>
+          <div class="hwbtns"><button class="hb" id="wrsay">🔊 聽</button><button class="hb" id="wrslow">🐢 慢慢念</button></div>
+          <div class="wrtip">👆 點上面的一個字，聽它怎麼拼</div>
+        </div>
+        <div class="wrcheck"><div class="hwlbl">✅ 寫完了嗎？自己檢查一下（點一下打勾）</div>
+          ${['第一個字母要<b>大寫</b>', '字和字中間要<b>空一格</b>', '最後有<b>句點 .</b> 或<b>問號 ?</b> 嗎？', '<b>b d h k l t</b> 寫高高的，<b>g j p q y</b> 尾巴往下'].map((t, j) => `<button class="wrck" data-c="${j}"><i></i><span>${t}</span></button>`).join('')}
+        </div>
+        <div class="hwnav">
+          <button class="btn" id="prev" ${k === 0 ? 'disabled' : ''}>◀ 上一題</button>
+          <button class="btn gold" id="next">${done.includes(k) ? '下一題 ▶' : '✅ 寫好了！'}</button>
+        </div>
+      </section>`;
+    window.scrollTo(0, 0);
+    const wrp = $app.querySelector('#wrp');
+    const draw = () => { wrp.innerHTML = wrRows(it.en, Math.max(260, Math.floor(wrp.clientWidth))); bindWords(); };
+    const bindWords = () => wrp.querySelectorAll('text').forEach((t) => t.onclick = () => {
+      wrp.querySelectorAll('text.on').forEach((x) => x.classList.remove('on')); t.classList.add('on');
+      const w = t.dataset.w.replace(/[^A-Za-z']/g, ''); if (!w) return;
+      speak(`${w}. ${w.replace(/'/g, '').toUpperCase().split('').join('. ')}. ${w}.`, 'en', 0.55);
+    });
+    draw();
+    let rt = 0; window.onresize = () => { if (!document.body.contains(wrp)) { window.onresize = null; return; } clearTimeout(rt); rt = setTimeout(draw, 150); };
+    $app.querySelector('#wrsay').onclick = () => speak(it.en, 'en');
+    $app.querySelector('#wrslow').onclick = () => speak(it.en, 'en', 0.55);
+    $app.querySelectorAll('.wrck').forEach((b) => b.onclick = () => { beep('tap'); b.classList.toggle('on'); });
+    $app.querySelectorAll('.hwprog i').forEach((b) => b.onclick = () => showWriting(+b.dataset.j));
+    $app.querySelector('#wrx').onclick = () => { window.onresize = null; showHome(); };
+    $app.querySelector('#prev').onclick = () => showWriting(k - 1);
+    $app.querySelector('#next').onclick = () => {
+      if (!done.includes(k)) { done.push(k); save(); beep('good'); confetti(12); }
+      const next = W.findIndex((_, j) => j > k && !done.includes(j));
+      setTimeout(() => showWriting(next >= 0 ? next : (done.length >= n ? n : k + 1)), 350);
+    };
+    setTimeout(() => speak(it.en, 'en'), 300);
+  }
+  function showWritingDone() {
+    window.onresize = null;
+    const W = DAY.data.homework.english.writing;
+    beep('win'); confetti(36);
+    $app.innerHTML = `
+      <section class="result hwdone" style="--c:#3f6fe0">
+        <div class="hero-big">${S.player.avatar}</div>
+        <h2>英文手寫完成！</h2>
+        <p>Ivan勇士，寫得真棒！拿給爸爸媽媽看看吧 ✍️</p>
+        <div class="hwlist"><b>📋 今天寫的句子（爸爸媽媽可以對照檢查）：</b><ol>${W.map((it, k) => `<li><div class="lq">${k + 1}. ${esc(it.en)}</div><div class="la">${esc(it.zh)}</div></li>`).join('')}</ol></div>
+        <div class="rbtns"><button class="btn" id="again">🔁 再看一次</button><button class="btn gold" id="back">📅 回今日任務</button></div>
+      </section>`;
+    $app.querySelector('#again').onclick = () => showWriting(0);
+    $app.querySelector('#back').onclick = () => showHome();
+  }
 
   // ---------- 今日作業（英文口說：先自己回答 → 看答案跟著念 → 錄音保存、分享給老師） ----------
   const DAYS = [['Sunday', '星期日'], ['Monday', '星期一'], ['Tuesday', '星期二'], ['Wednesday', '星期三'], ['Thursday', '星期四'], ['Friday', '星期五'], ['Saturday', '星期六']];
