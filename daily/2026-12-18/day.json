@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-18",
+  "theme": "上山下河大冒險",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "形近字：「主」字家族（住、注、柱、往）",
+      "battle": {
+        "theme": "river",
+        "ally": "kuroga",
+        "foe": {
+          "name": "河童大王",
+          "icon": "svg:kappa"
+        },
+        "foeMoves": [
+          [
+            "河童相撲",
+            "💪"
+          ],
+          [
+            "水盤水砲",
+            "💦"
+          ],
+          [
+            "河底大漩渦",
+            "🌀"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「住」的部首是哪一個？",
+          "options": [
+            "亻",
+            "主",
+            "木"
+          ],
+          "answer": "亻",
+          "explain": "「住」左邊是「<b>亻</b>」（單人旁）。人住在房子裡，和人有關，所以部首是單人旁。<br>右邊的「主」是幫忙念音的部分。"
+        },
+        {
+          "text": "「注」的部首是哪一個？",
+          "options": [
+            "氵",
+            "主",
+            "口"
+          ],
+          "answer": "氵",
+          "explain": "「注」左邊是「<b>氵</b>」（三點水）。「注水」就是把水倒進去，和水有關。"
+        },
+        {
+          "text": "「柱」的部首是哪一個？",
+          "options": [
+            "木",
+            "主",
+            "亻"
+          ],
+          "answer": "木",
+          "explain": "「柱」左邊是「<b>木</b>」（木字旁）。以前的柱子常常用大木頭做，所以是木字旁。"
+        },
+        {
+          "text": "「主」字加上哪一個部首，會變成和水有關的字？",
+          "options": [
+            "氵",
+            "亻",
+            "木"
+          ],
+          "answer": "氵",
+          "visual": "<div style=\"font-size:40px\">💧＋主＝？</div>",
+          "explain": "三點水「<b>氵</b>」加上「主」，變成「注」，像「注水」就是把水倒進去。<br>亻加主是「住」，木加主是「柱」，都和水沒有關係。"
+        },
+        {
+          "text": "哪一個字的左邊是雙人旁（彳）？",
+          "options": [
+            "往",
+            "住",
+            "注",
+            "柱"
+          ],
+          "answer": "往",
+          "explain": "「<b>往</b>」左邊的「彳」比單人旁多一撇，叫做雙人旁，和走路有關。<br>「往前走」就是朝前面走。住是單人旁，注是三點水，柱是木字旁。"
+        },
+        {
+          "text": "小安的家（　）在河邊。<br>（　）裡要填哪一個字？",
+          "options": [
+            "住",
+            "注",
+            "柱"
+          ],
+          "answer": "住",
+          "say": "小安的家住在河邊。",
+          "visual": "<div style=\"font-size:40px\">🏠🏞️</div>",
+          "explain": "家在哪裡，是人「<b>住</b>」的地方，要用單人旁的「住」。<br>注、柱念起來一樣，但意思不同。"
+        },
+        {
+          "text": "過馬路的時候，要（　）意左右來車。<br>（　）裡要填哪一個字？",
+          "options": [
+            "注",
+            "住",
+            "柱"
+          ],
+          "answer": "注",
+          "say": "過馬路的時候，要注意左右來車。",
+          "visual": "<div style=\"font-size:40px\">🚸🚗</div>",
+          "explain": "「<b>注</b>意」是用心看、用心聽的意思，要用三點水的「注」。<br>住和柱念起來一樣，可是「住意」「柱意」不是詞語。"
+        },
+        {
+          "text": "玩捉迷藏時，小米躲在大（　）子後面。<br>（　）裡要填哪一個字？",
+          "options": [
+            "柱",
+            "住",
+            "注"
+          ],
+          "answer": "柱",
+          "say": "玩捉迷藏時，小米躲在大柱子後面。",
+          "explain": "撐住屋頂的又高又粗的東西叫做「<b>柱</b>子」，常常用木頭做，所以是木字旁的「柱」。"
+        },
+        {
+          "text": "下課鐘響了，大家都（　）操場跑去。<br>（　）裡要填哪一個字？",
+          "options": [
+            "往",
+            "住",
+            "注"
+          ],
+          "answer": "往",
+          "say": "下課鐘響了，大家都往操場跑去。",
+          "visual": "<div style=\"font-size:40px\">🔔🏃🏃</div>",
+          "explain": "朝著操場的方向跑，要用「<b>往</b>」。往的左邊是雙人旁（彳），和走路、跑步有關。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Going hiking 去爬山",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you take with you when you go hiking?",
+          "zh": "你去爬山的時候會帶什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "💧 水壺",
+                  "en": "I take a water bottle.",
+                  "zh": "我會帶一個水壺。"
+                },
+                {
+                  "pick": "🧢 帽子",
+                  "en": "I take a hat.",
+                  "zh": "我會帶一頂帽子。"
+                },
+                {
+                  "pick": "🍙 點心",
+                  "en": "I take some snacks.",
+                  "zh": "我會帶一些點心。"
+                },
+                {
+                  "pick": "🧥 外套",
+                  "en": "I take a jacket.",
+                  "zh": "我會帶一件外套。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What can you see on a mountain?",
+          "zh": "你在山上可以看到什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌲 大樹",
+                  "en": "I can see tall trees.",
+                  "zh": "我可以看到高高的樹。"
+                },
+                {
+                  "pick": "🐦 小鳥",
+                  "en": "I can see some birds.",
+                  "zh": "我可以看到一些小鳥。"
+                },
+                {
+                  "pick": "☁️ 雲",
+                  "en": "I can see white clouds.",
+                  "zh": "我可以看到白白的雲。"
+                },
+                {
+                  "pick": "🦋 蝴蝶",
+                  "en": "I can see butterflies.",
+                  "zh": "我可以看到蝴蝶。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I can see tall trees.",
+          "zh": "我可以看到高高的樹。",
+          "emoji": "👀🌲"
+        },
+        {
+          "en": "I take some snacks when I go hiking.",
+          "zh": "我去爬山的時候會帶一些點心。",
+          "emoji": "🍙🥾"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "shrine",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "大天狗",
+          "icon": "svg:tengu"
+        },
+        "foeMoves": [
+          [
+            "羽團扇・天狗風",
+            "🌪️"
+          ],
+          [
+            "神隱之術",
+            "🌫️"
+          ],
+          [
+            "天狗飛斬",
+            "🪶"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「mountain」是什麼意思？",
+          "options": [
+            "山",
+            "河",
+            "海",
+            "森林"
+          ],
+          "answer": "山",
+          "say": "mountain",
+          "lang": "en",
+          "visual": "<div style=\"font-size:56px\">⛰️</div>",
+          "explain": "mountain 是<b>山</b>。<br>河是 river，海是 sea，森林是 forest。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "backpack",
+            "basket",
+            "blanket",
+            "bucket"
+          ],
+          "answer": "backpack",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🎒</div>",
+          "explain": "背在背上的包包是 <b>backpack</b>（背包）。<br>basket 是籃子，blanket 是毯子，bucket 是水桶。"
+        },
+        {
+          "text": "選出正確的字：<br>Last Sunday, we ___ a big mountain.",
+          "options": [
+            "climbed",
+            "climb",
+            "climbs",
+            "climbing"
+          ],
+          "answer": "climbed",
+          "lang": "en",
+          "say": "Last Sunday, we, blank, a big mountain.",
+          "visual": "<div style=\"font-size:56px\">🧗⛰️</div>",
+          "explain": "Last Sunday（上個星期天）是已經過去的事，要用過去式 <b>climbed</b>：<br>Last Sunday, we climbed a big mountain.（上個星期天我們爬了一座大山。）<br>climb 的 b 不發音喔！"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "Let's go hiking this weekend.",
+            "Let's hiking go this weekend.",
+            "Go let's hiking this weekend."
+          ],
+          "answer": "Let's go hiking this weekend.",
+          "lang": "en",
+          "explain": "Let's（我們一起）後面先接動作 go，再接 hiking：<br>Let's go hiking this weekend.（我們這個週末去爬山吧。）<br>go hiking 是「去爬山、去健行」，要放在一起。"
+        },
+        {
+          "text": "讀一讀，Mia 和爸爸在山頂吃什麼？",
+          "options": [
+            "飯糰",
+            "三明治",
+            "麵",
+            "餅乾"
+          ],
+          "answer": "飯糰",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Mia and her dad go hiking on Saturday. They walk for two hours. At the top, they eat rice balls and look at the clouds. Mia is tired but happy.</div>",
+          "say": "Mia and her dad go hiking on Saturday. They walk for two hours. At the top, they eat rice balls and look at the clouds. Mia is tired but happy.",
+          "explain": "短文說 At the top, they eat <b>rice balls</b>.<br>rice ball 是飯糰。at the top 是「在山頂」。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "三位數的連加、連減和加減混合",
+      "battle": {
+        "theme": "gale",
+        "ally": "akaba",
+        "foe": {
+          "name": "鎌鼬",
+          "icon": "svg:kamaitachi"
+        },
+        "foeMoves": [
+          [
+            "鎌鼬・千刃風",
+            "🌀"
+          ],
+          [
+            "三連鐮切",
+            "🍃"
+          ],
+          [
+            "隱身旋風",
+            "💨"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "120 + 200 + 300 = ？",
+          "options": [
+            "620",
+            "520",
+            "600",
+            "720"
+          ],
+          "answer": "620",
+          "explain": "從左邊開始算：120 + 200 = 320，<br>320 + 300 = <b>620</b>。"
+        },
+        {
+          "text": "500 − 100 − 200 = ？",
+          "options": [
+            "200",
+            "400",
+            "300",
+            "600"
+          ],
+          "answer": "200",
+          "explain": "從左邊開始算：500 − 100 = 400，<br>400 − 200 = <b>200</b>。"
+        },
+        {
+          "text": "135 + 240 + 102 = ？",
+          "options": [
+            "477",
+            "467",
+            "377",
+            "487"
+          ],
+          "answer": "477",
+          "explain": "先算 135 + 240 = 375，<br>再算 375 + 102 = <b>477</b>。<br>個位 5+0+2=7，十位 3+4+0=7，百位 1+2+1=4。"
+        },
+        {
+          "text": "860 − 230 − 410 = ？",
+          "options": [
+            "220",
+            "630",
+            "1040",
+            "320"
+          ],
+          "answer": "220",
+          "explain": "先算 860 − 230 = 630，<br>再算 630 − 410 = <b>220</b>。<br>如果寫 630，是忘了減第二個數；寫 1040 是把減號看成加號了。"
+        },
+        {
+          "text": "300 + 450 − 200 = ？",
+          "options": [
+            "550",
+            "950",
+            "50",
+            "650"
+          ],
+          "answer": "550",
+          "explain": "加減混在一起，從左邊開始算：<br>300 + 450 = 750，750 − 200 = <b>550</b>。"
+        },
+        {
+          "text": "神社的階梯，小樂先爬了 125 階，休息後又爬了 138 階，還要再爬 87 階才到最上面。<br>階梯一共有多少階？",
+          "options": [
+            "350",
+            "340",
+            "263",
+            "250"
+          ],
+          "answer": "350",
+          "visual": "<div style=\"font-size:30px\">⛩️🪜</div>",
+          "explain": "「一共」用加法，三個數連加：<br>125 + 138 = 263，263 + 87 = <b>350</b>。<br>263 是忘了加最後的 87 階。"
+        },
+        {
+          "text": "河童有 500 條小黃瓜，第一天吃了 145 條，第二天吃了 208 條。<br>還剩下幾條？<br><span style=\"color:#e67e22\">💡 提示：先用 500 減去第一天吃的，再減去第二天吃的。</span>",
+          "options": [
+            "147",
+            "355",
+            "157",
+            "247"
+          ],
+          "answer": "147",
+          "visual": "<div style=\"font-size:30px\">🥒🥒🥒</div>",
+          "explain": "500 − 145 = 355，<br>355 − 208 = <b>147</b>。<br>355 是只減了第一天，還要再減第二天的 208 條。"
+        },
+        {
+          "text": "停車場有 245 輛機車，開走了 130 輛，又開進來 86 輛。<br>現在停車場有幾輛機車？<br><span style=\"color:#e67e22\">💡 提示：開走用減法，開進來用加法，從左邊開始算。</span>",
+          "options": [
+            "201",
+            "29",
+            "461",
+            "211"
+          ],
+          "answer": "201",
+          "visual": "<div style=\"font-size:30px\">🛵🛵🛵</div>",
+          "explain": "開走 130 輛：245 − 130 = 115，<br>又開進來 86 輛：115 + 86 = <b>201</b>。<br>如果寫 29，是把「開進來」也減掉了，開進來要用加法喔！"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
