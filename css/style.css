@@ -710,3 +710,11 @@ body:has(.hw) { background: #fffaf0; }
 .foe-svg .club { animation: armwave 1.4s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 78px 66px; }
 .foe-svg .mist { animation: bob 2.4s ease-in-out infinite; }
 .foe-svg .fan { animation: whip .8s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 80px 44px; }
+
+/* 桃太郎風格的角色插畫（images/momotaro/） */
+img.char-img { object-fit: contain; object-position: 50% 100%; -webkit-user-drag: none; pointer-events: none; }
+.fighter.hero .party .mm img.hero-svg { width: 1.75em; height: 1.75em; }
+.party .ally img.ally-svg { width: 1.5em; height: 1.5em; }
+.fighter img.char-img { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9)); }
+.start .hero-big img.hero-svg { width: 1.6em; height: 1.6em; }
+.start .allies img.ally-svg { width: 1.6em; height: 1.6em; }

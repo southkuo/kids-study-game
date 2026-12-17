@@ -622,7 +622,7 @@
   const artHTML = (icon) => (String(icon).startsWith('svg:') ? (BATTLE_ART[icon.slice(4)] || '❓') : esc(icon));
   // 太空主題：主角坐在太空飛行船裡
   const shipHTML = () => {
-    const pilot = HERO.avatar.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    const pilot = (HERO.pilot || HERO.avatar).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     return '<svg class="ship-svg" viewBox="0 0 120 80" aria-hidden="true">'
       + '<path class="flame" d="M16 33 Q2 40 16 47 Q8 40 16 33 Z" fill="#ff9800"/><path class="flame f2" d="M16 36 Q8 40 16 44 Z" fill="#ffeb3b"/>'
       + '<path d="M32 26 L24 8 L48 23 Z" fill="#e53935" stroke="#8e0000" stroke-width="1.5" stroke-linejoin="round"/>'
@@ -636,7 +636,7 @@
   };
   // 深海主題：主角坐在潛水艇裡
   const subHTML = () => {
-    const pilot = HERO.avatar.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    const pilot = (HERO.pilot || HERO.avatar).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     return '<svg class="ship-svg" viewBox="0 0 120 80" aria-hidden="true">'
       + '<g class="prop"><ellipse cx="10" cy="44" rx="3" ry="11" fill="#90a4ae"/></g><rect x="10" y="41" width="10" height="6" fill="#607d8b"/>'
       + '<path d="M60 22 L62 8 L74 8 L76 22 Z" fill="#ffb300" stroke="#c77800" stroke-width="2" stroke-linejoin="round"/><path d="M70 8 L70 1 L80 1" stroke="#546e7a" stroke-width="3" fill="none" stroke-linecap="round"/>'

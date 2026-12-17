@@ -4,6 +4,10 @@
 (function () {
   'use strict';
   window.DEFAULT_STYLE = 'momotaro';
+  // 角色圖：家長在 Google Drive「桃太郎」資料夾提供的插畫（縮小後放在 images/momotaro/）。
+  // 改成 false 就換回下面手繪的 SVG（兩種都保留）。
+  const USE_IMAGES = true;
+  const img = (id, cls) => `<img class="${cls} char-img" src="images/momotaro/${id}.webp" alt="" draggable="false">`;
 
   const peach = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -6 Q6.5 -4.5 6.2 1.2 Q5.6 6.4 0 6.6 Q-5.6 6.4 -6.2 1.2 Q-6.5 -4.5 0 -6 Z" fill="#ffab91" stroke="#e57373" stroke-width="1"/>`
     + '<path d="M0 -6 Q-2.4 0 0 6.4" stroke="#f06292" stroke-width="1" fill="none"/><path d="M0 -6 Q4.5 -10.5 8.5 -8 Q4.5 -4.8 0 -6 Z" fill="#66bb6a" stroke="#2e7d32" stroke-width=".7"/>'
@@ -107,7 +111,7 @@
     akaba: { id: 'akaba', name: '赤羽', moves: [['赤羽飛刃', '🪶'], ['火羽連射', '🔥'], ['化身火鳳凰', '🔥', 'blaze']] },
     kinmaru: { id: 'kinmaru', name: '金丸', moves: [['旋風棍', '🌀'], ['猿飛連擊', '💫'], ['月圓狂暴・巨猿拳', '🌕', 'giant']] },
   };
-  Object.keys(ALLIES).forEach((k) => { ALLIES[k].icon = ALLY_ART[k]; });
+  Object.keys(ALLIES).forEach((k) => { ALLIES[k].icon = USE_IMAGES ? img(k, 'ally-svg') : ALLY_ART[k]; });
 
   // 斬鬼刀法：桃太郎的必殺技（3 連擊時出招）
   const SPECIALS = [['斬鬼刀法・桃花一閃', '🌸'], ['斬鬼刀法・旭日破鬼斬', '☀️'], ['斬鬼刀法・百鬼斬滅', '⚔️']];
@@ -247,7 +251,7 @@
 
   window.STYLES = {
     classic: null, // 原本的 Ivan勇士（寫在 game.js 裡）
-    momotaro: { id: 'momotaro', name: '桃太郎', hero: { name: '桃太郎', avatar: HERO }, allies: ALLIES, specials: SPECIALS, logo: '🍑', peach: peach(0, 0, 1) },
+    momotaro: { id: 'momotaro', name: '桃太郎', hero: { name: '桃太郎', avatar: USE_IMAGES ? img('momotaro', 'hero-svg') : HERO, pilot: HERO }, allies: ALLIES, specials: SPECIALS, logo: '🍑', peach: peach(0, 0, 1) },
   };
   window.YOKAI = { art: FOE_ART, moves: FOE_MOVES };
 })();
