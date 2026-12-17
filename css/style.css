@@ -718,3 +718,14 @@ img.char-img { object-fit: contain; object-position: 50% 100%; -webkit-user-drag
 .fighter img.char-img { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 1px rgba(255,255,255,.9)); }
 .start .hero-big img.hero-svg { width: 1.6em; height: 1.6em; }
 .start .allies img.ally-svg { width: 1.6em; height: 1.6em; }
+
+/* 大招插畫（images/momotaro/moves/）：夥伴變身、斬鬼刀法時從左邊衝出來 */
+.cutin { position: absolute; left: 1%; top: 6%; bottom: 0; width: 58%; z-index: 4; pointer-events: none; animation: cutin 1.35s ease-out forwards; }
+.cutin-img { width: 100%; height: 100%; object-fit: contain; object-position: 30% 100%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px rgba(255,236,179,.9)); }
+@keyframes cutin {
+  0% { transform: translateX(-60%) scale(.7); opacity: 0; }
+  16% { transform: translateX(4%) scale(1.04); opacity: 1; }
+  26%, 70% { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(18%) scale(1.06); opacity: 0; }
+}
+.party .morph { opacity: 0; transition: opacity .12s; }

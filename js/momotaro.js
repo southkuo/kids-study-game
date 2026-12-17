@@ -107,17 +107,24 @@
       + '</svg>',
   };
   const ALLIES = {
-    kuroga: { id: 'kuroga', name: '黑牙', moves: [['鋼牙猛咬', '🦷'], ['靈鼻追蹤', '👃'], ['黑影疾撲', '🐾']] },
+    kuroga: { id: 'kuroga', name: '黑牙', moves: [['鋼牙猛咬', '🦷'], ['靈鼻追蹤', '👃'], ['化身黑影狼王', '🐺', 'wolf']] },
     akaba: { id: 'akaba', name: '赤羽', moves: [['赤羽飛刃', '🪶'], ['火羽連射', '🔥'], ['化身火鳳凰', '🔥', 'blaze']] },
     kinmaru: { id: 'kinmaru', name: '金丸', moves: [['旋風棍', '🌀'], ['猿飛連擊', '💫'], ['月圓狂暴・巨猿拳', '🌕', 'giant']] },
   };
   Object.keys(ALLIES).forEach((k) => { ALLIES[k].icon = USE_IMAGES ? img(k, 'ally-svg') : ALLY_ART[k]; });
 
-  // 斬鬼刀法：桃太郎的必殺技（3 連擊時出招）
-  const SPECIALS = [['斬鬼刀法・桃花一閃', '🌸'], ['斬鬼刀法・旭日破鬼斬', '☀️'], ['斬鬼刀法・百鬼斬滅', '⚔️']];
+  // 斬鬼刀法：桃太郎的必殺技（3 連擊時出招）。第 3 個欄位對應大招插畫 images/momotaro/moves/momotaro-○○.webp
+  const SPECIALS = [['斬鬼刀法・桃花一閃', '🌸', 'sakura'], ['斬鬼刀法・旭日破鬼斬', '☀️', 'sun'], ['斬鬼刀法・百鬼斬滅', '⚔️', 'hundred']];
+
+  // 大招插畫（家長提供）：夥伴變身和斬鬼刀法出招時，從左邊衝出來的大圖。
+  // 檔名是「角色-招式」，例如 akaba-blaze ＝ 赤羽化身火鳳凰。沒有圖的招式就只放原本的動畫。
+  const CUTINS = new Set(['kuroga-wolf', 'akaba-blaze', 'kinmaru-giant', 'momotaro-sakura', 'momotaro-sun', 'momotaro-hundred']);
+  const cutin = (who, kind) => (USE_IMAGES && kind && CUTINS.has(`${who}-${kind}`)
+    ? `<img class="cutin-img" src="images/momotaro/moves/${who}-${kind}.webp" alt="" draggable="false">` : '');
 
   // ---------- 日本妖怪（敵人） ----------
-  const FOE_ART = {
+  // 手繪 SVG 版（USE_IMAGES 改成 false 時使用）；插畫版在 images/momotaro/yokai/
+  const FOE_SVG = {
     // 黑鎧巨鬼：紅皮膚、穿黑色鎧甲、扛著狼牙棒的巨鬼
     'black-oni': '<svg class="foe-svg big" viewBox="0 0 100 100" aria-hidden="true">'
       + '<g fill="#c62828" stroke="#4a0000" stroke-width="1.6"><rect x="38" y="76" width="11" height="16" rx="4"/><rect x="56" y="76" width="11" height="16" rx="4"/></g>'
@@ -240,6 +247,9 @@
       + '<g class="glow" stroke="#80cbc4" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M4 60 L16 56"/><path d="M84 66 L96 62"/><path d="M88 74 L98 72"/></g>'
       + '</svg>',
   };
+  const FOE_ART = USE_IMAGES
+    ? Object.fromEntries(Object.keys(FOE_SVG).map((k) => [k, img('yokai/' + k, 'foe-svg big')]))
+    : FOE_SVG;
   const FOE_MOVES = {
     'black-oni': [['狼牙棒・鬼神碎', '💥'], ['地獄震地踏', '🌋'], ['百鬼怒吼', '📢']],
     'yuki-onna': [['吹雪之舞', '🌨️'], ['冰柱千本', '🧊'], ['冰息・白魔', '❄️']],
@@ -251,7 +261,7 @@
 
   window.STYLES = {
     classic: null, // 原本的 Ivan勇士（寫在 game.js 裡）
-    momotaro: { id: 'momotaro', name: '桃太郎', hero: { name: '桃太郎', avatar: USE_IMAGES ? img('momotaro', 'hero-svg') : HERO, pilot: HERO }, allies: ALLIES, specials: SPECIALS, logo: '🍑', peach: peach(0, 0, 1) },
+    momotaro: { id: 'momotaro', name: '桃太郎', hero: { name: '桃太郎', avatar: USE_IMAGES ? img('momotaro', 'hero-svg') : HERO, pilot: HERO }, allies: ALLIES, specials: SPECIALS, cutin, logo: '🍑', peach: peach(0, 0, 1) },
   };
   window.YOKAI = { art: FOE_ART, moves: FOE_MOVES };
 })();

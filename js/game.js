@@ -943,7 +943,18 @@
     const arena = $app.querySelector('#arena'); if (!arena) return;
     const att = arena.querySelector(from === 'hero' ? '#hero' : '#foe'), def = arena.querySelector(from === 'hero' ? '#foe' : '#hero');
     const ally = from === 'hero' && P && P.ally ? arena.querySelector('#ally') : null;
-    if (ally && !big) { ally.className = 'ally'; void ally.offsetWidth; ally.className = `ally go ${kind || ''}`; } // 夥伴出招
+    // 大招插畫：夥伴變身、桃太郎的斬鬼刀法，從左邊衝出一張大圖（原本的小角色先藏起來）
+    const ci = ally && STYLE && STYLE.cutin ? STYLE.cutin(big ? 'momotaro' : P.ally.id, kind) : '';
+    if (ci) {
+      const c = document.createElement('div'); c.className = 'cutin'; c.innerHTML = ci; arena.appendChild(c);
+      const who = big ? att.querySelector('.mm') : ally; if (who) who.classList.add('morph');
+      setTimeout(() => { c.remove(); if (who) who.classList.remove('morph'); }, 1350);
+      const f = arena.querySelector('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+      beep('special');
+      await wait(320);
+      if (!arena.isConnected) return;
+    }
+    else if (ally && !big) { ally.className = 'ally'; void ally.offsetWidth; ally.className = `ally go ${kind || ''}`; } // 夥伴出招
     else if (ally && big) { att.classList.remove('dash'); void att.offsetWidth; att.classList.add('dash'); } // 桃太郎衝過去斬
     else { att.classList.remove('lunge'); void att.offsetWidth; att.classList.add('lunge'); }
     beep('swoosh');
