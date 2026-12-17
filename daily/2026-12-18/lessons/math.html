@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三位數的連加、連減和加減混合</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.trail { position: relative; width: 100%; max-width: 540px; height: 230px; }
+.trail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.walker { position: absolute; font-size: 38px; transform: translate(-50%, -90%); transition: left 1.2s ease-in-out, top 1.2s ease-in-out; }
+.seg { position: absolute; padding: 4px 10px; border-radius: 12px; background: #e3f2fd; color: #0d47a1; font-size: 20px; font-weight: 900; opacity: 0; transform: scale(.4); transition: all .4s; }
+.seg.on { opacity: 1; transform: scale(1); }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.ctrl button { min-width: 140px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; background: #e3f2fd; box-shadow: 0 4px 0 #90caf9; color: #0d47a1; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button:disabled { opacity: .4; }
+.ctrl button.back { background: #fff3e0; box-shadow: 0 4px 0 #ffb74d; color: #8a4b00; }
+.story { font-size: clamp(19px, 5vw, 24px); font-weight: 800; line-height: 1.6; text-align: center; margin: 6px 0; }
+.chain { font-size: clamp(26px, 7vw, 40px); font-weight: 900; text-align: center; letter-spacing: .02em; }
+.chain .done { color: #b9b9b9; text-decoration: line-through; }
+.chain .hot { color: #fff; background: #2f8fd8; border-radius: 12px; padding: 0 6px; }
+.chain .ans { color: #e65100; }
+.cols { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; min-height: 150px; }
+.vf { display: grid; grid-template-columns: repeat(4, 1.1em); font-size: clamp(30px, 8vw, 42px); font-weight: 900; font-family: ui-monospace, "SF Mono", Menlo, monospace; text-align: center; line-height: 1.25; animation: vin .5s both; }
+@keyframes vin { from { transform: translateY(20px); opacity: 0; } }
+.vf .line { grid-column: 1 / 5; border-top: 4px solid #2b2112; margin: 2px 0; }
+.vf .r { color: #e65100; }
+.vf .op { color: #2f8fd8; }
+.tag { font-size: 17px; font-weight: 900; color: #6a5536; text-align: center; }
+.rule { margin: 10px auto 0; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff3e0; box-shadow: 0 4px 0 #ffcc80; font-size: clamp(19px, 5vw, 23px); font-weight: 900; text-align: center; line-height: 1.6; }
+.emo { font-size: 46px; text-align: center; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qbox .big { margin-top: 0; font-size: clamp(26px, 7vw, 36px); }
+.qbox .quiz { grid-template-columns: repeat(3, 1fr); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="小樂去爬山，走了三段步道。第一段一百五十步，第二段二百三十步，第三段一百零四步。一共走了幾步呢？">
+    <h1>🥾 爬山步道</h1>
+    <div class="stage">
+      <div class="trail" id="trail">
+        <svg viewBox="0 0 540 230" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,230 300,20 540,230" fill="#c8e6c9"/>
+          <polyline points="30,210 160,170 280,110 420,40" fill="none" stroke="#a1887f" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 12"/>
+          <circle cx="30" cy="210" r="8" fill="#2f8fd8"/><circle cx="160" cy="170" r="8" fill="#2f8fd8"/><circle cx="280" cy="110" r="8" fill="#2f8fd8"/><circle cx="420" cy="40" r="8" fill="#e65100"/>
+          <text x="432" y="30" font-size="26">🚩</text>
+        </svg>
+        <span class="seg" id="g0" style="left:14%;top:72%">150 步</span>
+        <span class="seg" id="g1" style="left:38%;top:50%">230 步</span>
+        <span class="seg" id="g2" style="left:62%;top:20%">104 步</span>
+        <span class="walker" id="walker" style="left:5.5%;top:91%">🚶</span>
+      </div>
+    </div>
+    <p class="big">150 ＋ 230 ＋ 104 ＝ ？</p>
+    <p class="small">三個數加在一起，叫做「連加」。怎麼算呢？</p>
+  </section>
+
+  <section class="step" data-auto="連加，從左邊開始，一次算兩個數。按算下一步看看。">
+    <h1>➕ 連加：從左邊開始</h1>
+    <div class="stage" style="flex-direction:column;min-height:260px">
+      <div class="chain" id="c1"></div>
+      <div class="cols" id="v1"></div>
+    </div>
+    <div class="ctrl"><button class="back" id="r1">🔄 重來</button><button id="n1">算下一步 ▶</button></div>
+    <div class="rule">從左邊開始，<br>先算前兩個，再拿答案算下一個。</div>
+  </section>
+
+  <section class="step" data-auto="連減也一樣。阿寶家有六百顆栗子，賣掉二百五十顆，又賣掉一百三十顆，還剩幾顆？">
+    <h1>➖ 連減：一個一個減掉</h1>
+    <p class="story">🌰 阿寶家有 600 顆栗子，<br>賣掉 250 顆，又賣掉 130 顆，還剩幾顆？</p>
+    <div class="stage" style="flex-direction:column;min-height:240px">
+      <div class="chain" id="c2"></div>
+      <div class="cols" id="v2"></div>
+    </div>
+    <div class="ctrl"><button class="back" id="r2">🔄 重來</button><button id="n2">算下一步 ▶</button></div>
+  </section>
+
+  <section class="step" data-auto="有加有減，叫做加減混合。還是從左邊開始，看到加就加，看到減就減。">
+    <h1>🔀 加減混合</h1>
+    <p class="story">📚 書架上有 324 本書，<br>借走 112 本，又還回來 205 本，現在有幾本？</p>
+    <div class="stage" style="flex-direction:column;min-height:240px">
+      <div class="chain" id="c3"></div>
+      <div class="cols" id="v3"></div>
+    </div>
+    <div class="ctrl"><button class="back" id="r3">🔄 重來</button><button id="n3">算下一步 ▶</button></div>
+    <div class="rule">借走 ➜ 少了 ➜ 用減法<br>還回來 ➜ 多了 ➜ 用加法</div>
+  </section>
+
+  <section class="step" data-auto="練習機！先自己在心裡算算看，再按算下一步對答案。按換一題可以再玩。">
+    <h1>🎲 練習機</h1>
+    <p class="small">先在紙上算一算，再按「算下一步」對答案</p>
+    <div class="stage" style="flex-direction:column;min-height:260px">
+      <div class="chain" id="c4"></div>
+      <div class="cols" id="v4"></div>
+    </div>
+    <div class="ctrl"><button class="back" id="r4">🎲 換一題</button><button id="n4">算下一步 ▶</button></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！記得從左邊開始，一步一步算。">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big" data-say="二百一十三，加三百四十五，加一百二十，等於多少？">213 ＋ 345 ＋ 120 ＝ ？</p>
+      <div class="quiz" data-why="213 + 345 = 558，558 + 120 = 678。">
+        <button>578</button><button data-right>678</button><button>668</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big" data-say="七百，減一百八十，減二百二十，等於多少？">700 − 180 − 220 ＝ ？</p>
+      <div class="quiz" data-why="700 − 180 = 520，520 − 220 = 300。">
+        <button data-right>300</button><button>400</button><button>340</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big" data-say="四百五十六，減一百二十三，加二百，等於多少？">456 − 123 ＋ 200 ＝ ？</p>
+      <div class="quiz" data-why="從左邊開始：456 − 123 = 333，再加 200，333 + 200 = 533。">
+        <button>133</button><button>779</button><button data-right>533</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var ZH = { '+': '加', '-': '減' };
+function sign(op) { return op === '+' ? '＋' : '−'; }
+function calc(a, op, b) { return op === '+' ? a + b : a - b; }
+function vf(a, op, b, r) {
+  function row(n, o, cls) {
+    var s = String(n), h = '<span class="op">' + (o || '') + '</span>';
+    for (var i = 0; i < 3; i++) { var d = s.length - 3 + i; h += '<span' + (cls ? ' class="' + cls + '"' : '') + '>' + (d >= 0 ? s[d] : '') + '</span>'; }
+    return h;
+  }
+  return '<div><div class="vf">' + row(a) + row(b, sign(op)) + '<span class="line"></span>' + row(r, '', 'r') + '</div></div>';
+}
+/* 一個連算機：nums = [a, b, c]、ops = ['+', '-'] */
+function Machine(k, nums, ops) {
+  this.k = k; this.nums = nums; this.ops = ops; this.s = 0; this.draw();
+}
+Machine.prototype.vals = function () {
+  var r1 = calc(this.nums[0], this.ops[0], this.nums[1]);
+  return [r1, calc(r1, this.ops[1], this.nums[2])];
+};
+Machine.prototype.draw = function () {
+  var n = this.nums, o = this.ops, v = this.vals(), s = this.s, c = document.getElementById('c' + this.k), box = document.getElementById('v' + this.k), h;
+  if (s === 0) h = '<span class="hot">' + n[0] + ' ' + sign(o[0]) + ' ' + n[1] + '</span> ' + sign(o[1]) + ' ' + n[2] + ' ＝ ？';
+  else if (s === 1) h = '<span class="hot">' + v[0] + ' ' + sign(o[1]) + ' ' + n[2] + '</span> ＝ ？';
+  else h = n[0] + ' ' + sign(o[0]) + ' ' + n[1] + ' ' + sign(o[1]) + ' ' + n[2] + ' ＝ <span class="ans">' + v[1] + '</span>';
+  c.innerHTML = h;
+  var cols = '';
+  if (s >= 1) cols += '<div><div class="tag">第 1 步</div>' + vf(n[0], o[0], n[1], v[0]) + '</div>';
+  if (s >= 2) cols += '<div><div class="tag">第 2 步</div>' + vf(v[0], o[1], n[2], v[1]) + '</div>';
+  if (s === 0) cols = '<div class="tag" style="align-self:center">藍色的先算 👆</div>';
+  box.innerHTML = cols;
+  document.getElementById('n' + this.k).disabled = s >= 2;
+};
+Machine.prototype.next = function () {
+  var n = this.nums, o = this.ops, v = this.vals();
+  if (this.s >= 2) return;
+  this.s++;
+  this.draw();
+  if (this.s === 1) say('第一步，' + n[0] + ZH[o[0]] + n[1] + '，等於' + v[0]);
+  else say('第二步，' + v[0] + ZH[o[1]] + n[2] + '，等於' + v[1] + '。答案是' + v[1]);
+};
+function randProblem() {
+  for (;;) {
+    var ops = [Math.random() < .5 ? '+' : '-', Math.random() < .5 ? '+' : '-'];
+    var a = 100 + Math.floor(Math.random() * 800), b = 100 + Math.floor(Math.random() * 300), c = 100 + Math.floor(Math.random() * 300);
+    var r1 = calc(a, ops[0], b), r2 = calc(r1, ops[1], c);
+    if (r1 >= 100 && r1 <= 999 && r2 >= 100 && r2 <= 999) return [[a, b, c], ops];
+  }
+}
+var M = {}, pos = [[5.5, 91], [29.6, 74], [51.9, 48], [77.8, 17]], walkT = [];
+function walk() {
+  var w = document.getElementById('walker');
+  walkT.forEach(clearTimeout); walkT = [];
+  w.style.transition = 'none'; w.style.left = pos[0][0] + '%'; w.style.top = pos[0][1] + '%';
+  for (var g = 0; g < 3; g++) document.getElementById('g' + g).classList.remove('on');
+  void w.offsetWidth; w.style.transition = '';
+  [1, 2, 3].forEach(function (k) {
+    walkT.push(setTimeout(function () { w.style.left = pos[k][0] + '%'; w.style.top = pos[k][1] + '%'; document.getElementById('g' + (k - 1)).classList.add('on'); }, 900 * k + 300 * (k - 1)));
+  });
+}
+function setup(k, nums, ops) {
+  M[k] = new Machine(k, nums, ops);
+  document.getElementById('n' + k).onclick = function () { M[k].next(); };
+  document.getElementById('r' + k).onclick = function () {
+    if (k === 4) { var p = randProblem(); M[4] = new Machine(4, p[0], p[1]); say('新的題目來了！'); }
+    else { M[k].s = 0; M[k].draw(); }
+  };
+}
+window.onStep = function (i) {
+  if (i === 0) walk();
+  if (i === 1) setup(1, [150, 230, 104], ['+', '+']);
+  if (i === 2) setup(2, [600, 250, 130], ['-', '-']);
+  if (i === 3) setup(3, [324, 112, 205], ['-', '+']);
+  if (i === 4) { var p = randProblem(); setup(4, p[0], p[1]); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

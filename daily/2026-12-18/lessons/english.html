@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going Hiking 去爬山</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.scene { position: relative; width: 100%; max-width: 520px; height: 260px; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hiker { position: absolute; font-size: 40px; left: 6%; bottom: 8%; animation: climb 6s ease-in-out infinite; }
+@keyframes climb { 0% { left: 6%; bottom: 8%; } 50% { left: 44%; bottom: 66%; } 60% { left: 44%; bottom: 66%; transform: scale(1.2); } 100% { left: 6%; bottom: 8%; } }
+.cloud { position: absolute; font-size: 40px; animation: drift 9s linear infinite; }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(440px); } }
+.hello { font-size: clamp(30px, 8vw, 44px); font-weight: 900; color: #3f6fe0; text-align: center; animation: wave 1.6s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: scale(1.08); } }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.words .card { min-width: 0; }
+.words .card i { font-style: normal; font-size: 46px; line-height: 1.1; }
+.words .card b { font-size: 23px; color: #1d3f99; }
+.words .card span { font-size: 17px; font-weight: 700; color: #6a5536; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.ctrl button { min-width: 96px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 19px; font-weight: 900; background: #e8eefc; box-shadow: 0 4px 0 #9fb4ee; color: #1d3f99; cursor: pointer; }
+.ctrl button:active { transform: translateY(3px); }
+.ctrl button:disabled { opacity: .35; }
+.ctrl button.back { background: #fff3e0; box-shadow: 0 4px 0 #ffb74d; color: #8a4b00; }
+.ctrl button.on { background: #3f6fe0; color: #fff; box-shadow: 0 4px 0 #1d3f99; }
+.sent { font-size: clamp(21px, 5.4vw, 28px); font-weight: 900; text-align: center; color: #1d3f99; min-height: 1.5em; }
+.sent b { color: #c62828; }
+.zh { font-size: 18px; font-weight: 700; text-align: center; color: #6a5536; min-height: 1.4em; }
+.bag { position: relative; width: 150px; height: 150px; font-size: 120px; line-height: 150px; text-align: center; }
+.inbag { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 52px; font-size: 42px; }
+.inbag span { animation: drop .45s both; }
+@keyframes drop { from { transform: translateY(-70px) scale(1.4); opacity: 0; } }
+.view { position: relative; width: 100%; max-width: 520px; height: 250px; border-radius: 18px; background: linear-gradient(#cfe8ff, #eaf6ff 55%, #c7e9b0 56%, #a8d98a); overflow: hidden; }
+.spot { position: absolute; border: 0; background: transparent; font-size: 46px; padding: 4px; min-width: 56px; min-height: 56px; cursor: pointer; animation: bob 2s ease-in-out infinite alternate; }
+.spot.seen { filter: drop-shadow(0 0 6px #ffd54f); }
+@keyframes bob { to { transform: translateY(-6px); } }
+.ed { display: flex; align-items: baseline; justify-content: center; gap: 4px; font-size: clamp(34px, 9vw, 52px); font-weight: 900; color: #1d3f99; }
+.ed .tail { color: #c62828; animation: popIn .5s both; }
+@keyframes popIn { from { transform: scale(0); } 70% { transform: scale(1.3); } }
+.when { font-size: 22px; font-weight: 900; color: #8a4b00; text-align: center; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-right: 4px; border-radius: 50%; background: var(--c); color: #fff; font-size: 22px; vertical-align: middle; }
+.qbox .big { margin-top: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-lang="en-US" data-auto="Let's go hiking! We walk up the mountain.">
+    <h1>⛰️ Let's Go Hiking!</h1>
+    <div class="stage">
+      <div class="scene">
+        <svg viewBox="0 0 520 260" aria-hidden="true">
+          <circle cx="440" cy="50" r="28" fill="#ffd54f"/>
+          <polygon points="0,260 250,40 520,260" fill="#7cb46b"/>
+          <polygon points="250,40 205,80 225,90 250,72 275,92 295,80" fill="#fff"/>
+          <polygon points="330,260 430,130 520,260" fill="#5f9e55"/>
+          <path d="M30,245 Q120,200 150,170 T235,60" fill="none" stroke="#e8d19a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 14"/>
+        </svg>
+        <span class="cloud" style="top:8px;left:0">☁️</span>
+        <span class="cloud" style="top:60px;left:-120px;animation-delay:-4s">☁️</span>
+        <span class="hiker">🚶</span>
+      </div>
+    </div>
+    <p class="hello" data-say="Let's go hiking!" data-lang="en-US">Let's go hiking!</p>
+    <p class="small">go hiking ＝ 去爬山、去健行</p>
+    <p class="center"><button class="say" data-say="Let's go hiking! We walk up the mountain." data-lang="en-US">🔊 Listen</button></p>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Let's learn hiking words. Tap a card and listen.">
+    <h1>🎒 Hiking Words</h1>
+    <p class="small">點卡片聽發音</p>
+    <div class="words">
+      <button class="card" data-say="mountain. a big mountain." data-lang="en-US"><i>⛰️</i><b>mountain</b><span>山</span></button>
+      <button class="card" data-say="backpack. a blue backpack." data-lang="en-US"><i>🎒</i><b>backpack</b><span>背包</span></button>
+      <button class="card" data-say="hiking boots. I wear hiking boots." data-lang="en-US"><i>🥾</i><b>hiking boots</b><span>登山鞋</span></button>
+      <button class="card" data-say="map. Look at the map." data-lang="en-US"><i>🗺️</i><b>map</b><span>地圖</span></button>
+      <button class="card" data-say="hat. a sun hat." data-lang="en-US"><i>🧢</i><b>hat</b><span>帽子</span></button>
+      <button class="card" data-say="water bottle. Drink some water." data-lang="en-US"><i>💧</i><b>water bottle</b><span>水壺</span></button>
+      <button class="card" data-say="snacks. yummy snacks." data-lang="en-US"><i>🍙</i><b>snacks</b><span>點心</span></button>
+      <button class="card" data-say="river. a long river." data-lang="en-US"><i>🏞️</i><b>river</b><span>河</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Pack your backpack! What do you take with you when you go hiking? Tap a button.">
+    <h1>🎒 Pack Your Backpack</h1>
+    <p class="small">去爬山要帶什麼？點按鈕，放進背包！</p>
+    <div class="stage" style="flex-direction:column;min-height:300px">
+      <div class="bag">🎒</div>
+      <div class="inbag" id="inbag"></div>
+      <div class="sent" id="psent"></div>
+      <div class="zh" id="pzh"></div>
+    </div>
+    <div class="ctrl" id="pack">
+      <button data-k="0">💧 water bottle</button>
+      <button data-k="1">🧢 hat</button>
+      <button data-k="2">🍙 snacks</button>
+      <button data-k="3">🧥 jacket</button>
+      <button data-k="4">🗺️ map</button>
+      <button class="back" data-k="clear">🔄 重來</button>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="We are at the top! What can you see? Tap the pictures.">
+    <h1>👀 What Can You See?</h1>
+    <p class="small">爬到山頂了！點點看你看到什麼</p>
+    <div class="stage" style="flex-direction:column">
+      <div class="view" id="view">
+        <button class="spot" style="left:6%;top:6%" data-k="0">☁️</button>
+        <button class="spot" style="left:62%;top:4%;animation-delay:-.6s" data-k="1">🐦</button>
+        <button class="spot" style="left:8%;top:52%;animation-delay:-1s" data-k="2">🌲</button>
+        <button class="spot" style="left:40%;top:40%;animation-delay:-1.4s" data-k="3">🦋</button>
+        <button class="spot" style="left:72%;top:58%;animation-delay:-.3s" data-k="4">🏞️</button>
+      </div>
+      <div class="sent" id="vsent">I can see …</div>
+      <div class="zh" id="vzh">我可以看到……</div>
+    </div>
+  </section>
+
+  <section class="step" data-lang="en-US" data-auto="Last Sunday, we climbed a big mountain. Things that already happened, add e d.">
+    <h1>⏪ 已經發生了：加 -ed</h1>
+    <p class="small">說「已經做過的事」，動作後面加 <b style="color:#c62828">-ed</b></p>
+    <div class="ctrl" id="verbs">
+      <button data-k="0">climb 爬</button>
+      <button data-k="1">walk 走</button>
+      <button data-k="2">look 看</button>
+    </div>
+    <div class="stage" style="flex-direction:column;min-height:220px">
+      <div class="when" id="when">Today 今天</div>
+      <div class="ed" id="ed"></div>
+      <div class="sent" id="esent"></div>
+      <div class="zh" id="ezh"></div>
+    </div>
+    <div class="ctrl">
+      <button id="tNow" class="on">☀️ Today</button>
+      <button id="tPast">⏪ Last Sunday</button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！英文句子可以按喇叭聽。">
+    <h1>✏️ Quiz</h1>
+    <div class="qbox">
+      <p class="big"><span class="qn">1</span> What do you wear on your feet? <button class="say" data-say="What do you wear on your feet?" data-lang="en-US">🔊</button></p>
+      <div class="quiz" data-why="hiking boots 是登山鞋，穿在腳上。">
+        <button>🧢 a hat</button><button data-right>🥾 hiking boots</button><button>🗺️ a map</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">2</span> Yesterday, we ___ up the hill. <button class="say" data-say="Yesterday, we walked up the hill." data-lang="en-US">🔊</button></p>
+      <div class="quiz" data-why="Yesterday 是昨天，已經發生了，walk 要加 -ed 變成 walked。">
+        <button>walk</button><button data-right>walked</button><button>walking</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big"><span class="qn">3</span> We are lost. What can help us find the way? <button class="say" data-say="We are lost. What can help us find the way?" data-lang="en-US">🔊</button></p>
+      <div class="quiz" data-why="map 是地圖，可以幫我們找路。">
+        <button data-right>🗺️ a map</button><button>🍙 snacks</button><button>🧥 a jacket</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var PACK = [
+  ['💧', 'I take a water bottle.', '我會帶一個水壺。'],
+  ['🧢', 'I take a hat.', '我會帶一頂帽子。'],
+  ['🍙', 'I take some snacks.', '我會帶一些點心。'],
+  ['🧥', 'I take a jacket.', '我會帶一件外套。'],
+  ['🗺️', 'I take a map.', '我會帶一張地圖。']
+];
+var SEE = [
+  ['I can see white clouds.', '我可以看到白白的雲。'],
+  ['I can see some birds.', '我可以看到一些小鳥。'],
+  ['I can see tall trees.', '我可以看到高高的樹。'],
+  ['I can see butterflies.', '我可以看到蝴蝶。'],
+  ['I can see a river.', '我可以看到一條河。']
+];
+var VERBS = [
+  ['climb', 'We climb a big mountain.', '我們爬一座大山。', 'Last Sunday, we climbed a big mountain.', '上個星期天，我們爬了一座大山。'],
+  ['walk', 'We walk for two hours.', '我們走兩個小時。', 'Last Sunday, we walked for two hours.', '上個星期天，我們走了兩個小時。'],
+  ['look', 'We look at the clouds.', '我們看雲。', 'Last Sunday, we looked at the clouds.', '上個星期天，我們看了雲。']
+];
+var vk = 0, past = false;
+function showVerb(speak) {
+  var v = VERBS[vk];
+  document.getElementById('when').textContent = past ? 'Last Sunday 上個星期天' : 'Today 今天';
+  document.getElementById('ed').innerHTML = '<span>' + v[0] + '</span>' + (past ? '<span class="tail">ed</span>' : '');
+  var s = past ? v[3] : v[1];
+  document.getElementById('esent').innerHTML = s.replace(new RegExp('\\b' + v[0] + (past ? 'ed' : '') + '\\b'), '<b>$&</b>');
+  document.getElementById('ezh').textContent = past ? v[4] : v[2];
+  document.getElementById('tNow').classList.toggle('on', !past);
+  document.getElementById('tPast').classList.toggle('on', past);
+  [].forEach.call(document.querySelectorAll('#verbs button'), function (b) { b.classList.toggle('on', +b.dataset.k === vk); });
+  if (speak) say(s, 'en-US');
+}
+window.onStep = function (i) {
+  if (i === 2) {
+    [].forEach.call(document.querySelectorAll('#pack button'), function (b) {
+      b.onclick = function () {
+        var box = document.getElementById('inbag');
+        if (b.dataset.k === 'clear') {
+          box.innerHTML = ''; document.getElementById('psent').textContent = ''; document.getElementById('pzh').textContent = '';
+          [].forEach.call(document.querySelectorAll('#pack button'), function (x) { x.disabled = false; });
+          return;
+        }
+        var p = PACK[+b.dataset.k], sp = document.createElement('span');
+        sp.textContent = p[0]; box.appendChild(sp); b.disabled = true;
+        var n = box.children.length, done = n >= 3;
+        document.getElementById('psent').innerHTML = p[1].replace('take', '<b>take</b>');
+        document.getElementById('pzh').textContent = p[2] + (done ? ' 背包準備好了！' : '');
+        say(p[1] + (done && n === 3 ? ' My backpack is ready!' : ''), 'en-US');
+      };
+    });
+  }
+  if (i === 3) {
+    [].forEach.call(document.querySelectorAll('#view .spot'), function (b) {
+      b.onclick = function () {
+        var s = SEE[+b.dataset.k];
+        b.classList.add('seen');
+        document.getElementById('vsent').innerHTML = s[0].replace('I can see', '<b>I can see</b>');
+        document.getElementById('vzh').textContent = s[1];
+        say(s[0], 'en-US');
+      };
+    });
+  }
+  if (i === 4) {
+    vk = 0; past = false; showVerb(false);
+    [].forEach.call(document.querySelectorAll('#verbs button'), function (b) {
+      b.onclick = function () { vk = +b.dataset.k; showVerb(true); };
+    });
+    document.getElementById('tNow').onclick = function () { past = false; showVerb(true); };
+    document.getElementById('tPast').onclick = function () { past = true; showVerb(true); };
+  }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

@@ -420,5 +420,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "「主」字家族：住、注、柱、往",
+      "summary": "看部首一個個加到「主」旁邊變出新字，知道住、注、柱念起來像「主」、「往」要特別記；用部首猜意思，再到組字工廠組字造句。",
+      "file": "daily/2026-12-18/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Going Hiking 去爬山",
+      "summary": "點卡片學 mountain、backpack、hiking boots、map 等爬山單字，用 I take … 打包背包、I can see … 說山頂風景，再學已經發生的事要加 -ed（climbed、walked）。",
+      "file": "daily/2026-12-18/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "三位數的連加、連減和加減混合",
+      "summary": "跟著爬山步道學連加，再算栗子連減、書架加減混合，每一步都有直式；記住「從左邊開始，一次算兩個數」，還有練習機可以一直換題。",
+      "file": "daily/2026-12-18/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "水往低處流：河流的旅行",
+      "summary": "拉滑桿把板子弄斜，看水從高處流到低處；跟著小水滴從山上、平地流到大海再回到天上，並在屋頂、排水孔、雨傘裡找到水往低處流。",
+      "file": "daily/2026-12-18/lessons/science.html"
+    }
+  ]
 }
