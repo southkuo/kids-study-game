@@ -5,8 +5,8 @@
   const SUBJECTS = window.SUBJECTS;
   const $app = document.getElementById('app');
   const SAVE_KEY = 'mathAdventure.v1';
-  // 主角固定是 Ivan勇士；avatar 是自己畫的小勇士（頭盔、披風、劍和盾）
-  const HERO = { name: 'Ivan勇士', avatar: '<svg class="hero-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 52 Q50 45 70 52 L77 89 Q50 95 23 89 Z" fill="#d84343"/><path d="M30 52 Q50 45 70 52 L72 60 Q50 54 28 60 Z" fill="#b52f2f"/><rect x="38" y="80" width="9" height="11" rx="3" fill="#6d4c2f"/><rect x="53" y="80" width="9" height="11" rx="3" fill="#6d4c2f"/><path d="M34 58 Q50 52 66 58 L68 83 Q50 87 32 83 Z" fill="#3f7ee8"/><path d="M44 55 L50 64 L56 55" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linejoin="round"/><rect x="33" y="71" width="34" height="5" fill="#8a5a2b"/><rect x="46.5" y="70" width="7" height="7" rx="1.5" fill="#f2c14e"/><g transform="rotate(28 72 67)"><rect x="70" y="22" width="5.5" height="38" rx="2.5" fill="#e8eef5" stroke="#8a97a6" stroke-width="1.2"/><line x1="72.75" y1="26" x2="72.75" y2="56" stroke="#b8c4d1" stroke-width="1"/><rect x="63.5" y="58" width="18.5" height="4.5" rx="2.2" fill="#f2c14e" stroke="#b9821f" stroke-width="1"/><rect x="70.8" y="62.5" width="4" height="8" rx="1.5" fill="#8a5a2b"/><circle cx="72.8" cy="72" r="2.2" fill="#f2c14e"/></g><circle cx="69" cy="68" r="5.2" fill="#ffd2ad" stroke="#e8b48c" stroke-width="1"/><circle cx="30" cy="70" r="12" fill="#a06a35" stroke="#f2c14e" stroke-width="3.2"/><path d="M30 62.5 L32.2 67.6 L37.6 67.9 L33.4 71.3 L34.8 76.6 L30 73.6 L25.2 76.6 L26.6 71.3 L22.4 67.9 L27.8 67.6 Z" fill="#ffe08a"/><circle cx="50" cy="37" r="20" fill="#ffd9b8"/><path d="M30.5 37 Q31 25 50 24 Q69 25 69.5 37 Q66 33 60 33.5 Q56 30 50 32 Q44 30 40 33.5 Q34 33 30.5 37 Z" fill="#6b3f1f"/><path d="M27.5 31 Q29 11 50 10 Q71 11 72.5 31 Z" fill="#cfd8e2" stroke="#8a97a6" stroke-width="1.5"/><path d="M37 16 Q42 13 46 13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><rect x="26" y="28.5" width="48" height="6.5" rx="3.2" fill="#aab6c3" stroke="#8a97a6" stroke-width="1"/><path d="M50 10.5 Q45 1 54 -1 Q52 5 59 3 Q56 10 50 10.5 Z" fill="#e53935"/><ellipse cx="42.5" cy="42" rx="3.2" ry="3.9" fill="#2b1d0e"/><ellipse cx="57.5" cy="42" rx="3.2" ry="3.9" fill="#2b1d0e"/><circle cx="43.6" cy="40.6" r="1.2" fill="#fff"/><circle cx="58.6" cy="40.6" r="1.2" fill="#fff"/><ellipse cx="37" cy="48" rx="3.6" ry="2.2" fill="#ff9e9e" opacity=".7"/><ellipse cx="63" cy="48" rx="3.6" ry="2.2" fill="#ff9e9e" opacity=".7"/><path d="M45 48.5 Q50 53.5 55 48.5" fill="none" stroke="#8a3b1f" stroke-width="2.2" stroke-linecap="round"/></svg>' };
+  // 經典風格的主角 Ivan勇士；avatar 是自己畫的小勇士（頭盔、披風、劍和盾）。桃太郎風格在 js/momotaro.js
+  const HERO_CLASSIC = { name: 'Ivan勇士', avatar: '<svg class="hero-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 52 Q50 45 70 52 L77 89 Q50 95 23 89 Z" fill="#d84343"/><path d="M30 52 Q50 45 70 52 L72 60 Q50 54 28 60 Z" fill="#b52f2f"/><rect x="38" y="80" width="9" height="11" rx="3" fill="#6d4c2f"/><rect x="53" y="80" width="9" height="11" rx="3" fill="#6d4c2f"/><path d="M34 58 Q50 52 66 58 L68 83 Q50 87 32 83 Z" fill="#3f7ee8"/><path d="M44 55 L50 64 L56 55" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linejoin="round"/><rect x="33" y="71" width="34" height="5" fill="#8a5a2b"/><rect x="46.5" y="70" width="7" height="7" rx="1.5" fill="#f2c14e"/><g transform="rotate(28 72 67)"><rect x="70" y="22" width="5.5" height="38" rx="2.5" fill="#e8eef5" stroke="#8a97a6" stroke-width="1.2"/><line x1="72.75" y1="26" x2="72.75" y2="56" stroke="#b8c4d1" stroke-width="1"/><rect x="63.5" y="58" width="18.5" height="4.5" rx="2.2" fill="#f2c14e" stroke="#b9821f" stroke-width="1"/><rect x="70.8" y="62.5" width="4" height="8" rx="1.5" fill="#8a5a2b"/><circle cx="72.8" cy="72" r="2.2" fill="#f2c14e"/></g><circle cx="69" cy="68" r="5.2" fill="#ffd2ad" stroke="#e8b48c" stroke-width="1"/><circle cx="30" cy="70" r="12" fill="#a06a35" stroke="#f2c14e" stroke-width="3.2"/><path d="M30 62.5 L32.2 67.6 L37.6 67.9 L33.4 71.3 L34.8 76.6 L30 73.6 L25.2 76.6 L26.6 71.3 L22.4 67.9 L27.8 67.6 Z" fill="#ffe08a"/><circle cx="50" cy="37" r="20" fill="#ffd9b8"/><path d="M30.5 37 Q31 25 50 24 Q69 25 69.5 37 Q66 33 60 33.5 Q56 30 50 32 Q44 30 40 33.5 Q34 33 30.5 37 Z" fill="#6b3f1f"/><path d="M27.5 31 Q29 11 50 10 Q71 11 72.5 31 Z" fill="#cfd8e2" stroke="#8a97a6" stroke-width="1.5"/><path d="M37 16 Q42 13 46 13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><rect x="26" y="28.5" width="48" height="6.5" rx="3.2" fill="#aab6c3" stroke="#8a97a6" stroke-width="1"/><path d="M50 10.5 Q45 1 54 -1 Q52 5 59 3 Q56 10 50 10.5 Z" fill="#e53935"/><ellipse cx="42.5" cy="42" rx="3.2" ry="3.9" fill="#2b1d0e"/><ellipse cx="57.5" cy="42" rx="3.2" ry="3.9" fill="#2b1d0e"/><circle cx="43.6" cy="40.6" r="1.2" fill="#fff"/><circle cx="58.6" cy="40.6" r="1.2" fill="#fff"/><ellipse cx="37" cy="48" rx="3.6" ry="2.2" fill="#ff9e9e" opacity=".7"/><ellipse cx="63" cy="48" rx="3.6" ry="2.2" fill="#ff9e9e" opacity=".7"/><path d="M45 48.5 Q50 53.5 55 48.5" fill="none" stroke="#8a3b1f" stroke-width="2.2" stroke-linecap="round"/></svg>' };
   const BOSS_HP = 6, HEARTS = 3, FINAL_HP = 10, FINAL_HEARTS = 5;
   const GRADE = ['', '', '二', '三', '四', '五', '六'];
   const gradeName = (g) => (g >= 7 ? '國' + ['一', '二', '三'][g - 7] : GRADE[g] + '年級');
@@ -25,7 +25,7 @@
   setSub('math');
 
   // ---------- 存檔 ----------
-  const fresh = () => ({ player: null, stars: {}, bosses: {}, stats: {}, seen: {}, settings: { showLands: false, enVoice: '', enRate: 0.75, count: 6, autoRead: false, sound: true } });
+  const fresh = () => ({ player: null, stars: {}, bosses: {}, stats: {}, seen: {}, settings: { style: '', showLands: false, enVoice: '', enRate: 0.75, count: 6, autoRead: false, sound: true } });
   let S = fresh();
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -33,6 +33,11 @@
     S.settings = Object.assign(fresh().settings, S.settings);
     S.seen = S.seen || {};
   } catch (e) { /* 沒有存檔也能玩 */ }
+  // 美術風格：家長設定裡選的優先，沒選就用 js/momotaro.js 的 DEFAULT_STYLE（'classic' 是原本的 Ivan勇士）
+  const styleId = () => S.settings.style || window.DEFAULT_STYLE || 'classic';
+  const STYLE = (window.STYLES && window.STYLES[styleId()]) || null;
+  const HERO = STYLE ? STYLE.hero : HERO_CLASSIC;
+  document.documentElement.classList.toggle('style-' + styleId(), true);
   S.player = Object.assign({}, HERO);
   const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 忽略 */ } };
 
@@ -185,11 +190,12 @@
   function showStart() {
     $app.innerHTML = `
       <section class="start">
-        <div class="logo">🏝️</div>
+        <div class="logo">${STYLE ? STYLE.logo : '🏝️'}</div>
         <h1>學習大冒險</h1>
         <div class="hero-big">${HERO.avatar}</div>
+        ${STYLE ? `<div class="allies">${Object.values(STYLE.allies).map((a) => `<span>${a.icon}<b>${a.name}</b></span>`).join('')}</div>` : ''}
         <p class="sub big">${HERO.name}，準備好了嗎？</p>
-        <p class="sub">數學、國文、英文三個國度，等你去拯救！</p>
+        <p class="sub">${STYLE ? '帶著黑牙、赤羽、金丸，一起去打倒妖怪！' : '數學、國文、英文三個國度，等你去拯救！'}</p>
         <button class="btn big gold" id="go">出發！ ▶</button>
       </section>`;
     $app.querySelector('#go').onclick = () => { beep('win'); showHome(); };
@@ -603,6 +609,16 @@
     'fire-general': [['火鞭抽擊', '🔥'], ['烈焰鞭舞', '🌋'], ['火龍鞭', '☄️']],
     'earth-general': [['大地之拳', '👊'], ['岩石巨拳', '🪨'], ['震地拳', '💥']],
   };
+  if (window.YOKAI) { Object.assign(BATTLE_ART, window.YOKAI.art); Object.assign(ART_MOVES, window.YOKAI.moves); } // 日本妖怪（js/momotaro.js）
+  // 桃太郎風格：每場戰鬥帶一位夥伴。指定了 battle.ally 就用指定的，沒指定就依日期和科目輪流（三科三位不同的夥伴）
+  const ALLY_IDS = ['kuroga', 'akaba', 'kinmaru'];
+  function pickAlly(id, date, subject) {
+    if (!STYLE) return null;
+    if (STYLE.allies[id]) return STYLE.allies[id];
+    if (!date) return STYLE.allies[pick(ALLY_IDS)];
+    const n = Math.round(Date.parse(date) / 864e5) + ['chinese', 'english', 'math'].indexOf(subject);
+    return STYLE.allies[ALLY_IDS[((n % 3) + 3) % 3]];
+  }
   const artHTML = (icon) => (String(icon).startsWith('svg:') ? (BATTLE_ART[icon.slice(4)] || '❓') : esc(icon));
   // 太空主題：主角坐在太空飛行船裡
   const shipHTML = () => {
@@ -649,6 +665,7 @@
   const BATTLE_THEMES = {
     space: { moves: [['雷射光束', '🔆'], ['光子砲', '💥'], ['星星飛彈', '🌟']], special: ['超級光速砲', '☄️'], foeMoves: [['外星光線', '🟢'], ['黏液炸彈', '🦠']], ship: true },
     garden: {},
+    onigashima: {}, snowfield: {}, bamboo: {}, shrine: {},
     underworld: {},
     jungle: {},
     sky: {},
@@ -677,6 +694,7 @@
       date: DAY.date, subject, title, questions: hw.questions,
       r: { id: `daily-${DAY.date}-${subject}`, name: title, icon: subject === 'english' ? '🔤' : SUBJ[subject].hw, color: SUBJ[subject].color, levels: [`${title}・${dateLabel(DAY.date)}`] },
       ...battleSetup(hw.battle, base, cfg.foe),
+      ally: pickAlly(hw.battle && hw.battle.ally, DAY.date, subject),
     });
   }
   function battleSetup(b, base, defFoe) {
@@ -874,19 +892,23 @@
   // custom：每日作業的戰鬥（題目由出題老師提供，照順序出，答錯的題目會排到後面再考一次）
   function startLevel(i, lv, custom) {
     hush();
-    const r = custom ? custom.r : ALL[i], boss = lv === 'boss', st = custom ? custom.st : r.final ? STORY.final : STORY.regions[r.id];
+    const r = custom ? custom.r : ALL[i], boss = lv === 'boss';
+    let st = custom ? custom.st : r.final ? STORY.final : STORY.regions[r.id];
+    // 桃太郎風格：小招式由夥伴出，必殺技是桃太郎的斬鬼刀法
+    const ally = STYLE ? ((custom && custom.ally) || pickAlly()) : null;
+    if (ally) st = Object.assign({}, st, { moves: ally.moves, special: STYLE.specials });
     const foe = custom ? custom.foe : boss ? r.boss : st.minions[lv];
     const hp = custom ? custom.questions.length : r.final ? FINAL_HP : boss ? BOSS_HP : S.settings.count;
     const hearts = r.final ? FINAL_HEARTS : HEARTS;
-    P = { i, r, lv, boss, st, foe, maxHp: hp, hp, maxHearts: hearts, hearts, right: 0, wrong: 0, combo: 0, seen: new Set(), q: null, busy: false,
+    P = { i, r, lv, boss, st, foe, ally, maxHp: hp, hp, maxHearts: hearts, hearts, right: 0, wrong: 0, combo: 0, seen: new Set(), q: null, busy: false,
       custom: custom || null, queue: custom ? custom.questions.slice() : null };
     $app.innerHTML = `
       <section class="play ${boss ? 'is-boss' : ''}" style="--c:${r.color}">
         <header class="ptop"><button class="icon" id="quit" title="離開">✕</button><span class="pt">${r.icon} ${r.final ? '最終決戰' : boss ? '魔王戰' : r.levels[lv]}</span><span class="cnt" id="cnt"></span></header>
         <div class="arena ${custom && custom.theme ? custom.theme.trim().split(' ').map((c) => (c.startsWith('fx-') ? c : 'th-' + c)).join(' ') : ''}" id="arena">
           <div class="fighter hero" id="hero">
-            <div class="tag">${boss ? `<span class="hearts" id="hearts"></span>` : '<span class="shield">🛡️ 勇者</span>'}</div>
-            <span class="body">${custom && custom.heroHTML ? custom.heroHTML : S.player.avatar}</span><b>${esc(S.player.name)}</b>
+            <div class="tag">${boss ? `<span class="hearts" id="hearts"></span>` : `<span class="shield">${ally ? '🍑 桃太郎一行' : '🛡️ 勇者'}</span>`}</div>
+            <span class="body">${ally ? `<span class="party"><span class="mm">${custom && custom.heroHTML ? custom.heroHTML : S.player.avatar}</span><span class="ally" id="ally">${ally.icon}</span></span>` : custom && custom.heroHTML ? custom.heroHTML : S.player.avatar}</span><b>${esc(S.player.name)}${ally ? '・' + ally.name : ''}</b>
           </div>
           <div class="fighter foe enter" id="foe">
             <div class="tag"><div class="hp"><i id="hpbar"></i></div><small id="hptxt"></small></div>
@@ -915,14 +937,20 @@
     b.className = 'banner'; b.innerHTML = text; void b.offsetWidth; b.className = 'banner show ' + (cls || '');
   }
   // 招式動畫：from 'hero' 或 'foe'
-  async function strike(from, fx, big) {
+  const SLASH_SVG = '<svg class="slash-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 86 Q40 2 96 22" stroke="#f8bbd0" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/>'
+    + '<path d="M6 86 Q40 2 96 22" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 94 Q52 30 98 40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+  async function strike(from, fx, big, kind) {
     const arena = $app.querySelector('#arena'); if (!arena) return;
     const att = arena.querySelector(from === 'hero' ? '#hero' : '#foe'), def = arena.querySelector(from === 'hero' ? '#foe' : '#hero');
-    att.classList.remove('lunge'); void att.offsetWidth; att.classList.add('lunge');
+    const ally = from === 'hero' && P && P.ally ? arena.querySelector('#ally') : null;
+    if (ally && !big) { ally.className = 'ally'; void ally.offsetWidth; ally.className = `ally go ${kind || ''}`; } // 夥伴出招
+    else if (ally && big) { att.classList.remove('dash'); void att.offsetWidth; att.classList.add('dash'); } // 桃太郎衝過去斬
+    else { att.classList.remove('lunge'); void att.offsetWidth; att.classList.add('lunge'); }
     beep('swoosh');
     const p = document.createElement('span');
-    p.className = `proj ${from === 'hero' ? 'to-r' : 'to-l'} ${big ? 'big' : ''}`;
-    if (arena.classList.contains('fx-wrestle')) { p.className = `proj impact ${from === 'hero' ? 'at-r' : 'at-l'} ${big ? 'big' : ''}`; p.textContent = fx; } // 摔角：雙方衝過去扭打，招式出現在對手身上
+    p.className = `proj ${from === 'hero' ? 'to-r' : 'to-l'} ${big ? 'big' : ''} ${ally && !big ? 'from-ally' : ''}`;
+    if (ally && big) { p.className = 'slash'; p.innerHTML = SLASH_SVG + `<i>${fx}</i><i>${fx}</i><i>${fx}</i><i>${fx}</i>`; } // 斬鬼刀法：一道刀光和花瓣
+    else if (arena.classList.contains('fx-wrestle')) { p.className = `proj impact ${from === 'hero' ? 'at-r' : 'at-l'} ${big ? 'big' : ''}`; p.textContent = fx; } // 摔角：雙方衝過去扭打，招式出現在對手身上
     else if (from === 'hero' && arena.classList.contains('fx-arrow')) p.innerHTML = big ? ARROW_SVG.repeat(3) : ARROW_SVG; // 射箭：真的箭，必殺技一次三支
     else if (from === 'hero' && big && arena.classList.contains('fx-sling')) p.innerHTML = `<span>${fx}</span><span>${fx}</span><span>${fx}</span>`; // 彈弓必殺技：一次三顆
     else p.textContent = fx;
@@ -978,11 +1006,12 @@
       st.right++; P.right++; P.combo++; save();
       btn.classList.add('pop');
       const special = P.combo > 0 && P.combo % 3 === 0;
-      const [mv, fx] = special ? P.st.special : pick(P.st.moves);
-      banner(special ? `🔥 ${P.combo} 連擊！必殺技<br><b>「${mv}」</b>` : `${S.player.avatar} ${esc(S.player.name)}使出<b>「${mv}」</b>！`, special ? 'special' : 'hero');
+      const [mv, fx, kind] = special ? (Array.isArray(P.st.special[0]) ? pick(P.st.special) : P.st.special) : pick(P.st.moves);
+      banner(special ? `🔥 ${P.combo} 連擊！${P.ally ? `${esc(S.player.name)}的必殺技` : '必殺技'}<br><b>「${mv}」</b>`
+        : P.ally ? `${P.ally.icon} ${esc(P.ally.name)}使出<b>「${mv}」</b>！` : `${S.player.avatar} ${esc(S.player.name)}使出<b>「${mv}」</b>！`, special ? 'special' : 'hero');
       fb.innerHTML = `<div class="fb good">🎉 ${pick(['答對了！', '太厲害了！', '好棒！', '完全正確！', '你好聰明！'])}</div>`;
       await wait(250);
-      await strike('hero', fx, special);
+      await strike('hero', fx, special, kind);
       if (P !== me) return;
       P.hp = Math.max(0, P.hp - 1); updateBars();
       await wait(special ? 700 : 450);
@@ -1146,7 +1175,7 @@
       <section class="result hwdone" style="--c:#3f6fe0">
         <div class="hero-big">${S.player.avatar}</div>
         <h2>英文手寫完成！</h2>
-        <p>Ivan勇士，寫得真棒！拿給爸爸媽媽看看吧 ✍️</p>
+        <p>${esc(S.player.name)}，寫得真棒！拿給爸爸媽媽看看吧 ✍️</p>
         <div class="hwlist"><b>📋 今天寫的句子（爸爸媽媽可以對照檢查）：</b><ol>${W.map((it, k) => `<li><div class="lq">${k + 1}. ${esc(it.en)}</div><div class="la">${esc(it.zh)}</div></li>`).join('')}</ol></div>
         <div class="rbtns"><button class="btn" id="again">🔁 再看一次</button><button class="btn gold" id="back">📅 回今日任務</button></div>
       </section>`;
@@ -1342,7 +1371,7 @@
         <section class="result hwdone" style="--c:#ff7043">
           <div class="hero-big">${S.player.avatar}</div>
           <h2>英文口說完成！</h2>
-          <p>Ivan勇士，Great job！</p>
+          <p>${esc(S.player.name)}，Great job！</p>
           <div class="hwlist hidden" id="qa"><b>📋 爸爸媽媽可以照著問，Ivan 用完整句子回答：</b>
             <button class="hb" id="showans">👀 顯示答案</button><ol>${list}</ol></div>
           <div class="rbtns"><button class="btn" id="again">🔁 再練一次</button>${quiz ? '<button class="btn gold" id="toquiz">🔤 接著做英文作業 ▶</button>' : ''}<button class="btn ${quiz ? '' : 'gold'}" id="back">📅 回今日任務</button></div>
@@ -1366,7 +1395,7 @@
       <section class="result hwdone" style="--c:#ff7043">
         <div class="hero-big">${S.player.avatar}</div>
         <h2>今日作業完成！</h2>
-        <p>Ivan勇士，Great job！</p>
+        <p>${esc(S.player.name)}，Great job！</p>
         <button class="readall" id="readall"><span>📖</span><b>最後一步：${HW.items.length} 題全部念一次</b><small>題目和答案從頭念到尾，可以錄成一個檔案交給老師${recAll ? '・✅ 已經錄好了' : ''}</small></button>
         <div class="hwlist"><b>🎧 我的錄音（${nrec} / ${HW.items.length} 題${recAll ? '＋全部念一次' : ''}）</b>
           <div class="recs">${recList}</div>
@@ -1544,6 +1573,7 @@
       <label class="set">每隻手下的血量（題數） <select id="cnt">${[4, 6, 8, 10].map((n) => `<option ${n === st.count ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <div class="set voiceset"><span>英文語音</span><select id="ev"><option value="">自動（挑最自然的）</option></select></div>
       <div class="set voiceset"><span>英文速度</span><select id="er">${[[0.6, '很慢'], [0.7, '慢'], [0.75, '稍慢（建議）'], [0.85, '正常']].map(([v, t]) => `<option value="${v}" ${v === (st.enRate || 0.75) ? 'selected' : ''}>${t}</option>`).join('')}</select><button class="hb" id="etest">🔊 試聽</button></div>
+      <label class="set">美術風格 <select id="sty">${[['momotaro', '🍑 桃太郎'], ['classic', '⚔️ 經典 Ivan勇士']].map(([v, t]) => `<option value="${v}" ${v === styleId() ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <label class="set"><input type="checkbox" id="sl" ${st.showLands ? 'checked' : ''}> 首頁顯示「選擇國度」自由冒險關卡</label>
       <label class="set"><input type="checkbox" id="rs"> 下次重新播放全部劇情</label>
       <div class="rbtns"><button class="btn danger" id="reset">清除全部進度</button><button class="btn gold" id="done">完成</button></div>`);
@@ -1562,6 +1592,7 @@
     ev.onchange = () => { st.enVoice = ev.value; save(); speak('Hello! How are you today? I am happy.', 'en'); };
     m.querySelector('#er').onchange = (e) => { st.enRate = +e.target.value; save(); speak('Hello! How are you today? I am happy.', 'en'); };
     m.querySelector('#etest').onclick = () => speak('Hello! How are you today? I am happy.', 'en');
+    m.querySelector('#sty').onchange = (e) => { st.style = e.target.value === (window.DEFAULT_STYLE || 'classic') ? '' : e.target.value; save(); location.reload(); };
     m.querySelector('#sl').onchange = (e) => { st.showLands = e.target.checked; save(); };
     m.querySelector('#rs').onchange = (e) => { if (e.target.checked) { S.seen = {}; save(); } };
     m.querySelector('#reset').onclick = () => {

@@ -9,3 +9,4 @@
 - 英文題目語音：`bash tools/make_question_audio.sh 日期`。
 - 本機測試：在專案根目錄跑 `python3 -m http.server 8765`，再用 Playwright 打開 `http://localhost:8765/`（`fetch` 在 `file://` 下不能用）。
 - 所有給人看的文字用繁體中文、台灣用語；提交訊息用英文。
+- 美術風格：目前是桃太郎風格（`js/momotaro.js`）。要換回原本的 Ivan勇士，把 `js/momotaro.js` 裡的 `DEFAULT_STYLE` 改成 `'classic'`；家長也可以在遊戲的 ⚙️ 家長設定切換。

@@ -1,5 +1,5 @@
 {
-  "_說明": "家長指定的每日戰鬥。遊戲載入那一天時，會用這裡的 battle 取代老師寫的 battle；出題老師開工前也要讀這裡，把指定寫進當天的 day.json。",
+  "_說明": "家長指定的每日戰鬥。遊戲載入那一天時，會用這裡的 battle 取代老師寫的 battle；出題老師開工前也要讀這裡，把指定寫進當天的 day.json。 桃太郎風格（2026-12-17 起）：battle.ally 指定桃太郎帶哪位夥伴（kuroga 黑牙、akaba 赤羽、kinmaru 金丸），英文作業也可以指定。",
   "days": {
     "2026-11-17": {
       "chinese": {
@@ -123,6 +123,154 @@
             "name": "蜜蜂戰鬥軍團",
             "icon": "svg:bee-legion"
           }
+        }
+      }
+    },
+    "2026-12-17": {
+      "chinese": {
+        "battle": {
+          "theme": "onigashima",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "黑鎧巨鬼",
+            "icon": "svg:black-oni"
+          },
+          "foeMoves": [
+            [
+              "狼牙棒・鬼神碎",
+              "💥"
+            ],
+            [
+              "地獄震地踏",
+              "🌋"
+            ],
+            [
+              "百鬼怒吼",
+              "📢"
+            ]
+          ]
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "snowfield",
+          "ally": "akaba",
+          "foe": {
+            "name": "雪女",
+            "icon": "svg:yuki-onna"
+          },
+          "foeMoves": [
+            [
+              "吹雪之舞",
+              "🌨️"
+            ],
+            [
+              "冰柱千本",
+              "🧊"
+            ],
+            [
+              "冰息・白魔",
+              "❄️"
+            ]
+          ]
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "bamboo",
+          "ally": "kuroga",
+          "foe": {
+            "name": "青面獠牙鬼",
+            "icon": "svg:blue-oni"
+          },
+          "foeMoves": [
+            [
+              "獠牙咬碎",
+              "🦷"
+            ],
+            [
+              "青鬼火",
+              "🔥"
+            ],
+            [
+              "夜叉爪",
+              "💢"
+            ]
+          ]
+        }
+      }
+    },
+    "2026-12-18": {
+      "chinese": {
+        "battle": {
+          "theme": "river",
+          "ally": "kuroga",
+          "foe": {
+            "name": "河童大王",
+            "icon": "svg:kappa"
+          },
+          "foeMoves": [
+            [
+              "河童相撲",
+              "💪"
+            ],
+            [
+              "水盤水砲",
+              "💦"
+            ],
+            [
+              "河底大漩渦",
+              "🌀"
+            ]
+          ]
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "shrine",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "大天狗",
+            "icon": "svg:tengu"
+          },
+          "foeMoves": [
+            [
+              "羽團扇・天狗風",
+              "🌪️"
+            ],
+            [
+              "神隱之術",
+              "🌫️"
+            ],
+            [
+              "天狗飛斬",
+              "🪶"
+            ]
+          ]
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "gale",
+          "ally": "akaba",
+          "foe": {
+            "name": "鎌鼬",
+            "icon": "svg:kamaitachi"
+          },
+          "foeMoves": [
+            [
+              "鎌鼬・千刃風",
+              "🌀"
+            ],
+            [
+              "三連鐮切",
+              "🍃"
+            ],
+            [
+              "隱身旋風",
+              "💨"
+            ]
+          ]
         }
       }
     }
