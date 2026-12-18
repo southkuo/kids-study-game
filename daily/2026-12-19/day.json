@@ -471,5 +471,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "週末複習：夜市逛字攤",
+      "summary": "逛四個字攤，複習巴字家族、量詞、禾米宀部首分類、主字家族和同音字。",
+      "file": "daily/2026-12-19/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Night Market 逛夜市",
+      "summary": "學夜市單字，用 I like to eat… 和 I want to… 說句子，再用燈籠練 There is / There are。",
+      "file": "daily/2026-12-19/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "週末複習：夜市闖關",
+      "summary": "量緞帶換算公尺和公分、時鐘再過幾分要進位、買湯圓算找錢、一步一步做連減和找 □。",
+      "file": "daily/2026-12-19/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "晚上出來的動物",
+      "summary": "拉滑桿從白天變晚上，認識貓頭鷹、蝙蝠、螢火蟲、壁虎這些夜行性動物的本領。",
+      "file": "daily/2026-12-19/lessons/science.html"
+    }
+  ]
 }

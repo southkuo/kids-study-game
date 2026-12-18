@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末複習：夜市逛字攤</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.night { position: relative; width: 100%; max-width: 560px; height: 230px; border-radius: 20px; background: linear-gradient(#1a2350, #3b2f6b); overflow: hidden; }
+.night .star { position: absolute; color: #fff7c2; font-size: 14px; animation: twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+.string { position: absolute; left: 4%; right: 4%; top: 36px; height: 2px; background: #c9a86a; }
+.lan { position: absolute; top: 34px; width: 74px; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: swing 2.4s ease-in-out infinite alternate; }
+.lan i { width: 2px; height: 14px; background: #c9a86a; }
+.lan b { display: flex; align-items: center; justify-content: center; width: 62px; height: 72px; border-radius: 26px; background: radial-gradient(circle at 50% 40%, #ffcf6e, #e53935 70%); box-shadow: 0 0 22px #ff8a50; font-size: 30px; color: #fff; text-shadow: 0 2px 0 #8e1b14; }
+.lan span { margin-top: 4px; font-size: 15px; font-weight: 900; color: #ffe9a8; white-space: nowrap; }
+@media (max-width: 520px) { .lan { width: 60px; } .lan b { width: 46px; height: 56px; font-size: 24px; border-radius: 20px; } .lan span { font-size: 13px; } }
+@keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.booth { display: inline-block; padding: 4px 14px; border-radius: 12px; background: #c0573b; color: #fff; font-size: 18px; font-weight: 900; }
+.radicals { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.rad { min-width: 76px; min-height: 64px; border: 0; border-radius: 18px; background: #fff3e8; box-shadow: 0 4px 0 #e0b48e; font: inherit; font-size: 30px; font-weight: 900; color: #c0573b; cursor: pointer; }
+.rad.on { background: #c0573b; color: #fff; box-shadow: 0 4px 0 #7d3020; }
+.combo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 64px; font-weight: 900; }
+.combo .r { color: #c0573b; }
+.combo .ba { color: #3f6fe0; }
+.combo .res { animation: pop .5s both; }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+.info { min-height: 4.4em; margin-top: 10px; padding: 12px 16px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #f0d6c4; font-size: clamp(19px, 5vw, 23px); font-weight: 800; line-height: 1.6; text-align: center; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.items .card { min-width: 0; min-height: 120px; justify-content: center; }
+.items .card i { font-style: normal; font-size: 46px; line-height: 1.1; }
+.items .card b { font-size: 22px; color: #2b2112; }
+.items .card em { font-style: normal; color: #c0573b; }
+.items .card .q { color: #c0573b; letter-spacing: 2px; }
+.bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.bin { min-height: 130px; padding: 8px 6px; border: 3px dashed #d7a98a; border-radius: 20px; background: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bin .h { font-size: 22px; font-weight: 900; color: #c0573b; }
+.bin .got { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 30px; font-weight: 900; }
+.bin .got span { animation: pop .4s both; }
+.tray { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 72px; }
+.chip { width: 68px; height: 68px; border: 0; border-radius: 16px; background: #fff3e8; box-shadow: 0 4px 0 #e0b48e; font: inherit; font-size: 36px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.chip.pick { background: #ffd54f; box-shadow: 0 4px 0 #c79a00; transform: translateY(-4px); }
+.chip.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.msg { min-height: 1.6em; margin-top: 10px; font-size: clamp(19px, 5vw, 23px); font-weight: 900; text-align: center; color: #7d3020; }
+.fam { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.fam .card { min-width: 0; }
+.fam .card b { font-size: 44px; color: #2b2112; }
+.fam .card small { font-size: 18px; font-weight: 800; color: #7d3020; }
+.pair { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+.pair .card { min-width: 140px; }
+.pair .card b { font-size: 26px; color: #2b2112; }
+.pair .card small { font-size: 17px; font-weight: 800; color: #6a5536; }
+.qbox { margin: 14px 0 22px; padding: 12px 14px 16px; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #eadfc8; }
+.qbox .big { margin-top: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="週末到了，我們去逛夜市！每一個燈籠，都是一個字攤。今天要把這個星期學過的字，全部複習一次。">
+    <h1>🏮 夜市逛字攤</h1>
+    <div class="stage">
+      <div class="night" id="night">
+        <div class="string"></div>
+        <div class="lan" style="left:3%"><i></i><b>巴</b><span>巴字家族</span></div>
+        <div class="lan" style="left:22%;animation-delay:-.6s"><i></i><b>頂</b><span>量詞</span></div>
+        <div class="lan" style="left:41%;animation-delay:-1.2s"><i></i><b>宀</b><span>部首</span></div>
+        <div class="lan" style="left:60%;animation-delay:-1.8s"><i></i><b>主</b><span>主字家族</span></div>
+        <div class="lan" style="left:79%;animation-delay:-.3s"><i></i><b>已</b><span>同音字</span></div>
+      </div>
+    </div>
+    <p class="big">一個燈籠一個字攤，<br>一攤一攤逛過去！</p>
+    <p class="center"><button class="say" data-say="週末到了，我們去逛夜市！每一個燈籠，都是一個字攤。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="第一攤，巴字家族。巴是幫忙念音的部分，加上不同的部首，就變成不同的字。點上面的部首試試看。">
+    <h1><span class="booth">第 1 攤</span> 巴字家族</h1>
+    <p class="small">點一個部首，和「巴」合在一起</p>
+    <div class="radicals" id="rads">
+      <button class="rad" data-k="0">扌</button>
+      <button class="rad" data-k="1">爪</button>
+      <button class="rad" data-k="2">口</button>
+      <button class="rad" data-k="3">父</button>
+    </div>
+    <div class="stage" style="min-height:150px">
+      <div class="combo" id="combo"><span class="r">？</span><span>＋</span><span class="ba">巴</span><span>＝</span><span class="res">？</span></div>
+    </div>
+    <div class="info" id="binfo">👆 先點上面的部首</div>
+  </section>
+
+  <section class="step" data-auto="第二攤，量詞。不同的東西，要用不同的量詞。點卡片，看看它們用哪一個量詞。">
+    <h1><span class="booth">第 2 攤</span> 量詞</h1>
+    <p class="small">點卡片，翻出正確的量詞</p>
+    <div class="items" id="items">
+      <button class="card" data-w="一頂帽子" data-why="帽子戴在頭頂上，所以說一頂帽子。"><i>🧢</i><b class="q">一□帽子</b></button>
+      <button class="card" data-w="一條魚" data-why="魚長長的，長長的東西用條。"><i>🐟</i><b class="q">一□魚</b></button>
+      <button class="card" data-w="一面鏡子" data-why="鏡子平平的，有一個平平的面，所以說一面鏡子。"><i>🪞</i><b class="q">一□鏡子</b></button>
+      <button class="card" data-w="一片西瓜" data-why="西瓜切成薄薄的、平平的一塊，叫一片西瓜。"><i>🍉</i><b class="q">一□西瓜</b></button>
+      <button class="card" data-w="一座山" data-why="山又高又大，站在那裡不會動，所以說一座山。"><i>⛰️</i><b class="q">一□山</b></button>
+      <button class="card" data-w="一架飛機" data-why="飛機要用「架」，說一架飛機。"><i>✈️</i><b class="q">一□飛機</b></button>
+    </div>
+    <div class="info" id="minfo">👆 點一張卡片</div>
+  </section>
+
+  <section class="step" data-auto="第三攤，部首分一分。先點一個字，再點它的部首籃子。禾字旁、米字旁、寶蓋頭，把字放回家。">
+    <h1><span class="booth">第 3 攤</span> 部首分一分</h1>
+    <p class="small">先點字，再點它的部首籃子</p>
+    <div class="tray" id="tray"></div>
+    <div class="bins">
+      <button class="bin" data-r="禾"><span class="h">🌾 禾</span><span class="got"></span></button>
+      <button class="bin" data-r="米"><span class="h">🍚 米</span><span class="got"></span></button>
+      <button class="bin" data-r="宀"><span class="h">🏠 宀</span><span class="got"></span></button>
+    </div>
+    <div class="msg" id="smsg">禾是稻子，米是白米，宀像屋頂。</div>
+  </section>
+
+  <section class="step" data-auto="第四攤，主字家族和同音字。主加上不同的部首，意思就不一樣。點卡片聽一聽。">
+    <h1><span class="booth">第 4 攤</span> 主字家族</h1>
+    <p class="small">點卡片聽一聽</p>
+    <div class="fam">
+      <button class="card" data-say="住，單人旁。人住在家裡，例如：我住在台北。"><b>住</b><small>亻 人住在家裡</small></button>
+      <button class="card" data-say="注，三點水。注水、注意。"><b>注</b><small>氵 注水、注意</small></button>
+      <button class="card" data-say="柱，木字旁。以前的柱子常用木頭做，例如：大柱子。"><b>柱</b><small>木 大柱子</small></button>
+      <button class="card" data-say="往，雙人旁。往前走。"><b>往</b><small>彳 往前走</small></button>
+    </div>
+    <p class="big" style="margin-top:18px">🔁 同音字不要寫錯</p>
+    <div class="pair">
+      <button class="card" data-say="已經的已，表示事情做完了。我已經吃飽了。"><b>已經</b><small>做完了</small></button>
+      <button class="card" data-say="可以的以，以後的以。"><b>可以・以後</b><small>以</small></button>
+      <button class="card" data-say="坐下的坐，是一個動作。請坐好。"><b>坐好</b><small>動作</small></button>
+      <button class="card" data-say="座位的座，有广，是一個東西。這是我的座位。"><b>座位</b><small>東西</small></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="最後一攤，小測驗！">
+    <h1>✏️ 小測驗</h1>
+    <div class="qbox">
+      <p class="big" data-say="爸爸的爸，部首是哪一個？">「爸」的部首是哪一個？</p>
+      <div class="quiz" data-why="爸的上面是父，父就是爸爸，所以部首是父。巴是念音的部分。">
+        <button>巴</button><button data-right>父</button><button>口</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big" data-say="一，什麼，鏡子？">一（　）鏡子</p>
+      <div class="quiz" data-why="鏡子平平的，說一面鏡子。">
+        <button>條</button><button>頂</button><button data-right>面</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big" data-say="我們吃完飯，什麼後，再去逛夜市。">我們吃完飯（　）後，<br>再去逛夜市。</p>
+      <div class="quiz" data-why="以後的以，要用可以的以。">
+        <button>已</button><button data-right>以</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="qbox">
+      <p class="big" data-say="哪一個字是米字旁？">哪一個字是米字旁？</p>
+      <div class="quiz" data-why="粉的左邊是米字旁，米磨碎了就變成米粉。秋和種是禾字旁。">
+        <button>秋</button><button data-right>粉</button><button>種</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var BA = [
+  ['扌', '把', '提手旁加巴，是「把」。用手拿東西，例如：把書包放好。'],
+  ['爪', '爬', '爪加巴，是「爬」。爬要用手腳抓著，例如：小蟲爬上樹。'],
+  ['口', '吧', '口字旁加巴，是「吧」。說話時用的字，例如：我們走吧！'],
+  ['父', '爸', '父在上面加巴，是「爸」。父就是爸爸，例如：爸爸。']
+];
+var SORT = [['秋', '禾'], ['粉', '米'], ['室', '宀'], ['種', '禾'], ['糖', '米'], ['家', '宀']];
+var picked = null;
+function setupSort() {
+  var tray = document.getElementById('tray');
+  tray.innerHTML = '';
+  [].forEach.call(document.querySelectorAll('.bin .got'), function (g) { g.innerHTML = ''; });
+  picked = null;
+  document.getElementById('smsg').textContent = '禾是稻子，米是白米，宀像屋頂。';
+  SORT.forEach(function (s) {
+    var b = document.createElement('button');
+    b.className = 'chip'; b.textContent = s[0]; b.dataset.r = s[1];
+    b.onclick = function () {
+      [].forEach.call(tray.children, function (c) { c.classList.remove('pick'); });
+      b.classList.add('pick'); picked = b; say(s[0]);
+    };
+    tray.appendChild(b);
+  });
+}
+window.onStep = function (i) {
+  if (i === 1) {
+    [].forEach.call(document.querySelectorAll('#rads .rad'), function (b) {
+      b.onclick = function () {
+        var t = BA[+b.dataset.k];
+        [].forEach.call(document.querySelectorAll('#rads .rad'), function (c) { c.classList.toggle('on', c === b); });
+        document.getElementById('combo').innerHTML = '<span class="r">' + t[0] + '</span><span>＋</span><span class="ba">巴</span><span>＝</span><span class="res">' + t[1] + '</span>';
+        document.getElementById('binfo').textContent = t[2];
+        say(t[2]);
+      };
+    });
+  }
+  if (i === 2) {
+    [].forEach.call(document.querySelectorAll('#items .card'), function (b) {
+      b.onclick = function () {
+        var w = b.dataset.w;
+        b.querySelector('b').innerHTML = w.slice(0, 1) + '<em>' + w.slice(1, 2) + '</em>' + w.slice(2);
+        b.querySelector('b').classList.remove('q');
+        document.getElementById('minfo').textContent = w + '！' + b.dataset.why;
+        say(w + '。' + b.dataset.why);
+      };
+    });
+  }
+  if (i === 3) {
+    setupSort();
+    [].forEach.call(document.querySelectorAll('.bin'), function (bin) {
+      bin.onclick = function () {
+        var m = document.getElementById('smsg');
+        if (!picked) { m.textContent = '先點上面的一個字喔！'; say('先點上面的一個字喔！'); return; }
+        if (picked.dataset.r === bin.dataset.r) {
+          var sp = document.createElement('span'); sp.textContent = picked.textContent;
+          bin.querySelector('.got').appendChild(sp);
+          var t = picked.textContent + '，' + (bin.dataset.r === '宀' ? '寶蓋頭' : bin.dataset.r + '字旁') + '，對了！';
+          picked.remove(); picked = null;
+          if (!document.getElementById('tray').children.length) t = '全部放好了！禾字旁的秋和種，米字旁的粉和糖，寶蓋頭的室和家。';
+          m.textContent = t; say(t);
+        } else {
+          picked.classList.remove('shake'); void picked.offsetWidth; picked.classList.add('shake');
+          m.textContent = '再看看「' + picked.textContent + '」的部首在哪裡？'; say('再看看部首在哪裡？');
+        }
+      };
+    });
+  }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
