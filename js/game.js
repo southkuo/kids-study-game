@@ -100,7 +100,7 @@
       speechSynthesis.speak(u);
     } catch (e) { /* 忽略 */ }
   }
-  const hush = () => { try { speechSynthesis.cancel(); } catch (e) { /* 忽略 */ } };
+  const hush = () => { try { speechSynthesis.cancel(); } catch (e) { /* 忽略 */ } if (window.SR) window.SR.stop(); };
 
   // 音效
   let actx = null;
@@ -723,11 +723,9 @@
     const d = DAY.data, st = dailyState(DAY.date), hw = d.homework || {}, isToday = DAY.date === todayStr();
     const tasks = [];
     if (hw.english) {
-      const n = hw.english.items.length, done = hwDone(window.HOMEWORK);
-      tasks.push(`<button class="task ${done >= n ? 'ok' : ''}" data-t="english" style="--c:${SUBJ.english.color}"><span>${SUBJ.english.hw}</span><b>英文口說</b><small>${done >= n ? '✅ 完成' : `${done}/${n} 題`}</small></button>`);
-      if (hw.english.questions && hw.english.questions.length) tasks.push(`<button class="task ${st.english ? 'ok' : ''}" data-t="english-quiz" style="--c:${SUBJ.english.color}"><span>🔤</span><b>${esc(hw.english.quizTitle || '英文作業')}</b><small>${st.english ? '★'.repeat(st.english) + '☆'.repeat(3 - st.english) : `${hw.english.questions.length} 題`}</small></button>`);
-      const W = hw.english.writing, wd = W && W.length ? wrDone(DAY.date).length : 0;
-      if (W && W.length) tasks.push(`<button class="task ${wd >= W.length ? 'ok' : ''}" data-t="english-write" style="--c:${SUBJ.english.color}"><span>✍️</span><b>英文手寫</b><small>${wd >= W.length ? '✅ 完成' : `${wd}/${W.length} 題`}</small></button>`);
+      const n = englishCount(hw.english);
+      tasks.push(`<button class="task ${st.english ? 'ok' : ''}" data-t="english" style="--c:${SUBJ.english.color}"><span>🔤</span><b>英文闖關</b><small>${st.english ? '★'.repeat(st.english) + '☆'.repeat(3 - st.english) : `聽說讀寫 ${n} 關`}</small></button>`);
+      if (hw.english.record) { const m = hw.english.items.length, done = hwDone(window.HOMEWORK); tasks.push(`<button class="task ${done >= m ? 'ok' : ''}" data-t="english-rec" style="--c:${SUBJ.english.color}"><span>${SUBJ.english.hw}</span><b>口說錄音</b><small>${done >= m ? '✅ 完成' : `${done}/${m} 題`}</small></button>`); }
     }
     ['chinese', 'math'].forEach((k) => { if (hw[k]) tasks.push(`<button class="task ${st[k] ? 'ok' : ''}" data-t="${k}" style="--c:${SUBJ[k].color}"><span>${SUBJ[k].hw}</span><b>${SUBJ[k].name}作業</b><small>${st[k] ? '★'.repeat(st[k]) + '☆'.repeat(3 - st[k]) : `${hw[k].questions.length} 題`}</small></button>`); });
     const lessons = (d.lessons || []).map((ls, j) => { const sj = SUBJ[ls.subject] || SUBJ.science; return `<button class="lessonbtn ${st.lessons[ls.subject] ? 'ok' : ''}" data-l="${j}" style="--c:${sj.color}"><span>${sj.icon}</span><b>${sj.name}</b><small>${esc(ls.title)}</small>${st.lessons[ls.subject] ? '<i>✅</i>' : ''}</button>`; }).join('');
@@ -738,7 +736,7 @@
     </div>`;
   }
   function bindTodayPanel() {
-    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') { setSub('en'); showHomework(0); } else if (b.dataset.t === 'english-write') { setSub('en'); showWriting(0); } else startDailyHomework(b.dataset.t === 'english-quiz' ? 'english' : b.dataset.t); });
+    $app.querySelectorAll('.task').forEach((b) => b.onclick = () => { beep('tap'); if (b.dataset.t === 'english') startEnglish(); else if (b.dataset.t === 'english-rec') { setSub('en'); showHomework(0); } else startDailyHomework(b.dataset.t); });
     $app.querySelectorAll('.lessonbtn').forEach((b) => b.onclick = () => { beep('tap'); showLesson(DAY.data.lessons[+b.dataset.l]); });
     const dy = $app.querySelector('#days');
     if (dy) dy.onclick = () => {
@@ -811,10 +809,10 @@
         ${i === cur ? `<span class="me ${XS[i] > 55 ? 'l' : ''}">${S.player.avatar}</span>` : ''}
       </button>`;
     }).join('') + (HW ? (() => {
-      const done = hwDone(HW), n = HW.items.length;
-      return `<button class="node hwnode ${done === n ? 'done' : ''}" id="hwnode" style="left:50%;top:${TOP + ALL.length * GAP}px;--c:#ff7043">
-        <span class="ic">📝</span>${done === n ? '<span class="crown">✅</span>' : ''}
-        <span class="lbl"><b>${HW.title}</b><small>英文口說・${done}/${n} 題</small></span></button>`;
+      const got = (DAY && DAY.date === HW.date && dailyState(DAY.date).english) || 0;
+      return `<button class="node hwnode ${got ? 'done' : ''}" id="hwnode" style="left:50%;top:${TOP + ALL.length * GAP}px;--c:#ff7043">
+        <span class="ic">🔤</span>${got ? '<span class="crown">✅</span>' : ''}
+        <span class="lbl"><b>今日英文闖關</b><small>${got ? starStr(got) : '聽說讀寫'}</small></span></button>`;
     })() : '');
     $app.innerHTML = `
       <header class="top">
@@ -841,7 +839,7 @@
       else storyOnce('r-' + r.id, STORY.regions[r.id].intro, r, () => { showMap(); showRegion(i); });
     });
     const hwn = $app.querySelector('#hwnode');
-    if (hwn) hwn.onclick = () => { beep('tap'); showHomework(0); };
+    if (hwn) hwn.onclick = () => { beep('tap'); startEnglish(); };
     $app.querySelector('#home').onclick = showHome;
     $app.querySelector('#tale').onclick = () => playStory(STORY.intro, null, () => showMap());
     $app.querySelector('#bag').onclick = showBag;
@@ -979,7 +977,8 @@
   function makeQ() {
     if (P.custom) {
       const x = P.queue.shift();
-      return { text: x.text, answer: String(x.answer), options: shuffle(x.options.map(String)), explain: x.explain || '', visual: x.visual || '', say: x.say || '', lang: x.lang || '' };
+      if (x.kind && x.kind !== 'mc') return Object.assign({}, x, { src: x });
+      return { src: x, text: x.text, answer: String(x.answer), options: shuffle(x.options.map(String)), explain: x.explain || '', visual: x.visual || '', say: x.say || '', lang: x.lang || '' };
     }
     const d = P.r.final ? null : P.boss ? [1, 2, 2, 3, 3][R(0, 4)] : P.lv + 1;
     let q, k = 0;
@@ -992,6 +991,7 @@
     P.q = makeQ(); P.busy = false;
     const q = P.q;
     const qa = $app.querySelector('#qa'); if (!qa) return;
+    if (q.kind && q.kind !== 'mc') { renderEx(q, qa); return; }
     qa.innerHTML = `
       <div class="card">
         <button class="icon read" id="read" title="念題目">🔊</button>
@@ -1009,42 +1009,49 @@
   }
   async function answer(btn) {
     if (P.busy) return; P.busy = true;
-    const me = P, q = P.q, ok = q.options[+btn.dataset.k] === q.answer;
-    const st = S.stats[P.r.id] || (S.stats[P.r.id] = { right: 0, wrong: 0 });
+    const q = P.q, ok = q.options[+btn.dataset.k] === q.answer;
     $app.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (q.options[+b.dataset.k] === q.answer) b.classList.add('right'); });
+    if (ok) { btn.classList.add('pop'); exRight(); }
+    else { btn.classList.add('wrong'); exWrong(`<div class="fbh">😮 差一點！正確答案是 <b>${fmt(q.answer)}</b></div><div class="ex"><b>📖 解說</b><br>${fmt(q.explain)}</div>`); }
+  }
+  // 答對：夥伴（或勇者）出招，妖怪扣一格血；good 是答對後顯示的話
+  async function exRight(good) {
+    P.busy = true;
+    const me = P, st = S.stats[P.r.id] || (S.stats[P.r.id] = { right: 0, wrong: 0 });
+    st.right++; P.right++; P.combo++; save();
+    const special = P.combo > 0 && P.combo % 3 === 0;
+    const [mv, fx, kind] = special ? (Array.isArray(P.st.special[0]) ? pick(P.st.special) : P.st.special) : pick(P.st.moves);
+    banner(special ? `🔥 ${P.combo} 連擊！${P.ally ? `${esc(S.player.name)}的必殺技` : '必殺技'}<br><b>「${mv}」</b>`
+      : P.ally ? `${P.ally.icon} ${esc(P.ally.name)}使出<b>「${mv}」</b>！` : `${S.player.avatar} ${esc(S.player.name)}使出<b>「${mv}」</b>！`, special ? 'special' : 'hero');
     const fb = $app.querySelector('#fb');
-    if (ok) {
-      st.right++; P.right++; P.combo++; save();
-      btn.classList.add('pop');
-      const special = P.combo > 0 && P.combo % 3 === 0;
-      const [mv, fx, kind] = special ? (Array.isArray(P.st.special[0]) ? pick(P.st.special) : P.st.special) : pick(P.st.moves);
-      banner(special ? `🔥 ${P.combo} 連擊！${P.ally ? `${esc(S.player.name)}的必殺技` : '必殺技'}<br><b>「${mv}」</b>`
-        : P.ally ? `${P.ally.icon} ${esc(P.ally.name)}使出<b>「${mv}」</b>！` : `${S.player.avatar} ${esc(S.player.name)}使出<b>「${mv}」</b>！`, special ? 'special' : 'hero');
-      fb.innerHTML = `<div class="fb good">🎉 ${pick(['答對了！', '太厲害了！', '好棒！', '完全正確！', '你好聰明！'])}</div>`;
-      await wait(250);
-      await strike('hero', fx, special, kind);
-      if (P !== me) return;
-      P.hp = Math.max(0, P.hp - 1); updateBars();
-      await wait(special ? 700 : 450);
-      if (P !== me) return;
-      if (P.hp <= 0) return ko();
-      nextQ();
-    } else {
-      st.wrong++; P.wrong++; P.combo = 0; save();
-      if (P.custom) P.queue.push(P.custom.questions.find((x) => x.text === q.text && String(x.answer) === q.answer) || q); // 答錯的題目等一下再考一次
-      btn.classList.add('wrong');
-      const [mv, fx] = pick(P.st.foeMoves || [['反擊', '💢']]);
-      banner(`${String(P.foe.icon).startsWith('svg:') ? '' : P.foe.icon + ' '}${P.foe.name}使出<b>「${mv}」</b>！`, 'foe');
-      await wait(200);
-      await strike('foe', fx, false);
-      if (P !== me) return;
-      if (P.boss) P.hearts--;
-      updateBars();
-      const lost = P.boss && P.hearts <= 0;
-      fb.innerHTML = `<div class="fb bad"><div class="fbh">😮 差一點！正確答案是 <b>${fmt(q.answer)}</b></div><div class="ex"><b>📖 解說</b><br>${fmt(q.explain)}</div><button class="btn gold" id="ok">${lost ? '結束戰鬥' : '看懂了，再來一招 ▶'}</button></div>`;
-      fb.querySelector('#ok').onclick = () => (lost ? finish(false) : nextQ());
-      setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'end' }), 50);
-    }
+    if (fb) fb.innerHTML = `<div class="fb good">🎉 ${good || pick(['答對了！', '太厲害了！', '好棒！', '完全正確！', '你好聰明！'])}</div>`;
+    await wait(250);
+    await strike('hero', fx, special, kind);
+    if (P !== me) return;
+    P.hp = Math.max(0, P.hp - 1); updateBars();
+    await wait(special ? 700 : 450);
+    if (P !== me) return;
+    if (P.hp <= 0) return ko();
+    nextQ();
+  }
+  // 答錯：妖怪反擊，這題等一下再考一次；bad 是解說（HTML）
+  async function exWrong(bad) {
+    P.busy = true;
+    const me = P, q = P.q, st = S.stats[P.r.id] || (S.stats[P.r.id] = { right: 0, wrong: 0 });
+    st.wrong++; P.wrong++; P.combo = 0; save();
+    if (P.custom) P.queue.push(q.src || q); // 答錯的題目等一下再考一次
+    const [mv, fx] = pick(P.st.foeMoves || [['反擊', '💢']]);
+    banner(`${String(P.foe.icon).startsWith('svg:') ? '' : P.foe.icon + ' '}${P.foe.name}使出<b>「${mv}」</b>！`, 'foe');
+    await wait(200);
+    await strike('foe', fx, false);
+    if (P !== me) return;
+    if (P.boss) P.hearts--;
+    updateBars();
+    const lost = P.boss && P.hearts <= 0, fb = $app.querySelector('#fb');
+    if (!fb) return;
+    fb.innerHTML = `<div class="fb bad">${bad}<button class="btn gold" id="ok">${lost ? '結束戰鬥' : '看懂了，再來一招 ▶'}</button></div>`;
+    fb.querySelector('#ok').onclick = () => (lost ? finish(false) : nextQ());
+    setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'end' }), 50);
   }
   async function ko() {
     const me = P;
@@ -1088,7 +1095,7 @@
       extra = `<div class="treasure sad">${r.boss.icon}</div><p>沒關係，再練習一下，一定可以打敗它！</p>`;
     } else if (P.custom) {
       title = `${P.custom.title}完成了！`;
-      extra = `<div class="treasure sad ko">${artHTML(P.foe.icon)}</div><p>${P.custom.questions.length} 題全部答對了！${P.wrong ? `（中間答錯 ${P.wrong} 次，都改過來了）` : '一次都沒錯，完美！'}</p>`;
+      extra = `<div class="treasure sad ko">${artHTML(P.foe.icon)}</div><p>${P.custom.questions.length} 題全部${P.custom.subject === 'english' ? '過關' : '答對'}了！${P.wrong ? `（中間答錯 ${P.wrong} 次，都改過來了）` : '一次都沒錯，完美！'}${P.skipped ? `<br>🗣️ 有 ${P.skipped} 句口說先跳過了，下次再念念看` : ''}</p>`;
     } else {
       title = `打敗了${P.foe.name}！`;
       extra = `<div class="treasure sad ko">${P.foe.icon}</div><p>答對 ${P.right} 題、答錯 ${P.wrong} 題${P.wrong === 0 ? '，完美！' : ''}</p>`;
@@ -1106,92 +1113,244 @@
   }
 
 
-  // ---------- 今日作業：英文手寫（家長指定，2026-12-17 起每天 2 題，Ivan 在自己的紙上照著寫） ----------
-  const WR_FONT = '"Chalkboard SE", "Comic Sans MS", "Comic Neue", "Andika", "Arial Rounded MT Bold", sans-serif';
-  const wrDone = (date) => { const st = dailyState(date); return st.wr || (st.wr = []); };
-  function wrRows(text, width) { // 量字型，算出四線格的位置，把句子排成好幾行
-    const c = document.createElement('canvas').getContext('2d');
-    let fs = Math.round(Math.max(34, Math.min(60, width / 11)));
-    const m = (font) => { c.font = font; };
-    m(`${fs}px ${WR_FONT}`);
-    const box = (s) => c.measureText(s);
-    const cap = box('H').actualBoundingBoxAscent || fs * 0.72, xh = box('x').actualBoundingBoxAscent || fs * 0.5, desc = box('gjpqy').actualBoundingBoxDescent || fs * 0.24;
-    const ls = fs * 0.05, gap = fs * 0.62, pad = 10;
-    const wW = (w) => box(w).width + ls * (w.length - 1);
-    const words = text.trim().split(/\s+/), rows = [];
-    let row = [], x = pad;
-    words.forEach((w) => { const ww = wW(w); if (row.length && x + ww > width - pad) { rows.push(row); row = []; x = pad; } row.push({ w, x, ww }); x += ww + gap; });
-    if (row.length) rows.push(row);
-    const top = fs * 0.3, base = top + cap, h = Math.ceil(base + desc + fs * 0.3);
-    return rows.map((r) => {
-      const ln = (y, cls) => `<line x1="0" x2="${width}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="${cls}"/>`;
-      return `<svg class="wrrow" viewBox="0 0 ${width} ${h}" width="${width}" height="${h}" aria-hidden="true">
-        ${ln(top, 'l1')}${ln(base - xh, 'l2')}${ln(base, 'l3')}${ln(base + desc, 'l4')}
-        ${r.map((o) => `<text x="${o.x.toFixed(1)}" y="${base.toFixed(1)}" font-size="${fs}" letter-spacing="${ls.toFixed(1)}" data-w="${esc(o.w)}">${esc(o.w)}</text>`).join('')}</svg>`;
-    }).join('');
+  // ---------- 英文闖關（家長指定，2026-12-18 起）：聽、說、讀、寫全部在 iPad 上，題型一直換（學多鄰國），邊答邊打妖怪 ----------
+  // 題目從 homework.english 自動產生：選擇題（questions）、配對（words，或從選擇題找單字）、排句子（items 的示範答案和 writing）、
+  // 聽句子排出來、念出來（items，語音辨識）、手寫（writing，一格寫一個字母，自動批改）。舊的日子也能玩。
+  const enWords = (s) => String(s).trim().split(/\s+/).map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '')).filter(Boolean);
+  const enEnd = (s) => (String(s).trim().match(/[.?!]+$/) || ['.'])[0];
+  const stripTags = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  function englishSet(hw) {
+    const mc = (hw.questions || []).map((x) => Object.assign({ kind: 'mc' }, x));
+    const sp = (hw.items || []).slice(0, 4).map((it) => ({ kind: 'speak', it })); // 很久以前的口說作業有 5～11 題，最多念 4 題
+    const wr = (hw.writing || []).map((it) => ({ kind: 'write', it }));
+    const seen = new Set(), pool = [];
+    const add = (en, zh, emoji) => { en = hwFill(en); const n = enWords(en).length; if (n >= 3 && n <= 10 && !seen.has(en)) { seen.add(en); pool.push({ en, zh: hwFill(zh || ''), emoji: emoji || '' }); } };
+    (hw.items || []).forEach((it) => it.lines.forEach((l) => (l.options || [l]).forEach((o) => add(o.en, o.zh, String(o.pick || '').split(' ')[0]))));
+    (hw.writing || []).forEach((w) => add(w.en, w.zh, w.emoji));
+    const bag = shuffle(pool.slice());
+    const words = [...new Set(pool.flatMap((x) => enWords(x.en)))];
+    const tiles = (x, extra) => {
+      const mine = new Set(enWords(x.en).map((w) => w.toLowerCase()));
+      return { kind: x.kind, en: x.en, zh: x.zh, emoji: x.emoji, extra: shuffle(words.filter((w) => !mine.has(w.toLowerCase()) && w !== 'I')).slice(0, extra) };
+    };
+    const build = bag.slice(0, 2).map((x) => tiles(Object.assign({ kind: 'build' }, x), 2));
+    const listen = bag.slice(2, 3).map((x) => tiles(Object.assign({ kind: 'listen' }, x), 1));
+    // 配對的單字：老師給的 words 優先，不夠就從選擇題找（「mountain 是什麼意思？」、「看圖選單字」）
+    let pairs = (hw.words || []).map((w) => ({ en: w.en, zh: [w.emoji, w.zh].filter(Boolean).join(' ') }));
+    if (pairs.length < 3) (hw.questions || []).forEach((q) => {
+      const vis = stripTags(q.visual || '');
+      if (q.say && /^[a-z]+( [a-z]+)?$/i.test(q.say) && /^[\u4e00-\u9fff]{1,6}$/.test(String(q.answer))) pairs.push({ en: q.say, zh: String(q.answer) });
+      else if (/看圖/.test(q.text) && /^[a-z]+$/i.test(String(q.answer)) && vis && !/[A-Za-z0-9\u4e00-\u9fff]/.test(vis) && [...vis].length <= 4) pairs.push({ en: String(q.answer), zh: vis });
+    });
+    pairs = pairs.filter((p, i) => pairs.findIndex((o) => o.en.toLowerCase() === p.en.toLowerCase()) === i).slice(0, 5);
+    const match = pairs.length >= 3 ? [{ kind: 'match', pairs }] : [];
+    // 排順序：選擇題和其他題型交錯，手寫放後面一點
+    const other = [build[0], ...match, sp[0], ...listen, wr[0], build[1], sp[1], wr[1], ...sp.slice(2), ...wr.slice(2)].filter(Boolean);
+    const out = [];
+    while (mc.length || other.length) { if (mc.length) out.push(mc.shift()); if (other.length) out.push(other.shift()); }
+    return out;
   }
-  function showWriting(k) {
-    hush(); P = null;
-    const W = DAY.data.homework.english.writing, n = W.length, done = wrDone(DAY.date);
-    if (k >= n) return showWritingDone();
-    const it = W[k];
-    $app.innerHTML = `
-      <section class="hw wr" style="--c:#3f6fe0">
-        <header class="ptop"><button class="icon" id="wrx" title="回今日任務">✕</button><span class="pt">✍️ 英文手寫</span><span class="cnt">${k + 1}/${n}</span></header>
-        <div class="hwprog">${W.map((_, j) => `<i class="${done.includes(j) ? 'did' : ''} ${j === k ? 'now' : ''}" data-j="${j}"></i>`).join('')}</div>
-        <div class="hwnote"><span class="hwhero">${S.player.avatar}</span><span>📝 拿出紙和鉛筆，照著下面的句子寫一次！<br>先聽一聽，再一個字一個字慢慢寫。</span></div>
-        <div class="card wrcard">
-          <div class="hwnum">W${k + 1}</div>${it.emoji ? `<div class="wremo">${esc(it.emoji)}</div>` : ''}
-          <div class="wrpaper" id="wrp"></div>
-          <div class="zh">${esc(it.zh)}</div>
-          <div class="hwbtns"><button class="hb" id="wrsay">🔊 聽</button><button class="hb" id="wrslow">🐢 慢慢念</button></div>
-          <div class="wrtip">👆 點上面的一個字，聽它怎麼拼</div>
+  const englishCount = (hw) => englishSet(hw).length;
+  function startEnglish() {
+    const hw = DAY.data.homework.english, cfg = DAILY_FOES.english, sb = SUBJECTS.find((x) => x.id === cfg.subject);
+    setSub(cfg.subject);
+    const title = '英文闖關', questions = englishSet(hw);
+    startLevel(null, 0, {
+      date: DAY.date, subject: 'english', title, questions,
+      r: { id: `daily-${DAY.date}-english`, name: title, icon: '🔤', color: SUBJ.english.color, levels: [`${title}・${dateLabel(DAY.date)}`] },
+      ...battleSetup(hw.battle, sb.story.regions[cfg.region], cfg.foe),
+      ally: pickAlly(hw.battle && hw.battle.ally, DAY.date, 'english'),
+    });
+  }
+  const EX_HEAD = { build: ['🧩', '排排看：用英文怎麼說？'], listen: ['👂', '聽聽看，排出你聽到的句子'], match: ['🔗', '配對：英文和意思連起來'], speak: ['🗣️', '回答問題，大聲念出來'], write: ['✍️', '寫寫看：一格寫一個字母'] };
+  function renderEx(q, qa) {
+    const [ic, head] = EX_HEAD[q.kind];
+    qa.innerHTML = `<div class="exk"><span>${ic}</span>${head}</div><div id="exb"></div><div id="fb"></div>`;
+    ({ build: exBuild, listen: exBuild, match: exMatch, speak: exSpeak, write: exWrite })[q.kind](q, qa.querySelector('#exb'));
+  }
+  function exBuild(q, box) {
+    const target = enWords(q.en), listen = q.kind === 'listen';
+    const bank = shuffle(target.concat(q.extra || []).map((w, i) => ({ w, i })));
+    box.innerHTML = `
+      <div class="card excard">
+        ${listen ? `<div class="exlisten"><button class="bigsay" id="say">🔊</button><button class="hb" id="slow">🐢 慢慢念</button></div>`
+          : `<div class="exzh">${q.emoji ? `<span class="exemo">${esc(q.emoji)}</span>` : ''}${esc(q.zh)}</div><button class="icon read" id="say" title="聽英文">🔊</button>`}
+      </div>
+      <div class="tans" id="ans"></div>
+      <div class="tbank" id="bank">${bank.map((t, k) => `<button class="tile" data-k="${k}">${esc(t.w)}</button>`).join('')}</div>
+      <div class="exbtns"><button class="btn gold" id="chk" disabled>✔ 檢查</button></div>`;
+    const ans = box.querySelector('#ans'), chk = box.querySelector('#chk'), order = [];
+    const say = (r) => speak(q.en, 'en', r);
+    box.querySelector('#say').onclick = () => say();
+    if (listen) { box.querySelector('#slow').onclick = () => say(0.55); setTimeout(say, 400); }
+    const redraw = () => {
+      ans.innerHTML = order.map((k) => `<button class="tile in" data-k="${k}">${esc(bank[k].w)}</button>`).join('') + (order.length ? `<span class="tend">${esc(enEnd(q.en))}</span>` : '<span class="tph">點下面的字，排成句子</span>');
+      box.querySelectorAll('#bank .tile').forEach((b) => b.classList.toggle('used', order.includes(+b.dataset.k)));
+      ans.querySelectorAll('.tile').forEach((b) => b.onclick = () => { if (P.busy) return; order.splice(order.indexOf(+b.dataset.k), 1); beep('tap'); redraw(); });
+      chk.disabled = !order.length;
+    };
+    box.querySelectorAll('#bank .tile').forEach((b) => b.onclick = () => {
+      const k = +b.dataset.k; if (P.busy || order.includes(k)) return;
+      order.push(k); beep('tap'); if (!listen) speak(bank[k].w, 'en'); redraw();
+    });
+    redraw();
+    chk.onclick = () => {
+      if (P.busy) return;
+      const got = order.map((k) => bank[k].w.toLowerCase()).join(' '), ok = got === target.map((w) => w.toLowerCase()).join(' ');
+      box.querySelectorAll('.tile').forEach((b) => { b.disabled = true; });
+      chk.disabled = true;
+      say();
+      if (ok) { ans.classList.add('ok'); exRight(`答對了！<div class="exsent">${esc(q.en)}</div>`); }
+      else { ans.classList.add('no'); exWrong(`<div class="fbh">😮 差一點！正確的句子是：</div><div class="ex"><div class="exsent">${esc(q.en)}</div>${q.zh ? esc(q.zh) : ''}</div>`); }
+    };
+  }
+  function exMatch(q, box) {
+    const L = shuffle(q.pairs.map((p, i) => ({ t: p.en, i }))), Rt = shuffle(q.pairs.map((p, i) => ({ t: p.zh, i })));
+    box.innerHTML = `<div class="mgrid"><div class="mcol">${L.map((x) => `<button class="mt en" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>
+      <div class="mcol">${Rt.map((x) => `<button class="mt zh" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`;
+    let sel = null, left = q.pairs.length, miss = 0;
+    box.querySelectorAll('.mt').forEach((b) => b.onclick = () => {
+      if (P.busy || b.classList.contains('done')) return;
+      if (b.classList.contains('en')) speak(b.textContent, 'en');
+      if (!sel || sel.classList.contains('en') === b.classList.contains('en')) { if (sel) sel.classList.remove('on'); sel = b; b.classList.add('on'); beep('tap'); return; }
+      const a = sel; sel = null; a.classList.remove('on');
+      if (a.dataset.i === b.dataset.i) {
+        [a, b].forEach((x) => x.classList.add('done')); beep('good'); left--;
+        if (!left) exRight(miss ? '全部配好了！' : '全部配對成功，一次都沒錯！');
+      } else {
+        miss++; beep('bad');
+        [a, b].forEach((x) => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
+      }
+    });
+  }
+
+  // 念出來：先選自己的答案，再對著 iPad 念，用語音辨識檢查
+  const SR_MSG = {
+    unsupported: '這個瀏覽器不能聽你念。請用 iPad 的 Safari 打開，念給爸爸媽媽聽。',
+    'not-allowed': '麥克風沒有打開。請爸爸媽媽到 iPad 的「設定 → Safari → 麥克風」選「允許」，再重新整理一次。',
+    'service-not-allowed': 'iPad 的聽寫沒有打開。請爸爸媽媽到「設定 → 一般 → 鍵盤」打開「啟用聽寫」（或用 Safari 打開，不要用主畫面的捷徑）。',
+    'audio-capture': '找不到麥克風，請確認沒有被別的 App 使用。',
+    network: '網路不穩，語音辨識連不上，等一下再試。',
+  };
+  function exSpeak(q, box) {
+    const it = q.it, lines = it.lines.map((l) => l.options || [l]);
+    const pick = lines.map(() => -1);
+    let li = 0, tries = 0;
+    const draw = () => {
+      const opts = lines[li], pi = opts.length === 1 ? 0 : pick[li], o = pi >= 0 ? opts[pi] : null;
+      box.innerHTML = `
+        <div class="card excard">
+          <button class="icon read" id="sayq" title="聽問題">🔊</button>
+          <div class="qt en">${esc(it.q)}</div><div class="zh">${esc(it.zh)}</div>
         </div>
-        <div class="wrcheck"><div class="hwlbl">✅ 寫完了嗎？自己檢查一下（點一下打勾）</div>
-          ${['第一個字母要<b>大寫</b>', '字和字中間要<b>空一格</b>', '最後有<b>句點 .</b> 或<b>問號 ?</b> 嗎？', '<b>b d h k l t</b> 寫高高的，<b>g j p q y</b> 尾巴往下'].map((t, j) => `<button class="wrck" data-c="${j}"><i></i><span>${t}</span></button>`).join('')}
-        </div>
-        <div class="hwnav">
-          <button class="btn" id="prev" ${k === 0 ? 'disabled' : ''}>◀ 上一題</button>
-          <button class="btn gold" id="next">${done.includes(k) ? '下一題 ▶' : '✅ 寫好了！'}</button>
-        </div>
-      </section>`;
-    window.scrollTo(0, 0);
-    const wrp = $app.querySelector('#wrp');
-    const draw = () => { wrp.innerHTML = wrRows(it.en, Math.max(260, Math.floor(wrp.clientWidth))); bindWords(); };
-    const bindWords = () => wrp.querySelectorAll('text').forEach((t) => t.onclick = () => {
-      wrp.querySelectorAll('text.on').forEach((x) => x.classList.remove('on')); t.classList.add('on');
-      const w = t.dataset.w.replace(/[^A-Za-z']/g, ''); if (!w) return;
+        ${opts.length > 1 ? `<div class="hwlbl exlbl">👇 選一個你的答案${lines.length > 1 ? `（第 ${li + 1} 句，共 ${lines.length} 句）` : ''}</div><div class="picks">${opts.map((x, j) => `<button class="pick ${j === pi ? 'on' : ''}" data-j="${j}">${x.pick}</button>`).join('')}</div>` : ''}
+        ${o ? `<div class="card excard spk">
+          <div class="spsent" id="sent">${enWords(hwFill(o.en)).length ? hwFill(o.en).trim().split(/\s+/).map((w) => `<span>${esc(w)}</span>`).join(' ') : ''}</div>
+          <div class="zh">${esc(hwFill(o.zh))}</div>
+          <div class="hwbtns"><button class="hb" id="say">🔊 聽</button><button class="hb" id="slow">🐢 慢慢念</button></div>
+          <button class="mic" id="mic">🎤<b>按一下，念出來</b></button>
+          <div class="sphear" id="hear"></div>
+          <div class="exbtns" id="more"></div>
+        </div>` : ''}`;
+      box.querySelector('#sayq').onclick = () => speak(it.q.replace(/ \/ /g, ', or '), 'en');
+      box.querySelectorAll('.pick').forEach((b) => b.onclick = () => { if (P.busy) return; pick[li] = +b.dataset.j; tries = 0; beep('tap'); draw(); speak(hwFill(lines[li][pick[li]].en), 'en'); });
+      if (!o) return;
+      const en = hwFill(o.en), hear = box.querySelector('#hear'), mic = box.querySelector('#mic'), more = box.querySelector('#more');
+      box.querySelector('#say').onclick = () => speak(en, 'en');
+      box.querySelector('#slow').onclick = () => speak(en, 'en', 0.55);
+      const passLine = (msg) => {
+        li++; tries = 0;
+        if (li < lines.length) { beep('good'); hear.innerHTML = `<b class="good">👍 ${msg}</b>`; setTimeout(() => { if (P && P.q === q) { draw(); } }, 900); return; }
+        exRight(msg);
+      };
+      const selfCheck = (why) => { // 不能用語音辨識：念給爸爸媽媽聽，自己按完成
+        hear.innerHTML = `<span class="spwarn">${why}</span>`;
+        mic.style.display = 'none';
+        more.innerHTML = '<button class="btn gold" id="selfok">✅ 我念好了</button>';
+        more.querySelector('#selfok').onclick = () => { if (!P.busy) passLine('念得很好！'); };
+      };
+      if (!window.SR || !SR.ok()) { selfCheck(SR_MSG.unsupported); return; }
+      mic.onclick = async () => {
+        if (P.busy || mic.classList.contains('on')) return;
+        hush(); mic.classList.add('on'); mic.querySelector('b').textContent = '我在聽…請念';
+        hear.innerHTML = '<span class="dim">👂 …</span>';
+        const r = await SR.listen({ expected: en, onInterim: (t) => { hear.innerHTML = `<span class="dim">👂 ${esc(t)}</span>`; } });
+        if (!P || P.q !== q || !mic.isConnected) return;
+        mic.classList.remove('on'); mic.querySelector('b').textContent = '再念一次';
+        if (SR_MSG[r.error]) { selfCheck(SR_MSG[r.error]); return; }
+        const sc = SR.score(en, r.alts);
+        box.querySelectorAll('#sent span').forEach((s, k) => { s.className = sc.words[k] && sc.words[k].ok ? 'ok' : 'no'; });
+        if (sc.pass) { passLine(sc.ratio >= 1 ? '念得好標準！' : '念得很好！'); return; }
+        tries++; beep('bad');
+        hear.innerHTML = r.alts.length ? `我聽到：「${esc(r.alts[0])}」<br><b class="bad">紅色的字再念清楚一點喔！</b>` : '<b class="bad">沒有聽到聲音，靠近 iPad 大聲一點念！</b>';
+        if (tries >= 2 && !more.innerHTML) {
+          more.innerHTML = '<button class="btn" id="skip">⏭️ 先跳過</button>';
+          more.querySelector('#skip').onclick = () => { if (P.busy) return; P.skipped = (P.skipped || 0) + 1; passLine('沒關係，下次再念！'); };
+        }
+      };
+    };
+    draw();
+    setTimeout(() => { if (P && P.q === q) speak(it.q.replace(/ \/ /g, ', or '), 'en'); }, 400);
+  }
+
+  // 手寫：一格寫一個字母（四線格），寫好了按檢查，用 js/handwriting.js 批改；寫錯的格子變紅色重寫，三次還不對就先過關
+  function exWrite(q, box) {
+    const it = q.it, toks = it.en.trim().split(/\s+/);
+    box.innerHTML = `
+      <div class="card excard">
+        <button class="icon read" id="say" title="聽句子">🔊</button>
+        <div class="exzh">${it.emoji ? `<span class="exemo">${esc(it.emoji)}</span>` : ''}${esc(it.zh)}</div>
+        <div class="wrmodel" id="model">${toks.map((w) => `<span>${esc(w)}</span>`).join(' ')}</div>
+        <div class="wrtip">👆 點上面的字可以聽它怎麼拼</div>
+      </div>
+      <div class="wrcells" id="cells">${toks.map((w, wi) => `<span class="ww">${[...w].map((ch) => /[A-Za-z]/.test(ch) ? `<canvas class="wc" data-ch="${ch}" data-w="${wi}"></canvas>` : `<span class="wp">${esc(ch)}</span>`).join('')}</span>`).join('')}</div>
+      <div class="wrmsg" id="wmsg">${HW.penSeen ? '' : '✏️ 用觸控筆或手指，一格寫一個字母'}</div>
+      <div class="wrtools"><button class="hb" id="undo">↩️ 擦掉一筆</button><button class="hb" id="wipe">🧽 全部擦掉</button><button class="hb" id="hint">💡 提示</button></div>
+      <div class="exbtns"><button class="btn gold" id="chk">✔ 寫好了</button></div>`;
+    const touched = [], msg = box.querySelector('#wmsg');
+    const cells = [...box.querySelectorAll('.wc')].map((cv) => {
+      const c = HW.cell(cv, { onChange: (st) => { const i = touched.indexOf(st); if (i >= 0) touched.splice(i, 1); if (st.strokes.length) touched.push(st); cv.classList.remove('bad', 'ok'); } });
+      c.ch = cv.dataset.ch; c.cv = cv; return c;
+    });
+    let tries = 0;
+    HW.load().catch(() => {});
+    const say = (r) => speak(it.en, 'en', r);
+    box.querySelector('#say').onclick = () => say();
+    box.querySelectorAll('#model span').forEach((s) => s.onclick = () => {
+      const w = s.textContent.replace(/[^A-Za-z']/g, ''); if (!w) return;
       speak(`${w}. ${w.replace(/'/g, '').toUpperCase().split('').join('. ')}. ${w}.`, 'en', 0.55);
     });
-    draw();
-    let rt = 0; window.onresize = () => { if (!document.body.contains(wrp)) { window.onresize = null; return; } clearTimeout(rt); rt = setTimeout(draw, 150); };
-    $app.querySelector('#wrsay').onclick = () => speak(it.en, 'en');
-    $app.querySelector('#wrslow').onclick = () => speak(it.en, 'en', 0.55);
-    $app.querySelectorAll('.wrck').forEach((b) => b.onclick = () => { beep('tap'); b.classList.toggle('on'); });
-    $app.querySelectorAll('.hwprog i').forEach((b) => b.onclick = () => showWriting(+b.dataset.j));
-    $app.querySelector('#wrx').onclick = () => { window.onresize = null; showHome(); };
-    $app.querySelector('#prev').onclick = () => showWriting(k - 1);
-    $app.querySelector('#next').onclick = () => {
-      if (!done.includes(k)) { done.push(k); save(); beep('good'); confetti(12); }
-      const next = W.findIndex((_, j) => j > k && !done.includes(j));
-      setTimeout(() => showWriting(next >= 0 ? next : (done.length >= n ? n : k + 1)), 350);
+    box.querySelector('#undo').onclick = () => { const c = touched[touched.length - 1]; if (c) c.undo(); };
+    box.querySelector('#wipe').onclick = () => { if (confirm('全部擦掉重寫嗎？')) cells.forEach((c) => c.clear()); };
+    box.querySelector('#hint').onclick = () => { beep('tap'); cells.forEach((c) => { if (!c.cv.classList.contains('ok')) c.hint(c.ghost ? '' : c.ch); }); };
+    box.querySelector('#chk').onclick = async () => {
+      if (P.busy) return;
+      const empty = cells.filter((c) => !c.strokes.length).length;
+      if (empty) { beep('bad'); msg.innerHTML = `<b class="bad">還有 ${empty} 格沒寫喔！</b>`; cells.forEach((c) => c.cv.classList.toggle('bad', !c.strokes.length)); return; }
+      P.busy = true;
+      let model = true;
+      try { await HW.load(); } catch (e) { model = false; }
+      if (!P || P.q !== q) return;
+      let bad = 0, small = 0, big = 0;
+      cells.forEach((c) => {
+        const j = model ? HW.judge(c, c.ch) : { ok: true };
+        c.cv.classList.toggle('ok', j.ok); c.cv.classList.toggle('bad', !j.ok); c.mark(j.ok ? '#2e7d32' : '#d32f2f');
+        if (!j.ok) { bad++; if (j.why === 'small') small++; if (j.why === 'big') big++; }
+      });
+      tries++;
+      if (!bad) { say(); exRight(`寫得好漂亮！<div class="exsent">${esc(it.en)}</div>`); return; }
+      P.busy = false;
+      if (tries >= 3) { // 三次還不對：先過關，別卡住
+        P.busy = true; say();
+        exRight(`很努力！紅色的字母下次再寫好看一點<div class="exsent">${esc(it.en)}</div>`); return;
+      }
+      beep('bad');
+      if (tries >= 2) cells.forEach((c) => { if (c.cv.classList.contains('bad')) c.hint(c.ch); });
+      msg.innerHTML = `<b class="bad">紅色的 ${bad} 個字母再寫一次！</b>${small ? '<br>小寫字母要寫<b>小一點</b>（從虛線開始）' : ''}${big ? '<br>大寫字母要寫<b>大一點</b>（從最上面的線開始）' : ''}${tries >= 2 ? '<br>💡 照著淡淡的字描描看' : '<br>點一下紅色的格子，擦掉重寫'}`;
     };
-    setTimeout(() => speak(it.en, 'en'), 300);
-  }
-  function showWritingDone() {
-    window.onresize = null;
-    const W = DAY.data.homework.english.writing;
-    beep('win'); confetti(36);
-    $app.innerHTML = `
-      <section class="result hwdone" style="--c:#3f6fe0">
-        <div class="hero-big">${S.player.avatar}</div>
-        <h2>英文手寫完成！</h2>
-        <p>${esc(S.player.name)}，寫得真棒！拿給爸爸媽媽看看吧 ✍️</p>
-        <div class="hwlist"><b>📋 今天寫的句子（爸爸媽媽可以對照檢查）：</b><ol>${W.map((it, k) => `<li><div class="lq">${k + 1}. ${esc(it.en)}</div><div class="la">${esc(it.zh)}</div></li>`).join('')}</ol></div>
-        <div class="rbtns"><button class="btn" id="again">🔁 再看一次</button><button class="btn gold" id="back">📅 回今日任務</button></div>
-      </section>`;
-    $app.querySelector('#again').onclick = () => showWriting(0);
-    $app.querySelector('#back').onclick = () => showHome();
+    // 點一下寫錯（紅色）的格子：擦掉重寫
+    cells.forEach((c) => c.cv.addEventListener('pointerdown', () => { if (c.cv.classList.contains('bad') && c.color === '#d32f2f') { c.strokes.length = 0; c.mark(''); } }, true));
+    setTimeout(() => { if (P && P.q === q) say(); }, 400);
   }
 
   // ---------- 今日作業（英文口說：先自己回答 → 看答案跟著念 → 錄音保存、分享給老師） ----------

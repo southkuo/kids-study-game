@@ -79,6 +79,7 @@ function checkEnglish(where, dir, hw) {
     });
     hw.items.forEach((it, i) => { const k = String(it.q || '').trim().toLowerCase(); if (used.has(k)) err(`${where} Q${i + 1}`, `「${it.q}」${used.get(k)} 已經出過了，口說題每天要不同`); });
     if (day >= '2026-12-17') checkWriting(where, day, hw.writing);
+    checkWords(where, day, hw.words);
   } else if (day >= '2026-11-10') { if (hw.items.length !== 5) err(where, `題數 ${hw.items.length}，英文口說作業固定 5 題`); }
   else if (hw.items.length < 5 || hw.items.length > 15) err(where, `題數 ${hw.items.length}，應該在 5～15 題之間`);
   hw.items.forEach((it, i) => {
@@ -121,6 +122,22 @@ function checkWriting(where, day, W) {
     if (used.has(en.toLowerCase())) err(w, `「${en}」${used.get(en.toLowerCase())} 已經寫過了，換一句`);
   });
   if (W.length === 2 && isStr(W[0].en) && W[0].en.trim() === String(W[1].en).trim()) err(where, '兩題手寫的句子一樣');
+}
+
+function checkWords(where, day, W) {
+  // 英文闖關的配對題（2026-12-18 起）：今天的單字 4～6 組
+  if (W == null) { if (day >= '2026-12-19') warn(where, '沒有 words（配對題用的單字 4～6 組），遊戲會少一種題型'); return; }
+  if (!Array.isArray(W) || W.length < 3 || W.length > 6) return err(where, 'words 要是 3～6 組單字（建議 4～6 組）');
+  const seen = new Set();
+  W.forEach((it, i) => {
+    const w = `${where} 單字 ${i + 1}`;
+    if (!it || !isStr(it.en) || !isStr(it.zh)) return err(w, '需要 en（英文單字或片語）和 zh（中文意思）');
+    if (!/^[A-Za-z][A-Za-z' -]*$/.test(it.en.trim()) || it.en.trim().split(/\s+/).length > 3) err(w, `en 只能是 1～3 個英文字：${it.en}`);
+    if (it.zh.length > 8) err(w, `zh 太長（最多 8 個字），配對按鈕放不下：${it.zh}`);
+    if (it.emoji != null && (typeof it.emoji !== 'string' || it.emoji.length > 8)) err(w, 'emoji 只能放 1 個 emoji');
+    if (seen.has(it.en.trim().toLowerCase())) err(w, `「${it.en}」重複了`);
+    seen.add(it.en.trim().toLowerCase());
+  });
 }
 
 function checkLesson(where, dir, ls) {
