@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-19",
+  "theme": "週末複習：熱鬧的夜市",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "本週複習：巴字家族、量詞、部首（禾、米、宀）、同音字、主字家族、短文閱讀",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "akaba",
+        "foe": {
+          "name": "提燈妖怪",
+          "icon": "svg:chochin"
+        },
+        "foeMoves": [
+          [
+            "鬼火燈籠",
+            "🏮"
+          ],
+          [
+            "百鬼夜行",
+            "👻"
+          ],
+          [
+            "提燈妖術",
+            "🔮"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「爬」的部首是哪一個？",
+          "options": [
+            "爪",
+            "巴",
+            "木"
+          ],
+          "answer": "爪",
+          "visual": "<div style=\"font-size:40px\">🐛🌿</div>",
+          "explain": "「爬」左下的「<b>爪</b>」是部首，爪就是手腳的爪子。爬的時候要用手腳抓著，所以和爪有關。<br>右邊的「巴」是幫忙念音的部分。"
+        },
+        {
+          "text": "選出正確的字：<br>小樂（　）書包放在桌上。",
+          "options": [
+            "把",
+            "爸",
+            "吧"
+          ],
+          "answer": "把",
+          "say": "小樂把書包放在桌上。",
+          "visual": "<div style=\"font-size:40px\">🎒➡️🪑</div>",
+          "explain": "用手拿東西、放東西，要用提手旁的「<b>把</b>」。<br>爸是爸爸的爸，吧是說話時的「好吧」。"
+        },
+        {
+          "text": "一（　）帽子<br>（　）裡要填哪一個量詞？",
+          "options": [
+            "頂",
+            "條",
+            "面"
+          ],
+          "answer": "頂",
+          "say": "一頂帽子",
+          "visual": "<div style=\"font-size:40px\">🧢</div>",
+          "explain": "帽子戴在頭頂上，所以說「一<b>頂</b>帽子」。<br>「條」用在長長的東西，像一條魚；「面」用在平平的東西，像一面鏡子。"
+        },
+        {
+          "text": "哪一個字是禾字旁？",
+          "options": [
+            "秋",
+            "粉",
+            "糖"
+          ],
+          "answer": "秋",
+          "explain": "「<b>秋</b>」左邊是禾字旁，禾就是稻子，秋天是稻子成熟的季節。<br>「粉」和「糖」左邊是米字旁。"
+        },
+        {
+          "text": "哪一個字上面是寶蓋頭（宀）？",
+          "options": [
+            "室",
+            "別",
+            "到"
+          ],
+          "answer": "室",
+          "visual": "<div style=\"font-size:40px\">🏫</div>",
+          "explain": "「<b>室</b>」上面是寶蓋頭，寶蓋頭像屋頂，教室就是房子裡的房間。<br>「別」和「到」右邊是立刀旁（刂）。"
+        },
+        {
+          "text": "選出正確的字：<br>我（　）經寫完功課了。",
+          "options": [
+            "已",
+            "以"
+          ],
+          "answer": "已",
+          "say": "我已經寫完功課了。",
+          "explain": "「<b>已</b>經」表示事情做完了，要用「已」。<br>「以」用在「可以」「以後」。"
+        },
+        {
+          "text": "選出正確的字：<br>上課鐘響了，大家趕快（　）好。",
+          "options": [
+            "坐",
+            "座"
+          ],
+          "answer": "坐",
+          "say": "上課鐘響了，大家趕快坐好。",
+          "visual": "<div style=\"font-size:40px\">🔔🪑</div>",
+          "explain": "「<b>坐</b>好」是一個動作，要用「坐」。<br>有「广」的「座」是東西，像「座位」。"
+        },
+        {
+          "text": "選出正確的字：<br>廟口有兩根紅色的大（　）子。",
+          "options": [
+            "柱",
+            "住",
+            "注"
+          ],
+          "answer": "柱",
+          "say": "廟口有兩根紅色的大柱子。",
+          "visual": "<div style=\"font-size:40px\">⛩️</div>",
+          "explain": "撐住屋頂的又高又粗的東西是「<b>柱</b>子」，以前常用木頭做，所以是木字旁。<br>住是住在家裡的住，注是注意的注。"
+        },
+        {
+          "text": "讀一讀短文：<br>小安在夜市買了什麼？",
+          "options": [
+            "烤玉米",
+            "熱豆漿",
+            "棉花糖"
+          ],
+          "answer": "烤玉米",
+          "say": "星期六晚上，小安和媽媽去逛夜市。夜市裡有好多攤子，小安買了一支烤玉米。因為天氣很冷，媽媽買了兩杯熱豆漿，她們一邊走一邊喝，身體都暖起來了。 小安在夜市買了什麼？",
+          "visual": "<div class=\"passage\">星期六晚上，小安和媽媽去逛夜市。夜市裡有好多攤子，小安買了一支烤玉米。因為天氣很冷，媽媽買了兩杯熱豆漿，她們一邊走一邊喝，身體都暖起來了。</div>",
+          "explain": "短文說「小安買了一支<b>烤玉米</b>」。<br>熱豆漿是媽媽買的，棉花糖短文裡沒有說。"
+        },
+        {
+          "text": "讀一讀短文：<br>媽媽<b>為什麼</b>買熱豆漿？",
+          "options": [
+            "因為天氣很冷",
+            "因為小安口渴了",
+            "因為豆漿很便宜"
+          ],
+          "answer": "因為天氣很冷",
+          "say": "星期六晚上，小安和媽媽去逛夜市。夜市裡有好多攤子，小安買了一支烤玉米。因為天氣很冷，媽媽買了兩杯熱豆漿，她們一邊走一邊喝，身體都暖起來了。 媽媽為什麼買熱豆漿？",
+          "visual": "<div class=\"passage\">星期六晚上，小安和媽媽去逛夜市。夜市裡有好多攤子，小安買了一支烤玉米。因為天氣很冷，媽媽買了兩杯熱豆漿，她們一邊走一邊喝，身體都暖起來了。</div>",
+          "explain": "短文說「<b>因為天氣很冷</b>，媽媽買了兩杯熱豆漿」。看到「因為」，後面就是原因。<br>喝了熱豆漿，身體就暖起來了。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "本週複習：長度換算和加減、加減互逆、再過多久、乘法規律、三位數連減、錢幣",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "化狸",
+          "icon": "svg:tanuki"
+        },
+        "foeMoves": [
+          [
+            "化狸變身術",
+            "🍃"
+          ],
+          [
+            "肚皮鼓・咚咚咚",
+            "🥁"
+          ],
+          [
+            "竹葉飛鏢",
+            "🎋"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "2 公尺 5 公分 = 幾公分？",
+          "options": [
+            "205 公分",
+            "250 公分",
+            "25 公分",
+            "2005 公分"
+          ],
+          "answer": "205 公分",
+          "explain": "1 公尺 = 100 公分，2 公尺 = 200 公分。<br>200 公分 + 5 公分 = <b>205 公分</b>。"
+        },
+        {
+          "text": "9 × 4 和哪一個一樣大？",
+          "options": [
+            "4 × 9",
+            "9 × 5",
+            "4 + 9"
+          ],
+          "answer": "4 × 9",
+          "explain": "乘法的兩個數交換位置，答案不變。<br>9 × 4 = 36，<b>4 × 9</b> 也是 36。<br>9 × 5 = 45，4 + 9 = 13，都不一樣。"
+        },
+        {
+          "text": "7 × 6 = 42，那麼 7 × 7 = ？",
+          "options": [
+            "49",
+            "48",
+            "43",
+            "35"
+          ],
+          "answer": "49",
+          "explain": "7 × 7 比 7 × 6 多「一組 7」。<br>42 + 7 = <b>49</b>，口訣「七七四十九」。"
+        },
+        {
+          "text": "□ + 236 = 500<br>□ 是多少？",
+          "options": [
+            "264",
+            "736",
+            "274",
+            "364"
+          ],
+          "answer": "264",
+          "explain": "要找 □，用 500 減掉 236：500 − 236 = <b>264</b>。<br>驗算：264 + 236 = 500 ✔️"
+        },
+        {
+          "text": "1 公尺 40 公分 + 85 公分 = ？",
+          "options": [
+            "2 公尺 25 公分",
+            "1 公尺 25 公分",
+            "2 公尺 35 公分",
+            "2 公尺 15 公分"
+          ],
+          "answer": "2 公尺 25 公分",
+          "explain": "40 公分 + 85 公分 = 125 公分，100 公分換成 1 公尺，剩 25 公分。<br>1 公尺 + 1 公尺 = 2 公尺，答案是 <b>2 公尺 25 公分</b>。"
+        },
+        {
+          "text": "現在是 5 時 50 分，夜市還要再過 25 分才開始。<br>夜市幾時幾分開始？",
+          "options": [
+            "6 時 15 分",
+            "5 時 75 分",
+            "6 時 25 分",
+            "5 時 15 分"
+          ],
+          "answer": "6 時 15 分",
+          "visual": "<div style=\"font-size:40px\">🕔🏮</div>",
+          "explain": "5 時 50 分再過 10 分是 6 時整，25 分還剩 15 分。<br>6 時再過 15 分是 <b>6 時 15 分</b>。60 分就要進位成 1 小時，不能寫 5 時 75 分。"
+        },
+        {
+          "text": "一條緞帶長 3 公尺 60 公分，剪掉 1 公尺 75 公分。<br>還剩多長？",
+          "options": [
+            "1 公尺 85 公分",
+            "2 公尺 15 公分",
+            "2 公尺 85 公分",
+            "1 公尺 15 公分"
+          ],
+          "answer": "1 公尺 85 公分",
+          "visual": "<div style=\"font-size:40px\">🎀✂️</div>",
+          "explain": "60 公分不夠減 75 公分，向公尺借 1 公尺（100 公分）：160 − 75 = 85 公分。<br>3 公尺借走 1 公尺剩 2 公尺，2 − 1 = 1 公尺，答案是 <b>1 公尺 85 公分</b>。"
+        },
+        {
+          "text": "夜市的攤子準備了 300 支棉花糖，第一小時賣出 128 支，第二小時賣出 95 支。<br>還剩幾支？",
+          "options": [
+            "77 支",
+            "87 支",
+            "177 支",
+            "223 支"
+          ],
+          "answer": "77 支",
+          "visual": "<div style=\"font-size:40px\">🍭🍭🍭</div>",
+          "explain": "300 − 128 = 172，172 − 95 = <b>77</b>，還剩 77 支。<br>223 支是兩個小時一共賣出的數量，不是剩下的。"
+        },
+        {
+          "text": "一碗湯圓 40 元，媽媽買了 2 碗，付了 100 元。<br>可以找回多少元？<br><span style=\"color:#e67e22\">💡 提示：先算 2 碗湯圓要付多少（乘法），再用 100 元去減。</span>",
+          "options": [
+            "20 元",
+            "60 元",
+            "80 元",
+            "30 元"
+          ],
+          "answer": "20 元",
+          "visual": "<div style=\"font-size:40px\">🥣🥣</div>",
+          "explain": "2 碗湯圓：40 × 2 = 80 元。<br>找回：100 − 80 = <b>20 元</b>。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the night market 逛夜市",
+      "record": false,
+      "items": [
+        {
+          "q": "What do you like to eat at a night market?",
+          "zh": "你在夜市喜歡吃什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌽 烤玉米",
+                  "en": "I like to eat grilled corn.",
+                  "zh": "我喜歡吃烤玉米。"
+                },
+                {
+                  "pick": "🍗 炸雞",
+                  "en": "I like to eat fried chicken.",
+                  "zh": "我喜歡吃炸雞。"
+                },
+                {
+                  "pick": "🍧 剉冰",
+                  "en": "I like to eat shaved ice.",
+                  "zh": "我喜歡吃剉冰。"
+                },
+                {
+                  "pick": "🌭 香腸",
+                  "en": "I like to eat sausages.",
+                  "zh": "我喜歡吃香腸。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Which game do you want to play at a night market?",
+          "zh": "你想在夜市玩哪一種遊戲？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎯 套圈圈",
+                  "en": "I want to play ring toss.",
+                  "zh": "我想玩套圈圈。"
+                },
+                {
+                  "pick": "🐟 撈魚",
+                  "en": "I want to catch fish.",
+                  "zh": "我想撈魚。"
+                },
+                {
+                  "pick": "🧸 夾娃娃",
+                  "en": "I want to play the claw machine.",
+                  "zh": "我想玩夾娃娃機。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like to eat fried chicken.",
+          "zh": "我喜歡吃炸雞。",
+          "emoji": "🍗"
+        },
+        {
+          "en": "We go to the night market on Saturday.",
+          "zh": "我們星期六去逛夜市。",
+          "emoji": "🌃🏮"
+        }
+      ],
+      "words": [
+        {
+          "en": "night market",
+          "zh": "夜市",
+          "emoji": "🌃"
+        },
+        {
+          "en": "lantern",
+          "zh": "燈籠",
+          "emoji": "🏮"
+        },
+        {
+          "en": "corn",
+          "zh": "玉米",
+          "emoji": "🌽"
+        },
+        {
+          "en": "sausage",
+          "zh": "香腸",
+          "emoji": "🌭"
+        },
+        {
+          "en": "shaved ice",
+          "zh": "剉冰",
+          "emoji": "🍧"
+        },
+        {
+          "en": "ring toss",
+          "zh": "套圈圈",
+          "emoji": "🎯"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "shrine",
+        "ally": "kuroga",
+        "foe": {
+          "name": "九尾狐",
+          "icon": "svg:kitsune"
+        },
+        "foeMoves": [
+          [
+            "狐火・九連彈",
+            "🔥"
+          ],
+          [
+            "妖術幻影",
+            "🔮"
+          ],
+          [
+            "九尾旋風",
+            "🌀"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「lantern」是什麼意思？",
+          "options": [
+            "燈籠",
+            "雨傘",
+            "氣球",
+            "風箏"
+          ],
+          "answer": "燈籠",
+          "say": "lantern",
+          "lang": "en",
+          "explain": "lantern 是<b>燈籠</b>，夜市和廟口常常掛著紅色的燈籠。<br>雨傘是 umbrella，氣球是 balloon，風箏是 kite。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "corn",
+            "coin",
+            "cone",
+            "cake"
+          ],
+          "answer": "corn",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🌽</div>",
+          "explain": "圖上是玉米，英文是 <b>corn</b>。<br>coin 是硬幣，cone 是甜筒或三角錐，cake 是蛋糕。這幾個字長得很像，要看清楚字母喔！"
+        },
+        {
+          "text": "選出正確的字：<br>There ___ many people at the night market.",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "be"
+          ],
+          "answer": "are",
+          "lang": "en",
+          "say": "There, blank, many people at the night market.",
+          "visual": "<div style=\"font-size:56px\">👨‍👩‍👧‍👦🏮</div>",
+          "explain": "many people（很多人）是好幾個人，要用 <b>are</b>。<br>There is 用在一個東西，像 There is a cat. am 只跟 I 一起用。"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "I want a cup of cold soy milk.",
+            "I want a cup of hot soy milk.",
+            "I want a cup of hot tea."
+          ],
+          "answer": "I want a cup of hot soy milk.",
+          "say": "I want a cup of hot soy milk.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 I want a cup of <b>hot soy milk</b>.（我想要一杯熱豆漿）。<br>hot 是熱的，cold 是冷的；soy milk 是豆漿，tea 是茶。"
+        },
+        {
+          "text": "讀一讀短文，Ben 在夜市吃了什麼？",
+          "options": [
+            "a sausage",
+            "some corn",
+            "shaved ice",
+            "fried chicken"
+          ],
+          "answer": "a sausage",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Ben and his mom go to a night market on Saturday. Ben eats a sausage. His mom buys some corn. They go home at nine.</div>",
+          "explain": "短文說 Ben eats <b>a sausage</b>.（Ben 吃了一根香腸）。<br>some corn 是媽媽買的，shaved ice 和 fried chicken 短文裡沒有。"
+        }
+      ]
+    }
+  }
+}
