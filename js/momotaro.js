@@ -247,9 +247,11 @@
       + '<g class="glow" stroke="#80cbc4" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M4 60 L16 56"/><path d="M84 66 L96 62"/><path d="M88 74 L98 72"/></g>'
       + '</svg>',
   };
-  const FOE_ART = USE_IMAGES
-    ? Object.fromEntries(Object.keys(FOE_SVG).map((k) => [k, img('yokai/' + k, 'foe-svg big')]))
-    : FOE_SVG;
+  // 只有插畫、沒有 SVG 的妖怪（2026-12-17 家長加的第二批）。橫長的圖放進 WIDE。
+  const MORE_YOKAI = ['kitsune', 'kasa-obake', 'chochin', 'nekomata', 'raijin', 'ittan-momen', 'tanuki', 'gama', 'umibozu', 'nue', 'wanyudo', 'orochi'];
+  const WIDE = new Set(['ittan-momen']);
+  const FOE_ART = Object.fromEntries(Object.keys(FOE_SVG).concat(MORE_YOKAI).map((k) => [k,
+    USE_IMAGES || !FOE_SVG[k] ? img('yokai/' + k, 'foe-svg big' + (WIDE.has(k) ? ' wide' : '')) : FOE_SVG[k]]));
   const FOE_MOVES = {
     'black-oni': [['狼牙棒・鬼神碎', '💥'], ['地獄震地踏', '🌋'], ['百鬼怒吼', '📢']],
     'yuki-onna': [['吹雪之舞', '🌨️'], ['冰柱千本', '🧊'], ['冰息・白魔', '❄️']],
@@ -257,6 +259,18 @@
     kappa: [['河童相撲', '💪'], ['水盤水砲', '💦'], ['河底大漩渦', '🌀']],
     tengu: [['羽團扇・天狗風', '🌪️'], ['神隱之術', '🌫️'], ['天狗飛斬', '🪶']],
     kamaitachi: [['鎌鼬・千刃風', '🌀'], ['三連鐮切', '🍃'], ['隱身旋風', '💨']],
+    kitsune: [['狐火・九連彈', '🔥'], ['幻術・狐之嫁入', '🌧️'], ['九尾旋風', '🌀']],
+    'kasa-obake': [['傘舌舔舔', '👅'], ['雨傘迴旋', '🌂'], ['驟雨跳跳', '☔']],
+    chochin: [['鬼火燈籠', '🏮'], ['火舌燒燒', '🔥'], ['百鬼夜行', '👻']],
+    nekomata: [['雙尾貓拳', '🐾'], ['化貓妖術', '🔮'], ['貓火亂舞', '🔥']],
+    raijin: [['雷鼓・轟天', '⚡'], ['稻妻落雷', '🌩️'], ['太鼓連打', '🥁']],
+    'ittan-momen': [['白布纏身', '🧣'], ['夜空滑翔', '🌙'], ['白布旋風', '🌪️']],
+    tanuki: [['葉子變身', '🍃'], ['狸腹太鼓', '🥁'], ['分身之術', '💨']],
+    gama: [['蝦蟆油彈', '💧'], ['長舌捕擊', '👅'], ['大蝦蟆壓', '🐸']],
+    umibozu: [['黑潮大浪', '🌊'], ['海坊主之影', '🌑'], ['漩渦吞噬', '🌀']],
+    nue: [['鵺之啼聲', '🎶'], ['黑雲雷擊', '⚡'], ['蛇尾鞭擊', '🐍']],
+    wanyudo: [['火輪滾滾', '🔥'], ['地獄車輪', '🛞'], ['烈焰突進', '💥']],
+    orochi: [['八頭齊咬', '🐍'], ['紫霧吐息', '🌫️'], ['大蛇翻浪', '🌊']],
   };
 
   window.STYLES = {

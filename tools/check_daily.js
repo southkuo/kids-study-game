@@ -29,7 +29,7 @@ function checkQuestions(where, hw) {
 }
 function checkBattle(where, b) {
   {
-    const THEMES = ['space', 'garden', 'underworld', 'jungle', 'deepsea', 'sky', 'river', 'volcano', 'prehistoric', 'forest', 'storm', 'savanna', 'swamp', 'autumn', 'arctic', 'meadow', 'ring', 'gale', 'canyon', 'onigashima', 'snowfield', 'bamboo', 'shrine'], ART = ['mantis-king', 'skeleton-general', 'steel-tiger', 'big-shark', 'eagle', 'water-dragon', 'fire-dragon', 'trex', 'tree-demon', 'thunder-leopard', 'armor-rhino', 'croc-king', 'fox-king', 'cerberus', 'polar-bear-king', 'bee-legion', 'tribal-wrestler', 'wind-general', 'fire-general', 'earth-general', 'black-oni', 'yuki-onna', 'blue-oni', 'kappa', 'tengu', 'kamaitachi'];
+    const THEMES = ['space', 'garden', 'underworld', 'jungle', 'deepsea', 'sky', 'river', 'volcano', 'prehistoric', 'forest', 'storm', 'savanna', 'swamp', 'autumn', 'arctic', 'meadow', 'ring', 'gale', 'canyon', 'onigashima', 'snowfield', 'bamboo', 'shrine'], ART = ['mantis-king', 'skeleton-general', 'steel-tiger', 'big-shark', 'eagle', 'water-dragon', 'fire-dragon', 'trex', 'tree-demon', 'thunder-leopard', 'armor-rhino', 'croc-king', 'fox-king', 'cerberus', 'polar-bear-king', 'bee-legion', 'tribal-wrestler', 'wind-general', 'fire-general', 'earth-general', 'black-oni', 'yuki-onna', 'blue-oni', 'kappa', 'tengu', 'kamaitachi', 'kitsune', 'kasa-obake', 'chochin', 'nekomata', 'raijin', 'ittan-momen', 'tanuki', 'gama', 'umibozu', 'nue', 'wanyudo', 'orochi'];
     if (b.theme != null && !THEMES.includes(b.theme)) err(where, `battle.theme 只能是 ${THEMES.join('／')}（或不寫）`);
     if (b.foe != null) {
       if (!isStr(b.foe.name)) err(where, 'battle.foe 需要 name');

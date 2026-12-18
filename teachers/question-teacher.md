@@ -127,7 +127,7 @@
 
 - **小招式由夥伴出，3 連擊的必殺技是桃太郎的「斬鬼刀法」**（桃花一閃、旭日破鬼斬、百鬼斬滅）。這些遊戲會自動處理，**不要寫 `moves`、`special`**。夥伴變身（黑影狼王、火鳳凰、巨猿）和斬鬼刀法都有家長提供的大招插畫，出招時會自動放出來。
 - **國文、英文、數學三場都要寫 `battle`**（英文寫在 `homework.english.battle`），而且 `ally` 三科用**三位不同的夥伴**，每天輪換，不要連續兩天同一科帶同一位。
-- **敵人是日本妖怪**，優先用內建圖（都有家長提供的插畫）：`svg:black-oni`（黑鎧巨鬼，扛狼牙棒）、`svg:yuki-onna`（雪女）、`svg:blue-oni`（青面獠牙鬼）、`svg:kappa`（河童大王）、`svg:tengu`（大天狗）、`svg:kamaitachi`（鎌鼬）。也可以用 emoji 👹 👺 👻 自己取名字（例如「唐傘妖怪」「燈籠鬼」），但要可愛、不恐怖。
+- **敵人是日本妖怪**，優先用內建圖（都有家長提供的插畫）：`svg:black-oni`（黑鎧巨鬼，扛狼牙棒）、`svg:yuki-onna`（雪女）、`svg:blue-oni`（青面獠牙鬼）、`svg:kappa`（河童大王）、`svg:tengu`（大天狗）、`svg:kamaitachi`（鎌鼬），第二批：`svg:kitsune`（九尾狐）、`svg:kasa-obake`（唐傘妖怪）、`svg:chochin`（提燈妖怪）、`svg:nekomata`（貓又）、`svg:raijin`（雷神鬼）、`svg:ittan-momen`（一反木綿）、`svg:tanuki`（化狸）、`svg:gama`（大蝦蟆）、`svg:umibozu`（海坊主）、`svg:nue`（鵺）、`svg:wanyudo`（輪入道）、`svg:orochi`（八岐大蛇，魔王級，適合特別的日子或週末）。每天三科用三隻不同的妖怪，盡量輪流，不要一直用同幾隻。適合的場景：九尾狐、貓又→`shrine`；唐傘、化狸→`bamboo`；提燈、鵺、輪入道→`onigashima`；雷神鬼→`gale`；一反木綿→`snowfield`；大蝦蟆、海坊主、八岐大蛇→`river`。也可以用 emoji 👹 👺 👻 自己取名字（例如「唐傘妖怪」「燈籠鬼」），但要可愛、不恐怖。
 - **妖怪的招式要有日式風格**（寫 `foeMoves`），用「鬼火、百鬼、夜叉、妖術、結界、吹雪、神隱、天狗風」這類詞，例如 `[["百鬼夜行", "👻"], ["鬼火連彈", "🔥"], ["妖術結界", "🔮"]]`。內建妖怪不寫 `foeMoves` 也會用自己的招式。
 - **日式場景** `theme`：`onigashima`（鬼島，紅色天空）、`snowfield`（雪夜，滿月和雪山）、`bamboo`（竹林）、`shrine`（神社，鳥居和櫻花）。也可以搭配 `river`（桃太郎坐小船）、`gale`（狂風）。
 - `daily/requests.json` 有家長指定時照指定做（現在英文也可以指定）。
