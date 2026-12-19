@@ -440,5 +440,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "冬至搓湯圓：讀短文找線索",
+      "summary": "用「誰、什麼時候、在哪裡、做什麼」當鑰匙，在短文裡點出線索，再練習「一邊……一邊……」造句。",
+      "file": "daily/2026-12-20/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Winter Food 冬天的熱食",
+      "summary": "學 soup、bowl、spoon、rice balls 等單字，用 I like… 說喜歡的熱食，分辨 soup 和 soap，再練 Grandma makes 加 s。",
+      "file": "daily/2026-12-20/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "多 10、多 100、少 10",
+      "summary": "用百、十、一的積木按按看數字怎麼變，學會進位和借位，再找出多 10、多 100 的數字規律。",
+      "file": "daily/2026-12-20/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "冬至的影子：太陽高高低低",
+      "summary": "知道影子在光的另一邊，拉時間條比較冬天和夏天的太陽高度，發現太陽越低影子越長。",
+      "file": "daily/2026-12-20/lessons/science.html"
+    }
+  ]
 }

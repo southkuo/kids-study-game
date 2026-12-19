@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Food 冬天的熱食</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.scene { position: relative; width: 260px; height: 210px; }
+.scene .bw { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 120px; line-height: 1; }
+.scene .st { position: absolute; bottom: 120px; font-size: 40px; opacity: 0; animation: up 2.4s ease-in infinite; }
+@keyframes up { 0% { transform: translateY(0) scale(.6); opacity: 0; } 35% { opacity: .9; } 100% { transform: translateY(-90px) scale(1.3); opacity: 0; } }
+.snow { position: absolute; top: -20px; font-size: 22px; animation: fall 4s linear infinite; }
+@keyframes fall { to { transform: translateY(260px) rotate(180deg); } }
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
+.words .card span { font-size: 50px; }
+.words .card b { font-size: 25px; color: #3f6fe0; }
+.words .card small { font-size: 17px; font-weight: 800; color: #6a5536; }
+.words .card.hit { animation: wig .5s; }
+@keyframes wig { 30% { transform: rotate(-6deg) scale(1.08); } 60% { transform: rotate(6deg) scale(1.08); } }
+.menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.menu button { min-height: 56px; min-width: 130px; padding: 8px 12px; border: 0; border-radius: 16px; background: #eef3ff; box-shadow: 0 3px 0 #9db5f2; font: inherit; font-size: 19px; font-weight: 900; cursor: pointer; }
+.menu button.on { background: #3f6fe0; color: #fff; box-shadow: 0 3px 0 #23459e; }
+.plate { font-size: 96px; min-height: 120px; text-align: center; }
+.plate span { display: inline-block; animation: land .6s cubic-bezier(.4,1.6,.6,1); }
+@keyframes land { from { transform: translateY(-80px) scale(.4); opacity: 0; } }
+.en { font-size: clamp(23px, 6vw, 31px); font-weight: 900; text-align: center; color: #23459e; min-height: 1.5em; }
+.zh { font-size: 18px; font-weight: 800; text-align: center; color: #6a5536; min-height: 1.4em; }
+.pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.pair .card { min-width: 140px; }
+.pair .card span { font-size: 60px; }
+.pair .card b { font-size: 30px; color: #3f6fe0; }
+.pair .card small { font-size: 17px; font-weight: 800; color: #6a5536; }
+.tog { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.tog button { min-height: 54px; min-width: 130px; border: 0; border-radius: 999px; background: #eef3ff; box-shadow: 0 3px 0 #9db5f2; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.tog button.on { background: #3f6fe0; color: #fff; box-shadow: 0 3px 0 #23459e; }
+.en .s { color: #e5484d; display: inline-block; animation: pop .5s; }
+@keyframes pop { 50% { transform: scale(1.5); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="It is cold. Let's eat some hot food!" data-lang="en-US">
+    <h1>🍲 Winter Food</h1>
+    <div class="stage"><div class="scene" id="scene">
+      <span class="st" style="left:80px">♨️</span><span class="st" style="left:140px;animation-delay:1.2s">♨️</span>
+      <span class="bw">🍲</span>
+    </div></div>
+    <p class="en">It is cold. Let's eat hot food!</p>
+    <p class="zh">天氣好冷，我們來吃熱熱的食物！</p>
+    <p class="center"><button class="say" data-say="It is cold. Let's eat hot food!" data-lang="en-US">🔊 Listen</button></p>
+  </section>
+
+  <section class="step" data-auto="點一點卡片，聽聽看英文怎麼說。">
+    <h1>📖 今天的單字</h1>
+    <div class="stage"><div class="words">
+      <button class="card" data-say="soup" data-lang="en-US"><span>🍲</span><b>soup</b><small>湯</small></button>
+      <button class="card" data-say="bowl" data-lang="en-US"><span>🥣</span><b>bowl</b><small>碗</small></button>
+      <button class="card" data-say="spoon" data-lang="en-US"><span>🥄</span><b>spoon</b><small>湯匙</small></button>
+      <button class="card" data-say="rice balls" data-lang="en-US"><span>🍡</span><b>rice balls</b><small>湯圓</small></button>
+      <button class="card" data-say="family" data-lang="en-US"><span>👨‍👩‍👧</span><b>family</b><small>家人</small></button>
+      <button class="card" data-say="warm" data-lang="en-US"><span>🧣</span><b>warm</b><small>溫暖的</small></button>
+    </div></div>
+  </section>
+
+  <section class="step" data-auto="你冬天喜歡吃什麼？點一個食物，說出完整的句子。">
+    <h1>😋 I like …</h1>
+    <p class="small">What hot food do you like in winter? 點一個食物！</p>
+    <div class="menu" id="menu">
+      <button data-e="🍲" data-en="I like hot soup." data-zh="我喜歡熱湯。">🍲 熱湯</button>
+      <button data-e="🍜" data-en="I like noodle soup." data-zh="我喜歡湯麵。">🍜 湯麵</button>
+      <button data-e="🍡" data-en="I like sweet rice balls." data-zh="我喜歡甜湯圓。">🍡 湯圓</button>
+      <button data-e="🍠" data-en="I like baked sweet potatoes." data-zh="我喜歡烤地瓜。">🍠 烤地瓜</button>
+    </div>
+    <div class="stage" style="min-height:160px;flex-direction:column"><div class="plate" id="plate">🍽️</div></div>
+    <p class="en" id="likeEn"></p>
+    <p class="zh" id="likeZh"></p>
+  </section>
+
+  <section class="step" data-auto="soup 和 soap 聽起來很像，點一點，聽聽看哪裡不一樣。">
+    <h1>👂 soup 還是 soap？</h1>
+    <div class="stage"><div class="pair">
+      <button class="card" data-say="soup" data-lang="en-US"><span>🍲</span><b>s<u>ou</u>p</b><small>湯：念起來像「蘇」</small></button>
+      <button class="card" data-say="soap" data-lang="en-US"><span>🧼</span><b>s<u>oa</u>p</b><small>肥皂：念起來像「搜」</small></button>
+    </div></div>
+    <p class="big">s<b style="color:#3f6fe0">ou</b>p 像「蘇」🍲<br>s<b style="color:#3f6fe0">oa</b>p 像「搜」🧼</p>
+    <p class="center"><button class="say" data-say="The soup is very hot." data-lang="en-US">🔊 The soup is very hot.</button></p>
+  </section>
+
+  <section class="step" data-auto="I 的時候用 make，My grandma 的時候，動詞要加 s，變成 makes。按按鈕換換看。">
+    <h1>👵 makes 加 s</h1>
+    <div class="stage" style="min-height:150px;flex-direction:column"><div style="font-size:80px" id="who">🙋</div></div>
+    <div class="tog" id="tog">
+      <button class="on" data-w="I" data-e="🙋">I 我</button>
+      <button data-w="My grandma" data-e="👵">My grandma</button>
+      <button data-w="Mom" data-e="👩">Mom</button>
+      <button data-w="We" data-e="👨‍👩‍👧">We 我們</button>
+    </div>
+    <p class="en" id="mk"></p>
+    <p class="small">一個人（他、她、奶奶、媽媽）做的事，動詞後面加 <b style="color:#e5484d">s</b>。<br>I、We、You 不用加。</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！聽一聽，你聽到的是哪一個字？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="center"><button class="say" data-say="spoon" data-lang="en-US">🔊 聽一聽</button></p>
+    <p class="big">你聽到的是哪一個？</p>
+    <div class="quiz" data-why="你聽到的是 spoon，湯匙。喝湯的時候用。">
+      <button>🥣 bowl</button>
+      <button data-right>🥄 spoon</button>
+      <button>🍲 soup</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！Mom 空格 hot soup every winter. 要填哪一個？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big" style="color:#23459e">Mom ___ hot soup<br>every winter.</p>
+    <p class="center"><button class="say" data-say="Mom, blank, hot soup every winter." data-lang="en-US">🔊 Listen</button></p>
+    <div class="quiz" data-why="Mom 是一個人，又是每年都會做的事，所以要加 s，用 makes。">
+      <button>make</button>
+      <button data-right>makes</button>
+      <button>making</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var scene = document.getElementById('scene');
+for (var i = 0; i < 7; i++) { var f = document.createElement('span'); f.className = 'snow'; f.textContent = '❄️'; f.style.left = (i * 38) + 'px'; f.style.animationDelay = (i * 0.55) + 's'; scene.appendChild(f); }
+[].forEach.call(document.querySelectorAll('.words .card'), function (c) {
+  c.addEventListener('click', function () { c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); });
+});
+[].forEach.call(document.querySelectorAll('#menu button'), function (b) {
+  b.onclick = function () {
+    [].forEach.call(document.querySelectorAll('#menu button'), function (x) { x.classList.toggle('on', x === b); });
+    document.getElementById('plate').innerHTML = '<span>' + b.dataset.e + '</span>';
+    document.getElementById('likeEn').textContent = b.dataset.en;
+    document.getElementById('likeZh').textContent = b.dataset.zh;
+    say(b.dataset.en, 'en-US');
+  };
+});
+function setWho(b, speak) {
+  [].forEach.call(document.querySelectorAll('#tog button'), function (x) { x.classList.toggle('on', x === b); });
+  var w = b.dataset.w, one = w === 'My grandma' || w === 'Mom';
+  document.getElementById('who').textContent = b.dataset.e + '🍡';
+  document.getElementById('mk').innerHTML = w + ' make' + (one ? '<span class="s">s</span>' : '') + ' rice balls.';
+  if (speak) say(w + (one ? ' makes' : ' make') + ' rice balls.', 'en-US');
+}
+[].forEach.call(document.querySelectorAll('#tog button'), function (b) { b.onclick = function () { setWho(b, true); }; });
+setWho(document.querySelector('#tog button'), false);
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
