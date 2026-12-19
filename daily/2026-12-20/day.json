@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-20",
+  "theme": "冬至吃湯圓",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "短文閱讀：冬至搓湯圓",
+      "battle": {
+        "theme": "shrine",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "貓又",
+          "icon": "svg:nekomata"
+        },
+        "foeMoves": [
+          [
+            "貓火・雙尾焰",
+            "🔥"
+          ],
+          [
+            "妖術貓爪",
+            "🐾"
+          ],
+          [
+            "神隱迷霧",
+            "🌫️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "誰帶小樂和妹妹一起搓湯圓？",
+          "options": [
+            "奶奶",
+            "媽媽",
+            "爺爺"
+          ],
+          "answer": "奶奶",
+          "say": "誰帶小樂和妹妹一起搓湯圓？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "短文說「晚飯後，<b>奶奶</b>帶著小樂和妹妹一起搓湯圓」。<br>找「誰」，就去找做這件事的人。"
+        },
+        {
+          "text": "他們在什麼時候搓湯圓？",
+          "options": [
+            "晚飯後",
+            "早上起床後",
+            "中午午餐前"
+          ],
+          "answer": "晚飯後",
+          "say": "他們在什麼時候搓湯圓？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "短文說「<b>晚飯後</b>，奶奶帶著小樂和妹妹一起搓湯圓」。<br>找「什麼時候」，就去找有早上、中午、晚上、飯前飯後的地方。"
+        },
+        {
+          "text": "小樂搓了什麼顏色的湯圓？",
+          "options": [
+            "紅色",
+            "白色",
+            "綠色"
+          ],
+          "answer": "紅色",
+          "say": "小樂搓了什麼顏色的湯圓？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "短文說「小樂搓<b>紅色</b>的湯圓，妹妹搓白色的湯圓」。<br>白色是妹妹搓的，要看清楚是誰喔！"
+        },
+        {
+          "text": "冬至這一天，白天和晚上，哪一個比較短？",
+          "options": [
+            "白天",
+            "晚上",
+            "一樣長"
+          ],
+          "answer": "白天",
+          "say": "冬至這一天，白天和晚上，哪一個比較短？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "短文第一句說「這一天<b>白天最短</b>，晚上最長」。<br>所以冬至天黑得特別早，白天比較短。"
+        },
+        {
+          "text": "奶奶說，一家人一起吃湯圓，就是什麼？",
+          "options": [
+            "團團圓圓",
+            "高高興興",
+            "乾乾淨淨"
+          ],
+          "answer": "團團圓圓",
+          "say": "奶奶說，一家人一起吃湯圓，就是什麼？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "奶奶說：「一家人一起吃湯圓，就是<b>團團圓圓</b>。」<br>湯圓圓圓的，就像一家人圍在一起，所以叫團圓。"
+        },
+        {
+          "text": "「大家一邊吃一邊笑」，是什麼意思？",
+          "options": [
+            "吃和笑同時在做",
+            "先吃完，再笑",
+            "只有笑，沒有吃"
+          ],
+          "answer": "吃和笑同時在做",
+          "say": "「大家一邊吃一邊笑」，是什麼意思？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "「<b>一邊</b>……<b>一邊</b>……」是說兩件事同時在做。<br>大家嘴巴吃著湯圓，同時也在笑。"
+        },
+        {
+          "text": "「湯圓」的「湯」，部首是哪一個？",
+          "options": [
+            "氵",
+            "日",
+            "勿"
+          ],
+          "answer": "氵",
+          "say": "湯圓的湯，部首是哪一個？",
+          "visual": "<div style=\"font-size:48px\">湯 🍲</div>",
+          "explain": "「湯」左邊是「<b>氵</b>」（三點水）。湯是用水煮出來的，和水有關，所以是三點水。"
+        },
+        {
+          "text": "「心裡暖暖的」，小樂心裡覺得怎麼樣？",
+          "options": [
+            "溫暖又開心",
+            "又冷又餓",
+            "害怕又難過"
+          ],
+          "answer": "溫暖又開心",
+          "say": "「心裡暖暖的」，小樂心裡覺得怎麼樣？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 冬至到了，這一天白天最短，晚上最長。晚飯後，奶奶帶著小樂和妹妹一起搓湯圓。小樂搓紅色的湯圓，妹妹搓白色的湯圓。湯圓煮好了，奶奶說：「一家人一起吃湯圓，就是團團圓圓。」大家一邊吃一邊笑，心裡暖暖的。</div>",
+          "explain": "一家人一起搓湯圓、吃湯圓，大家都在笑，所以心裡「<b>暖暖的</b>」，就是覺得溫暖又開心。<br>不是真的身體很熱，是心裡很幸福的感覺。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Winter food 冬天的熱食",
+      "record": false,
+      "items": [
+        {
+          "q": "What hot food do you like in winter?",
+          "zh": "冬天你喜歡吃什麼熱熱的食物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍲 熱湯",
+                  "en": "I like hot soup.",
+                  "zh": "我喜歡熱湯。"
+                },
+                {
+                  "pick": "🍜 湯麵",
+                  "en": "I like noodle soup.",
+                  "zh": "我喜歡湯麵。"
+                },
+                {
+                  "pick": "🍡 湯圓",
+                  "en": "I like sweet rice balls.",
+                  "zh": "我喜歡甜湯圓。"
+                },
+                {
+                  "pick": "🍠 烤地瓜",
+                  "en": "I like baked sweet potatoes.",
+                  "zh": "我喜歡烤地瓜。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Who do you eat dinner with?",
+          "zh": "你和誰一起吃晚餐？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👨‍👩‍👧 家人",
+                  "en": "I eat dinner with my family.",
+                  "zh": "我和家人一起吃晚餐。"
+                },
+                {
+                  "pick": "👵 奶奶",
+                  "en": "I eat dinner with my grandma.",
+                  "zh": "我和奶奶一起吃晚餐。"
+                },
+                {
+                  "pick": "👫 爸爸媽媽",
+                  "en": "I eat dinner with my mom and dad.",
+                  "zh": "我和爸爸媽媽一起吃晚餐。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like hot soup.",
+          "zh": "我喜歡熱湯。",
+          "emoji": "🍲"
+        },
+        {
+          "en": "I eat sweet rice balls with my family.",
+          "zh": "我和家人一起吃甜湯圓。",
+          "emoji": "🍡👨‍👩‍👧"
+        }
+      ],
+      "words": [
+        {
+          "en": "soup",
+          "zh": "湯",
+          "emoji": "🍲"
+        },
+        {
+          "en": "bowl",
+          "zh": "碗",
+          "emoji": "🥣"
+        },
+        {
+          "en": "spoon",
+          "zh": "湯匙",
+          "emoji": "🥄"
+        },
+        {
+          "en": "family",
+          "zh": "家人",
+          "emoji": "👨‍👩‍👧"
+        },
+        {
+          "en": "rice balls",
+          "zh": "湯圓",
+          "emoji": "🍡"
+        },
+        {
+          "en": "warm",
+          "zh": "溫暖的",
+          "emoji": "🧣"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "battle": {
+        "theme": "snowfield",
+        "ally": "akaba",
+        "foe": {
+          "name": "一反木綿",
+          "icon": "svg:ittan-momen"
+        },
+        "foeMoves": [
+          [
+            "白布纏繞",
+            "🌀"
+          ],
+          [
+            "吹雪飛行",
+            "🌨️"
+          ],
+          [
+            "夜風妖術",
+            "🌙"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「spoon」是什麼意思？",
+          "options": [
+            "湯匙",
+            "筷子",
+            "叉子",
+            "碗"
+          ],
+          "answer": "湯匙",
+          "say": "spoon",
+          "lang": "en",
+          "explain": "spoon 是<b>湯匙</b>，喝湯的時候用。<br>筷子是 chopsticks，叉子是 fork，碗是 bowl。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "chopsticks",
+            "spoons",
+            "forks",
+            "knives"
+          ],
+          "answer": "chopsticks",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🥢</div>",
+          "explain": "兩根一起用、夾東西吃的是 <b>chopsticks</b>（筷子）。<br>spoons 是湯匙，forks 是叉子，knives 是刀子。"
+        },
+        {
+          "text": "選出正確的字：<br>My grandma ___ rice balls every winter.",
+          "options": [
+            "makes",
+            "make",
+            "making",
+            "made"
+          ],
+          "answer": "makes",
+          "lang": "en",
+          "say": "My grandma, blank, rice balls every winter.",
+          "visual": "<div style=\"font-size:56px\">👵🍡</div>",
+          "explain": "My grandma 是「一個人」（他、她），而且 every winter 是每年都會做的事，動詞要加 s：<b>makes</b>。<br>就像 She likes、He eats 一樣。"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The soup is very hot.",
+            "The soup is very good.",
+            "The soap is very hot."
+          ],
+          "answer": "The soup is very hot.",
+          "say": "The soup is very hot.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 <b>The soup is very hot.</b>（湯很燙。）<br>soup 是湯，soap 是肥皂，念起來很像，要聽清楚喔！"
+        },
+        {
+          "text": "讀一讀，誰把碗放到桌上？",
+          "options": [
+            "我",
+            "媽媽",
+            "爸爸"
+          ],
+          "answer": "我",
+          "visual": "<div class=\"passage en\">It is a cold night. Mom makes hot soup in the kitchen. I put the bowls on the table. Then we eat the soup together.</div>",
+          "explain": "短文說 <b>I</b> put the bowls on the table.（<b>我</b>把碗放到桌上。）<br>Mom 是煮湯的人，不是放碗的人。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "千以內的數：多 10、多 100、少 10 和數的規律",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kuroga",
+        "foe": {
+          "name": "唐傘妖怪",
+          "icon": "svg:kasa-obake"
+        },
+        "foeMoves": [
+          [
+            "唐傘旋風",
+            "☂️"
+          ],
+          [
+            "單腳跳跳踩",
+            "🦶"
+          ],
+          [
+            "妖術雨滴",
+            "💧"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "356 多 10 是多少？",
+          "options": [
+            "366",
+            "456",
+            "357",
+            "346"
+          ],
+          "answer": "366",
+          "explain": "多 10，就是<b>十位</b>多 1：356 的十位是 5，變成 6，所以是 <b>366</b>。<br>456 是多 100，357 是多 1。"
+        },
+        {
+          "text": "482 多 100 是多少？",
+          "options": [
+            "582",
+            "492",
+            "483",
+            "382"
+          ],
+          "answer": "582",
+          "explain": "多 100，就是<b>百位</b>多 1：482 的百位是 4，變成 5，所以是 <b>582</b>。<br>492 是多 10，382 是少 100。"
+        },
+        {
+          "text": "640 少 100 是多少？",
+          "options": [
+            "540",
+            "630",
+            "740",
+            "639"
+          ],
+          "answer": "540",
+          "explain": "少 100，就是<b>百位</b>少 1：640 的百位是 6，變成 5，所以是 <b>540</b>。"
+        },
+        {
+          "text": "120、130、140、□、160<br>□ 裡是多少？",
+          "options": [
+            "150",
+            "141",
+            "240",
+            "145"
+          ],
+          "answer": "150",
+          "explain": "每次都<b>多 10</b>：120 → 130 → 140 → <b>150</b> → 160。"
+        },
+        {
+          "text": "450、550、650、□<br>□ 裡是多少？",
+          "options": [
+            "750",
+            "660",
+            "700",
+            "651"
+          ],
+          "answer": "750",
+          "explain": "每次都<b>多 100</b>（百位多 1）：450 → 550 → 650 → <b>750</b>。"
+        },
+        {
+          "text": "703 少 10 是多少？",
+          "options": [
+            "693",
+            "713",
+            "603",
+            "793"
+          ],
+          "answer": "693",
+          "explain": "703 的十位是 0，不夠減，要向百位借 1 個百：703 − 10 = <b>693</b>。<br>可以倒著數：703 往回 10 個，是 693。<br>603 是少 100，713 是多 10。"
+        },
+        {
+          "text": "奶奶搓了 395 顆湯圓，又搓了 10 顆。<br>現在一共有幾顆湯圓？",
+          "options": [
+            "405",
+            "305",
+            "495",
+            "396"
+          ],
+          "answer": "405",
+          "explain": "395 + 10：十位 9 再多 1 變成 10，要進位到百位，所以是 <b>405</b>。<br>495 是多 100，不是多 10 喔！",
+          "visual": "<div style=\"font-size:36px\">🍡🍡🍡 ＋ 🍡</div>"
+        },
+        {
+          "text": "哪一個數在 600 和 700 的正中間？",
+          "options": [
+            "650",
+            "605",
+            "750",
+            "660"
+          ],
+          "answer": "650",
+          "explain": "600 到 700 一共差 100，一半是 50，所以正中間是 600 + 50 = <b>650</b>。<br>就像數線上 600 和 700 中間的那個點。",
+          "visual": "<div style=\"font-size:26px\">600 ⬅️ ❓ ➡️ 700</div>"
+        }
+      ]
+    }
+  }
+}
