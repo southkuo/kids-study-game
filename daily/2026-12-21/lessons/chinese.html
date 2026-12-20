@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成語故事（二）</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.idioms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 480px; }
+.idioms .card { animation: popin .5s backwards; }
+.idioms .card b { font-size: 46px; line-height: 1.2; }
+.idioms .card span { font-size: 24px; font-weight: 900; color: #c0573b; letter-spacing: 2px; }
+@keyframes popin { from { transform: scale(0) rotate(-12deg); opacity: 0; } }
+.mean { margin: 10px auto; max-width: 560px; padding: 12px 16px; border-radius: 18px; background: #fff1ec; border: 3px dashed #c0573b; font-size: clamp(19px, 5vw, 24px); font-weight: 900; line-height: 1.6; text-align: center; }
+.mean em { font-style: normal; color: #c0573b; }
+.play { display: inline-flex; align-items: center; gap: 6px; min-height: 52px; margin: 6px; padding: 10px 20px; border: 0; border-radius: 999px; background: #c0573b; box-shadow: 0 4px 0 #8a3722; color: #fff; font: inherit; font-size: 19px; font-weight: 900; cursor: pointer; }
+.play:active { transform: translateY(3px); }
+.scene { position: relative; width: 100%; height: 190px; border-radius: 18px; overflow: hidden; }
+.scene .a { position: absolute; font-size: 54px; line-height: 1; transition: left 2.2s ease-in-out, top 1.6s ease-in, transform 1s, opacity 1s; }
+.forest { background: linear-gradient(#dff3ff 0 60%, #b9e3a1 60%); }
+.forest .tree { position: absolute; font-size: 44px; bottom: 54px; }
+.forest .fox { left: -4%; top: 92px; } .forest .tiger { left: -24%; top: 86px; font-size: 62px; }
+.forest.go .fox { left: 34%; } .forest.go .tiger { left: 14%; }
+.forest .r1 { left: 66%; top: 100px; } .forest .r2 { left: 78%; top: 70px; } .forest .r3 { left: 86%; top: 112px; }
+.forest.go .r1, .forest.go .r2, .forest.go .r3 { left: 115%; transition-delay: 1.4s; }
+.bubble { position: absolute; left: 30%; top: 8px; padding: 6px 12px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #e2c9b8; font-size: 17px; font-weight: 900; opacity: 0; transition: opacity .5s 2.6s; }
+.forest.go .bubble { opacity: 1; }
+.river { background: linear-gradient(#e6f6ff 0 45%, #5bb6ea 45%, #2c7fc4); }
+.river .boat { left: 8%; top: 32px; font-size: 64px; }
+.river .mark { position: absolute; left: 8%; top: 84px; width: 64px; text-align: center; font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 0 4px #c0573b, 0 0 4px #c0573b; transition: left 2.2s ease-in-out; }
+.river .sword { left: 14%; top: 80px; font-size: 36px; transform: rotate(135deg); }
+.river.drop .sword { top: 148px; }
+.river.go .boat { left: 66%; } .river.go .mark { left: 66%; }
+.river .x { position: absolute; left: 13%; top: 150px; font-size: 18px; font-weight: 900; color: #fff3b0; opacity: 0; transition: opacity .6s 2.3s; }
+.river.go .x { opacity: 1; }
+.field { background: linear-gradient(#fff8e1 0 62%, #a8d98a 62%); }
+.field .man { left: 8%; top: 76px; font-size: 60px; }
+.field .cow { left: 62%; top: 80px; font-size: 64px; animation: munch 1.2s ease-in-out infinite; }
+@keyframes munch { 50% { transform: rotate(8deg) translateY(6px); } }
+.field .grass { left: 76%; top: 130px; font-size: 34px; }
+.note { position: absolute; font-size: 30px; opacity: 0; }
+.field.go .note { animation: fly 2.4s ease-out forwards; }
+@keyframes fly { 0% { left: 20%; top: 80px; opacity: 1; } 100% { left: 58%; top: 10px; opacity: 0; } }
+.zzz { position: absolute; left: 70%; top: 34px; font-size: 18px; font-weight: 900; color: #6a5536; opacity: 0; transition: opacity .6s 1.6s; }
+.field.go .zzz { opacity: 1; }
+.shop { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.shop .card { min-width: 140px; }
+.shop .card b { font-size: 26px; color: #c0573b; }
+.spear { width: 90px; height: 70px; }
+.seller { font-size: 70px; transition: transform .4s; }
+.seller.oops { animation: shake .5s 2; }
+@keyframes shake { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.say2 { min-height: 2.6em; font-size: 19px; font-weight: 900; text-align: center; color: #8a3722; line-height: 1.5; }
+.sit { width: 100%; padding: 12px 14px; border-radius: 18px; background: #fff7ec; font-size: clamp(19px, 5vw, 23px); font-weight: 900; line-height: 1.6; text-align: center; }
+.chs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 480px; }
+.chs button { min-height: 56px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 #e2b8a8; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; color: #2b2112; }
+.chs button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.chs button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="今天要聽四個成語故事：狐假虎威、刻舟求劍、對牛彈琴、自相矛盾。點點看卡片！">
+    <h1>📜 成語故事屋</h1>
+    <div class="stage">
+      <div class="idioms">
+        <button class="card" data-say="狐假虎威" style="animation-delay:.1s"><b>🦊🐯</b><span>狐假虎威</span></button>
+        <button class="card" data-say="刻舟求劍" style="animation-delay:.5s"><b>⛵🗡️</b><span>刻舟求劍</span></button>
+        <button class="card" data-say="對牛彈琴" style="animation-delay:.9s"><b>🎵🐮</b><span>對牛彈琴</span></button>
+        <button class="card" data-say="自相矛盾" style="animation-delay:1.3s"><b>🛡️❓</b><span>自相矛盾</span></button>
+      </div>
+    </div>
+    <p class="big">一個成語，就是一個小故事！</p>
+  </section>
+
+  <section class="step" data-auto="狐假虎威。按播放，看看動物們到底在怕誰。">
+    <h1>🦊 狐假虎威</h1>
+    <div class="stage" style="padding:8px">
+      <div class="scene forest" id="sc1">
+        <span class="tree" style="left:44%">🌳</span><span class="tree" style="left:58%">🌲</span>
+        <span class="a fox">🦊</span><span class="a tiger">🐯</span>
+        <span class="a r1">🐰</span><span class="a r2">🐿️</span><span class="a r3">🦌</span>
+        <span class="bubble">🦊：大家都怕我！</span>
+      </div>
+    </div>
+    <p class="center"><button class="play" data-scene="sc1" data-story="狐狸走在前面，老虎跟在後面。森林裡的動物看到了，都嚇得跑走。狐狸很得意，以為大家怕的是牠。其實，大家怕的是後面的老虎。">▶ 播放故事</button></p>
+    <div class="mean">「假」是<em>借</em>的意思。<br>狐狸<em>借老虎的威風</em>來嚇別人。</div>
+    <p class="center"><button class="say" data-say="狐假虎威，假是借的意思。狐狸借老虎的威風來嚇別人。">🔊 聽意思</button></p>
+  </section>
+
+  <section class="step" data-auto="刻舟求劍。按按鈕讓船往前走，看看記號和劍會在哪裡。">
+    <h1>⛵ 刻舟求劍</h1>
+    <div class="stage" style="padding:8px">
+      <div class="scene river" id="sc2">
+        <span class="a boat">⛵</span><span class="mark">✖記號</span>
+        <span class="a sword">🗡️</span><span class="x">劍在這裡 ⬆</span>
+      </div>
+    </div>
+    <p class="center"><button class="play" id="dropBtn">① 劍掉下去了</button><button class="play" id="rowBtn">② 船往前走</button></p>
+    <div class="mean"><em>舟</em>是船，<em>求</em>是找。<br>船走了，劍沒有跟著走！<br>意思：做事<em>不知道變通</em>。</div>
+    <p class="center"><button class="say" data-say="刻舟求劍。舟是船，求是找。船一直往前走，劍還在原來的地方。這個成語是說，做事不知道變通。">🔊 聽意思</button></p>
+  </section>
+
+  <section class="step" data-auto="對牛彈琴。按彈一首，看看牛有沒有在聽。">
+    <h1>🐮 對牛彈琴</h1>
+    <div class="stage" style="padding:8px">
+      <div class="scene field" id="sc3">
+        <span class="a man">🧑</span><span class="a cow">🐮</span><span class="a grass">🌿</span>
+        <span class="note">🎵</span><span class="note" style="animation-delay:.5s">🎶</span><span class="note" style="animation-delay:1s">🎵</span>
+        <span class="zzz">只想吃草～</span>
+      </div>
+    </div>
+    <p class="center"><button class="play" data-scene="sc3" data-story="有人對著牛，彈了一首很好聽的曲子。牛卻聽不懂，只顧著低頭吃草。">🎵 彈一首</button></p>
+    <div class="mean">對<em>聽不懂的人</em>說話，<br><em>白費力氣</em>。</div>
+    <p class="center"><button class="say" data-say="對牛彈琴，是說對聽不懂的人說話，白費力氣。">🔊 聽意思</button></p>
+  </section>
+
+  <section class="step" data-auto="自相矛盾。點矛和盾，聽聽賣東西的人怎麼說。最後點有人問。">
+    <h1>🛡️ 自相矛盾</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="shop">
+        <button class="card" data-say="我的矛最尖，什麼盾都刺得穿！"><svg class="spear" viewBox="0 0 90 70" aria-hidden="true"><line x1="6" y1="62" x2="70" y2="14" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><polygon points="64,8 86,2 78,24" fill="#9aa7b4" stroke="#5f6b77" stroke-width="2"/></svg><b>矛</b><span class="small">刺東西的</span></button>
+        <div class="seller" id="seller">🧔</div>
+        <button class="card" data-say="我的盾最硬，什麼矛都刺不穿！"><span style="font-size:58px;line-height:1.2">🛡️</span><b>盾</b><span class="small">擋東西的</span></button>
+      </div>
+      <p class="center"><button class="play" id="askBtn">🤔 有人問</button></p>
+      <div class="say2" id="ask"></div>
+    </div>
+    <div class="mean">說的話<em>前後對不上</em>，<br>就是「自相矛盾」。</div>
+  </section>
+
+  <section class="step" data-auto="成語配對！看看發生了什麼事，選出對的成語。">
+    <h1>🎯 成語配對</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="sit" id="sit"></div>
+      <div class="chs" id="chs"></div>
+      <div class="say2" id="cmsg"></div>
+    </div>
+    <p class="center"><button class="say" id="sitNext">🔄 下一題</button><button class="say" id="sitSay">🔊 再聽一次</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！刻舟求劍的人，為什麼找不到劍？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">「刻舟求劍」的人，<br>為什麼找不到劍？</p>
+    <div class="quiz" data-why="劍掉進水裡就停在那裡，可是船一直往前走，船上的記號也跟著走了。">
+      <button>他游泳游得太慢</button>
+      <button data-right>船往前走了，記號跟著船走</button>
+      <button>劍被魚叼走了</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！狐假虎威的假，是什麼意思？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">「狐假虎威」的「假」<br>是什麼意思？</p>
+    <div class="quiz" data-why="假是借的意思，狐狸借老虎的威風來嚇別的動物。">
+      <button>放假</button>
+      <button>不是真的</button>
+      <button data-right>借</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+[].forEach.call(document.querySelectorAll('.play[data-scene]'), function (b) {
+  b.onclick = function () {
+    var sc = document.getElementById(b.dataset.scene);
+    sc.classList.remove('go'); void sc.offsetWidth;
+    setTimeout(function () { sc.classList.add('go'); }, 60);
+    say(b.dataset.story);
+  };
+});
+var sc2 = document.getElementById('sc2');
+document.getElementById('dropBtn').onclick = function () {
+  sc2.classList.remove('go'); sc2.classList.add('drop');
+  say('劍掉進河裡了！他在船邊刻了一個記號，說：劍是從這裡掉下去的。');
+};
+document.getElementById('rowBtn').onclick = function () {
+  sc2.classList.add('drop'); sc2.classList.add('go');
+  say('船往前走，記號也跟著船走了。可是劍還沉在原來的地方！等船靠岸，從記號那裡跳下水，當然找不到。');
+};
+document.getElementById('askBtn').onclick = function () {
+  var t = '有人問：「那用你的矛，刺你的盾，會怎麼樣呢？」賣東西的人說不出話來了。';
+  document.getElementById('ask').textContent = t;
+  var s = document.getElementById('seller'); s.textContent = '😳'; s.classList.remove('oops'); void s.offsetWidth; s.classList.add('oops');
+  say(t);
+};
+var SITS = [
+  { t: '小狗站在大狗旁邊，對小貓汪汪叫。小貓其實是怕大狗。', a: '狐假虎威', why: '小狗借大狗的力量來嚇小貓，就像狐狸借老虎的威風。' },
+  { t: '小樂的球滾進水溝，被水沖走了。他還一直在球掉下去的地方找。', a: '刻舟求劍', why: '球已經被水沖走了，還在原來的地方找，就像刻舟求劍，不知道變通。' },
+  { t: '哥哥對著還不會說話的小嬰兒，講很難的數學題。', a: '對牛彈琴', why: '小嬰兒聽不懂，哥哥白費力氣，就像對牛彈琴。' },
+  { t: '小米說：「我從來不哭。」又說：「我昨天看卡通哭了好久。」', a: '自相矛盾', why: '前面說從來不哭，後面又說哭了，前後對不上，就是自相矛盾。' }
+], ORDER = ['狐假虎威', '刻舟求劍', '對牛彈琴', '自相矛盾'], si = 0, sDone = false;
+function showSit() {
+  var q = SITS[si % SITS.length]; sDone = false;
+  document.getElementById('sit').textContent = '📖 ' + q.t;
+  document.getElementById('cmsg').textContent = '';
+  var box = document.getElementById('chs'); box.innerHTML = '';
+  ORDER.forEach(function (w) {
+    var b = document.createElement('button'); b.textContent = w;
+    b.onclick = function () {
+      if (sDone) return;
+      var m = document.getElementById('cmsg');
+      if (w === q.a) { sDone = true; b.classList.add('right'); m.style.color = '#0e6b2e'; m.textContent = '🎉 對了！' + q.why; say('對了！' + q.why); }
+      else { b.classList.add('wrong'); m.style.color = '#a0161b'; m.textContent = '再想想看！'; say('再想想看'); }
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('sitNext').onclick = function () { si++; showSit(); say(SITS[si % SITS.length].t); };
+document.getElementById('sitSay').onclick = function () { say(SITS[si % SITS.length].t); };
+showSit();
+window.onStep = function (i, s) {
+  [].forEach.call(document.querySelectorAll('.scene'), function (sc) { sc.classList.remove('go', 'drop'); });
+  var sl = document.getElementById('seller'); sl.textContent = '🧔'; document.getElementById('ask').textContent = '';
+  if (s.querySelector('#sit')) { si = 0; showSit(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

@@ -436,5 +436,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "成語故事（二）：狐假虎威、刻舟求劍、對牛彈琴、自相矛盾",
+      "summary": "看動畫聽四個成語故事，知道「假」是借、「舟」是船，再玩情境配對選出對的成語。",
+      "file": "daily/2026-12-21/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Aquarium 海洋館",
+      "summary": "認識海洋動物的英文，練習 I like … best.，用加減魚學 There is／There are。",
+      "file": "daily/2026-12-21/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "上午、下午和經過幾小時",
+      "summary": "中午 12 時分開上午和下午，跨過中午要分兩段算經過幾小時，還能讓海豚一格一格跳著數。",
+      "file": "daily/2026-12-21/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "魚怎麼在水裡呼吸？",
+      "summary": "看水從嘴巴流過鰓、再從鰓蓋流出去，知道海豚、鯨魚、海龜用肺呼吸，再分分看誰用鰓、誰用肺。",
+      "file": "daily/2026-12-21/lessons/science.html"
+    }
+  ]
 }

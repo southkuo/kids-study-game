@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魚怎麼在水裡呼吸？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.sea { position: relative; width: 100%; height: 210px; border-radius: 20px; overflow: hidden; background: linear-gradient(#9fe0ff, #3a9be0 60%, #1f6cb5); }
+.sea .sand { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #f2d59c; }
+.sea .f { position: absolute; font-size: 46px; animation: swimb 10s linear infinite; }
+@keyframes swimb { from { left: 110%; } to { left: -20%; } }
+.bub { position: absolute; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); animation: rise 3s ease-in infinite; }
+@keyframes rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-170px); opacity: 0; } }
+.q { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: 14px; background: rgba(255,255,255,.92); font-size: 20px; font-weight: 900; color: #1d6b3d; white-space: nowrap; }
+.fishbox { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+.fishbox svg { display: block; width: 100%; height: auto; }
+.gill { animation: pulse 1.4s ease-in-out infinite; transform-origin: 112px 85px; }
+@keyframes pulse { 50% { transform: scaleX(1.25); } }
+.tag { position: absolute; padding: 3px 10px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #b8dcc6; font: inherit; font-size: 17px; font-weight: 900; color: #1d6b3d; cursor: pointer; min-height: 44px; }
+.drop { position: absolute; width: 4.5%; padding-top: 4.5%; border-radius: 50% 50% 50% 0; background: #3aa0ff; transform: rotate(-45deg); opacity: 0; }
+.ox { position: absolute; width: 3.6%; padding-top: 3.6%; border-radius: 50%; background: #ff5a5a; opacity: 0; }
+.fishbox.go .drop { animation: flow 2.6s ease-in-out forwards; }
+.fishbox.go .ox { animation: oxy 2.6s ease-in-out forwards; }
+@keyframes flow { 0% { left: -2%; top: 46%; opacity: 1; } 30% { left: 10%; top: 47%; opacity: 1; } 60% { left: 34%; top: 50%; opacity: 1; } 100% { left: 40%; top: 88%; opacity: 0; } }
+@keyframes oxy { 0%, 55% { left: 36%; top: 48%; opacity: 0; } 60% { opacity: 1; } 100% { left: 58%; top: 52%; opacity: 0; } }
+.steps3 { display: grid; gap: 8px; width: 100%; }
+.steps3 div { padding: 8px 12px; border-radius: 14px; background: #eaf7ef; font-size: clamp(18px, 4.8vw, 22px); font-weight: 900; line-height: 1.45; opacity: .35; transition: opacity .4s, background .4s; }
+.steps3 div.lit { opacity: 1; background: #c9f0d6; }
+.go-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 54px; margin: 6px; padding: 10px 22px; border: 0; border-radius: 999px; background: #2e9d5b; box-shadow: 0 4px 0 #1b6b3c; color: #fff; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.go-btn:active { transform: translateY(3px); }
+.ocean { position: relative; width: 100%; height: 220px; border-radius: 20px; overflow: hidden; background: linear-gradient(#dff4ff 0 22%, #59b4ec 22%, #1f6cb5); }
+.ocean .dol { position: absolute; left: 40%; top: 150px; font-size: 56px; transition: top 1.2s ease-out; }
+.ocean.up .dol { top: 18px; }
+.spray { position: absolute; left: 47%; top: 0; font-size: 28px; opacity: 0; }
+.ocean.up .spray { animation: spray 1.4s 1.2s forwards; }
+@keyframes spray { 0% { opacity: 0; transform: translateY(20px) scale(.4); } 40% { opacity: 1; transform: translateY(-4px) scale(1.2); } 100% { opacity: 0; transform: translateY(-12px) scale(1); } }
+.ocean .lbl { position: absolute; right: 8px; top: 30%; font-size: 16px; font-weight: 900; color: #fff; }
+.ocean .turtle { position: absolute; left: 10%; top: 120px; font-size: 44px; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-14px); } }
+.who { font-size: 90px; line-height: 1.1; text-align: center; animation: popin .4s; }
+.who + p { margin: 0; }
+@keyframes popin { from { transform: scale(0); } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 440px; }
+.two button { min-height: 70px; border: 0; border-radius: 18px; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; }
+.two .g { background: #e3f2fd; box-shadow: 0 4px 0 #3a87d0; color: #0d47a1; }
+.two .l { background: #ffe9e4; box-shadow: 0 4px 0 #e0705a; color: #9a2f1c; }
+.msg { min-height: 2.8em; font-size: 19px; font-weight: 900; text-align: center; color: #1d6b3d; line-height: 1.5; }
+.score { font-size: 18px; font-weight: 900; text-align: center; color: #6a5536; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="我們用鼻子吸空氣。魚一直待在水裡，牠是怎麼呼吸的呢？">
+    <h1>🐟 魚怎麼呼吸？</h1>
+    <div class="stage" style="padding:8px">
+      <div class="sea">
+        <span class="f" style="top:60px">🐟</span><span class="f" style="top:120px;animation-duration:13s;animation-delay:-5s;font-size:36px">🐠</span>
+        <span class="bub" style="left:18%;bottom:24px"></span><span class="bub" style="left:48%;bottom:24px;animation-delay:1s"></span><span class="bub" style="left:76%;bottom:24px;animation-delay:2s"></span>
+        <span class="q">🤔 在水裡怎麼呼吸？</span>
+        <div class="sand"></div>
+      </div>
+    </div>
+    <p class="big">我們用鼻子吸<span style="color:#2e9d5b">空氣</span>，<br>魚在<span style="color:#2a7fd0">水裡</span>怎麼呼吸？</p>
+  </section>
+
+  <section class="step" data-auto="魚頭的兩邊，有一片可以打開的鰓蓋。鰓蓋裡面，是紅紅的鰓。點點看名字！">
+    <h1>🔍 魚有「鰓」</h1>
+    <div class="stage">
+      <div class="fishbox">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <polygon points="236,85 296,36 296,134" fill="#ffb74d"/>
+          <ellipse cx="140" cy="85" rx="108" ry="56" fill="#ffcc66"/>
+          <g class="gill"><path d="M106 52 Q122 85 106 118" stroke="#e53935" stroke-width="7" fill="none"/><path d="M114 56 Q129 85 114 114" stroke="#ef5350" stroke-width="6" fill="none"/><path d="M122 60 Q135 85 122 110" stroke="#e57373" stroke-width="5" fill="none"/></g>
+          <path d="M98 40 Q132 85 98 130" stroke="#c98a1c" stroke-width="5" fill="none"/>
+          <circle cx="62" cy="70" r="10" fill="#fff"/><circle cx="60" cy="70" r="5" fill="#2b2112"/>
+          <path d="M33 80 Q44 86 33 92" stroke="#7a4a10" stroke-width="4" fill="#7a4a10"/>
+        </svg>
+        <button class="tag" style="left:0;top:66%" data-say="這裡是嘴巴，水從嘴巴進來。">👄 嘴巴</button>
+        <button class="tag" style="left:30%;top:-4%" data-say="這是鰓蓋，可以打開和關上。">鰓蓋</button>
+        <button class="tag" style="left:40%;top:78%" data-say="鰓蓋裡面紅紅的，就是鰓。魚用鰓呼吸。">❤️ 鰓</button>
+      </div>
+    </div>
+    <p class="big">鰓蓋裡面紅紅的，<br>就是<span style="color:#e53935">鰓</span>！</p>
+  </section>
+
+  <section class="step" data-auto="按喝一口水，看看水怎麼流過鰓。">
+    <h1>💧 水流過鰓</h1>
+    <div class="stage" style="flex-direction:column;min-height:0">
+      <div class="fishbox" id="fb">
+        <svg viewBox="0 0 300 170" aria-hidden="true">
+          <polygon points="236,85 296,36 296,134" fill="#ffb74d"/>
+          <ellipse cx="140" cy="85" rx="108" ry="56" fill="#ffcc66"/>
+          <path d="M106 52 Q122 85 106 118" stroke="#e53935" stroke-width="7" fill="none"/><path d="M114 56 Q129 85 114 114" stroke="#ef5350" stroke-width="6" fill="none"/>
+          <path d="M98 40 Q132 85 98 130" stroke="#c98a1c" stroke-width="5" fill="none"/>
+          <circle cx="62" cy="70" r="10" fill="#fff"/><circle cx="60" cy="70" r="5" fill="#2b2112"/>
+          <path d="M33 80 Q44 86 33 92" stroke="#7a4a10" stroke-width="4" fill="#7a4a10"/>
+        </svg>
+        <span class="drop"></span><span class="drop" style="animation-delay:.35s"></span><span class="drop" style="animation-delay:.7s"></span>
+        <span class="ox"></span><span class="ox" style="animation-delay:.35s"></span><span class="ox" style="animation-delay:.7s"></span>
+      </div>
+      <p class="center"><button class="go-btn" id="gulp">🐟 喝一口水</button></p>
+      <div class="steps3" id="s3">
+        <div>① 💧 水從<b>嘴巴</b>進來</div>
+        <div>② 🔴 水流過<b>鰓</b>，鰓把水裡的<b>氧氣</b>留下來</div>
+        <div>③ 💨 用過的水從<b>鰓蓋</b>旁邊流出去</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="海豚、鯨魚和海龜，沒有鰓。牠們和我們一樣用肺呼吸空氣，要游到水面上換氣。">
+    <h1>🐬 用肺的海洋動物</h1>
+    <div class="stage" style="padding:8px">
+      <div class="ocean" id="oc">
+        <span class="spray">💨</span><span class="dol">🐬</span><span class="turtle">🐢</span>
+        <span class="lbl">水面 ↑</span>
+      </div>
+    </div>
+    <p class="center"><button class="go-btn" id="upBtn">⬆️ 游上去換氣</button></p>
+    <p class="big" style="font-size:21px">海豚、鯨魚、海龜<b style="color:#e0705a">沒有鰓</b>，<br>用<b style="color:#e0705a">肺</b>呼吸空氣，要游到水面換氣。<br>海豚是用<b>頭頂的噴氣孔</b>呼吸喔！</p>
+  </section>
+
+  <section class="step" data-auto="分分看！這個動物是用鰓呼吸，還是用肺呼吸？">
+    <h1>🎯 鰓還是肺？</h1>
+    <div class="stage" style="flex-direction:column;min-height:0">
+      <div class="who" id="who"></div>
+      <p class="big" id="whoName"></p>
+      <div class="two"><button class="g" data-k="g">🐟 用鰓</button><button class="l" data-k="l">🫁 用肺</button></div>
+      <div class="msg" id="smsg"></div>
+      <div class="score" id="score"></div>
+    </div>
+    <p class="center"><button class="say" id="sNext">➡️ 下一隻</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！魚在水裡用什麼呼吸？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">魚在水裡用什麼呼吸？</p>
+    <div class="quiz" data-why="水流過鰓的時候，鰓把水裡的氧氣留下來，魚就能在水裡呼吸。">
+      <button>👃 鼻子</button>
+      <button data-right>❤️ 鰓</button>
+      <button>🐾 尾巴</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！海豚為什麼要常常游到水面上？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">海豚為什麼要常常<br>游到水面上？</p>
+    <div class="quiz" data-why="海豚沒有鰓，牠用肺呼吸空氣，所以要游到水面換氣。">
+      <button>要曬太陽</button>
+      <button data-right>要用肺呼吸空氣</button>
+      <button>要找鰓</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var fb = document.getElementById('fb'), s3 = document.querySelectorAll('#s3 div'), gulpT = [];
+document.getElementById('gulp').onclick = function () {
+  gulpT.forEach(clearTimeout); gulpT = [];
+  fb.classList.remove('go'); void fb.offsetWidth; fb.classList.add('go');
+  [].forEach.call(s3, function (d) { d.classList.remove('lit'); });
+  var lines = ['水從嘴巴進來。', '水流過鰓，鰓把水裡的氧氣留下來。', '用過的水從鰓蓋旁邊流出去。'];
+  say(lines.join(''));
+  [0, 1300, 2600].forEach(function (ms, i) { gulpT.push(setTimeout(function () { s3[i].classList.add('lit'); }, ms)); });
+};
+var oc = document.getElementById('oc');
+document.getElementById('upBtn').onclick = function () {
+  oc.classList.remove('up'); void oc.offsetWidth; oc.classList.add('up');
+  say('海豚游到水面，用頭頂的噴氣孔，噗！呼出一口氣，再吸一口新鮮空氣。');
+};
+var ANI = [
+  { e: '🐟', n: '魚', k: 'g', why: '魚用鰓呼吸。' },
+  { e: '🐬', n: '海豚', k: 'l', why: '海豚用肺呼吸，要游到水面換氣。' },
+  { e: '🦈', n: '鯊魚', k: 'g', why: '鯊魚是魚，用鰓呼吸。' },
+  { e: '🐢', n: '海龜', k: 'l', why: '海龜用肺呼吸，會把頭伸出水面換氣。' },
+  { e: '🐡', n: '河豚', k: 'g', why: '河豚是魚，用鰓呼吸。' },
+  { e: '🐋', n: '鯨魚', k: 'l', why: '鯨魚雖然很像魚，可是牠用肺呼吸。' }
+], ai = 0, aDone = false, right = 0;
+function showA() {
+  var a = ANI[ai % ANI.length]; aDone = false;
+  var w = document.getElementById('who'); w.textContent = a.e; w.style.animation = 'none'; void w.offsetWidth; w.style.animation = '';
+  document.getElementById('whoName').textContent = a.n;
+  document.getElementById('smsg').textContent = '';
+}
+[].forEach.call(document.querySelectorAll('.two button'), function (b) {
+  b.onclick = function () {
+    if (aDone) return;
+    var a = ANI[ai % ANI.length], m = document.getElementById('smsg');
+    if (b.dataset.k === a.k) {
+      aDone = true; right++; m.style.color = '#1d6b3d'; m.textContent = '🎉 對了！' + a.why; say('對了！' + a.why);
+      document.getElementById('score').textContent = '⭐ 答對 ' + right + ' 隻';
+    } else { m.style.color = '#a0161b'; m.textContent = '再想想看！'; say('再想想看'); }
+  };
+});
+document.getElementById('sNext').onclick = function () { ai++; showA(); say(ANI[ai % ANI.length].n); };
+showA();
+window.onStep = function (i, s) {
+  fb.classList.remove('go'); oc.classList.remove('up');
+  [].forEach.call(s3, function (d) { d.classList.remove('lit'); });
+  if (s.querySelector('#who')) { ai = 0; right = 0; document.getElementById('score').textContent = ''; showA(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

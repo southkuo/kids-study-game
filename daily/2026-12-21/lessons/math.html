@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上午、下午和經過幾小時</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.sky { position: relative; width: 100%; height: 200px; border-radius: 20px; overflow: hidden; background: linear-gradient(#bfe6ff, #e9f7ff 75%, #bfe3a6 75%); }
+.sky .sun { position: absolute; font-size: 48px; animation: arc 6s ease-in-out infinite; }
+@keyframes arc { 0% { left: 4%; top: 110px; } 50% { left: 44%; top: 6px; } 100% { left: 84%; top: 110px; } }
+.sky .lb { position: absolute; bottom: 12px; padding: 4px 10px; border-radius: 12px; font-size: 18px; font-weight: 900; }
+.sky .am { left: 6%; background: #fff3b0; color: #8a6500; } .sky .pm { right: 6%; background: #ffd9b8; color: #8a4a00; }
+.sky .noon { left: 50%; transform: translateX(-50%); bottom: auto; top: 62px; background: #fff; color: #2f8fd8; }
+.rule { display: grid; gap: 10px; width: 100%; }
+.rule div { padding: 10px 14px; border-radius: 16px; font-size: clamp(19px, 5vw, 23px); font-weight: 900; line-height: 1.5; text-align: center; }
+.rule .a { background: #fff3b0; } .rule .n { background: #e3f2fd; color: #0d47a1; } .rule .p { background: #ffe3cc; }
+.clockrow { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.clock { width: 130px; height: 130px; }
+.tlabel { font-size: clamp(26px, 7vw, 36px); font-weight: 900; color: #2f8fd8; min-width: 190px; text-align: center; }
+.tlabel small { display: block; font-size: 30px; }
+.line { position: relative; width: 100%; height: 92px; margin-top: 6px; }
+.line .bar { position: absolute; left: 4%; right: 4%; top: 46px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #ffd84d 0 50%, #ff9f43 50%); }
+.line .tk { position: absolute; top: 40px; width: 4px; height: 22px; margin-left: -2px; background: #6a5536; border-radius: 2px; }
+.line .tk.noon { height: 30px; top: 36px; background: #2f8fd8; }
+.line .nm { position: absolute; top: 66px; width: 30px; margin-left: -15px; text-align: center; font-size: 16px; font-weight: 900; }
+.line .nm.noon { color: #2f8fd8; }
+.line .zone { position: absolute; top: 0; font-size: 15px; font-weight: 900; }
+.line .dot { position: absolute; top: 8px; margin-left: -18px; font-size: 32px; line-height: 1; transition: left .45s cubic-bezier(.3,1.6,.5,1); }
+.line .arc { position: absolute; top: 18px; height: 26px; border: 3px solid #2fb35a; border-bottom: 0; border-radius: 30px 30px 0 0; }
+.ctr { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ctr button { min-width: 130px; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.ctr .f { background: #e3f2fd; box-shadow: 0 4px 0 #2f8fd8; color: #0d47a1; }
+.ctr .b { background: #fff0e0; box-shadow: 0 4px 0 #e07b00; color: #8a4a00; }
+.msg { min-height: 2.8em; font-size: 19px; font-weight: 900; text-align: center; color: #0d47a1; line-height: 1.5; }
+.calc { font-size: clamp(20px, 5.2vw, 26px); font-weight: 900; line-height: 1.8; text-align: center; }
+.calc .s1 { color: #b07800; } .calc .s2 { color: #d35400; }
+.warn { margin: 8px auto; max-width: 540px; padding: 10px 14px; border-radius: 16px; background: #ffe1e1; color: #a0161b; font-size: 19px; font-weight: 900; text-align: center; }
+.prob { font-size: clamp(20px, 5.2vw, 25px); font-weight: 900; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="太陽從東邊升起，中午最高，下午慢慢往西邊下山。中午 12 時，把一天分成上午和下午。">
+    <h1>☀️ 上午和下午</h1>
+    <div class="stage" style="padding:8px">
+      <div class="sky">
+        <span class="sun">☀️</span>
+        <span class="lb am">上午</span><span class="lb noon">中午 12 時</span><span class="lb pm">下午</span>
+      </div>
+    </div>
+    <p class="big">中午 12 時，把白天分成<br><span style="color:#b07800">上午</span>和<span style="color:#d35400">下午</span>！</p>
+  </section>
+
+  <section class="step" data-auto="中午 12 時以前，叫做上午。過了中午 12 時，叫做下午。過了中午，時鐘又從 1 時開始數。">
+    <h1>🔑 怎麼分？</h1>
+    <div class="stage" style="min-height:0">
+      <div class="rule">
+        <div class="a">🌅 中午 12 時<b>以前</b> 👉 上午<br><span class="small">例如：上午 8 時上學</span></div>
+        <div class="n">🕛 中午 12 時 👉 吃午餐的時候</div>
+        <div class="p">🌇 <b>過了</b>中午 12 時 👉 下午<br><span class="small">例如：下午 4 時放學</span></div>
+      </div>
+    </div>
+    <p class="big" style="font-size:21px">過了中午，時鐘又從 <span style="color:#d35400">1 時</span>開始數：<br>12 時 → 下午 1 時 → 下午 2 時 …</p>
+    <p class="center"><button class="say" data-say="中午 12 時以前，叫做上午。過了中午 12 時，叫做下午。過了中午，時鐘又從 1 時開始數：下午 1 時、下午 2 時。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="按按鈕讓時間往前走或往回走，看看是上午還是下午。">
+    <h1>🎮 時間走一走</h1>
+    <div class="stage" style="min-height:0;flex-direction:column">
+      <div class="clockrow">
+        <svg class="clock" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="60" fill="#fff" stroke="#2f8fd8" stroke-width="6"/><g id="nums"></g><line id="hh" x1="65" y1="65" x2="65" y2="32" stroke="#2b2112" stroke-width="7" stroke-linecap="round"/><line x1="65" y1="65" x2="65" y2="16" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="65" r="5" fill="#2b2112"/></svg>
+        <div class="tlabel" id="tl"></div>
+      </div>
+      <div class="line" id="ln1"></div>
+      <div class="ctr"><button class="b" id="tb">◀ 往回 1 小時</button><button class="f" id="tf">往後 1 小時 ▶</button></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="上午 11 時到下午 2 時，經過幾小時？跨過中午，要分成兩段算。">
+    <h1>✂️ 跨過中午分兩段</h1>
+    <p class="prob">小樂上午 11 時進海洋館，<br>下午 2 時出來，在裡面幾小時？</p>
+    <div class="stage" style="min-height:0;flex-direction:column">
+      <div class="line" id="ln2"></div>
+      <div class="calc">
+        <span class="s1">① 上午 11 時 → 中午 12 時：1 小時</span><br>
+        <span class="s2">② 中午 12 時 → 下午 2 時：2 小時</span><br>
+        1 ＋ 2 ＝ <b style="color:#2f8fd8">3 小時</b>
+      </div>
+    </div>
+    <div class="warn">⚠️ 不能直接算 11 − 2，<br>因為過了中午，時鐘又從 1 開始數！</div>
+    <p class="center"><button class="say" data-say="第一段，上午 11 時到中午 12 時，1 小時。第二段，中午 12 時到下午 2 時，2 小時。1 加 2 等於 3，所以是 3 小時。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="跳跳看！按跳 1 小時，一格一格數，看看經過幾小時。">
+    <h1>🐬 跳跳看</h1>
+    <p class="prob" id="hq"></p>
+    <div class="stage" style="min-height:0;flex-direction:column">
+      <div class="line" id="ln3"></div>
+      <div class="ctr"><button class="f" id="hop">🐬 跳 1 小時</button></div>
+      <div class="msg" id="hmsg"></div>
+    </div>
+    <p class="center"><button class="say" id="hnext">🔄 換一題</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！上午 10 時到下午 1 時，經過幾小時？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">上午 10 時 到 下午 1 時，<br>經過幾小時？</p>
+    <div class="quiz" data-why="上午 10 時到中午 12 時是 2 小時，中午 12 時到下午 1 時是 1 小時，2 加 1 等於 3 小時。">
+      <button>9 小時</button>
+      <button data-right>3 小時</button>
+      <button>2 小時</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！阿寶上午 9 時出發，經過 4 小時，是幾時？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">阿寶上午 9 時出發，<br>經過 4 小時，是幾時？</p>
+    <div class="quiz" data-why="從 9 時往後數 4 小時：10、11、12、1。過了中午 12 時，所以是下午 1 時。">
+      <button>上午 1 時</button>
+      <button>下午 4 時</button>
+      <button data-right>下午 1 時</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var LO = 7, HI = 17;
+function tname(h) { return h < 12 ? '上午 ' + h + ' 時' : h === 12 ? '中午 12 時' : '下午 ' + (h - 12) + ' 時'; }
+function pos(h) { return 4 + (h - LO) / (HI - LO) * 92; }
+function drawLine(el, hl) {
+  var s = '<div class="bar"></div><span class="zone" style="left:4%;color:#b07800">上午</span><span class="zone" style="right:4%;color:#d35400">下午</span>';
+  for (var h = LO; h <= HI; h++) {
+    var n = h === 12 ? ' noon' : '';
+    s += '<span class="tk' + n + '" style="left:' + pos(h) + '%"></span><span class="nm' + n + '" style="left:' + pos(h) + '%">' + (h > 12 ? h - 12 : h) + '</span>';
+  }
+  if (hl) hl.forEach(function (a) { s += '<span class="arc" style="left:' + pos(a[0]) + '%;width:' + (pos(a[1]) - pos(a[0])) + '%;border-color:' + a[2] + '"></span>'; });
+  el.innerHTML = s;
+}
+// 時鐘數字
+(function () {
+  var g = '';
+  for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; g += '<text x="' + (65 + 46 * Math.sin(a)).toFixed(1) + '" y="' + (65 - 46 * Math.cos(a) + 6).toFixed(1) + '" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2112">' + i + '</text>'; }
+  document.getElementById('nums').innerHTML = g;
+})();
+var th = 9;
+function showT(speak) {
+  var l = document.getElementById('ln1'); drawLine(l);
+  l.insertAdjacentHTML('beforeend', '<span class="dot" style="left:' + pos(th) + '%">' + (th < 12 ? '🌅' : th === 12 ? '🕛' : '🌇') + '</span>');
+  document.getElementById('hh').setAttribute('transform', 'rotate(' + (th % 12) * 30 + ' 65 65)');
+  document.getElementById('tl').innerHTML = '<small>' + (th < 12 ? '🌅' : th === 12 ? '🕛' : '🌇') + '</small>' + tname(th);
+  document.getElementById('tl').style.color = th < 12 ? '#b07800' : th === 12 ? '#2f8fd8' : '#d35400';
+  if (speak) say(tname(th) + (th === 12 ? '，吃午餐了' : ''));
+}
+document.getElementById('tf').onclick = function () { if (th < HI) th++; showT(true); };
+document.getElementById('tb').onclick = function () { if (th > LO) th--; showT(true); };
+showT(false);
+drawLine(document.getElementById('ln2'), [[11, 12, '#b07800'], [12, 14, '#d35400']]);
+var PB = [
+  { a: 11, b: 14, who: '小安' }, { a: 9, b: 13, who: '小米' }, { a: 10, b: 16, who: '阿寶' }, { a: 8, b: 15, who: '豆豆' }
+], pi = 0, at = 0;
+function showP(speak) {
+  var p = PB[pi % PB.length]; at = p.a;
+  var q = p.who + '從' + tname(p.a) + '玩到' + tname(p.b) + '，<br>玩了幾小時？';
+  document.getElementById('hq').innerHTML = q;
+  document.getElementById('hmsg').textContent = '';
+  document.getElementById('hop').disabled = false;
+  drawHop();
+  if (speak) say(q.replace('<br>', ''));
+}
+function drawHop() {
+  var p = PB[pi % PB.length], l = document.getElementById('ln3'), arcs = [];
+  for (var h = p.a; h < at; h++) arcs.push([h, h + 1, h < 12 ? '#b07800' : '#d35400']);
+  drawLine(l, arcs);
+  l.insertAdjacentHTML('beforeend', '<span class="dot" style="left:' + pos(at) + '%">🐬</span><span class="dot" style="left:' + pos(p.b) + '%;top:56px;font-size:22px;margin-left:-11px">🏁</span>');
+}
+document.getElementById('hop').onclick = function () {
+  var p = PB[pi % PB.length]; if (at >= p.b) return;
+  at++; drawHop();
+  var n = at - p.a, m = document.getElementById('hmsg');
+  if (at < p.b) { m.textContent = n + ' 小時（' + tname(at) + '）'; say(String(n)); }
+  else {
+    var x = 12 - p.a, y = p.b - 12;
+    var t = tname(p.a) + '到' + tname(p.b) + '，經過 ' + n + ' 小時！分兩段：' + x + ' 加 ' + y + ' 等於 ' + n + '。';
+    m.innerHTML = '🎉 經過 ' + n + ' 小時！<br>分兩段：' + x + ' ＋ ' + y + ' ＝ ' + n;
+    document.getElementById('hop').disabled = true;
+    say(t);
+  }
+};
+document.getElementById('hnext').onclick = function () { pi++; showP(true); };
+showP(false);
+window.onStep = function (i, s) {
+  if (s.querySelector('#ln1')) { th = 9; showT(false); }
+  if (s.querySelector('#ln3')) { pi = 0; showP(false); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
