@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-21",
+  "theme": "海洋館的一天",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "成語故事（二）：狐假虎威、刻舟求劍、對牛彈琴、自相矛盾",
+      "battle": {
+        "theme": "gale",
+        "ally": "akaba",
+        "foe": {
+          "name": "雷神鬼",
+          "icon": "svg:raijin"
+        },
+        "foeMoves": [
+          [
+            "雷鼓轟轟",
+            "🥁"
+          ],
+          [
+            "妖術閃電",
+            "⚡"
+          ],
+          [
+            "天狗風暴",
+            "🌪️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "森林裡的動物，其實是怕誰？",
+          "options": [
+            "老虎",
+            "狐狸",
+            "兔子"
+          ],
+          "answer": "老虎",
+          "say": "森林裡的動物，其實是怕誰？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 狐狸跟在老虎前面走，森林裡的動物看到了，都嚇得趕快跑走。狐狸很得意，以為大家怕的是牠。其實，動物們怕的是後面的老虎。</div>",
+          "explain": "故事最後說：「其實，動物們怕的是後面的<b>老虎</b>。」<br>狐狸走在前面，大家看到的是跟在後面的老虎，才會跑走。"
+        },
+        {
+          "text": "「狐假虎威」是在說什麼樣的事？",
+          "options": [
+            "借別人的力量來嚇人",
+            "自己很勇敢，什麼都不怕",
+            "很會幫助朋友"
+          ],
+          "answer": "借別人的力量來嚇人",
+          "say": "狐假虎威，是在說什麼樣的事？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 狐狸跟在老虎前面走，森林裡的動物看到了，都嚇得趕快跑走。狐狸很得意，以為大家怕的是牠。其實，動物們怕的是後面的老虎。</div>",
+          "explain": "狐狸自己不厲害，是<b>借老虎的威風</b>來嚇別的動物。<br>「狐假虎威」就是說：靠別人的力量來嚇人、欺負人。"
+        },
+        {
+          "text": "「刻舟求劍」的「舟」，是什麼意思？",
+          "options": [
+            "船",
+            "車",
+            "劍"
+          ],
+          "answer": "船",
+          "say": "刻舟求劍的舟，是什麼意思？",
+          "visual": "<div style=\"font-size:48px\">舟 ⛵</div>",
+          "explain": "「舟」就是<b>船</b>。故事裡的人坐船過河，在船邊刻記號，所以叫「刻舟」。"
+        },
+        {
+          "text": "這個人為什麼找不到他的劍？",
+          "options": [
+            "船往前走了，劍還在原來掉下去的地方",
+            "船邊的記號刻得太小了",
+            "他跳下水的時候忘了帶劍"
+          ],
+          "answer": "船往前走了，劍還在原來掉下去的地方",
+          "say": "這個人為什麼找不到他的劍？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 有個人坐船過河，他的劍掉進河裡。他在船邊刻了一個記號，說：「劍是從這裡掉下去的。」等船靠岸了，他才從記號的地方跳下水找劍。</div>",
+          "explain": "劍掉進河裡就沉在那裡不動了，可是<b>船一直往前走</b>。<br>船靠岸時，記號已經不在劍掉下去的地方，當然找不到。<br>「刻舟求劍」是說做事不知道變通。"
+        },
+        {
+          "text": "有人對著牛彈好聽的琴，牛卻只顧著低頭吃草。<br>「對牛彈琴」是在說什麼？",
+          "options": [
+            "對聽不懂的人說話，白費力氣",
+            "牛最喜歡聽音樂",
+            "彈琴一定要很大聲"
+          ],
+          "answer": "對聽不懂的人說話，白費力氣",
+          "say": "有人對著牛彈好聽的琴，牛卻只顧著低頭吃草。對牛彈琴，是在說什麼？",
+          "visual": "<div style=\"font-size:48px\">🎵 🐄🌿</div>",
+          "explain": "牛聽不懂琴聲，彈得再好聽也沒用。<br>「對牛彈琴」是說：對<b>聽不懂的人</b>講道理，<b>白費力氣</b>。"
+        },
+        {
+          "text": "賣矛和盾的人，為什麼說不出話來？",
+          "options": [
+            "他前面說的話和後面說的話對不上",
+            "他的矛和盾都賣完了",
+            "他不知道什麼是盾"
+          ],
+          "answer": "他前面說的話和後面說的話對不上",
+          "say": "賣矛和盾的人，為什麼說不出話來？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 有個人賣矛又賣盾。他說：「我的矛最尖，什麼都刺得穿！」又說：「我的盾最硬，什麼都擋得住！」有人問：「用你的矛刺你的盾，會怎麼樣？」他說不出話來。</div>",
+          "explain": "如果矛什麼都刺得穿，盾就不是什麼都擋得住；如果盾什麼都擋得住，矛就不是什麼都刺得穿。<br>他<b>前後說的話對不上</b>，所以答不出來。這就是「自相矛盾」。"
+        },
+        {
+          "text": "豆豆跟在高大的哥哥身邊，對別的小朋友大聲說：「快讓開！」<br>其實大家是怕哥哥。這像哪一個成語？",
+          "options": [
+            "狐假虎威",
+            "刻舟求劍",
+            "對牛彈琴"
+          ],
+          "answer": "狐假虎威",
+          "say": "豆豆跟在高大的哥哥身邊，對別的小朋友大聲說：快讓開！其實大家是怕哥哥。這像哪一個成語？",
+          "explain": "豆豆就像狐狸，哥哥就像老虎。<br>豆豆是<b>借哥哥的力量</b>來嚇人，所以是「狐假虎威」。"
+        },
+        {
+          "text": "阿寶先說：「我最不喜歡吃糖果。」<br>過一會兒又說：「糖果是我最愛吃的點心！」<br>這像哪一個成語？",
+          "options": [
+            "自相矛盾",
+            "狐假虎威",
+            "刻舟求劍"
+          ],
+          "answer": "自相矛盾",
+          "say": "阿寶先說：我最不喜歡吃糖果。過一會兒又說：糖果是我最愛吃的點心！這像哪一個成語？",
+          "visual": "<div style=\"font-size:48px\">🍬 ❓</div>",
+          "explain": "「最不喜歡」和「最愛吃」說的是相反的話，前後<b>對不上</b>。<br>就像賣矛和盾的人一樣，這是「自相矛盾」。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the aquarium 海洋館",
+      "record": false,
+      "battle": {
+        "theme": "river",
+        "ally": "kuroga",
+        "foe": {
+          "name": "海坊主",
+          "icon": "svg:umibozu"
+        },
+        "foeMoves": [
+          [
+            "大浪結界",
+            "🌊"
+          ],
+          [
+            "墨雲妖術",
+            "🌫️"
+          ],
+          [
+            "漩渦神隱",
+            "🌀"
+          ]
+        ]
+      },
+      "items": [
+        {
+          "q": "Which sea animal do you like best?",
+          "zh": "你最喜歡哪一種海洋動物？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🐬 海豚",
+                  "en": "I like dolphins best.",
+                  "zh": "我最喜歡海豚。"
+                },
+                {
+                  "pick": "🦈 鯊魚",
+                  "en": "I like sharks best.",
+                  "zh": "我最喜歡鯊魚。"
+                },
+                {
+                  "pick": "🐙 章魚",
+                  "en": "I like octopuses best.",
+                  "zh": "我最喜歡章魚。"
+                },
+                {
+                  "pick": "🐢 海龜",
+                  "en": "I like sea turtles best.",
+                  "zh": "我最喜歡海龜。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you want to touch a starfish?",
+          "zh": "你想摸摸看海星嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👍 想",
+                  "en": "Yes, I want to touch a starfish.",
+                  "zh": "想，我想摸海星。"
+                },
+                {
+                  "pick": "🙅 不想",
+                  "en": "No, I do not want to touch it.",
+                  "zh": "不想，我不想摸牠。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like dolphins best.",
+          "zh": "我最喜歡海豚。",
+          "emoji": "🐬"
+        },
+        {
+          "en": "Many fish swim in the big tank.",
+          "zh": "很多魚在大水缸裡游泳。",
+          "emoji": "🐟🐠"
+        }
+      ],
+      "words": [
+        {
+          "en": "aquarium",
+          "zh": "海洋館",
+          "emoji": "🐠"
+        },
+        {
+          "en": "dolphin",
+          "zh": "海豚",
+          "emoji": "🐬"
+        },
+        {
+          "en": "shark",
+          "zh": "鯊魚",
+          "emoji": "🦈"
+        },
+        {
+          "en": "octopus",
+          "zh": "章魚",
+          "emoji": "🐙"
+        },
+        {
+          "en": "sea turtle",
+          "zh": "海龜",
+          "emoji": "🐢"
+        },
+        {
+          "en": "starfish",
+          "zh": "海星",
+          "emoji": "⭐"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「octopus」是什麼意思？",
+          "options": [
+            "章魚",
+            "水母",
+            "螃蟹",
+            "海豚"
+          ],
+          "answer": "章魚",
+          "say": "octopus",
+          "lang": "en",
+          "explain": "octopus 是<b>章魚</b>，有八隻腳。水母是 jellyfish，螃蟹是 crab，海豚是 dolphin。"
+        },
+        {
+          "text": "圖片裡是什麼動物？",
+          "options": [
+            "dolphin",
+            "shark",
+            "turtle",
+            "crab"
+          ],
+          "answer": "dolphin",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🐬</div>",
+          "explain": "圖片是<b>海豚 dolphin</b>，牠會跳出水面。shark 是鯊魚，turtle 是烏龜，crab 是螃蟹。"
+        },
+        {
+          "text": "Look! The dolphins ___ jumping.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "are",
+          "lang": "en",
+          "say": "Look! The dolphins are jumping.",
+          "explain": "dolphins 有 s，是<b>很多隻</b>海豚，所以用 <b>are</b>。<br>一隻海豚才用 is：The dolphin is jumping."
+        },
+        {
+          "text": "選出順序正確的句子。",
+          "options": [
+            "There are many fish in the tank.",
+            "There many are fish in the tank.",
+            "Many there are fish in the tank."
+          ],
+          "answer": "There are many fish in the tank.",
+          "lang": "en",
+          "explain": "「有很多……」英文說 <b>There are many ……</b>，所以是 There are many fish in the tank.（水缸裡有很多魚。）"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The octopus has eight arms.",
+            "The octopus has six arms.",
+            "The starfish has eight arms."
+          ],
+          "answer": "The octopus has eight arms.",
+          "say": "The octopus has eight arms.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 The octopus has eight arms.（章魚有八隻手臂。）<br>eight 是 8，six 是 6；octopus 是章魚，starfish 是海星。"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "時間：上午和下午、跨過中午經過幾小時",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "輪入道",
+          "icon": "svg:wanyudo"
+        },
+        "foeMoves": [
+          [
+            "火輪滾滾",
+            "🔥"
+          ],
+          [
+            "鬼火時鐘",
+            "🕰️"
+          ],
+          [
+            "百鬼夜行",
+            "👻"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "中午 12 時以前的時間，叫做什麼？",
+          "options": [
+            "上午",
+            "下午",
+            "晚上"
+          ],
+          "answer": "上午",
+          "say": "中午十二時以前的時間，叫做什麼？",
+          "visual": "<div style=\"font-size:40px\">🌅 ➡️ 🕛</div>",
+          "explain": "從半夜到中午 12 時以前，叫做<b>上午</b>。<br>過了中午 12 時，就是下午了。"
+        },
+        {
+          "text": "上午 10 時到中午 12 時，經過幾小時？",
+          "options": [
+            "2 小時",
+            "3 小時",
+            "22 小時"
+          ],
+          "answer": "2 小時",
+          "say": "上午十時到中午十二時，經過幾小時？",
+          "visual": "<div style=\"font-size:40px\">🕙 ➡️ 🕛</div>",
+          "explain": "從 10 時數到 12 時：11、12，走了 <b>2</b> 格，所以經過 2 小時。<br>12 − 10 = 2。"
+        },
+        {
+          "text": "海洋館下午 3 時有海豚表演。<br>下午 3 時離中午 12 時過了幾小時？",
+          "options": [
+            "3 小時",
+            "9 小時",
+            "15 小時"
+          ],
+          "answer": "3 小時",
+          "say": "海洋館下午三時有海豚表演。下午三時離中午十二時過了幾小時？",
+          "visual": "<div style=\"font-size:40px\">🕛 ➡️ 🕒 🐬</div>",
+          "explain": "過了中午 12 時，時鐘又從 1 開始數：12 時 → 1 時 → 2 時 → 3 時，走了 <b>3</b> 小時。"
+        },
+        {
+          "text": "小安上午 8 時到學校，下午 4 時回家。<br>他在學校幾小時？",
+          "options": [
+            "8 小時",
+            "4 小時",
+            "12 小時"
+          ],
+          "answer": "8 小時",
+          "say": "小安上午八時到學校，下午四時回家。他在學校幾小時？",
+          "explain": "分成兩段算：<br>上午 8 時 → 中午 12 時：4 小時<br>中午 12 時 → 下午 4 時：4 小時<br>4 + 4 = <b>8</b> 小時。"
+        },
+        {
+          "text": "小樂上午 11 時進海洋館，下午 2 時出來。<br>他在海洋館裡幾小時？",
+          "options": [
+            "3 小時",
+            "9 小時",
+            "13 小時"
+          ],
+          "answer": "3 小時",
+          "say": "小樂上午十一時進海洋館，下午二時出來。他在海洋館裡幾小時？",
+          "visual": "<div style=\"font-size:40px\">🕚 ➡️ 🕑</div>",
+          "explain": "跨過中午要分兩段：<br>上午 11 時 → 中午 12 時：1 小時<br>中午 12 時 → 下午 2 時：2 小時<br>1 + 2 = <b>3</b> 小時。<br>不能直接用 11 − 2 喔！"
+        },
+        {
+          "text": "海洋館下午 4 時關門。關門前 3 小時是幾時？",
+          "options": [
+            "下午 1 時",
+            "上午 1 時",
+            "下午 7 時"
+          ],
+          "answer": "下午 1 時",
+          "say": "海洋館下午四時關門。關門前三小時是幾時？",
+          "explain": "「前 3 小時」要往回數：4 時 → 3 時 → 2 時 → 1 時。<br>還是在中午以後，所以是<b>下午 1 時</b>。"
+        },
+        {
+          "text": "小米上午 9 時坐遊覽車出發，坐了 5 小時才到。<br>到的時候是幾時？",
+          "options": [
+            "下午 2 時",
+            "上午 2 時",
+            "下午 4 時"
+          ],
+          "answer": "下午 2 時",
+          "say": "小米上午九時坐遊覽車出發，坐了五小時才到。到的時候是幾時？",
+          "visual": "<div style=\"font-size:40px\">🕘 🚌 ➡️ ❓</div>",
+          "explain": "從 9 時往後數 5 小時：10、11、12、1、2。<br>過了中午 12 時，就變成下午，所以是<b>下午 2 時</b>。"
+        },
+        {
+          "text": "豆豆上午 10 時開始做蛋糕，做了 2 小時，再等蛋糕烤 3 小時。<br>蛋糕好了是幾時？<br><span style=\"color:#e67e22\">💡 提示：先算做完蛋糕是幾時，再往後數烤蛋糕的時間。</span>",
+          "options": [
+            "下午 3 時",
+            "上午 3 時",
+            "下午 5 時"
+          ],
+          "answer": "下午 3 時",
+          "say": "豆豆上午十時開始做蛋糕，做了二小時，再等蛋糕烤三小時。蛋糕好了是幾時？",
+          "visual": "<div style=\"font-size:40px\">🕙 🎂</div>",
+          "explain": "上午 10 時做 2 小時 → 中午 12 時。<br>再烤 3 小時：1、2、3 → <b>下午 3 時</b>。"
+        }
+      ]
+    }
+  }
+}
