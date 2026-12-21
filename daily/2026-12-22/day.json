@@ -434,5 +434,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "食字旁（飠）和車字旁",
+      "summary": "看「食」「車」跑到左邊變成部首，分一分飯、餅、輪、轉等字，認識和吃、和車子有關的字。",
+      "file": "daily/2026-12-22/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Restaurant 在餐廳",
+      "summary": "學 menu、waiter、chopsticks 等餐廳單字，聽點餐對話，再自己用 I would like ..., please. 點餐。",
+      "file": "daily/2026-12-22/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "幾排幾個：用乘法數排列",
+      "summary": "把東西排成一排一排，用「每排幾個 × 幾排」算出一共有幾個，還能按按鈕改排數、念口訣。",
+      "file": "daily/2026-12-22/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "為什麼會滑倒？摩擦力",
+      "summary": "在冰面、木頭地板、地毯上推玩具車，發現光滑摩擦力小、粗糙摩擦力大，認識生活中的摩擦力。",
+      "file": "daily/2026-12-22/lessons/science.html"
+    }
+  ]
 }

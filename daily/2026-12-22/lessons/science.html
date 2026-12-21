@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼會滑倒？摩擦力</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.lanes { display: grid; gap: 10px; width: 100%; }
+.lane { position: relative; height: 66px; border-radius: 14px; overflow: hidden; }
+.lane .nm { position: absolute; left: 8px; top: 4px; z-index: 2; padding: 1px 8px; border-radius: 10px; background: rgba(255,255,255,.85); font-size: 16px; font-weight: 900; }
+.lane .toy { position: absolute; left: 6px; bottom: 4px; font-size: 40px; line-height: 1; transform: scaleX(-1); transition: left 2.2s cubic-bezier(.15,.75,.35,1); }
+.lane.ice { background: linear-gradient(90deg, #d9f3ff, #bfe8ff); }
+.lane.wood { background: repeating-linear-gradient(90deg, #e9c48f 0 60px, #dcb27a 60px 62px); }
+.lane.rug { background: repeating-linear-gradient(45deg, #c98bd6 0 6px, #b774c4 6px 12px); }
+.lane .flag { position: absolute; top: 6px; font-size: 15px; font-weight: 900; color: #0e6b2e; }
+.btn { min-width: 170px; min-height: 56px; border: 0; border-radius: 999px; background: #d8f7e1; box-shadow: 0 4px 0 #2e9d5b; font: inherit; font-size: 20px; font-weight: 900; color: #0e6b2e; cursor: pointer; }
+.btn:active { transform: translateY(3px); }
+.hands { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 70px; }
+.hands .h { display: inline-block; animation: rub .35s ease-in-out infinite alternate; }
+@keyframes rub { from { transform: translateY(-10px); } to { transform: translateY(10px); } }
+.zoom { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.zoom figure { margin: 0; text-align: center; font-size: 18px; font-weight: 900; }
+.zoom svg { width: 210px; height: 126px; }
+.pick { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.pick button { min-width: 100px; min-height: 64px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 19px; font-weight: 900; cursor: pointer; }
+.pick button em { display: block; font-style: normal; font-size: 28px; }
+.pick button.on { background: #d8f7e1; box-shadow: 0 4px 0 #2e9d5b; }
+.msg { min-height: 2.8em; width: 100%; font-size: 20px; font-weight: 900; text-align: center; color: #0e6b2e; line-height: 1.5; }
+.card { min-width: 150px; max-width: 220px; }
+.card em { font-style: normal; font-size: 48px; }
+.card b { font-size: 20px; color: #2e9d5b; }
+.card span { font-size: 17px; font-weight: 700; color: #6a5536; line-height: 1.4; }
+.wet { display: inline-block; padding: 4px 12px; border-radius: 10px; background: #ffd84d; color: #5a4300; font-size: 18px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="用一樣的力氣推玩具車，在冰上會滑很遠，在地毯上很快就停下來了。為什麼呢？">
+    <h1>🚗 誰滑得最遠？</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="lanes" id="l1">
+        <div class="lane ice"><span class="nm">🧊 冰面</span><span class="toy">🚗</span></div>
+        <div class="lane rug"><span class="nm">🧶 地毯</span><span class="toy">🚗</span></div>
+      </div>
+      <button class="btn" id="push1">👉 推一下！</button>
+    </div>
+    <p class="big">用一樣的力氣推，<br>為什麼滑的距離不一樣？</p>
+  </section>
+
+  <section class="step" data-auto="兩個東西互相摩擦的時候，會有一股力量拉住它，讓它慢下來、停下來。這股力量叫做摩擦力。表面越粗糙，摩擦力越大；表面越光滑，摩擦力越小。">
+    <h1>🔍 摩擦力</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="zoom">
+        <figure>
+          <svg viewBox="0 0 150 90" aria-hidden="true"><rect x="0" y="60" width="150" height="30" fill="#bfe8ff"/><rect x="40" y="26" width="70" height="34" rx="6" fill="#ff8a65"/><text x="75" y="50" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">滑滑</text></svg>
+          <figcaption>光滑 👉 摩擦力<b style="color:#3f6fe0">小</b></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 150 90" aria-hidden="true"><path d="M0 64 L10 56 L20 64 L30 56 L40 64 L50 56 L60 64 L70 56 L80 64 L90 56 L100 64 L110 56 L120 64 L130 56 L140 64 L150 56 L150 90 L0 90 Z" fill="#b774c4"/><rect x="40" y="22" width="70" height="34" rx="6" fill="#ff8a65"/><path d="M40 56 L45 62 L50 56 L55 62 L60 56 L65 62 L70 56 L75 62 L80 56 L85 62 L90 56 L95 62 L100 56 L105 62 L110 56" fill="none" stroke="#c0392b" stroke-width="2"/><text x="75" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">卡卡</text></svg>
+          <figcaption>粗糙 👉 摩擦力<b style="color:#c0392b">大</b></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="big">東西互相<span style="color:#2e9d5b">摩擦</span>時，<br>會有力量「拉住」它，讓它慢下來，<br>這叫做<span style="color:#2e9d5b">摩擦力</span>。</p>
+    <p class="center"><button class="say" data-say="表面越粗糙，摩擦力越大，東西越快停下來。表面越光滑，摩擦力越小，東西滑得越遠。">🔊 聽一聽</button></p>
+  </section>
+
+  <section class="step" data-auto="選一個地面，推推看玩具車，看看它滑多遠。">
+    <h1>🎮 換地面推推看</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="pick" id="pick">
+        <button data-k="ice"><em>🧊</em>冰面</button>
+        <button data-k="wood"><em>🪵</em>木頭地板</button>
+        <button data-k="rug"><em>🧶</em>地毯</button>
+      </div>
+      <div class="lanes"><div class="lane ice" id="lane3"><span class="nm" id="nm3">🧊 冰面</span><span class="toy" id="toy3">🚗</span></div></div>
+      <button class="btn" id="push3">👉 推一下！</button>
+      <div class="msg" id="msg3"></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="生活裡到處都有摩擦力。點點看每張卡片。">
+    <h1>🏠 生活中的摩擦力</h1>
+    <div class="stage">
+      <button class="card" data-say="鞋底有凹凸的花紋，摩擦力比較大，走路比較不容易滑倒。"><em>👟</em><b>鞋底的花紋</b><span>凹凸花紋讓摩擦力變大，<br>不容易滑倒</span></button>
+      <button class="card" data-say="地板濕濕的，變得比較滑，摩擦力變小，很容易滑倒。看到小心地滑的牌子，要慢慢走。"><em>🧽</em><b>濕濕的地板</b><span>地板變滑，摩擦力變小，<br><span class="wet">⚠️ 小心地滑</span></span></button>
+      <button class="card" data-say="腳踏車的煞車，用摩擦力讓輪子慢下來、停下來。"><em>🚲</em><b>腳踏車煞車</b><span>用摩擦力讓輪子<br>停下來</span></button>
+      <button class="card" data-say="冬天手冷的時候，兩隻手搓一搓，摩擦會讓手變暖。"><em>👐</em><b>搓手取暖</b><span>摩擦會讓手<br>變暖暖的</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="冬天手好冷，搓一搓手試試看！按按鈕一起搓手。">
+    <h1>👐 搓一搓，變暖了</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="hands" id="hands"><span class="h">🫲</span><span class="h" style="animation-direction:alternate-reverse">🫱</span></div>
+      <div style="font-size:22px;font-weight:900">溫暖度：<span id="warm">🥶</span></div>
+      <button class="btn" id="rub">👐 搓手！</button>
+    </div>
+    <p class="big" style="font-size:22px">兩隻手互相摩擦，會變暖。<br>摩擦力不只讓東西停下來，還會讓東西變熱！</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！用一樣的力氣推玩具車，在哪裡會滑得最遠？">
+    <h1>✏️ 小測驗 1</h1>
+    <p class="big">用一樣的力氣推玩具車，<br>在哪裡會滑得<b>最遠</b>？</p>
+    <div class="quiz" data-why="冰面最光滑，摩擦力最小，玩具車滑得最遠。地毯和草地比較粗糙，摩擦力大，很快就停了。">
+      <button>🧶 地毯上</button>
+      <button data-right>🧊 冰面上</button>
+      <button>🌱 草地上</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！為什麼鞋底要有凹凸的花紋？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">為什麼鞋底要有<br>凹凸的花紋？👟</p>
+    <div class="quiz" data-why="凹凸的花紋讓鞋底和地面的摩擦力變大，走路、跑步比較不容易滑倒。">
+      <button>讓鞋子變輕</button>
+      <button data-right>讓摩擦力變大，不容易滑倒</button>
+      <button>讓鞋子變漂亮</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+var DIST = { ice: 78, wood: 52, rug: 22 };
+var NAME = { ice: '🧊 冰面', wood: '🪵 木頭地板', rug: '🧶 地毯' };
+var MSG = { ice: '冰面很光滑，摩擦力小，滑得好遠！', wood: '木頭地板有一點點粗，滑到中間就停了。', rug: '地毯毛毛的很粗糙，摩擦力大，很快就停了！' };
+function resetToys(root) { [].forEach.call(root.querySelectorAll('.toy'), function (t) { t.style.transition = 'none'; t.style.left = '6px'; void t.offsetWidth; t.style.transition = ''; }); }
+function pushLane(lane, k) { var t = lane.querySelector('.toy'); setTimeout(function () { t.style.left = DIST[k] + '%'; }, 30); }
+document.getElementById('push1').onclick = function () {
+  var l = document.getElementById('l1'); resetToys(l);
+  pushLane(l.children[0], 'ice'); pushLane(l.children[1], 'rug');
+  setTimeout(function () { say('冰上的車滑好遠，地毯上的車很快就停了！'); }, 1200);
+};
+var cur3 = 'ice';
+function setLane(k) {
+  cur3 = k; var l = document.getElementById('lane3');
+  l.className = 'lane ' + k; document.getElementById('nm3').textContent = NAME[k];
+  resetToys(l); document.getElementById('msg3').textContent = '';
+  [].forEach.call(document.querySelectorAll('#pick button'), function (b) { b.classList.toggle('on', b.dataset.k === k); });
+}
+[].forEach.call(document.querySelectorAll('#pick button'), function (b) { b.onclick = function () { setLane(b.dataset.k); say(NAME[b.dataset.k].slice(2)); }; });
+document.getElementById('push3').onclick = function () {
+  var l = document.getElementById('lane3'); resetToys(l); pushLane(l, cur3);
+  document.getElementById('msg3').textContent = MSG[cur3]; say(MSG[cur3]);
+};
+var warm = 0, LV = ['🥶', '😐', '🙂', '😊 暖暖的', '🔥😄 好暖！'];
+document.getElementById('rub').onclick = function () {
+  if (warm < LV.length - 1) warm++;
+  document.getElementById('warm').textContent = LV[warm];
+  say(warm === LV.length - 1 ? '手變得好暖！' : '搓一搓');
+};
+window.onStep = function (i, s) {
+  if (s.querySelector('#l1')) { resetToys(document.getElementById('l1')); }
+  if (s.querySelector('#lane3')) setLane('ice');
+  if (s.querySelector('#hands')) { warm = 0; document.getElementById('warm').textContent = LV[0]; }
+};
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

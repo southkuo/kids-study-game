@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the Restaurant 在餐廳</title>
+<!--
+  教學老師的教材範本（每天複製這個檔案到 daily/日期/lessons/科目.html 再改內容）
+  規則：
+  - 一個檔案就是一個完整教材，CSS、JS、圖都寫在裡面，不能載入任何外部網址。
+  - 每一個 <section class="step"> 是一頁，下方會自動出現「上一步／下一步」和進度點。
+  - data-auto="要念的話"：進到這一頁時自動朗讀（data-lang="en-US" 用英文念）。
+  - 任何元素加上 data-say="要念的話"（可加 data-lang="en-US"），點了就會念。
+  - 小測驗：<div class="quiz" data-why="答對時的補充說明"> 裡面放按鈕，正確的按鈕加 data-right，後面放 <div class="fb"></div>。
+  - 需要每頁自己的動畫：寫 window.onStep = function (index, section) { … }，換頁時會呼叫。
+  - 只改「教材內容」區塊和自訂樣式；下面的共用程式不要改壞。
+-->
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.shop { position: relative; width: 100%; height: 210px; border-radius: 20px; background: linear-gradient(#ffe9c7, #fff6e6 70%, #e8c9a0 70%); overflow: hidden; }
+.shop .sign { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 6px 18px; border-radius: 14px; background: #3f6fe0; color: #fff; font-size: 24px; font-weight: 900; white-space: nowrap; animation: swing 2.4s ease-in-out infinite; transform-origin: top center; }
+@keyframes swing { 0%, 100% { transform: translateX(-50%) rotate(-4deg); } 50% { transform: translateX(-50%) rotate(4deg); } }
+.shop .waiter { position: absolute; bottom: 30px; font-size: 64px; animation: walkIn 1.6s ease-out forwards; }
+@keyframes walkIn { from { left: -80px; } to { left: 18%; } }
+.shop .bubble { position: absolute; left: 38%; top: 70px; padding: 8px 14px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 #c9d6f5; font-size: 22px; font-weight: 900; color: #1b3d99; opacity: 0; animation: fadeIn .6s ease-out 1.5s forwards; }
+.shop .steam { position: absolute; right: 10%; bottom: 30px; font-size: 54px; }
+.shop .steam::before { content: '♨️'; position: absolute; left: 10px; top: -36px; font-size: 30px; animation: rise 1.8s ease-in-out infinite; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(10px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes fadeIn { to { opacity: 1; } }
+.card { min-width: 130px; }
+.card em { font-style: normal; font-size: 48px; }
+.card b { font-size: 24px; color: #1b3d99; }
+.card span { font-size: 17px; font-weight: 700; color: #6a5536; }
+.chat { display: grid; gap: 10px; width: 100%; }
+.line { display: flex; align-items: flex-start; gap: 8px; }
+.line.me { flex-direction: row-reverse; }
+.line .who { font-size: 40px; line-height: 1; }
+.line button { max-width: 80%; padding: 10px 14px; border: 0; border-radius: 18px; background: #e8efff; box-shadow: 0 3px 0 #a9bff0; font: inherit; font-size: clamp(19px, 4.8vw, 23px); font-weight: 900; color: #1b3d99; text-align: left; cursor: pointer; }
+.line.me button { background: #fff3d6; box-shadow: 0 3px 0 #e8c46a; color: #6b4a00; }
+.line button small { display: block; font-size: 16px; font-weight: 700; color: #6a5536; }
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.menu button { min-height: 86px; border: 0; border-radius: 18px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; font-size: 18px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.menu button em { display: block; font-style: normal; font-size: 38px; }
+.menu button.pick { background: #e8efff; box-shadow: 0 4px 0 #3f6fe0; }
+.order { width: 100%; min-height: 3.2em; padding: 10px; border-radius: 16px; background: #f2f6ff; text-align: center; font-size: clamp(20px, 5vw, 25px); font-weight: 900; color: #1b3d99; line-height: 1.4; }
+.order small { display: block; font-size: 17px; color: #6a5536; }
+.tray { font-size: 46px; min-height: 56px; text-align: center; }
+.tray span { display: inline-block; animation: drop .45s ease-out; }
+@keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="歡迎來到餐廳！今天我們學怎麼用英文點餐。">
+    <h1>🍽️ At the Restaurant</h1>
+    <div class="stage" style="padding:8px">
+      <div class="shop">
+        <div class="sign">🍜 Noodle House</div>
+        <span class="waiter">🤵</span>
+        <div class="bubble">Welcome! 👋</div>
+        <span class="steam">🍜</span>
+      </div>
+    </div>
+    <p class="big">在餐廳怎麼用英文點餐？<br>一起來試試看！</p>
+    <p class="center"><button class="say" data-say="Welcome to the restaurant!" data-lang="en-US">🔊 Welcome!</button></p>
+  </section>
+
+  <section class="step" data-auto="點點看，聽聽餐廳裡的英文單字。">
+    <h1>📋 餐廳單字</h1>
+    <div class="stage">
+      <button class="card" data-say="menu" data-lang="en-US"><em>📋</em><b>menu</b><span>菜單</span></button>
+      <button class="card" data-say="waiter" data-lang="en-US"><em>🤵</em><b>waiter</b><span>服務生</span></button>
+      <button class="card" data-say="chopsticks" data-lang="en-US"><em>🥢</em><b>chopsticks</b><span>筷子</span></button>
+      <button class="card" data-say="noodles" data-lang="en-US"><em>🍜</em><b>noodles</b><span>麵</span></button>
+      <button class="card" data-say="soup" data-lang="en-US"><em>🥣</em><b>soup</b><span>湯</span></button>
+      <button class="card" data-say="spicy" data-lang="en-US"><em>🌶️</em><b>spicy</b><span>辣的</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-auto="聽聽看，服務生和小安在說什麼？點每一句話聽一聽。">
+    <h1>💬 點餐對話</h1>
+    <div class="stage">
+      <div class="chat">
+        <div class="line"><span class="who">🤵</span><button data-say="Hello! Here is the menu." data-lang="en-US">Hello! Here is the menu.<small>你好！這是菜單。</small></button></div>
+        <div class="line"><span class="who">🤵</span><button data-say="What would you like?" data-lang="en-US">What would you like?<small>你想要點什麼？</small></button></div>
+        <div class="line me"><span class="who">👧</span><button data-say="I would like noodles, please." data-lang="en-US">I would like noodles, please.<small>我想要麵，謝謝。</small></button></div>
+        <div class="line me"><span class="who">👧</span><button data-say="Can I have some water, please?" data-lang="en-US">Can I have some water, please?<small>可以給我一些水嗎？</small></button></div>
+        <div class="line"><span class="who">🤵</span><button data-say="Sure! Here you are." data-lang="en-US">Sure! Here you are.<small>好的！給你。</small></button></div>
+        <div class="line me"><span class="who">👧</span><button data-say="Thank you!" data-lang="en-US">Thank you!<small>謝謝你！</small></button></div>
+      </div>
+    </div>
+    <p class="small">💡 要東西時加上 <b>please</b>，拿到了說 <b>Thank you!</b> 很有禮貌！</p>
+  </section>
+
+  <section class="step" data-auto="換你點餐！點一樣你想吃的東西，聽聽看怎麼說。">
+    <h1>🧑‍🍳 換你點餐！</h1>
+    <div class="stage" style="flex-direction:column">
+      <div class="order" id="ord">🤵 What would you like?<small>點一樣你想吃的 👇</small></div>
+      <div class="menu" id="menu">
+        <button data-f="noodles" data-zh="麵"><em>🍜</em>noodles</button>
+        <button data-f="soup" data-zh="湯"><em>🥣</em>soup</button>
+        <button data-f="rice" data-zh="飯"><em>🍚</em>rice</button>
+        <button data-f="dumplings" data-zh="水餃"><em>🥟</em>dumplings</button>
+        <button data-f="pizza" data-zh="披薩"><em>🍕</em>pizza</button>
+        <button data-f="juice" data-zh="果汁"><em>🧃</em>juice</button>
+      </div>
+      <div class="tray" id="tray"></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="小測驗！這是什麼？">
+    <h1>✏️ 小測驗 1</h1>
+    <div class="stage" style="min-height:0"><span style="font-size:90px">🥢</span></div>
+    <p class="big">What is this?</p>
+    <div class="quiz" data-why="筷子是 chopsticks，通常是一雙，所以最後有 s。spoon 是湯匙，menu 是菜單。">
+      <button>spoon</button>
+      <button data-right>chopsticks</button>
+      <button>menu</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+
+  <section class="step" data-auto="小測驗！你想要菜單，要怎麼有禮貌地說？">
+    <h1>✏️ 小測驗 2</h1>
+    <p class="big">你想要菜單 📋，<br>要怎麼有禮貌地說？</p>
+    <div class="quiz" data-why="有禮貌地要東西，說 Can I have the menu, please? 可以給我菜單嗎？">
+      <button data-right>Can I have the menu, please?</button>
+      <button>I am the menu.</button>
+      <button>The menu is red.</button>
+    </div>
+    <div class="fb"></div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+[].forEach.call(document.querySelectorAll('#menu button'), function (b) {
+  b.onclick = function () {
+    [].forEach.call(document.querySelectorAll('#menu button'), function (x) { x.classList.toggle('pick', x === b); });
+    var s = 'I would like ' + b.dataset.f + ', please.';
+    document.getElementById('ord').innerHTML = '👧 ' + s + '<small>我想要' + b.dataset.zh + '，謝謝。</small>';
+    var t = document.getElementById('tray');
+    if (t.children.length >= 6) t.innerHTML = '';
+    t.insertAdjacentHTML('beforeend', '<span>' + b.querySelector('em').textContent + '</span>');
+    say(s, 'en-US');
+  };
+});
+window.onStep = function (i, s) {
+  if (s.querySelector('.shop')) {
+    [].forEach.call(s.querySelectorAll('.waiter,.bubble'), function (e) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; });
+  }
+  if (s.querySelector('#menu')) {
+    document.getElementById('tray').innerHTML = '';
+    document.getElementById('ord').innerHTML = '🤵 What would you like?<small>點一樣你想吃的 👇</small>';
+    [].forEach.call(document.querySelectorAll('#menu button'), function (x) { x.classList.remove('pick'); });
+  }
+};
+
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
