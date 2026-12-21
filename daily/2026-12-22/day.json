@@ -1,0 +1,438 @@
+{
+  "date": "2026-12-22",
+  "theme": "美食餐廳開張了",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：食字旁（飠）和車字旁",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "kuroga",
+        "foe": {
+          "name": "鵺",
+          "icon": "svg:nue"
+        },
+        "foeMoves": [
+          [
+            "鵺之夜鳴",
+            "🌙"
+          ],
+          [
+            "黑雲雷擊",
+            "⚡"
+          ],
+          [
+            "百鬼夜行",
+            "👻"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "「飯」的部首是什麼？",
+          "options": [
+            "食字旁（飠）",
+            "車字旁",
+            "木字旁",
+            "言字旁"
+          ],
+          "answer": "食字旁（飠）",
+          "visual": "<div style=\"font-size:64px\">飯</div>",
+          "explain": "「飯」左邊的「飠」叫做<b>食字旁</b>。<br>飯是拿來吃的，所以和「吃」有關係。"
+        },
+        {
+          "text": "下面哪一個字是「車字旁」？",
+          "options": [
+            "輪",
+            "連",
+            "庫",
+            "陣"
+          ],
+          "answer": "輪",
+          "explain": "「輪」的<b>車</b>寫在左邊，是車字旁，車子要有輪子才會跑。<br>「連」「庫」「陣」裡面雖然也有車，但車不在左邊，它們的部首也不是車。"
+        },
+        {
+          "text": "我吃了一大碗麵，肚子好（　）喔！",
+          "options": [
+            "飽",
+            "抱",
+            "跑",
+            "泡"
+          ],
+          "answer": "飽",
+          "say": "我吃了一大碗麵，肚子好什麼喔？",
+          "explain": "吃東西吃到肚子滿滿的，是「吃<b>飽</b>」。<br>「飽」是食字旁，和吃有關。<br>抱是用手抱、跑是用腳跑、泡是用水泡。"
+        },
+        {
+          "text": "這顆石頭好重，那根羽毛好（　）。",
+          "options": [
+            "輕",
+            "經",
+            "徑"
+          ],
+          "answer": "輕",
+          "say": "這顆石頭好重，那根羽毛好什麼？",
+          "explain": "重的相反是「<b>輕</b>」。<br>「輕」是車字旁。「經」是糸字旁，「徑」是雙人旁，意思都不對。"
+        },
+        {
+          "text": "腳踏車有兩個（　）子。",
+          "options": [
+            "輪",
+            "論",
+            "倫"
+          ],
+          "answer": "輪",
+          "say": "腳踏車有兩個什麼子？",
+          "explain": "車子會轉的圓圓的東西叫「車<b>輪</b>」，和車子有關，所以是車字旁。<br>「論」是言字旁，「倫」是單人旁。"
+        },
+        {
+          "text": "中午我們去餐（　）吃飯。",
+          "options": [
+            "館",
+            "管",
+            "官"
+          ],
+          "answer": "館",
+          "say": "中午我們去餐什麼吃飯？",
+          "explain": "賣飯菜、讓人去吃東西的店叫「餐<b>館</b>」。<br>和吃有關，所以是食字旁。「管」是竹字頭，「官」是寶蓋頭。"
+        },
+        {
+          "text": "新買的棉被摸起來（　）綿綿的。",
+          "options": [
+            "軟",
+            "較",
+            "輸"
+          ],
+          "answer": "軟",
+          "say": "新買的棉被摸起來什麼綿綿的？",
+          "explain": "棉被摸起來不硬，是「<b>軟</b>綿綿」。<br>軟、較、輸都是車字旁，但只有「軟」是不硬的意思。"
+        },
+        {
+          "text": "哪一組字的部首<b>全部</b>都是食字旁（飠）？",
+          "options": [
+            "飯、餅、館",
+            "飯、軟、餃",
+            "輪、輕、餓",
+            "飽、跑、抱"
+          ],
+          "answer": "飯、餅、館",
+          "explain": "飯、餅、館的左邊都是「飠」，都是食字旁。<br>軟、輪、輕是車字旁；跑是足字旁，抱是提手旁。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the restaurant 在餐廳",
+      "record": false,
+      "battle": {
+        "theme": "river",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "大蝦蟆",
+          "icon": "svg:gama"
+        },
+        "foeMoves": [
+          [
+            "蝦蟆毒霧",
+            "🌫️"
+          ],
+          [
+            "長舌鞭打",
+            "👅"
+          ],
+          [
+            "妖術・泥沼結界",
+            "🔮"
+          ]
+        ]
+      },
+      "items": [
+        {
+          "q": "What do you like to order at a restaurant?",
+          "zh": "你在餐廳喜歡點什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍜 麵",
+                  "en": "I like to order noodles.",
+                  "zh": "我喜歡點麵。"
+                },
+                {
+                  "pick": "🍛 咖哩飯",
+                  "en": "I like to order curry rice.",
+                  "zh": "我喜歡點咖哩飯。"
+                },
+                {
+                  "pick": "🍕 披薩",
+                  "en": "I like to order pizza.",
+                  "zh": "我喜歡點披薩。"
+                },
+                {
+                  "pick": "🍔 漢堡",
+                  "en": "I like to order hamburgers.",
+                  "zh": "我喜歡點漢堡。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you like spicy food?",
+          "zh": "你喜歡吃辣的食物嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌶️ 喜歡",
+                  "en": "Yes, I like spicy food.",
+                  "zh": "喜歡，我喜歡吃辣的食物。"
+                },
+                {
+                  "pick": "🥛 不喜歡",
+                  "en": "No, I do not like spicy food.",
+                  "zh": "不喜歡，我不喜歡吃辣的食物。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like to order noodles.",
+          "zh": "我喜歡點麵。",
+          "emoji": "🍜"
+        },
+        {
+          "en": "Can I have the menu, please?",
+          "zh": "可以給我菜單嗎？",
+          "emoji": "📋🙏"
+        }
+      ],
+      "words": [
+        {
+          "en": "menu",
+          "zh": "菜單",
+          "emoji": "📋"
+        },
+        {
+          "en": "waiter",
+          "zh": "服務生",
+          "emoji": "🤵"
+        },
+        {
+          "en": "noodles",
+          "zh": "麵",
+          "emoji": "🍜"
+        },
+        {
+          "en": "chopsticks",
+          "zh": "筷子",
+          "emoji": "🥢"
+        },
+        {
+          "en": "spicy",
+          "zh": "辣的",
+          "emoji": "🌶️"
+        },
+        {
+          "en": "order",
+          "zh": "點餐"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "I would like a bowl of soup.",
+            "I would like a bowl of rice.",
+            "I would like a cup of soup."
+          ],
+          "answer": "I would like a bowl of soup.",
+          "say": "I would like a bowl of soup.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 I would like a bowl of soup.（我想要一碗湯。）<br>注意聽最後的 soup（湯）和 rice（飯），還有 bowl（碗）和 cup（杯）。"
+        },
+        {
+          "text": "看圖選一選，這是什麼？",
+          "options": [
+            "chopsticks",
+            "spoon",
+            "fork",
+            "knife"
+          ],
+          "answer": "chopsticks",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🥢</div>",
+          "explain": "🥢 是 chopsticks（筷子），通常是一雙，所以字的最後有 s。<br>spoon 是湯匙，fork 是叉子，knife 是刀子。"
+        },
+        {
+          "text": "We ___ dumplings at the restaurant yesterday.",
+          "options": [
+            "ate",
+            "eat",
+            "eats",
+            "eating"
+          ],
+          "answer": "ate",
+          "lang": "en",
+          "say": "We, blank, dumplings at the restaurant yesterday.",
+          "explain": "句子最後有 yesterday（昨天），是過去的事，要用過去式。<br>eat（吃）的過去式是 <b>ate</b>，不是加 ed 喔！"
+        },
+        {
+          "text": "選出順序正確的句子。",
+          "options": [
+            "Can I have some water, please?",
+            "Can I some water have, please?",
+            "Have I can some water, please?",
+            "Can have I some water, please?"
+          ],
+          "answer": "Can I have some water, please?",
+          "lang": "en",
+          "explain": "有禮貌地要東西：Can I have ……, please?<br>順序是 Can → I → have → some water，意思是「可以給我一些水嗎？」"
+        },
+        {
+          "text": "讀一讀，Mia 的媽媽點了什麼？",
+          "options": [
+            "dumplings",
+            "beef noodles",
+            "fried rice",
+            "soup"
+          ],
+          "answer": "dumplings",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Mia and her mom go to a noodle shop. Mia orders beef noodles. Her mom orders dumplings. The food is hot and yummy.</div>",
+          "explain": "短文說 Her mom orders dumplings.（她媽媽點了水餃。）<br>beef noodles（牛肉麵）是 Mia 自己點的喔！"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "乘法的排列：幾排幾個、一共有幾個",
+      "battle": {
+        "theme": "snowfield",
+        "ally": "akaba",
+        "foe": {
+          "name": "雪女",
+          "icon": "svg:yuki-onna"
+        },
+        "foeMoves": [
+          [
+            "雪花結界",
+            "❄️"
+          ],
+          [
+            "冰鏡妖術",
+            "🪞"
+          ],
+          [
+            "白魔吹雪",
+            "🌨️"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "text": "便當店的飯糰排成好幾排。<br>排了 3 排，每排 4 個，一共有幾個？",
+          "options": [
+            "12",
+            "7",
+            "16",
+            "15"
+          ],
+          "answer": "12",
+          "visual": "<div style=\"font-size:30px;line-height:1.3\">🍙🍙🍙🍙<br>🍙🍙🍙🍙<br>🍙🍙🍙🍙</div>",
+          "explain": "每排 4 個，有 3 排，就是 3 個 4。<br>4 × 3 = 12，口訣「四三十二」。<br>7 是把 4 和 3 加起來，不對喔！"
+        },
+        {
+          "text": "水餃排成 5 排，每排 2 個，一共有幾個？",
+          "options": [
+            "10",
+            "7",
+            "12",
+            "25"
+          ],
+          "answer": "10",
+          "visual": "<div style=\"font-size:28px;line-height:1.3\">🥟🥟<br>🥟🥟<br>🥟🥟<br>🥟🥟<br>🥟🥟</div>",
+          "explain": "每排 2 個，有 5 排，就是 5 個 2。<br>2 × 5 = 10，口訣「二五一十」。"
+        },
+        {
+          "text": "甜甜圈排成 4 排，每排 6 個。<br>哪一個算式可以算出一共有幾個？",
+          "options": [
+            "6 × 4",
+            "6 + 4",
+            "6 × 6",
+            "4 × 4"
+          ],
+          "answer": "6 × 4",
+          "visual": "<div style=\"font-size:26px;line-height:1.3\">🍩🍩🍩🍩🍩🍩<br>🍩🍩🍩🍩🍩🍩<br>🍩🍩🍩🍩🍩🍩<br>🍩🍩🍩🍩🍩🍩</div>",
+          "explain": "每排 6 個，有 4 排，就是 4 個 6，寫成 6 × 4。<br>6 × 4 = 24，口訣「六四二十四」。<br>6 + 4 只是把兩個數加起來，不是 4 個 6。"
+        },
+        {
+          "text": "餐廳有 6 張桌子，每張桌子坐 4 個人。<br>一共可以坐幾個人？",
+          "options": [
+            "24",
+            "10",
+            "20",
+            "28"
+          ],
+          "answer": "24",
+          "visual": "<div style=\"font-size:30px\">🍽️🍽️🍽️🍽️🍽️🍽️</div>",
+          "explain": "每張桌子 4 人，有 6 張，就是 6 個 4。<br>4 × 6 = 24，口訣「四六二十四」。"
+        },
+        {
+          "text": "餐廳的座位排成 7 排，每排 5 個座位。<br>一共有幾個座位？",
+          "options": [
+            "35",
+            "12",
+            "30",
+            "40"
+          ],
+          "answer": "35",
+          "explain": "每排 5 個，有 7 排，就是 7 個 5。<br>5 × 7 = 35，口訣「五七三十五」。<br>30 是 6 排的數量，少算了一排喔！"
+        },
+        {
+          "text": "一盤鬆餅排成 3 排，每排 8 個。<br>小樂吃掉 5 個，還剩幾個？<br><span style=\"color:#e67e22\">💡 提示：先用乘法算一盤有幾個鬆餅，再減掉吃掉的。</span>",
+          "options": [
+            "19",
+            "21",
+            "29",
+            "16"
+          ],
+          "answer": "19",
+          "visual": "<div style=\"font-size:24px;line-height:1.3\">🧇🧇🧇🧇🧇🧇🧇🧇<br>🧇🧇🧇🧇🧇🧇🧇🧇<br>🧇🧇🧇🧇🧇🧇🧇🧇</div>",
+          "explain": "先算一盤有幾個：8 × 3 = 24（八三二十四）。<br>再減掉吃掉的：24 − 5 = 19。<br>所以還剩 19 個。"
+        },
+        {
+          "text": "有 18 個杯子，每排放 6 個。<br>可以排成幾排？",
+          "options": [
+            "3",
+            "12",
+            "24",
+            "4"
+          ],
+          "answer": "3",
+          "visual": "<div style=\"font-size:28px\">🥤 18 個，每排 6 個</div>",
+          "explain": "想一想：6 × □ = 18。<br>口訣「六三十八」，所以 □ = 3。<br>可以排成 3 排。"
+        },
+        {
+          "text": "甲盤的壽司排 4 排，每排 5 個；<br>乙盤的壽司排 3 排，每排 6 個。<br>哪一盤比較多？多幾個？<br><span style=\"color:#e67e22\">💡 提示：先分別用乘法算出兩盤各有幾個，再比一比、相減。</span>",
+          "options": [
+            "甲盤多 2 個",
+            "乙盤多 2 個",
+            "一樣多",
+            "甲盤多 1 個"
+          ],
+          "answer": "甲盤多 2 個",
+          "visual": "<div style=\"display:flex;gap:24px;justify-content:center;font-size:22px\"><div>甲<br>🍣🍣🍣🍣🍣<br>🍣🍣🍣🍣🍣<br>🍣🍣🍣🍣🍣<br>🍣🍣🍣🍣🍣</div><div>乙<br>🍣🍣🍣🍣🍣🍣<br>🍣🍣🍣🍣🍣🍣<br>🍣🍣🍣🍣🍣🍣</div></div>",
+          "explain": "甲盤：5 × 4 = 20（五四二十）。<br>乙盤：6 × 3 = 18（六三十八）。<br>20 − 18 = 2，所以甲盤多 2 個。"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
