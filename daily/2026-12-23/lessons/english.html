@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the Post Office</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.post { position: relative; width: 100%; height: 210px; border-radius: 20px; background: linear-gradient(#cfe8ff 72%, #b9c3cf 72%); overflow: hidden; }
+.post .sign { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 6px 18px; border-radius: 12px; background: #2e8b57; color: #fff; font-size: 24px; font-weight: 900; white-space: nowrap; }
+.post .house { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); font-size: 100px; line-height: 1; }
+.post .box { position: absolute; right: 7%; bottom: 26px; font-size: 62px; line-height: 1; }
+.post .mail { position: absolute; left: 6%; top: 86px; font-size: 40px; animation: mail 3s ease-in-out infinite; }
+@keyframes mail { 0% { left: 6%; top: 110px; opacity: 1; } 50% { top: 56px; } 85% { left: 80%; top: 116px; opacity: 1; transform: scale(.7); } 100% { left: 81%; top: 130px; opacity: 0; transform: scale(.3); } }
+.card { min-width: 140px; }
+.card em { font-style: normal; font-size: 48px; height: 62px; display: flex; align-items: center; }
+.card b { font-size: 24px; color: #1b3d99; } .card span { font-size: 17px; font-weight: 700; color: #6a5536; }
+.stamp { display: inline-block; width: 44px; height: 50px; border: 4px dotted #fff; outline: 2px solid #e5484d; background: #ffe1e1; font-size: 26px; line-height: 42px; text-align: center; }
+.col { flex-direction: column; }
+.desk { position: relative; width: 300px; height: 190px; max-width: 100%; }
+.desk > * { position: absolute; transition: all .7s ease; }
+.paper { left: 70px; top: 4px; width: 160px; height: 110px; padding: 10px; background: #fffef2; border: 2px solid #d8cfa8; border-radius: 6px; font-size: 18px; font-weight: 800; color: #1b3d99; opacity: 0; z-index: 1; }
+.env { left: 40px; top: 70px; width: 220px; height: 116px; border: 3px solid #5c86d6; border-radius: 10px; background: #dbe7ff; opacity: 0; z-index: 2; }
+.env::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58px; background: #b9cffa; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.stp { left: 206px; top: 10px; opacity: 0; z-index: 3; }
+.mbox { right: 4px; bottom: 0; font-size: 100px; line-height: 1; opacity: 0; z-index: 4; }
+.d1 .paper { opacity: 1; } .d2 .paper { opacity: 1; top: 74px; height: 90px; } .d2 .env { opacity: 1; }
+.d3 .paper { opacity: 0; } .d3 .env { opacity: 1; } .d3 .stp { opacity: 1; top: 80px; }
+.d4 .paper { opacity: 0; } .d4 .env { opacity: 0; left: 150px; top: 60px; transform: scale(.2); } .d4 .stp { opacity: 0; } .d4 .mbox { opacity: 1; }
+.todo { display: grid; gap: 10px; width: 100%; }
+.todo button { min-height: 58px; padding: 6px 12px; border: 0; border-radius: 16px; background: #eef3ff; box-shadow: 0 4px 0 #c3d2f7; font: inherit; font-size: 21px; font-weight: 900; color: #1b3d99; text-align: left; cursor: pointer; }
+.todo button.on { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; }
+.todo small { display: block; font-size: 17px; color: #6a5536; }
+.pc { width: min(400px, 100%); min-height: 170px; padding: 14px; border-radius: 14px; border: 3px solid #f0b8c4; background: #fff8fa; text-align: center; font-size: 22px; font-weight: 900; color: #1b3d99; line-height: 1.5; }
+.pc .art { font-size: 54px; min-height: 76px; letter-spacing: 6px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+.row button { min-width: 96px; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 16px; background: #eef3ff; box-shadow: 0 4px 0 #c3d2f7; font: inherit; font-size: 20px; font-weight: 900; color: #1b3d99; cursor: pointer; }
+.row button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.scale { width: 320px; max-width: 100%; height: 190px; }
+.scale .beam, .scale .pan { transition: transform .8s ease; }
+.cmp { min-height: 2.9em; font-size: clamp(21px, 5.4vw, 28px); font-weight: 900; text-align: center; line-height: 1.45; }
+.cmp b { color: #e0431b; } .cmp small { display: block; font-size: 18px; color: #6a5536; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #cbd8f6; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="歡迎來到郵局！今天我們學怎麼用英文寄信。">
+    <h1>🏤 At the Post Office</h1>
+    <div class="stage" style="padding:8px"><div class="post">
+      <span class="house">🏤</span><div class="sign">POST OFFICE</div><span class="box">📮</span><span class="mail">✉️</span>
+    </div></div>
+    <p class="big">post office 是郵局。<br>我們一起去寄信吧！</p>
+    <p class="center"><button class="say" data-say="Let's go to the post office!" data-lang="en-US">🔊 Let's go to the post office!</button></p>
+  </section>
+
+  <section class="step" data-auto="點點看，聽聽寄信的英文單字。">
+    <h1>💌 寄信單字</h1>
+    <div class="stage">
+      <button class="card" data-say="letter" data-lang="en-US"><em>📄</em><b>letter</b><span>信</span></button>
+      <button class="card" data-say="envelope" data-lang="en-US"><em>✉️</em><b>envelope</b><span>信封</span></button>
+      <button class="card" data-say="stamp" data-lang="en-US"><em><i class="stamp" style="font-style:normal">🐱</i></em><b>stamp</b><span>郵票</span></button>
+      <button class="card" data-say="mailbox" data-lang="en-US"><em>📮</em><b>mailbox</b><span>郵筒、信箱</span></button>
+      <button class="card" data-say="card" data-lang="en-US"><em>💌</em><b>card</b><span>卡片</span></button>
+      <button class="card" data-say="send" data-lang="en-US"><em>📤</em><b>send</b><span>寄、送</span></button>
+    </div>
+    <p class="small">💡 mail（信件）＋ box（箱子）＝ mailbox</p>
+  </section>
+
+  <section class="step" data-auto="寄信有四個步驟，從第一個開始，一個一個點點看。">
+    <h1>📮 Send a letter 寄信</h1>
+    <div class="stage col">
+      <div class="desk" id="desk">
+        <div class="paper">Dear Grandma,<br>I love you! ❤️</div>
+        <div class="env"></div><div class="stp"><span class="stamp">🐱</span></div><div class="mbox">📮</div>
+      </div>
+      <div class="todo" id="todo">
+        <button>1. Write a letter.<small>寫一封信。</small></button>
+        <button>2. Put it in the envelope.<small>把它放進信封。</small></button>
+        <button>3. Put a stamp on the envelope.<small>在信封上貼郵票。</small></button>
+        <button>4. Put it in the mailbox.<small>把它投進郵筒。</small></button>
+      </div>
+    </div>
+    <p class="small">💡 <b>in</b> 是在裡面，<b>on</b> 是在上面。</p>
+  </section>
+
+  <section class="step" data-auto="換你做卡片！先選要寫給誰，再選要畫什麼。">
+    <h1>🎨 換你做卡片</h1>
+    <div class="stage col">
+      <div class="pc"><div id="to">To: ______</div><div class="art" id="art"></div><div id="ln"></div></div>
+      <p class="small" style="margin:4px 0">Who do you want to write to? 你想寫給誰？</p>
+      <div class="row" id="who"><button data-w="grandma" data-z="奶奶">👵 grandma</button><button data-w="friend" data-z="朋友">🧒 friend</button><button data-w="teacher" data-z="老師">🧑‍🏫 teacher</button></div>
+      <p class="small" style="margin:4px 0">What do you like to draw? 你喜歡畫什麼？</p>
+      <div class="row" id="draw"><button data-w="flowers" data-z="花" data-e="🌸🌼🌷">🌸 flowers</button><button data-w="stars" data-z="星星" data-e="⭐🌟⭐">⭐ stars</button><button data-w="cats" data-z="貓" data-e="🐱🐈🐱">🐱 cats</button></div>
+    </div>
+  </section>
+
+  <section class="step" data-auto="郵局會量一量包裹有多重。點一個包裹，跟紅色包裹比比看。">
+    <h1>⚖️ 哪個比較重？</h1>
+    <div class="stage col">
+      <svg class="scale" viewBox="0 0 320 190" aria-hidden="true">
+        <path d="M160 50 L160 172 M110 176 L210 176" stroke="#8d6e63" stroke-width="10" stroke-linecap="round"/>
+        <line class="beam" id="beam" x1="60" y1="50" x2="260" y2="50" stroke="#5c86d6" stroke-width="9" stroke-linecap="round" style="transform-origin:160px 50px"/>
+        <circle cx="160" cy="50" r="9" fill="#ffc93c"/>
+        <g class="pan" id="pl"><path d="M60 50 L30 110 M60 50 L90 110 M22 110 H98" stroke="#90a4ae" stroke-width="4" fill="none"/><rect x="38" y="72" width="44" height="36" rx="5" fill="#e5484d"/><path d="M60 72 V108" stroke="#ffd9d9" stroke-width="5"/></g>
+        <g class="pan" id="pr"><path d="M260 50 L230 110 M260 50 L290 110 M222 110 H298" stroke="#90a4ae" stroke-width="4" fill="none"/><g id="obj"></g></g>
+      </svg>
+      <div class="cmp" id="cmp"></div>
+      <div class="row" id="pk"><button data-n="blue" data-z="藍色" data-c="#3f6fe0" data-h="1">🔵 blue box</button><button data-n="green" data-z="綠色" data-c="#2e9d5b" data-h="0">🟢 green box</button></div>
+    </div>
+    <p class="big" style="font-size:22px">heavy（重的）→ <span style="color:#e0431b">heavier</span> than（比……重）</p>
+    <p class="center"><button class="say" data-say="How do I get to the post office?" data-lang="en-US">🔊 How do I get to the post office?</button></p>
+    <p class="small">想問路去郵局，就這樣說：我要怎麼去郵局？</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，寄信的時候，要在信封上貼什麼？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. Put a ___ on the envelope.</p>
+      <div class="quiz" data-why="信封上要貼郵票，郵票是 stamp。">
+        <button>mailbox</button>
+        <button>post office</button>
+        <button data-right>stamp</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 🐘 An elephant is ___ than a cat. 🐱</p>
+      <p class="center"><button class="say" data-say="第二題，大象比貓重，空格要填哪一個？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="看到 than，就是在比一比，heavy 要變成 heavier。">
+        <button data-right>heavier</button>
+        <button>heavy</button>
+        <button>heaviest</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+var sentStep = 0, T = [].slice.call($('todo').children), LINES = ['Write a letter.', 'Put it in the envelope.', 'Put a stamp on the envelope.', 'Put it in the mailbox.'];
+function show3() { $('desk').className = 'desk d' + sentStep; T.forEach(function (b, i) { b.classList.toggle('on', i < sentStep); }); }
+T.forEach(function (b, i) {
+  b.onclick = function () {
+    if (i > sentStep) { say('先做第' + '一二三四'.charAt(sentStep) + '步喔！'); return; }
+    sentStep = i + 1; show3(); say(LINES[i], 'en-US');
+  };
+});
+function pickIn(id, f) {
+  [].forEach.call($(id).children, function (b) {
+    b.onclick = function () { [].forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); }); f(b.dataset); };
+  });
+}
+pickIn('who', function (d) { $('to').textContent = 'To: my ' + d.w; line('I want to write to my ' + d.w + '.', '我想寫給我的' + d.z + '。'); });
+pickIn('draw', function (d) { $('art').textContent = d.e; line('I like to draw ' + d.w + '.', '我喜歡畫' + d.z + '。'); });
+function line(en, zh) { $('ln').innerHTML = en + '<br><span style="font-size:18px;color:#6a5536">' + zh + '</span>'; say(en, 'en-US'); }
+function tilt(a) {
+  $('beam').style.transform = 'rotate(' + a + 'deg)';
+  var dy = Math.sin(a * Math.PI / 180) * 100;
+  $('pl').style.transform = 'translateY(' + (-dy) + 'px)'; $('pr').style.transform = 'translateY(' + dy + 'px)';
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+pickIn('pk', function (d) {
+  var big = d.h === '1', w = big ? 60 : 30, h = big ? 50 : 24;
+  $('obj').innerHTML = '<rect x="' + (260 - w / 2) + '" y="' + (108 - h) + '" width="' + w + '" height="' + h + '" rx="5" fill="' + d.c + '"/><path d="M260 ' + (108 - h) + ' V108" stroke="#fff" stroke-width="5" opacity=".7"/>';
+  tilt(big ? 14 : -14);
+  var a = big ? d.n : 'red', b = big ? 'red' : d.n, za = big ? d.z : '紅色', zb = big ? '紅色' : d.z;
+  $('cmp').innerHTML = 'The ' + a + ' box is <b>heavier</b> than the ' + b + ' box.<small>' + za + '箱子比' + zb + '箱子重。</small>';
+  say('The ' + a + ' box is heavier than the ' + b + ' box.', 'en-US');
+});
+window.onStep = function (i) {
+  if (i === 2) { sentStep = 0; show3(); }
+  if (i === 3) { $('to').textContent = 'To: ______'; $('art').textContent = ''; $('ln').textContent = ''; clr('who'); clr('draw'); }
+  if (i === 4) { $('obj').innerHTML = ''; tilt(-14); $('cmp').innerHTML = '<small>👇 選一個箱子放上去</small>'; clr('pk'); }
+};
+function clr(id) { [].forEach.call($(id).children, function (x) { x.classList.remove('on'); }); }
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

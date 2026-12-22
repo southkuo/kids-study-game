@@ -397,5 +397,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "句型（三）：一就、有的有的、只要就、除了還",
+      "summary": "按門鈴、分小朋友、開電燈、裝包裹，學會四組句型，還會分「除了……還……」和「除了……都……」。",
+      "file": "daily/2026-12-23/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "At the Post Office 在郵局",
+      "summary": "學 letter、envelope、stamp 等寄信單字，照四個步驟寄信，做一張卡片，再用 heavier than 比比看誰比較重。",
+      "file": "daily/2026-12-23/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "分類和統計：正字畫記、看表格",
+      "summary": "先分類再用「正」字做記號，看表格找最多、多幾個、一共，還有一個圖代表 5 個的算法。",
+      "file": "daily/2026-12-23/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "紙是怎麼來的？",
+      "summary": "看木頭一步一步變成紙，放大看紙的纖維，滴水比較三種紙，再學舊紙回收。",
+      "file": "daily/2026-12-23/lessons/science.html"
+    }
+  ]
 }

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紙是怎麼來的？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.trip { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 84px; line-height: 1; }
+.trip span { animation: pop .7s ease-out backwards; } .trip span:nth-child(2) { font-size: 44px; animation-delay: .7s; } .trip span:nth-child(3) { animation-delay: 1.3s; }
+@keyframes pop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
+.go { min-height: 60px; padding: 10px 26px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 22px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.mill { width: 320px; max-width: 100%; height: 200px; }
+.mill g { display: none; } .mill g.on { display: block; animation: stepIn .5s ease-out; }
+.mill .chip { animation: hop .8s ease-in-out infinite alternate; } @keyframes hop { to { transform: translateY(-7px); } }
+.mill .stir { transform-origin: 160px 20px; animation: stir 1.4s ease-in-out infinite alternate; } @keyframes stir { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.mill .dripw { animation: drip 1s ease-in infinite; } @keyframes drip { from { opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+.mill .roll { animation: spin 2s linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes spin { to { transform: rotate(360deg); } }
+.dots { display: flex; gap: 8px; } .dots i { width: 40px; height: 40px; border-radius: 50%; background: #e4efe0; font-style: normal; font-size: 20px; font-weight: 900; line-height: 40px; text-align: center; color: #6a5536; } .dots i.on { background: #2e9d5b; color: #fff; }
+.cap { min-height: 3em; }
+.lens { position: relative; width: 300px; max-width: 100%; height: 210px; border-radius: 14px; background: #fdfcf5; border: 3px solid #e2dcc6; overflow: hidden; }
+.lens .glass { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px; border-radius: 50%; border: 10px solid #6d4c41; background: #fff; overflow: hidden; transform: scale(.25); opacity: 0; transition: transform .7s, opacity .4s; }
+.lens.on .glass { transform: scale(1); opacity: 1; }
+.lens.on .txt { opacity: 0; }
+.lens .txt { position: absolute; left: 20px; top: 16px; font-size: 24px; font-weight: 900; color: #b9b096; }
+.papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.papers button { padding: 8px 4px; border: 0; border-radius: 18px; background: #f1f8e9; box-shadow: 0 4px 0 #c5dfb3; font: inherit; font-size: 19px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.papers svg { display: block; width: 100%; height: 120px; }
+.papers .wet { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.papers .on .wet { transition: transform var(--t) ease-out .5s; transform: scale(1); }
+.papers .drop { opacity: 0; } .papers .on .drop { animation: fall .5s ease-in; } @keyframes fall { 0% { transform: translateY(-20px); opacity: 1; } 100% { transform: translateY(52px); opacity: 1; } }
+.papers small { display: block; min-height: 2.8em; font-size: 17px; color: #1f7a43; line-height: 1.4; }
+.thing { font-size: 84px; line-height: 1.1; text-align: center; } .thing b { display: block; font-size: 25px; }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.bins button { min-height: 84px; border: 0; border-radius: 18px; font: inherit; font-size: 21px; font-weight: 900; color: #fff; cursor: pointer; } .bins button:first-child { background: #2e9d5b; box-shadow: 0 4px 0 #1c6b3c; } .bins button:last-child { background: #78838c; box-shadow: 0 4px 0 #4d565d; }
+.bins em { display: block; font-style: normal; font-size: 32px; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #c5dfb3; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="卡片、信封、課本，都是用紙做的。你知道嗎？大部分的紙，是用樹木做成的！">
+    <h1>🌳 紙是怎麼來的？</h1>
+    <div class="stage"><div class="trip"><span>🌳</span><span>➡️</span><span>📄</span></div></div>
+    <p class="big">卡片、信封、課本都是紙。<br>大部分的紙，是用<span style="color:#2e9d5b">樹木</span>做的！</p>
+    <p class="center"><button class="say" data-say="硬硬的木頭，怎麼變成薄薄的紙呢？我們去看看！">🔊 硬硬的木頭，怎麼變成薄薄的紙？</button></p>
+  </section>
+
+  <section class="step" data-auto="我們來做紙！按按鈕，一步一步看木頭怎麼變成紙。">
+    <h1>🏭 造紙工廠</h1>
+    <div class="stage col">
+      <div class="dots" id="dots"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+      <svg class="mill" id="mill" viewBox="0 0 320 200" aria-hidden="true">
+        <g><rect x="50" y="110" width="210" height="44" rx="22" fill="#a1744f"/><ellipse cx="250" cy="132" rx="16" ry="22" fill="#e6c79c"/><ellipse cx="250" cy="132" rx="8" ry="12" fill="none" stroke="#a1744f" stroke-width="3"/><rect x="76" y="64" width="190" height="44" rx="22" fill="#b98a62"/><ellipse cx="256" cy="86" rx="16" ry="22" fill="#e6c79c"/><ellipse cx="256" cy="86" rx="8" ry="12" fill="none" stroke="#a1744f" stroke-width="3"/></g>
+        <g id="chips"></g>
+        <g><rect x="80" y="70" width="160" height="110" rx="16" fill="#90a4ae"/><rect x="90" y="86" width="140" height="84" rx="10" fill="#f3e6cc"/><g class="stir on" style="display:block"><rect x="155" y="14" width="10" height="130" rx="5" fill="#8d6e63"/></g><path d="M106 110 q14 -12 28 0 M180 126 q14 -12 30 0 M112 146 q14 -12 28 0 M176 154 q12 -10 26 0" stroke="#c9ae7c" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g><rect x="40" y="84" width="240" height="18" rx="6" fill="#f3e6cc"/><path d="M36 104 H284" stroke="#607d8b" stroke-width="7" stroke-dasharray="10 5"/><g class="dripw on" style="display:block;animation:drip 1s ease-in infinite" fill="#4fb3f0"><circle cx="80" cy="124" r="6"/><circle cx="140" cy="130" r="6"/><circle cx="200" cy="122" r="6"/><circle cx="250" cy="130" r="6"/></g></g>
+        <g><path d="M20 120 H120 Q160 120 160 80 Q160 40 200 40 H300" stroke="#fffdf4" stroke-width="12" fill="none"/><path d="M20 127 H120 Q167 127 167 80 Q167 47 200 47 H300" stroke="#d9cfae" stroke-width="2" fill="none"/><circle cx="118" cy="78" r="34" fill="#ffb199"/><circle cx="206" cy="88" r="34" fill="#ffb199"/><g class="roll on" style="display:block;animation:spin 2s linear infinite"><circle cx="118" cy="78" r="30" fill="none" stroke="#e5734d" stroke-width="5" stroke-dasharray="16 12"/></g><g class="roll on" style="display:block;animation:spin 2s linear infinite reverse"><circle cx="206" cy="88" r="30" fill="none" stroke="#e5734d" stroke-width="5" stroke-dasharray="16 12"/></g></g>
+      </svg>
+      <button class="go" id="nextp">下一個步驟 👉</button>
+    </div>
+    <p class="big cap" id="capp"></p>
+  </section>
+
+  <section class="step" data-auto="紙看起來平平的，用很厲害的放大鏡看，會看到什麼呢？點點看！">
+    <h1>🔍 紙裡面有什麼？</h1>
+    <div class="stage col">
+      <div class="lens" id="lens"><span class="txt">一張平平的紙</span><div class="glass"><svg id="fib" viewBox="0 0 150 150" width="150" height="150"></svg></div></div>
+      <button class="go" id="zoom">🔍 放大看看</button>
+    </div>
+    <p class="big" id="capf">紙平平的、薄薄的……</p>
+    <p class="center"><button class="say" data-say="輕輕撕開一張廢紙，看看撕開的邊邊，毛毛的，那就是纖維。">🔊 試試看：撕開一張廢紙，邊邊毛毛的，那就是纖維！</button></p>
+  </section>
+
+  <section class="step" data-auto="不同的紙，碰到水會一樣嗎？點一種紙，滴一滴水看看。">
+    <h1>💧 滴水小實驗</h1>
+    <div class="stage col" style="min-height:0">
+      <div class="papers" id="papers">
+        <button style="--t:.8s" data-r="吸得很快！" data-s="衛生紙鬆鬆軟軟的，空隙很多，吸水很快。"><svg viewBox="0 0 100 120"><rect x="6" y="40" width="88" height="74" rx="4" fill="#fff" stroke="#d8d8d8" stroke-width="2" stroke-dasharray="6 3"/><circle class="wet" cx="50" cy="78" r="33" fill="#8ccbf5" opacity=".7"/><path class="drop" d="M50 8 q10 14 0 18 q-10 -4 0 -18" fill="#2d9be8"/></svg>衛生紙<small></small></button>
+        <button style="--t:2.4s" data-r="慢慢吸進去" data-s="圖畫紙比較緊密，水慢慢地吸進去。"><svg viewBox="0 0 100 120"><rect x="6" y="40" width="88" height="74" rx="4" fill="#fdf6e0" stroke="#d9c999" stroke-width="2"/><circle class="wet" cx="50" cy="78" r="19" fill="#8ccbf5" opacity=".75"/><path class="drop" d="M50 8 q10 14 0 18 q-10 -4 0 -18" fill="#2d9be8"/></svg>圖畫紙<small></small></button>
+        <button style="--t:.2s" data-r="水珠站在上面，吸不進去" data-s="蠟紙上面有一層蠟，水吸不進去，變成圓圓的水珠。"><svg viewBox="0 0 100 120"><rect x="6" y="40" width="88" height="74" rx="4" fill="#fbe7b8" stroke="#dcb566" stroke-width="2"/><g class="wet"><circle cx="50" cy="78" r="10" fill="#2d9be8"/><circle cx="46" cy="74" r="3" fill="#fff"/></g><path class="drop" d="M50 8 q10 14 0 18 q-10 -4 0 -18" fill="#2d9be8"/></svg>蠟紙<small></small></button>
+      </div>
+    </div>
+    <p class="big" id="capw">👆 點一種紙，滴一滴水</p>
+    <p class="small">纖維中間有小小的空隙，水會鑽進去。<br>所以寄信時，信封不要弄溼喔！</p>
+  </section>
+
+  <section class="step" data-auto="乾淨的舊紙，可以再做成新的紙！想一想，這個要丟哪裡？">
+    <h1>♻️ 舊紙變新紙</h1>
+    <div class="stage col">
+      <div class="thing" id="thing"></div>
+      <div class="bins" id="bins"><button><em>♻️</em>紙類回收</button><button><em>🗑️</em>一般垃圾</button></div>
+    </div>
+    <p class="big cap" id="capr"></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，大部分的紙，是用什麼做成的？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 大部分的紙，是用什麼做成的？</p>
+      <div class="quiz" data-why="木頭切碎、煮成紙漿，再壓平、烘乾，就變成紙。">
+        <button>石頭</button>
+        <button data-right>樹木</button>
+        <button>玻璃</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 桌上打翻了一點水，用哪一種紙來擦最好？</p>
+      <p class="center"><button class="say" data-say="桌上打翻了一點水，用哪一種紙來擦最好？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="衛生紙的空隙很多，吸水很快。">
+        <button data-right>衛生紙</button>
+        <button>蠟紙</button>
+        <button>圖畫紙</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+/* 第 2 頁：造紙 */
+var G = [].slice.call($('mill').children), P = [['🪵 先準備<b>木頭</b>。', '先準備木頭。'], ['🔪 機器把木頭切成<br>小小的<b>木片</b>。', '機器把木頭切成小小的木片。'], ['🍲 加水煮一煮，變成<br>糊糊的<b>紙漿</b>。', '加水煮一煮，變成糊糊的紙漿，好像粥一樣。'], ['💧 把紙漿鋪平在網子上，<br><b>水流掉</b>，再壓一壓。', '把紙漿平平地鋪在網子上，水流掉，再壓一壓。'], ['🔥 用熱熱的滾筒<b>烘乾</b>，<br>變成紙了！🎉', '用熱熱的滾筒烘乾，變成紙了！']], ps = 0;
+(function () { var s = ''; for (var i = 0; i < 18; i++) s += '<rect class="chip" style="animation-delay:' + (i % 5) * .15 + 's" x="' + (54 + (i % 6) * 36) + '" y="' + (74 + Math.floor(i / 6) * 34) + '" width="26" height="15" rx="3" fill="' + ['#c99a6b', '#e0b98a', '#b98a62'][i % 3] + '"/>'; $('chips').innerHTML = s; })();
+function showP(talk) { G.forEach(function (g, i) { g.classList.toggle('on', i === ps); }); [].forEach.call($('dots').children, function (d, i) { d.classList.toggle('on', i <= ps); }); $('capp').innerHTML = P[ps][0]; $('nextp').textContent = ps === 4 ? '🔁 再看一次' : '下一個步驟 👉'; if (talk) say(P[ps][1]); }
+$('nextp').onclick = function () { ps = (ps + 1) % 5; showP(true); };
+/* 第 3 頁：纖維 */
+(function () { var s = ''; for (var i = 0; i < 46; i++) { var x = (i * 53) % 150, y = (i * 89) % 150, a = i * 2.4, dx = Math.cos(a) * 48, dy = Math.sin(a) * 48; s += '<path d="M' + (x - dx).toFixed(0) + ' ' + (y - dy).toFixed(0) + ' Q' + (x + dy / 4).toFixed(0) + ' ' + (y - dx / 4).toFixed(0) + ' ' + (x + dx).toFixed(0) + ' ' + (y + dy).toFixed(0) + '" fill="none" stroke="' + ['#d2b98a', '#e3d2ad', '#bfa36f'][i % 3] + '" stroke-width="3" stroke-linecap="round"/>'; } $('fib').innerHTML = s; })();
+function zoom(on) { $('lens').classList.toggle('on', on); $('zoom').textContent = on ? '🔁 變回來' : '🔍 放大看看'; $('capf').innerHTML = on ? '哇！好多細細的線，<br>交叉疊在一起，叫做<span style="color:#d0432a">纖維</span>。' : '紙平平的、薄薄的……'; }
+$('zoom').onclick = function () { var on = !$('lens').classList.contains('on'); zoom(on); if (on) say('哇！好多細細的線，交叉疊在一起，叫做纖維。纖維是從木頭裡來的。'); };
+/* 第 4 頁：滴水 */
+[].forEach.call($('papers').children, function (b) {
+  b.onclick = function () { b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); b.querySelector('small').textContent = b.dataset.r; $('capw').textContent = b.dataset.s; say(b.dataset.s); };
+});
+/* 第 5 頁：回收 */
+var R = [['📰', '舊報紙', 0, '舊報紙是乾淨的紙，可以回收，再做成新的紙。'], ['🤧', '用過的衛生紙', 1, '用過的衛生紙髒髒的，不能回收，要丟一般垃圾。'], ['📦', '乾淨的空紙箱', 0, '紙箱拆開壓平，就可以回收。'], ['📝', '兩面都寫完的紙', 0, '兩面都用完再回收，最珍惜！']], ri = 0, rt, lock;
+function showR() { lock = false; $('thing').innerHTML = R[ri][0] + '<b>' + R[ri][1] + '</b>'; $('capr').textContent = '要丟哪裡呢？（' + (ri + 1) + '／' + R.length + '）'; }
+[].forEach.call($('bins').children, function (b, i) {
+  b.onclick = function () {
+    if (lock) return;
+    if (i !== R[ri][2]) { $('capr').textContent = '再想想看！它是乾淨的，還是髒髒的？'; say('再想想看！它是乾淨的，還是髒髒的？'); return; }
+    lock = true; $('capr').textContent = '⭕ ' + R[ri][3]; say('答對了！' + R[ri][3]);
+    rt = setTimeout(function () {
+      if (ri < R.length - 1) { ri++; showR(); say(R[ri][1] + '，要丟哪裡？'); }
+      else { $('thing').innerHTML = '♻️<b>全部分好了！</b>'; $('capr').innerHTML = '紙兩面都用，乾淨的再回收，<br>就可以少砍一些樹！🌳'; say('全部分好了！紙兩面都用，乾淨的再回收，就可以少砍一些樹。'); }
+    }, 5000);
+  };
+});
+window.onStep = function (i) {
+  clearTimeout(rt);
+  if (i === 1) { ps = 0; showP(false); }
+  if (i === 2) zoom(false);
+  if (i === 3) { [].forEach.call($('papers').children, function (b) { b.classList.remove('on'); b.querySelector('small').textContent = ''; }); $('capw').textContent = '👆 點一種紙，滴一滴水'; }
+  if (i === 4) { ri = 0; showR(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
