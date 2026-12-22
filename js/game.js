@@ -705,7 +705,7 @@
       heroHTML: th.ship ? shipHTML() : th.sub ? subHTML() : th.boat ? boatHTML() : b.fx === 'arrow' ? archerHTML() : b.fx === 'sling' ? slingHTML() : null,
       st: { moves: b.moves || th.moves || base.moves, special: b.special || th.special || base.special, foeMoves: b.foeMoves || (b.foe && b.foe.icon && ART_MOVES[String(b.foe.icon).replace(/^svg:/, '')]) || th.foeMoves || base.foeMoves },
       foe: b.foe && b.foe.name ? { name: b.foe.name, icon: b.foe.icon || '👾' } : defFoe,
-      video: b.video ? `daily/${DAY.date}/${b.video}` : '',
+      video: !b.video ? '' : b.video.startsWith('daily/') ? b.video : `daily/${DAY.date}/${b.video}`, // daily/videos/ 放家長先做好的影片
     };
   }
   function showLesson(ls) {

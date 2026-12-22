@@ -282,7 +282,8 @@
           "foe": {
             "name": "青面獠牙鬼",
             "icon": "svg:blue-oni"
-          }
+          },
+          "video": "daily/videos/2026-12-23-chinese.mp4"
         }
       },
       "english": {
@@ -292,7 +293,8 @@
           "foe": {
             "name": "大天狗",
             "icon": "svg:tengu"
-          }
+          },
+          "video": "daily/videos/2026-12-23-english.mp4"
         }
       },
       "math": {
@@ -302,7 +304,8 @@
           "foe": {
             "name": "河童大王",
             "icon": "svg:kappa"
-          }
+          },
+          "video": "daily/videos/2026-12-23-math.mp4"
         }
       }
     },
@@ -314,7 +317,8 @@
           "foe": {
             "name": "鎌鼬",
             "icon": "svg:kamaitachi"
-          }
+          },
+          "video": "daily/videos/2026-12-24-chinese.mp4"
         }
       },
       "english": {
@@ -324,7 +328,8 @@
           "foe": {
             "name": "化狸",
             "icon": "svg:tanuki"
-          }
+          },
+          "video": "daily/videos/2026-12-24-english.mp4"
         }
       },
       "math": {
@@ -334,7 +339,8 @@
           "foe": {
             "name": "黑鎧巨鬼",
             "icon": "svg:black-oni"
-          }
+          },
+          "video": "daily/videos/2026-12-24-math.mp4"
         }
       }
     },
@@ -346,7 +352,8 @@
           "foe": {
             "name": "提燈妖怪",
             "icon": "svg:chochin"
-          }
+          },
+          "video": "daily/videos/2026-12-25-chinese.mp4"
         }
       },
       "english": {
@@ -356,7 +363,8 @@
           "foe": {
             "name": "九尾狐",
             "icon": "svg:kitsune"
-          }
+          },
+          "video": "daily/videos/2026-12-25-english.mp4"
         }
       },
       "math": {
@@ -366,7 +374,8 @@
           "foe": {
             "name": "唐傘妖怪",
             "icon": "svg:kasa-obake"
-          }
+          },
+          "video": "daily/videos/2026-12-25-math.mp4"
         }
       }
     },
@@ -378,7 +387,8 @@
           "foe": {
             "name": "貓又",
             "icon": "svg:nekomata"
-          }
+          },
+          "video": "daily/videos/2026-12-26-chinese.mp4"
         }
       },
       "english": {
@@ -388,7 +398,8 @@
           "foe": {
             "name": "一反木綿",
             "icon": "svg:ittan-momen"
-          }
+          },
+          "video": "daily/videos/2026-12-26-english.mp4"
         }
       },
       "math": {
@@ -398,7 +409,8 @@
           "foe": {
             "name": "雷神鬼",
             "icon": "svg:raijin"
-          }
+          },
+          "video": "daily/videos/2026-12-26-math.mp4"
         }
       }
     },
@@ -410,7 +422,8 @@
           "foe": {
             "name": "海坊主",
             "icon": "svg:umibozu"
-          }
+          },
+          "video": "daily/videos/2026-12-27-chinese.mp4"
         }
       },
       "english": {
@@ -420,7 +433,8 @@
           "foe": {
             "name": "輪入道",
             "icon": "svg:wanyudo"
-          }
+          },
+          "video": "daily/videos/2026-12-27-english.mp4"
         }
       },
       "math": {
@@ -430,7 +444,8 @@
           "foe": {
             "name": "八岐大蛇",
             "icon": "svg:orochi"
-          }
+          },
+          "video": "daily/videos/2026-12-27-math.mp4"
         }
       }
     }

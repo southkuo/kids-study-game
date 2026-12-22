@@ -24,13 +24,15 @@ function unsafeHtml(html) {
 function checkQuestions(where, hw) {
   if (!isStr(hw.title)) err(where, '缺少 title');
   if (hw.battle != null) checkBattle(where, hw.battle);
-  const video = hw.battle && hw.battle.video;
-  if (video != null && (!/^videos\/[a-z0-9-]+\.mp4$/.test(video) || !fs.existsSync(path.join(ROOT, 'daily', where.match(/\d{4}-\d\d-\d\d/)[0], video)))) err(where, `battle.video「${video}」找不到，要寫 "videos/檔名.mp4"，影片放在當天資料夾的 videos/ 裡`);
   if (!Array.isArray(hw.questions)) return err(where, 'questions 必須是陣列');
   CHECK_REST(where, hw);
 }
 function checkBattle(where, b) {
   {
+    if (b.video != null) {
+      const v = String(b.video), file = v.startsWith('daily/') ? v : `daily/${where.match(/\d{4}-\d\d-\d\d/)[0]}/${v}`;
+      if (!/^(daily\/)?videos\/[a-z0-9-]+\.mp4$/.test(v) || !fs.existsSync(path.join(ROOT, file))) err(where, `battle.video「${v}」找不到，要寫 "videos/檔名.mp4"（當天資料夾）或 "daily/videos/檔名.mp4"（家長先做好的）`);
+    }
     const THEMES = ['space', 'garden', 'underworld', 'jungle', 'deepsea', 'sky', 'river', 'volcano', 'prehistoric', 'forest', 'storm', 'savanna', 'swamp', 'autumn', 'arctic', 'meadow', 'ring', 'gale', 'canyon', 'onigashima', 'snowfield', 'bamboo', 'shrine'], ART = ['mantis-king', 'skeleton-general', 'steel-tiger', 'big-shark', 'eagle', 'water-dragon', 'fire-dragon', 'trex', 'tree-demon', 'thunder-leopard', 'armor-rhino', 'croc-king', 'fox-king', 'cerberus', 'polar-bear-king', 'bee-legion', 'tribal-wrestler', 'wind-general', 'fire-general', 'earth-general', 'black-oni', 'yuki-onna', 'blue-oni', 'kappa', 'tengu', 'kamaitachi', 'kitsune', 'kasa-obake', 'chochin', 'nekomata', 'raijin', 'ittan-momen', 'tanuki', 'gama', 'umibozu', 'nue', 'wanyudo', 'orochi'];
     if (b.theme != null && !THEMES.includes(b.theme)) err(where, `battle.theme 只能是 ${THEMES.join('／')}（或不寫）`);
     if (b.foe != null) {
