@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-23",
+  "theme": "到郵局寄卡片",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "句型（三）：一……就……、有的……有的……、只要……就……、除了……還……",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "akaba",
+        "foe": {
+          "name": "青面獠牙鬼",
+          "icon": "svg:blue-oni"
+        },
+        "video": "daily/videos/2026-12-23-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "下課鐘（　）響，大家（　）跑到操場玩。<br>（　）裡要填哪一組？",
+          "options": [
+            "一……就……",
+            "雖然……但是……",
+            "一邊……一邊……"
+          ],
+          "answer": "一……就……",
+          "explain": "「<b>一……就……</b>」是說前面的事發生了，後面的事馬上跟著來。<br>鐘聲響了，大家馬上跑出去：下課鐘<b>一</b>響，大家<b>就</b>跑到操場玩。",
+          "say": "下課鐘，什麼響，大家，什麼跑到操場玩？要填哪一組？"
+        },
+        {
+          "text": "郵局裡人很多，（　）在寄信，（　）在買郵票。<br>（　）裡要填哪一組？",
+          "options": [
+            "雖然……但是……",
+            "因為……所以……",
+            "有的……有的……"
+          ],
+          "answer": "有的……有的……",
+          "explain": "郵局裡有很多人，一些人做這個，一些人做那個，就用「<b>有的……有的……</b>」。<br><b>有的</b>在寄信，<b>有的</b>在買郵票。",
+          "say": "郵局裡人很多，什麼在寄信，什麼在買郵票？要填哪一組？"
+        },
+        {
+          "text": "書包裡（　）有課本，（　）有鉛筆盒和水壺。<br>（　）裡要填哪一組？",
+          "options": [
+            "越……越……",
+            "除了……還……",
+            "因為……所以……"
+          ],
+          "answer": "除了……還……",
+          "explain": "「<b>除了……還……</b>」是說有了前面的，再加上後面的。<br>書包裡有課本，再加上鉛筆盒和水壺：<b>除了</b>有課本，<b>還</b>有鉛筆盒和水壺。",
+          "say": "書包裡，什麼有課本，什麼有鉛筆盒和水壺？要填哪一組？"
+        },
+        {
+          "text": "媽媽說：「你（　）寫完功課，（　）可以去公園玩。」<br>（　）裡要填哪一組？",
+          "options": [
+            "有的……有的……",
+            "只要……就……",
+            "雖然……但是……"
+          ],
+          "answer": "只要……就……",
+          "explain": "「<b>只要……就……</b>」是說做到前面的事，後面的事就可以成真。<br>做到「寫完功課」，就可以去玩：你<b>只要</b>寫完功課，<b>就</b>可以去公園玩。",
+          "say": "媽媽說：你，什麼寫完功課，什麼可以去公園玩？要填哪一組？"
+        },
+        {
+          "text": "「爸爸一回到家，就把溼外套掛起來。」<br>爸爸是什麼時候掛外套的？",
+          "options": [
+            "睡覺以前才掛",
+            "出門以前就掛",
+            "回到家，馬上就掛",
+            "吃完晚飯才掛"
+          ],
+          "answer": "回到家，馬上就掛",
+          "explain": "句子裡有「<b>一……就……</b>」，表示前面的事做完，馬上做後面的事。<br>所以爸爸回到家，馬上就掛外套。"
+        },
+        {
+          "text": "只要每天早一點睡覺，＿＿＿＿。<br>後面接哪一句最通順？",
+          "options": [
+            "但是書包是藍色的",
+            "早上就會很有精神",
+            "早上就會更想睡"
+          ],
+          "answer": "早上就會很有精神",
+          "explain": "「只要」後面要找「<b>就</b>」，意思也要說得通。<br>早一點睡，睡得飽，早上<b>就</b>會很有精神。",
+          "say": "只要每天早一點睡覺，後面接哪一句最通順？"
+        },
+        {
+          "text": "「除了小米，全班都寄了卡片。」<br>這句話是什麼意思？",
+          "options": [
+            "只有小米沒有寄卡片",
+            "只有小米寄了卡片",
+            "全班都沒有寄卡片"
+          ],
+          "answer": "只有小米沒有寄卡片",
+          "explain": "「<b>除了小米</b>，全班<b>都</b>……」是把小米放在外面不算，其他人都寄了。<br>所以只有小米沒有寄。<br>注意：「除了……<b>還</b>……」是加上去，「除了……<b>都</b>……」是不算進去。"
+        },
+        {
+          "text": "哪一句的「有的……有的……」用得對？",
+          "options": [
+            "花園裡的花，有的是紅色，有的是黃色。",
+            "我一個人有的肚子餓，有的想吃飯。",
+            "有的下雨了，有的要帶雨傘。"
+          ],
+          "answer": "花園裡的花，有的是紅色，有的是黃色。",
+          "explain": "「有的……有的……」要用在<b>很多</b>人或東西，把他們分成幾種來說。<br>花園裡有很多花，一些是紅色，一些是黃色，所以用得對。<br>「我一個人」不能分；下雨和帶傘要用「因為……所以……」。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "At the post office 在郵局",
+      "record": false,
+      "battle": {
+        "theme": "shrine",
+        "ally": "kuroga",
+        "foe": {
+          "name": "大天狗",
+          "icon": "svg:tengu"
+        },
+        "video": "daily/videos/2026-12-23-english.mp4"
+      },
+      "items": [
+        {
+          "q": "Who do you want to write a letter to?",
+          "zh": "你想寫信給誰？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👵 奶奶",
+                  "en": "I want to write to my grandma.",
+                  "zh": "我想寫信給我的奶奶。"
+                },
+                {
+                  "pick": "🧒 朋友",
+                  "en": "I want to write to my friend.",
+                  "zh": "我想寫信給我的朋友。"
+                },
+                {
+                  "pick": "🧑‍🏫 老師",
+                  "en": "I want to write to my teacher.",
+                  "zh": "我想寫信給我的老師。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you like to draw on a card?",
+          "zh": "你喜歡在卡片上畫什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌸 花",
+                  "en": "I like to draw flowers.",
+                  "zh": "我喜歡畫花。"
+                },
+                {
+                  "pick": "⭐ 星星",
+                  "en": "I like to draw stars.",
+                  "zh": "我喜歡畫星星。"
+                },
+                {
+                  "pick": "🐱 貓",
+                  "en": "I like to draw cats.",
+                  "zh": "我喜歡畫貓。"
+                },
+                {
+                  "pick": "🎄 聖誕樹",
+                  "en": "I like to draw a Christmas tree.",
+                  "zh": "我喜歡畫一棵聖誕樹。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like to draw stars.",
+          "zh": "我喜歡畫星星。",
+          "emoji": "✏️⭐"
+        },
+        {
+          "en": "Please send this letter to my friend.",
+          "zh": "請把這封信寄給我的朋友。",
+          "emoji": "✉️🧒"
+        }
+      ],
+      "words": [
+        {
+          "en": "letter",
+          "zh": "信",
+          "emoji": "📄"
+        },
+        {
+          "en": "envelope",
+          "zh": "信封",
+          "emoji": "✉️"
+        },
+        {
+          "en": "stamp",
+          "zh": "郵票"
+        },
+        {
+          "en": "mailbox",
+          "zh": "郵筒、信箱",
+          "emoji": "📮"
+        },
+        {
+          "en": "card",
+          "zh": "卡片",
+          "emoji": "💌"
+        },
+        {
+          "en": "send",
+          "zh": "寄、送"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "She puts a star on the letter.",
+            "She puts a stamp on the letter.",
+            "She puts a stamp on the box."
+          ],
+          "answer": "She puts a stamp on the letter.",
+          "explain": "你聽到的是 She puts a stamp on the letter.（她把郵票貼在信上。）<br>注意聽 <b>stamp</b>（郵票）和 star（星星），還有 <b>letter</b>（信）和 box（箱子）。",
+          "say": "She puts a stamp on the letter.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "看圖選一選，這是什麼？",
+          "options": [
+            "envelope",
+            "stamp",
+            "backpack",
+            "mailbox"
+          ],
+          "answer": "mailbox",
+          "explain": "📮 是 <b>mailbox</b>（郵筒、信箱），mail 是信件，box 是箱子，放信的箱子就是 mailbox。<br>envelope 是信封，stamp 是郵票，backpack 是背包。",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">📮</div>"
+        },
+        {
+          "text": "This box is ___ than that box.",
+          "options": [
+            "heavier",
+            "heavy",
+            "heaviest"
+          ],
+          "answer": "heavier",
+          "explain": "看到 <b>than</b>（比），就是兩個東西在比，要用比較級。<br>heavy（重的）去掉 y，加上 ier，變成 <b>heavier</b>（比較重）。<br>heaviest 是「最重的」。",
+          "lang": "en",
+          "say": "This box is, blank, than that box."
+        },
+        {
+          "text": "選出順序正確的句子。",
+          "options": [
+            "How get do I to the post office?",
+            "How do I get to the post office?",
+            "How I do get to the post office?",
+            "How do get I to the post office?"
+          ],
+          "answer": "How do I get to the post office?",
+          "explain": "問路的時候說 <b>How do I get to</b> ……?<br>順序是 How → do → I → get to → 地方，意思是「我要怎麼去郵局？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Ben 和誰一起走路去郵局？",
+          "options": [
+            "his mom",
+            "his teacher",
+            "his dad",
+            "his grandpa"
+          ],
+          "answer": "his dad",
+          "explain": "短文說 he walks to the post office with <b>his dad</b>.（他和爸爸一起走路去郵局。）<br>grandpa（爺爺）是收到卡片的人喔！",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Ben makes a card for his grandpa. He puts it in a blue envelope. Then he walks to the post office with his dad.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "分類和統計：正字畫記、看表格找答案",
+      "battle": {
+        "theme": "river",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "河童大王",
+          "icon": "svg:kappa"
+        },
+        "video": "daily/videos/2026-12-23-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "數東西的時候，可以用「正」字做記號，數到 1 個就畫一筆。<br>寫好一個「正」字，代表數了幾個？",
+          "options": [
+            "4",
+            "6",
+            "1",
+            "5"
+          ],
+          "answer": "5",
+          "explain": "「正」字一共有 <b>5</b> 筆，一筆代表 1 個，所以一個「正」就是 5 個。",
+          "visual": "<div style=\"font-size:64px\">正</div>"
+        },
+        {
+          "text": "阿寶用「正」字記錄紅色信封有幾個，一筆代表 1 個。<br>紅色信封有幾個？",
+          "options": [
+            "13",
+            "12",
+            "8",
+            "15"
+          ],
+          "answer": "13",
+          "explain": "一個「正」是 5 個，兩個「正」是 5 × 2 = 10（五二一十）。<br>最後還沒寫完的有 3 筆，10 + 3 = 13。<br>最後那個還沒寫完，不能當成 5 個喔！",
+          "visual": "<div style=\"font-size:52px;letter-spacing:12px\">正正下</div>",
+          "say": "阿寶用正字記錄紅色信封有幾個，一筆代表 1 個。紅色信封有幾個？"
+        },
+        {
+          "text": "老師問大家最喜歡哪一種郵票，每人選一種，記在表格裡。<br>最多人喜歡哪一種郵票？",
+          "options": [
+            "火車",
+            "小狗",
+            "小貓",
+            "小鳥"
+          ],
+          "answer": "小狗",
+          "explain": "比一比人數：9、12、7、6，最大的數是 <b>12</b>。<br>12 的上面是小狗，所以最多人喜歡小狗郵票。",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">圖案</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐱 小貓</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐶 小狗</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐦 小鳥</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🚂 火車</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">人數</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">9</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">12</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">7</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">6</td></tr></table>"
+        },
+        {
+          "text": "看表格：喜歡小狗郵票的，比喜歡小鳥郵票的多幾人？",
+          "options": [
+            "19 人",
+            "6 人",
+            "5 人",
+            "3 人"
+          ],
+          "answer": "5 人",
+          "explain": "先找到小狗是 12 人，小鳥是 7 人。<br>「多幾人」用減法：12 − 7 = 5。<br>19 是把兩個數加起來，不對喔！",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">圖案</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐱 小貓</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐶 小狗</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐦 小鳥</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🚂 火車</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">人數</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">9</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">12</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">7</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">6</td></tr></table>"
+        },
+        {
+          "text": "看表格：每人都只選一種，一共有幾個人？",
+          "options": [
+            "28 人",
+            "24 人",
+            "33 人",
+            "34 人"
+          ],
+          "answer": "34 人",
+          "explain": "要把每一種的人數全部加起來。<br>9 + 12 = 21，21 + 7 = 28，28 + 6 = 34。<br>28 是忘了加火車的 6 人喔！",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">圖案</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐱 小貓</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐶 小狗</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🐦 小鳥</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🚂 火車</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">人數</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">9</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">12</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">7</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">6</td></tr></table>"
+        },
+        {
+          "text": "郵差把三天送出的包裹數量記在表格裡。<br>星期一和星期二一共送了幾個包裹？",
+          "options": [
+            "63 個",
+            "53 個",
+            "77 個",
+            "105 個"
+          ],
+          "answer": "63 個",
+          "explain": "只要找星期一和星期二：35 + 28。<br>個位 5 + 8 = 13，要進位；答案是 63。<br>53 是忘了進位，105 是把星期三也加進去了。",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">星期一</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">星期二</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">星期三</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">35 個</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">28 個</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">42 個</td></tr></table>"
+        },
+        {
+          "text": "全班 30 人，每人選一張卡片，記在表格裡。<br>綠色的數字被墨水弄髒了，選綠色的有幾人？<br><span style=\"color:#e67e22\">💡 提示：先算紅色和藍色一共幾人（加法），再用全班的人數去減。</span>",
+          "options": [
+            "22 人",
+            "10 人",
+            "20 人",
+            "18 人"
+          ],
+          "answer": "10 人",
+          "explain": "先算紅色和藍色：12 + 8 = 20。<br>再用全班去減：30 − 20 = 10。<br>所以選綠色的有 10 人。20 是紅色和藍色的人數喔！",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🔴 紅色</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🔵 藍色</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🟢 綠色</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">12 人</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">8 人</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">❓</td></tr></table>"
+        },
+        {
+          "text": "下面的圖，一個 ✉️ 代表 <b>5 封</b>信。<br>小樂寄的信比小安多幾封？<br><span style=\"color:#e67e22\">💡 提示：先看小樂多幾個 ✉️，再用乘法算是幾封信。</span>",
+          "options": [
+            "20 封",
+            "30 封",
+            "10 封",
+            "2 封"
+          ],
+          "answer": "10 封",
+          "explain": "小安有 4 個 ✉️，小樂有 6 個 ✉️，小樂多 2 個。<br>一個 ✉️ 是 5 封，5 × 2 = 10（五二一十）。<br>多 2 個圖，不是多 2 封喔！",
+          "say": "下面的圖，一個信封代表 5 封信。小樂寄的信比小安多幾封？",
+          "visual": "<div style=\"font-size:26px;line-height:1.6\">小安：✉️✉️✉️✉️<br>小樂：✉️✉️✉️✉️✉️✉️</div>"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
