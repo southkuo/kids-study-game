@@ -24,6 +24,8 @@ function unsafeHtml(html) {
 function checkQuestions(where, hw) {
   if (!isStr(hw.title)) err(where, '缺少 title');
   if (hw.battle != null) checkBattle(where, hw.battle);
+  const video = hw.battle && hw.battle.video;
+  if (video != null && (!/^videos\/[a-z0-9-]+\.mp4$/.test(video) || !fs.existsSync(path.join(ROOT, 'daily', where.match(/\d{4}-\d\d-\d\d/)[0], video)))) err(where, `battle.video「${video}」找不到，要寫 "videos/檔名.mp4"，影片放在當天資料夾的 videos/ 裡`);
   if (!Array.isArray(hw.questions)) return err(where, 'questions 必須是陣列');
   CHECK_REST(where, hw);
 }

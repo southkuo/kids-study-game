@@ -765,3 +765,10 @@ img.char-img { object-fit: contain; object-position: 50% 100%; -webkit-user-drag
 .wrtools { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 @media (max-width: 500px) { .wc { width: 44px; height: 64px; } .wrcells { gap: 8px 16px; } .wp { font-size: 30px; padding-bottom: 12px; } }
 .exlbl { text-align: center; margin: 14px 0 8px; }
+/* 過關動畫 */
+body:has(.victory) { background: #000; }
+.victory { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #000; }
+.victory video { width: 100%; max-width: calc((100svh - 110px) * 16 / 9); aspect-ratio: 16 / 9; background: #000; }
+.vplay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; padding: 20px 32px; border-radius: 28px; background: rgba(255, 255, 255, .94); font-size: 64px; }
+.vplay[hidden] { display: none; }
+.vplay b { font-size: 24px; }

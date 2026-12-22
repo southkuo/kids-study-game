@@ -705,6 +705,7 @@
       heroHTML: th.ship ? shipHTML() : th.sub ? subHTML() : th.boat ? boatHTML() : b.fx === 'arrow' ? archerHTML() : b.fx === 'sling' ? slingHTML() : null,
       st: { moves: b.moves || th.moves || base.moves, special: b.special || th.special || base.special, foeMoves: b.foeMoves || (b.foe && b.foe.icon && ART_MOVES[String(b.foe.icon).replace(/^svg:/, '')]) || th.foeMoves || base.foeMoves },
       foe: b.foe && b.foe.name ? { name: b.foe.name, icon: b.foe.icon || '👾' } : defFoe,
+      video: b.video ? `daily/${DAY.date}/${b.video}` : '',
     };
   }
   function showLesson(ls) {
@@ -1078,7 +1079,28 @@
     if (first) {
       const lines = r.final ? STORY.final.ending : STORY.regions[r.id].outro;
       playStory(lines, r, show);
-    } else show();
+    } else if (win && P.custom && P.custom.video) playVictory(P.custom.video, r, show);
+    else show();
+  }
+  // 過關動畫：battle.video 有寫影片時，打敗敵人後先播影片，播完（或按跳過、讀不到影片）再看成績
+  function playVictory(src, r, done) {
+    const me = P;
+    $app.innerHTML = `
+      <section class="victory" style="--c:${r.color}">
+        <video src="${esc(src)}" playsinline preload="auto"></video>
+        <button class="vplay" id="vplay" hidden>▶️<b>看過關動畫</b></button>
+        <button class="btn" id="vskip">跳過 ⏭</button>
+      </section>`;
+    const v = $app.querySelector('video'), pb = $app.querySelector('#vplay');
+    let over = false;
+    const end = () => { if (over) return; over = true; v.pause(); if (P === me) done(); };
+    // iPad 可能不准有聲音的影片自動播放，這時顯示大大的播放鈕
+    const play = () => { const p = v.play(); if (p) p.then(() => { pb.hidden = true; }).catch(() => { if (!over) pb.hidden = false; }); };
+    v.muted = !S.settings.sound;
+    v.onended = end; v.onerror = end;
+    pb.onclick = play;
+    $app.querySelector('#vskip').onclick = end;
+    play();
   }
   function showResult(win, stars, first) {
     const r = P.r;

@@ -7,6 +7,7 @@
       "topic": "部首：食字旁（飠）和車字旁",
       "battle": {
         "theme": "onigashima",
+        "video": "videos/chinese.mp4",
         "ally": "kuroga",
         "foe": {
           "name": "鵺",
@@ -127,6 +128,7 @@
       "record": false,
       "battle": {
         "theme": "river",
+        "video": "videos/english.mp4",
         "ally": "kinmaru",
         "foe": {
           "name": "大蝦蟆",
@@ -315,6 +317,7 @@
       "topic": "乘法的排列：幾排幾個、一共有幾個",
       "battle": {
         "theme": "snowfield",
+        "video": "videos/math.mp4",
         "ally": "akaba",
         "foe": {
           "name": "雪女",
