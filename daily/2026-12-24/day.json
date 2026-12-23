@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-24",
+  "theme": "平安夜的溫暖小屋",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：走之旁（辶）和走字旁（走）",
+      "battle": {
+        "theme": "gale",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "鎌鼬",
+          "icon": "svg:kamaitachi"
+        },
+        "video": "daily/videos/2026-12-24-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「送」的部首是哪一個？",
+          "options": [
+            "走",
+            "辶",
+            "彳"
+          ],
+          "answer": "辶",
+          "explain": "「送」的左邊和下面是<b>辶</b>，叫做「走之旁」。<br>有「辶」的字，常常和走路有關。送東西，就要走到別人那裡。"
+        },
+        {
+          "text": "下面哪一個字是<b>走字旁</b>（走）？",
+          "options": [
+            "跑",
+            "遠",
+            "起",
+            "往"
+          ],
+          "answer": "起",
+          "explain": "「起」的左邊是一個「走」，所以是走字旁。<br>「跑」是足字旁，「遠」是走之旁（辶），「往」是雙人旁（彳）。",
+          "say": "下面哪一個字是走字旁？"
+        },
+        {
+          "text": "聖誕老公公準備了好多禮物，要（　）給小朋友。<br>（　）裡要填哪一個字？",
+          "options": [
+            "送",
+            "追",
+            "迷"
+          ],
+          "answer": "送",
+          "explain": "把禮物給別人，叫做「<b>送</b>」禮物。<br>「追」是在後面趕上去，「迷」是迷路的迷。",
+          "say": "聖誕老公公準備了好多禮物，要，什麼，給小朋友。空格裡要填哪一個字？"
+        },
+        {
+          "text": "每天早上六點半，小安就（　）床刷牙。<br>（　）裡要填哪一個字？",
+          "options": [
+            "趕",
+            "超",
+            "起"
+          ],
+          "answer": "起",
+          "explain": "早上醒來、離開床鋪，叫做「<b>起</b>床」。<br>「趕」是趕快的趕，「超」是超過的超。三個字都是走字旁，要看意思來選。",
+          "say": "每天早上六點半，小安就，什麼，床刷牙。空格裡要填哪一個字？"
+        },
+        {
+          "text": "公車快要開了，我們（　）快跑過去！<br>（　）裡要填哪一個字？",
+          "options": [
+            "起",
+            "趕",
+            "越"
+          ],
+          "answer": "趕",
+          "explain": "動作要快一點，叫做「<b>趕</b>快」。<br>「趕」有走字旁，因為趕時間的時候，腳步會變快。",
+          "say": "公車快要開了，我們，什麼，快跑過去！空格裡要填哪一個字？"
+        },
+        {
+          "text": "小米敲敲門，老師說：「請（　）！」<br>（　）裡要填哪一個字？",
+          "options": [
+            "近",
+            "這",
+            "進"
+          ],
+          "answer": "進",
+          "explain": "從外面走到裡面，要用「<b>進</b>」，所以說「請進」。<br>「近」是距離很短的意思，和「遠」相反。",
+          "say": "小米敲敲門，老師請小米走到教室裡面。空格裡要填哪一個字？"
+        },
+        {
+          "text": "我家離學校很（　），走路三分鐘就到了。<br>（　）裡要填哪一個字？",
+          "options": [
+            "近",
+            "進",
+            "遠"
+          ],
+          "answer": "近",
+          "explain": "三分鐘就走到，表示距離很短，要用「<b>近</b>」。<br>「進」是走到裡面，「遠」是距離很長。",
+          "say": "我家離學校很，什麼，走路三分鐘就到了。空格裡要填哪一個字？"
+        },
+        {
+          "text": "哪一組字，<b>三個都有</b>走之旁（辶）？",
+          "options": [
+            "起、送、近",
+            "送、遠、過",
+            "進、跑、追"
+          ],
+          "answer": "送、遠、過",
+          "explain": "「送、遠、過」三個字都有「辶」。<br>「起」是走字旁，「跑」是足字旁，所以另外兩組都不對。<br>要三個字一個一個檢查喔！",
+          "say": "哪一組字，三個都有走之旁？"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Christmas Eve 平安夜",
+      "record": false,
+      "battle": {
+        "theme": "bamboo",
+        "ally": "akaba",
+        "foe": {
+          "name": "化狸",
+          "icon": "svg:tanuki"
+        },
+        "video": "daily/videos/2026-12-24-english.mp4"
+      },
+      "items": [
+        {
+          "q": "What do you want to do on Christmas Eve?",
+          "zh": "平安夜你想做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍪 烤餅乾",
+                  "en": "I want to bake cookies.",
+                  "zh": "我想烤餅乾。"
+                },
+                {
+                  "pick": "🎬 看電影",
+                  "en": "I want to watch a movie.",
+                  "zh": "我想看電影。"
+                },
+                {
+                  "pick": "🎵 唱歌",
+                  "en": "I want to sing Christmas songs.",
+                  "zh": "我想唱聖誕歌。"
+                },
+                {
+                  "pick": "🎲 玩遊戲",
+                  "en": "I want to play games with my family.",
+                  "zh": "我想和家人一起玩遊戲。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What would you like to leave for Santa?",
+          "zh": "你想留什麼東西給聖誕老公公？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🥛 牛奶",
+                  "en": "I would like to leave some milk.",
+                  "zh": "我想留一些牛奶。"
+                },
+                {
+                  "pick": "🍎 蘋果",
+                  "en": "I would like to leave an apple.",
+                  "zh": "我想留一顆蘋果。"
+                },
+                {
+                  "pick": "💌 卡片",
+                  "en": "I would like to leave a card.",
+                  "zh": "我想留一張卡片。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I want to bake cookies.",
+          "zh": "我想烤餅乾。",
+          "emoji": "🍪"
+        },
+        {
+          "en": "We leave cookies and milk for Santa.",
+          "zh": "我們留餅乾和牛奶給聖誕老公公。",
+          "emoji": "🍪🥛🎅"
+        }
+      ],
+      "words": [
+        {
+          "en": "stocking",
+          "zh": "聖誕襪",
+          "emoji": "🧦"
+        },
+        {
+          "en": "candle",
+          "zh": "蠟燭",
+          "emoji": "🕯️"
+        },
+        {
+          "en": "reindeer",
+          "zh": "馴鹿",
+          "emoji": "🦌"
+        },
+        {
+          "en": "sleigh",
+          "zh": "雪橇",
+          "emoji": "🛷"
+        },
+        {
+          "en": "chimney",
+          "zh": "煙囪"
+        },
+        {
+          "en": "milk",
+          "zh": "牛奶",
+          "emoji": "🥛"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「stocking」是什麼意思？",
+          "options": [
+            "手套",
+            "聖誕襪",
+            "圍巾",
+            "雪橇"
+          ],
+          "answer": "聖誕襪",
+          "explain": "<b>stocking</b> 是長長的襪子，平安夜掛起來等禮物的聖誕襪就叫 Christmas stocking。<br>手套是 gloves，圍巾是 scarf，雪橇是 sleigh。",
+          "say": "stocking",
+          "lang": "en"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "candy",
+            "lamp",
+            "bell",
+            "candle"
+          ],
+          "answer": "candle",
+          "explain": "🕯️ 是 <b>candle</b>（蠟燭）。<br>candy 是糖果，和 candle 前面很像，要看清楚後面的字母。lamp 是檯燈，bell 是鈴鐺。",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🕯️</div>"
+        },
+        {
+          "text": "選出正確的字：<br>We can see the stars ___ night.",
+          "options": [
+            "at",
+            "in",
+            "on"
+          ],
+          "answer": "at",
+          "explain": "「在晚上」固定說 <b>at night</b>。<br>in 用在 in the morning（在早上），on 用在某一天，例如 on Christmas Eve。",
+          "lang": "en",
+          "say": "We can see the stars, blank, night."
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "Who knocking is at the door?",
+            "Is who knocking at the door?",
+            "Who is knocking at the door?",
+            "Who is at knocking the door?"
+          ],
+          "answer": "Who is knocking at the door?",
+          "explain": "問「誰正在……」的時候，順序是 Who → is → 動作 ing。<br><b>Who is knocking at the door?</b> 意思是「誰在敲門？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Amy 把牛奶放在哪裡？",
+          "options": [
+            "by the window",
+            "on the table",
+            "under the tree"
+          ],
+          "answer": "on the table",
+          "explain": "短文說 she puts some milk <b>on the table</b>.（她把一些牛奶放在桌上。）<br>by the window（窗戶旁邊）是掛聖誕襪的地方喔！",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">It is Christmas Eve. Amy hangs her red stocking by the window. Then she puts some milk on the table. She goes to bed early.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "大約是多少：加減的估算（最接近幾百）",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "kuroga",
+        "foe": {
+          "name": "黑鎧巨鬼",
+          "icon": "svg:black-oni"
+        },
+        "video": "daily/videos/2026-12-24-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "398 最接近哪一個數？",
+          "options": [
+            "300",
+            "400",
+            "500"
+          ],
+          "answer": "400",
+          "explain": "398 再多 2 就是 400，只差一點點。<br>可是 398 和 300 差了 98，所以最接近 <b>400</b>。"
+        },
+        {
+          "text": "612 最接近哪一個數？",
+          "options": [
+            "600",
+            "700",
+            "500"
+          ],
+          "answer": "600",
+          "explain": "612 比 600 多 12，離 700 還差 88。<br>12 比 88 小，所以最接近 <b>600</b>。"
+        },
+        {
+          "text": "一盒聖誕餅乾 189 元，大約是幾百元？<br>（選最接近的）",
+          "options": [
+            "100 元",
+            "300 元",
+            "200 元"
+          ],
+          "answer": "200 元",
+          "explain": "189 和 200 只差 11，和 100 差了 89。<br>所以大約是 <b>200 元</b>。不能只看到前面是 1 就選 100 喔！",
+          "say": "一盒聖誕餅乾 189 元，大約是幾百元？選最接近的。"
+        },
+        {
+          "text": "298 + 103 大約是多少？<br><span style=\"color:#e67e22\">💡 提示：先把兩個數都換成最接近的「幾百」，再加起來。</span>",
+          "options": [
+            "300",
+            "400",
+            "500"
+          ],
+          "answer": "400",
+          "explain": "298 最接近 300，103 最接近 100。<br>300 + 100 = <b>400</b>。",
+          "say": "298 加 103 大約是多少？先把兩個數都換成最接近的幾百，再加起來。"
+        },
+        {
+          "text": "602 − 199 大約是多少？<br><span style=\"color:#e67e22\">💡 提示：先把兩個數都換成最接近的「幾百」，再相減。</span>",
+          "options": [
+            "400",
+            "500",
+            "300"
+          ],
+          "answer": "400",
+          "explain": "602 最接近 600，199 最接近 200。<br>600 − 200 = <b>400</b>。<br>199 最接近的是 200，不是 100 喔！",
+          "say": "602 減 199 大約是多少？先把兩個數都換成最接近的幾百，再相減。"
+        },
+        {
+          "text": "小樂有 500 元，想買一頂 203 元的帽子和一雙 198 元的手套。<br>估一估，錢夠不夠？<br><span style=\"color:#e67e22\">💡 提示：先把兩個價錢換成最接近的「幾百」，加起來，再和 500 元比一比。</span>",
+          "options": [
+            "不夠，大約要 600 元",
+            "夠，大約要 400 元",
+            "夠，大約要 300 元"
+          ],
+          "answer": "夠，大約要 400 元",
+          "explain": "203 大約是 200，198 大約也是 200。<br>200 + 200 = 400，400 比 500 少，所以<b>夠</b>，大約要 400 元。"
+        },
+        {
+          "text": "看表格，哪兩樣加起來，最接近 500 元？",
+          "options": [
+            "積木和故事書",
+            "拼圖和故事書",
+            "積木和拼圖"
+          ],
+          "answer": "積木和拼圖",
+          "explain": "積木大約 300 元，拼圖大約 200 元，故事書大約 100 元。<br>300 + 200 = 500，所以是<b>積木和拼圖</b>。<br>積木和故事書大約 400 元，拼圖和故事書大約 300 元。",
+          "visual": "<table style=\"margin:0 auto;border-collapse:collapse;font-size:22px\"><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🧱 積木</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">🧩 拼圖</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center;font-weight:bold\">📖 故事書</td></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">299 元</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">198 元</td><td style=\"border:2px solid #b08968;padding:6px 14px;text-align:center\">102 元</td></tr></table>",
+          "say": "積木 299 元，拼圖 198 元，故事書 102 元。哪兩樣加起來，最接近 500 元？"
+        },
+        {
+          "text": "爸爸有 800 元，買了一棵 402 元的小聖誕樹和一盒 195 元的燈飾。<br>大約還剩下多少元？<br><span style=\"color:#e67e22\">💡 提示：先把兩個價錢換成最接近的「幾百」，再用 800 連續減兩次。</span>",
+          "options": [
+            "600 元",
+            "400 元",
+            "200 元"
+          ],
+          "answer": "200 元",
+          "explain": "402 大約是 400，195 大約是 200。<br>800 − 400 = 400，400 − 200 = <b>200</b>，大約還剩 200 元。<br>400 元是只減掉聖誕樹，600 元是兩樣東西一共的價錢。"
+        }
+      ]
+    }
+  }
+}
