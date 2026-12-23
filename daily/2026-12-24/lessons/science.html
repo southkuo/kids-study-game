@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪是怎麼來的？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 26px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 22px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #e0431b; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #e0431b; }
+.sc { position: relative; width: 100%; height: 240px; border-radius: 18px; background: linear-gradient(#5b7fb0, #b9cfe6 78%, #fff 78%); overflow: hidden; }
+.sc .f { position: absolute; top: -40px; color: #fff; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(30px, 300px) rotate(200deg); } }
+.sc .f.r { color: inherit; animation-name: rain; }
+@keyframes rain { to { transform: translateY(300px); } }
+.sc .m { position: absolute; left: 50%; bottom: 22px; margin-left: -48px; font-size: 96px; line-height: 1; }
+.flake { width: 230px; height: 230px; }
+.dark { background: #27467c; }
+.steps4 { display: flex; justify-content: center; gap: 8px; }
+.steps4 i { width: 40px; height: 40px; border-radius: 50%; background: #dfeee4; font-style: normal; font-weight: 900; font-size: 20px; line-height: 40px; text-align: center; } .steps4 i.on { background: #2e9d5b; color: #fff; }
+.tog.on { background: #bfe8cd; box-shadow: 0 4px 0 #2e9d5b; }
+.sm { padding: 10px 16px; font-size: 19px; }
+.rg { -webkit-appearance: none; appearance: none; width: 100%; height: 52px; margin: 0; background: transparent; }
+.rg::-webkit-slider-runnable-track { height: 16px; border-radius: 9px; background: linear-gradient(90deg, #5aa3ea, #cfe5f6 45%, #ffb36b); }
+.rg::-webkit-slider-thumb { -webkit-appearance: none; width: 50px; height: 50px; margin-top: -17px; border: 5px solid #fff; border-radius: 50%; background: #2e9d5b; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.deg { font-size: 40px; font-weight: 900; color: #1e7a43; }
+.mt { position: relative; width: 100%; max-width: 560px; }
+.mt svg { display: block; width: 100%; }
+.pop { animation: pop .5s ease-out; } @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="哇，下雪了！雪花是從哪裡來的呢？把雪花放大看看，會看到漂亮的形狀喔。">
+    <h1>❄️ 雪是怎麼來的？</h1>
+    <div class="stage col">
+      <div class="sc" id="sc"><span class="m">⛄</span></div>
+      <button class="go" id="zoom">🔍 放大看雪花</button>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="雪花是在很冷很冷的雲裡長大的。按下一個步驟，看看它怎麼長大。">
+    <h1>☁️ 雲裡的小冰晶</h1>
+    <div class="stage col">
+      <svg viewBox="0 0 520 260" id="born" width="100%" style="border-radius:18px;background:#27467c"></svg>
+      <div class="steps4" id="dots"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <button class="go" id="grow">👆 下一個步驟</button>
+    </div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="雪花常常有六個角。你來設計一片雪花！在一枝上加東西，六枝都會一起長出來。">
+    <h1>✨ 設計六角雪花</h1>
+    <div class="stage col dark">
+      <svg class="flake" viewBox="-110 -110 220 220" id="mine"></svg>
+      <div class="btns" id="deco"><button class="go w sm tog">🌿 小枝</button><button class="go w sm tog">🌿 大枝</button><button class="go w sm tog">⬡ 六角心</button><button class="go w sm tog">🔹 尖尖</button></div>
+    </div>
+    <p class="exp" id="e2"></p>
+    <p class="small">數數看：1、2、3、4、5、<b>6</b>，六枝！</p>
+  </section>
+
+  <section class="step" data-auto="雪從雲裡掉下來，碰到溫暖的空氣，會怎麼樣？拉一拉溫度，看看地上下的是雪還是雨。">
+    <h1>🌡️ 是雪？還是雨？</h1>
+    <div class="stage col">
+      <div class="sc" id="sky2" style="height:190px"></div>
+      <div class="deg" id="deg"></div>
+      <input class="rg" id="tp" type="range" min="-5" max="15" step="1" value="-3" aria-label="地面附近的溫度">
+    </div>
+    <p class="exp" id="e3"></p>
+    <p class="center"><button class="say" id="hear">🔊 念念看</button></p>
+  </section>
+
+  <section class="step" data-auto="台灣也會下雪嗎？會喔，在很高很高的山上。按一按，跟著小朋友從平地爬上高山。">
+    <h1>🏔️ 台灣哪裡會下雪？</h1>
+    <div class="stage col">
+      <div class="mt"><svg viewBox="0 0 520 270" id="mt"></svg></div>
+      <div class="btns" id="spots"><button class="go w sm">🏠 平地</button><button class="go w sm">🌲 半山腰</button><button class="go w sm">🏔️ 高山頂</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="small">冬天夠冷，空氣裡的<b>水氣也夠多</b>，高山才會下雪。</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，雪花常常有幾個角？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 雪花常常有幾個角？</p>
+      <div class="quiz" data-why="雪花是六角形的冰晶，常常長出六枝。">
+        <button>4 個</button>
+        <button>5 個</button>
+        <button data-right>6 個</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 為什麼台灣的高山會下雪，平地卻很難看到雪？</p>
+      <p class="center"><button class="say" data-say="為什麼台灣的高山會下雪，平地卻很難看到雪？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="越高的地方通常越冷，雪才不會融化。">
+        <button>因為高山上比較吵</button>
+        <button data-right>因為高山上比較冷</button>
+        <button>因為高山上比較熱</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function arms(inner) { var s = ''; for (var i = 0; i < 6; i++) s += '<g transform="rotate(' + i * 60 + ')">' + inner + '</g>'; return s; }
+var L = 'stroke="#eaf6ff" stroke-width="7" stroke-linecap="round" fill="none"';
+function flake(o) {
+  var a = '<path d="M0 0V-88" ' + L + '/>';
+  if (o[0]) a += '<path d="M0 -66 -16 -82M0 -66 16 -82" ' + L + '/>';
+  if (o[1]) a += '<path d="M0 -40 -24 -62M0 -40 24 -62" ' + L + '/>';
+  if (o[3]) a += '<path d="M0 -106 8 -92 0 -78 -8 -92Z" fill="#8fd0ff"/>';
+  var hex = ''; for (var i = 0; i < 6; i++) hex += (Math.sin(i * Math.PI / 3) * 30).toFixed(1) + ',' + (-Math.cos(i * Math.PI / 3) * 30).toFixed(1) + ' ';
+  return arms(a) + (o[2] ? '<polygon points="' + hex + '" fill="#8fd0ff" stroke="#eaf6ff" stroke-width="5"/>' : '');
+}
+function drops(box, ch, n) { [].forEach.call(box.querySelectorAll('.f'), function (x) { x.remove(); }); for (var i = 0; i < n; i++) { var s = document.createElement('span'); s.textContent = typeof ch === 'string' ? ch : ch[i % ch.length]; s.className = s.textContent === '💧' ? 'f r' : 'f'; s.style.cssText = 'left:' + (i * 37 % 96) + '%;font-size:' + (20 + i * 7 % 18) + 'px;animation-duration:' + (ch === '💧' ? 1 + i % 4 * .15 : 4 + i % 5 * .7) + 's;animation-delay:-' + (i * .61 % 5).toFixed(2) + 's'; box.insertBefore(s, box.firstChild); } }
+/* 第 1 頁 */
+var z;
+function show0() {
+  $('sc').innerHTML = z ? '<svg class="flake pop" style="display:block;margin:5px auto" viewBox="-110 -110 220 220">' + flake([1, 1, 1, 0]) + '</svg>' : '<span class="m">⛄</span>';
+  $('sc').style.background = z ? '#27467c' : ''; if (!z) drops($('sc'), '❄', 16);
+  $('zoom').textContent = z ? '🔁 回去看雪' : '🔍 放大看雪花';
+  $('e0').innerHTML = z ? '雪花是<b>冰</b>做的，<br>它常常有<b>六個角</b>！' : '雪花好小，要放大才看得清楚。';
+}
+$('zoom').onclick = function () { z = !z; show0(); say($('e0').textContent); };
+/* 第 2 頁 */
+var g, B = ['很冷的雲裡，有看不見的<b>水蒸氣</b>。<br>（圖上用藍點點代表）', '水蒸氣碰到小小的灰塵，<br>結成很小的<b>冰晶</b>。', '冰晶越長越大，<br>長出<b>六枝</b>，好漂亮！', '冰晶黏在一起，越來越重，<br>就<b>掉下來</b>變成雪！'];
+function show1() {
+  var s = '<g fill="#dfe9f5"><ellipse cx="260" cy="70" rx="220" ry="46"/><circle cx="160" cy="58" r="50"/><circle cx="270" cy="48" r="46"/><circle cx="370" cy="60" r="48"/></g>', i;
+  var P = [[130, 70], [215, 50], [300, 80], [385, 60]];
+  if (g === 0) for (i = 0; i < 26; i++) s += '<circle cx="' + (110 + i * 67 % 300) + '" cy="' + (44 + i * 29 % 54) + '" r="4" fill="#5b9be0" opacity=".65"><animate attributeName="cy" values="' + (44 + i * 29 % 54) + ';' + (38 + i * 29 % 54) + ';' + (44 + i * 29 % 54) + '" dur="2s" repeatCount="indefinite"/></circle>';
+  if (g > 0) {
+    var k = [0, .1, .34, .34][g];
+    P.forEach(function (p, j) {
+      if (g === 3) p = [[205, 178], [250, 204], [292, 176], [420, 214]][j];
+      s += '<g transform="translate(' + p + ') scale(' + k + ')"><g>' + (g < 3 ? '<circle r="' + (g === 1 ? 170 : 104) + '" fill="#3f6fae"/>' : '') + (g === 1 ? '<circle r="26" fill="#8a6a4a"/>' + flake([0, 0, 0, 0]).replace(/#eaf6ff/g, '#fff').replace(/stroke-width="7"/g, 'stroke-width="24"') : flake([1, 1, 1, 0])) + '</g></g>';
+    });
+    if (g === 3) s += '<path d="M355 150v50m-12-14 12 14 12-14" stroke="#ffe38a" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  }
+  $('born').innerHTML = s; $('e1').innerHTML = B[g];
+  [].forEach.call($('dots').children, function (d, i) { d.classList.toggle('on', i <= g); });
+  $('grow').textContent = g === 3 ? '🔁 再看一次' : '👆 下一個步驟';
+}
+$('grow').onclick = function () { g = (g + 1) % 4; show1(); say($('e1').textContent); };
+/* 第 3 頁 */
+var o = [0, 0, 0, 0];
+function show2() { $('mine').innerHTML = flake(o); [].forEach.call($('deco').children, function (b, i) { b.classList.toggle('on', !!o[i]); }); $('e2').innerHTML = o.some(Number) ? '在一枝加上去，<br><b>六枝</b>都一起變！' : '👆 按按鈕，加上你喜歡的樣子'; }
+[].forEach.call($('deco').children, function (b, i) { b.onclick = function () { o[i] = o[i] ? 0 : 1; show2(); say(o[i] ? '好漂亮！六枝都一起變了。' : '拿掉了。'); }; });
+/* 第 4 頁 */
+var kind;
+function show3(force) {
+  var t = +$('tp').value, k = t <= 0 ? 0 : t < 5 ? 1 : 2;
+  $('deg').textContent = (t < 0 ? '零下 ' + -t : t) + ' °C';
+  if (k !== kind || force) { kind = k; drops($('sky2'), ['❄', ['❄', '💧'], '💧'][k], 18); }
+  $('e3').innerHTML = ['空氣很冷，雪花不會融化，<br>地上就下<b>雪</b>！', '有一點點冷，雪花融化一些，<br>可能<b>雪和雨混在一起</b>。', '空氣比較溫暖，雪花融化了，<br>變成<b>雨</b>！'][k];
+}
+$('tp').oninput = function () { show3(); };
+$('tp').onchange = $('hear').onclick = function () { say($('e3').textContent); };
+/* 第 5 頁 */
+var SP = [[70, 226, 18, '冬天的平地，大約 18 度，<br>太暖了，雪會變成<b>雨</b>。'], [178, 146, 9, '爬到半山腰，大約 9 度，<br><b>越高越冷</b>了！'], [292, 48, 0, '高山頂只有 0 度左右！<br>玉山和合歡山，冬天<b>可能會下雪</b>。']];
+function show4(i) {
+  var s = '<rect width="520" height="270" rx="16" fill="#cfe6f7"/><path d="M20 240 292 50 500 240Z" fill="#6f9f6b"/><path d="M212 106 292 50 354 107 326 100 300 116 268 98 244 112Z" fill="#fff"/><rect y="236" width="520" height="34" fill="#9fc987"/><text x="440" y="244" font-size="40">🏠</text>';
+  [[120, 215], [160, 222], [230, 205], [330, 220], [385, 212]].forEach(function (p) { s += '<text x="' + p[0] + '" y="' + p[1] + '" font-size="28">🌲</text>'; });
+  if (i === 2) [[230, 30], [330, 24], [370, 60], [200, 66], [275, 90]].forEach(function (p) { s += '<text x="' + p[0] + '" y="' + p[1] + '" font-size="24" fill="#4f8fd0">❄</text>'; });
+  if (i >= 0) { var p = SP[i]; s += '<text x="' + p[0] + '" y="' + p[1] + '" font-size="46" text-anchor="middle">🧒</text><g transform="translate(' + (p[0] + (i === 2 ? 95 : -20 + (i ? -60 : 10))) + ',' + (p[1] - (i ? 22 : 76)) + ')"><rect x="-48" y="-22" width="96" height="40" rx="12" fill="#fff"/><text y="8" font-size="26" font-weight="900" text-anchor="middle" fill="#1e7a43">' + p[2] + ' °C</text></g>'; }
+  $('mt').innerHTML = s; $('e4').innerHTML = i < 0 ? '👆 按一個地方，看看有多冷' : SP[i][3];
+  [].forEach.call($('spots').children, function (b, j) { b.classList.toggle('tog', true); b.classList.toggle('on', j === i); });
+}
+[].forEach.call($('spots').children, function (b, i) { b.onclick = function () { show4(i); say($('e4').textContent); }; });
+window.onStep = function (i) {
+  if (i === 0) { z = false; show0(); }
+  if (i === 1) { g = 0; show1(); }
+  if (i === 2) show2();
+  if (i === 3) { $('tp').value = -3; show3(true); }
+  if (i === 4) show4(-1);
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

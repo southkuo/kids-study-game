@@ -385,5 +385,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "走之旁（辶）和走字旁（走）",
+      "summary": "把零件放上「辶」和「走」變出新字，分清楚「進」和「近」，再把字送回部首的家。",
+      "file": "daily/2026-12-24/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Christmas Eve 平安夜",
+      "summary": "學 stocking、sleigh、chimney 等平安夜單字，用 I want to 和 I would like to 說想做的事，再分清楚 in、at、on。",
+      "file": "daily/2026-12-24/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "大約是多少？最接近幾百",
+      "summary": "拉小鹿看數線，比一比離哪個幾百比較近，再用估算做加減、看看錢夠不夠。",
+      "file": "daily/2026-12-24/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "雪是怎麼來的？",
+      "summary": "看小冰晶在雲裡長大，設計一片六角雪花，拉溫度看雪變成雨，再找找台灣哪裡會下雪。",
+      "file": "daily/2026-12-24/lessons/science.html"
+    }
+  ]
 }
