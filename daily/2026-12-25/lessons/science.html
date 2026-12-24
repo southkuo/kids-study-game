@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕樹為什麼冬天還是綠的？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; width: 100%; max-width: 560px; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+.sm { padding: 10px 16px; font-size: 19px; }
+.pt { border-radius: 18px; }
+.lf { transform-box: fill-box; transform-origin: center; animation: lf 3s linear infinite; }
+@keyframes lf { to { transform: translate(24px, 150px) rotate(260deg); opacity: .5; } }
+.dr { animation: dr 1.8s linear infinite; }
+@keyframes dr { from { opacity: 1; } to { transform: translate(14px, -52px); opacity: 0; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 560px; }
+.two button { min-height: 84px; padding: 8px; border: 0; border-radius: 18px; background: #e4f5ea; box-shadow: 0 4px 0 #a5d8b7; font: inherit; font-size: 20px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.two small { display: block; font-size: 17px; color: #55704d; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="聖誕樹綠油油的！冬天到了，為什麼有的樹光禿禿，有的樹還是綠的？按一按四季，看看兩棵樹。">
+    <h1>🎄 冬天還是綠綠的樹</h1>
+    <div class="stage col">
+      <svg class="pt" viewBox="0 0 520 270" id="v0"></svg>
+      <div class="btns" id="ss"><button class="go w sm">🌸 春</button><button class="go w sm">☀️ 夏</button><button class="go w sm">🍂 秋</button><button class="go w sm">🧣 冬</button></div>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="落葉樹為什麼要掉葉子呢？葉子會把水送到空氣裡。按按看，有葉子和沒有葉子，有什麼不一樣？">
+    <h1>💧 掉葉子，省下水</h1>
+    <div class="stage col">
+      <svg class="pt" viewBox="0 0 520 270" id="v1"></svg>
+      <div class="btns" id="lv"><button class="go w sm">🍃 有葉子</button><button class="go w sm">🪵 葉子掉光</button></div>
+    </div>
+    <p class="exp" id="e1"></p>
+    <p class="small">冬天又冷又乾，樹根比較<b>不容易吸到水</b>。</p>
+  </section>
+
+  <section class="step" data-auto="松樹不用掉光葉子，因為它的葉子很特別。按一按，比比看兩種葉子。">
+    <h1>🪡 像針一樣的葉子</h1>
+    <div class="stage col">
+      <svg class="pt" viewBox="0 0 520 250" id="v2"></svg>
+      <div class="btns" id="nd"><button class="go w sm">👀 看形狀</button><button class="go w sm">🛡️ 看外面</button><button class="go w sm">💧 看水</button></div>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="常綠樹，真的都不會掉葉子嗎？按一按，看看過了幾個月，會怎麼樣。">
+    <h1>🔄 常綠樹也會換葉子</h1>
+    <div class="stage col">
+      <svg class="pt" viewBox="0 0 520 250" id="v3"></svg>
+      <button class="go" id="mo">⏩ 過一段時間</button>
+    </div>
+    <p class="exp" id="e3"></p>
+  </section>
+
+  <section class="step" data-auto="冬天，我們去公園找一找。看看這棵樹，它是常綠樹，還是落葉樹？">
+    <h1>🌳 公園小偵探</h1>
+    <div class="stage col">
+      <svg class="pt" viewBox="0 0 520 250" id="v4"></svg>
+      <div class="two" id="kd"><button>🌲 常綠樹<small>一年四季都有綠葉</small></button><button>🍂 落葉樹<small>冬天葉子會掉光</small></button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="center"><button class="go" id="n4">下一棵樹 ➜</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，冬天葉子會掉光的樹，叫做什麼？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 冬天葉子會掉光的樹，叫做什麼？</p>
+      <div class="quiz" data-why="葉子會掉光，就叫落葉樹。春天會再長出新葉子！">
+        <button>常綠樹</button>
+        <button data-right>落葉樹</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 松樹的葉子為什麼不怕冬天的乾冷？</p>
+      <p class="center"><button class="say" data-say="松樹的葉子，為什麼不怕冬天的乾冷？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="葉子細細的，外面又有一層蠟，水就不容易跑掉。">
+        <button>因為葉子又大又薄</button>
+        <button>因為葉子會發熱</button>
+        <button data-right>因為葉子像針，水不容易跑掉</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+var P = [[-62, -112], [-34, -138], [0, -150], [34, -138], [62, -112], [-46, -92], [-14, -112], [18, -112], [48, -90], [-74, -86], [76, -84], [0, -84]];
+/* 闊葉樹：n 是葉叢數量（0 就是光禿禿） */
+function tree(x, y, n, col, k) {
+  var s = '<g transform="translate(' + x + ',' + y + ') scale(' + (k || 1) + ')"><path d="M-11 0-7-70H7L11 0Z" fill="#8a5f3c"/><g stroke="#8a5f3c" stroke-linecap="round" fill="none"><path d="M0-60V-140" stroke-width="10"/><path d="M0-66-60-108M0-66 60-108" stroke-width="8"/><path d="M0-98-32-136M0-98 32-136M-36-91-72-88M36-91 74-86" stroke-width="5"/></g>';
+  for (var i = 0; i < n; i++) s += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="25" fill="' + col[i % col.length] + '"/>';
+  return s + '</g>';
+}
+function pine(x, y, k, deco) {
+  var s = '<g transform="translate(' + x + ',' + y + ') scale(' + (k || 1) + ')"><rect x="-10" y="-34" width="20" height="34" fill="#7a5233"/><path d="M0-112 70-28H-70Z" fill="#23734a"/><path d="M0-146 56-74H-56Z" fill="#2b8757"/><path d="M0-178 42-116H-42Z" fill="#35a06a"/>';
+  if (deco) s += '<text y="-168" font-size="34" text-anchor="middle">⭐</text><g><circle cx="-26" cy="-84" r="6" fill="#ff6b5b"/><circle cx="20" cy="-92" r="6" fill="#ffd34d"/><circle cx="-34" cy="-42" r="6" fill="#ffd34d"/><circle cx="32" cy="-46" r="6" fill="#ff6b5b"/><circle cx="4" cy="-126" r="6" fill="#ff6b5b"/></g>';
+  return s + '</g>';
+}
+function bg(sky, gr, h) { return '<rect width="520" height="' + (h || 270) + '" fill="' + sky + '"/><rect y="' + ((h || 270) - 46) + '" width="520" height="46" fill="' + gr + '"/>'; }
+function leaves(x, y, n) { var s = ''; for (var i = 0; i < n; i++) s += '<text class="lf" x="' + (x + (i * 47 % 130) - 70) + '" y="' + (y + i * 13 % 30) + '" font-size="22" style="animation-delay:-' + (i * .7) + 's">🍂</text>'; return s; }
+function lab(x, y, t) { return '<g transform="translate(' + x + ',' + y + ')"><rect x="-56" y="-22" width="112" height="34" rx="12" fill="#fff" opacity=".9"/><text y="4" font-size="23" font-weight="900" text-anchor="middle" fill="#2b2112">' + t + '</text></g>'; }
+/* 第 1 頁 */
+var SS = [['#dff1ff', '#b5dc95', 12, ['#a6d86b', '#8fcb58'], '春天，落葉樹長出<b>新的嫩葉</b>。<br>松樹是綠的。'], ['#c4e8ff', '#93c96f', 12, ['#4fa84c', '#3f9643'], '夏天，兩棵樹<br>都有很多綠葉子。'], ['#fdeed3', '#d9c07c', 8, ['#f0a13a', '#e57b2e', '#f2c14a'], '秋天，落葉樹的葉子<b>變色、掉下來</b>。<br>松樹還是綠的。'], ['#dde7f0', '#cfd3b8', 0, [], '冬天，落葉樹<b>光禿禿</b>。<br>松樹<b>還是綠的</b>！它叫「常綠樹」。']];
+function show0(i, talk) { var s = SS[i]; only('ss', $('ss').children[i]); $('v0').innerHTML = bg(s[0], s[1]) + tree(145, 236, s[2], s[3]) + (i === 2 ? leaves(145, 110, 6) : '') + pine(375, 236, 1.05, i === 3) + lab(145, 260, '落葉樹') + lab(375, 260, '常綠樹'); $('e0').innerHTML = s[4]; if (talk) say($('e0').textContent); }
+each('ss', function (b, i) { b.onclick = function () { show0(i, true); }; });
+/* 第 2 頁 */
+function show1(i, talk) {
+  only('lv', $('lv').children[i]);
+  var s = bg('#dde7f0', '#b89a72') + '<path d="M260 224 222 256M260 224 250 264M260 224 298 256" stroke="#8a5f3c" stroke-width="8" stroke-linecap="round"/>' + tree(260, 226, i ? 0 : 12, ['#7fbf5a', '#93cb63'], 1.08), k;
+  if (!i) for (k = 0; k < 9; k++) s += '<text class="dr" x="' + (165 + k * 22) + '" y="' + (90 + k * 31 % 60) + '" font-size="24" style="animation-delay:-' + k * .37 + 's">💧</text>';
+  else s += '<text x="345" y="110" font-size="46">😴</text>';
+  s += '<text x="66" y="66" font-size="21" font-weight="900" text-anchor="middle" fill="#2b2112">樹裡的水</text><rect x="42" y="78" width="48" height="130" rx="10" fill="#fff" stroke="#5b8db8" stroke-width="4"/><rect x="46" y="' + (i ? 104 : 166) + '" width="40" height="' + (i ? 100 : 38) + '" rx="6" fill="#58aee8"/>';
+  $('v1').innerHTML = s; $('e1').innerHTML = i ? '葉子掉光，水就<b>省下來</b>了！<br>樹在休息，等春天再長新葉。' : '水從葉子<b>跑到空氣裡</b>，<br>冬天這樣，樹會太渴！'; if (talk) say($('e1').textContent);
+}
+each('lv', function (b, i) { b.onclick = function () { show1(i, true); }; });
+/* 第 3 頁 */
+var ND = ['一般的葉子<b>又寬又平</b>，<br>松樹的葉子<b>細細長長</b>，像針。', '松樹的葉子外面有一層<b>蠟</b>，<br>像穿了一件小雨衣。', '寬葉子跑掉<b>很多</b>水，<br>針葉只跑掉<b>一點點</b>水。'];
+function show2(i, talk) {
+  if (i < 0) only('nd'); else only('nd', $('nd').children[i]);
+  var s = '<rect width="520" height="250" fill="#eaf6ee"/><path d="M130 206C46 160 64 70 130 34 196 70 214 160 130 206Z" fill="#7cc35c"/><path d="M130 224V50M130 160 92 128M130 160 168 128M130 118 100 90M130 118 160 90" stroke="#4d8f38" stroke-width="5" stroke-linecap="round" fill="none"/>', a;
+  for (a = -40; a <= 40; a += 16) { var x = 390 + Math.sin(a * Math.PI / 180) * 160, y = 208 - Math.cos(a * Math.PI / 180) * 160; if (i === 1) s += '<path d="M390 208 ' + x + ' ' + y + '" stroke="#ffe07a" stroke-width="15" stroke-linecap="round"/>'; s += '<path d="M390 208 ' + x + ' ' + y + '" stroke="#23734a" stroke-width="7" stroke-linecap="round"/>'; }
+  s += '<path d="M390 206V226" stroke="#7a5233" stroke-width="12" stroke-linecap="round"/>';
+  if (i === 2) { for (a = 0; a < 10; a++) s += '<text class="dr" x="' + (62 + a * 13) + '" y="' + (80 + a * 37 % 90) + '" font-size="24" style="animation-delay:-' + a * .31 + 's">💧</text>'; s += '<text class="dr" x="400" y="80" font-size="24">💧</text>'; }
+  $('v2').innerHTML = s + '<g font-size="21" font-weight="900" text-anchor="middle" fill="#2b2112"><text x="130" y="244">寬寬的葉子</text><text x="390" y="246">松樹的針葉</text></g>';
+  $('e2').innerHTML = i < 0 ? '👆 按一個，比比看' : ND[i]; if (talk) say($('e2').textContent);
+}
+each('nd', function (b, i) { b.onclick = function () { show2(i, true); }; });
+/* 第 4 頁 */
+var mo, MO = ['現在滿滿都是綠葉子。', '有幾片<b>老葉子</b>變黃，掉下來了！', '別的地方長出<b>新的嫩葉</b>。', '一次只換<b>一些</b>，<br>所以看起來<b>一直都是綠的</b>！'];
+function show3(talk) {
+  var s = bg('#dff1ff', '#b5dc95', 250) + tree(260, 222, 12, ['#3f9643', '#4fa84c'], 1.2), old = [1, 8], nw = [4, 5];
+  function dot(j, c) { return '<circle class="' + (talk ? 'pop' : '') + '" style="transform-box:fill-box;transform-origin:center" cx="' + (260 + P[j][0] * 1.2) + '" cy="' + (222 + P[j][1] * 1.2) + '" r="22" fill="' + c + '"/>'; }
+  if (mo === 1) { old.forEach(function (j) { s += dot(j, '#e9c046'); }); s += leaves(260, 90, 3); }
+  if (mo === 2) nw.forEach(function (j) { s += dot(j, '#b4e36f'); });
+  if (mo > 0) s += '<text x="190" y="236" font-size="24">🍂</text><text x="318" y="240" font-size="24">🍂</text>';
+  $('v3').innerHTML = s; $('e3').innerHTML = MO[mo]; $('mo').textContent = mo === 3 ? '🔁 再看一次' : '⏩ 過一段時間'; if (talk) say($('e3').textContent);
+}
+$('mo').onclick = function () { mo = (mo + 1) % 4; show3(true); };
+/* 第 5 頁 */
+var T = [['榕樹', 0, '榕樹冬天也有很多綠葉，是常綠樹。'], ['楓香', 1, '楓香的葉子秋冬會變色、掉光，是落葉樹。'], ['松樹', 0, '松樹的針葉一年四季都是綠的，是常綠樹。'], ['銀杏', 1, '銀杏的葉子秋天變成金黃色，冬天掉光，是落葉樹。'], ['樟樹', 0, '樟樹一年四季都有綠葉，是常綠樹。']], ti, td;
+function show4() {
+  var t = T[ti]; td = false; only('kd');
+  $('v4').innerHTML = bg('#dde7f0', '#cfd3b8', 250) + (t[0] === '松樹' ? pine(260, 220, 1.08) : tree(260, 220, t[1] ? 0 : 12, ['#3f9643', '#4fa84c'], 1.15)) + (t[1] ? '<g font-size="24"><text x="170" y="226">🍂</text><text x="205" y="240">🍂</text><text x="300" y="232">🍂</text><text x="340" y="242">🍂</text></g>' : '') + lab(90, 44, t[0]) + '<text x="440" y="54" font-size="21" font-weight="900" text-anchor="middle" fill="#2b2112">冬天的樣子</text>';
+  $('e4').textContent = '👆 ' + t[0] + '是哪一種樹？（第 ' + (ti + 1) + ' 棵，共 5 棵）'; $('n4').disabled = true; $('n4').textContent = ti === 4 ? '🔁 再玩一次' : '下一棵樹 ➜';
+}
+each('kd', function (b, i) { b.onclick = function () { if (td) return; if (i !== T[ti][1]) { $('e4').textContent = '再看看，冬天還有沒有綠葉子？'; say('再看看，冬天還有沒有綠葉子？'); return; } td = true; only('kd', b); $('e4').textContent = '✅ ' + T[ti][2]; $('n4').disabled = false; say('答對了！' + T[ti][2]); }; });
+$('n4').onclick = function () { ti = (ti + 1) % 5; show4(); say(T[ti][0] + '是哪一種樹？'); };
+window.onStep = function (i) {
+  if (i === 0) show0(3);
+  if (i === 1) show1(0);
+  if (i === 2) show2(-1);
+  if (i === 3) { mo = 0; show3(); }
+  if (i === 4) { ti = 0; show4(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

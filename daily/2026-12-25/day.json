@@ -382,5 +382,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "「交」字家族：交、校、咬、餃、跤",
+      "summary": "把部首和「交」合起來變出新字，補完聖誕節小故事，再當小偵探抓出錯字。",
+      "file": "daily/2026-12-25/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Opening Presents 拆禮物",
+      "summary": "學 present、ribbon、surprised 等單字，說說拆禮物的心情，分清楚 on 和 in、her 和 him，再學會請人幫忙。",
+      "file": "daily/2026-12-25/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "用天平比重量、用積木量重量",
+      "summary": "看天平找出誰比較重，用積木量一量，再用減法和乘法算出重幾個積木。",
+      "file": "daily/2026-12-25/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "聖誕樹為什麼冬天還是綠的？",
+      "summary": "看四季裡的落葉樹和常綠樹，找出掉葉子和針葉省水的祕密，再到公園分辨五種樹。",
+      "file": "daily/2026-12-25/lessons/science.html"
+    }
+  ]
 }
