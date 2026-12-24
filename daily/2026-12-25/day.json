@@ -1,0 +1,386 @@
+{
+  "date": "2026-12-25",
+  "theme": "聖誕節交換禮物",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "形近字：「交」字家族（交、校、咬、餃、跤）",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "kuroga",
+        "foe": {
+          "name": "提燈妖怪",
+          "icon": "svg:chochin"
+        },
+        "video": "daily/videos/2026-12-25-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「咬」這個字，為什麼有口字旁？",
+          "options": [
+            "因為咬東西要用腳",
+            "因為咬東西要用嘴巴",
+            "因為咬東西要用手"
+          ],
+          "answer": "因為咬東西要用嘴巴",
+          "explain": "「口」就是嘴巴。咬東西要用嘴巴裡的牙齒，所以「咬」是口字旁。<br>右邊的「交」告訴我們大概的讀音。"
+        },
+        {
+          "text": "聖誕節到了，同學們開心的（　）換禮物。<br>（　）裡要填哪一個字？",
+          "say": "聖誕節到了，同學們開心的，什麼，換禮物。空格裡要填哪一個字？",
+          "options": [
+            "交",
+            "校",
+            "咬"
+          ],
+          "answer": "交",
+          "explain": "你給我禮物，我也給你禮物，叫做「<b>交</b>換」。<br>「校」是學校的校，「咬」是用嘴巴咬東西的咬。"
+        },
+        {
+          "text": "小安每天背著書包，走路去學（　）上課。<br>（　）裡要填哪一個字？",
+          "say": "小安每天背著書包，走路去學，什麼，上課。空格裡要填哪一個字？",
+          "options": [
+            "餃",
+            "咬",
+            "校"
+          ],
+          "answer": "校",
+          "explain": "上課的地方叫做「學<b>校</b>」，「校」是木字旁。<br>「餃」是水餃的餃，和吃的有關；「咬」和嘴巴有關。"
+        },
+        {
+          "text": "豆豆跑得太快，不小心跌了一（　）。<br>（　）裡要填哪一個字？",
+          "say": "豆豆跑得太快，不小心跌了一，什麼，。空格裡要填哪一個字？",
+          "options": [
+            "跤",
+            "餃",
+            "校"
+          ],
+          "answer": "跤",
+          "explain": "跌倒了，叫做「跌了一<b>跤</b>」。<br>跑步、跌倒都和腳有關，所以「跤」是足字旁。"
+        },
+        {
+          "text": "奶奶包了好多水（　），煮熟了就可以吃。<br>（　）裡要填哪一個字？",
+          "say": "奶奶包了好多水，什麼，，煮熟了就可以吃。空格裡要填哪一個字？",
+          "options": [
+            "跤",
+            "餃",
+            "咬"
+          ],
+          "answer": "餃",
+          "explain": "水<b>餃</b>是吃的東西，所以「餃」是食字旁（飠）。<br>「跤」是足字旁，是跌一跤的跤。"
+        },
+        {
+          "text": "小狗用牙齒（　）著骨頭，不肯放開。<br>（　）裡要填哪一個字？",
+          "say": "小狗用牙齒，什麼，著骨頭，不肯放開。空格裡要填哪一個字？",
+          "options": [
+            "交",
+            "跤",
+            "咬"
+          ],
+          "answer": "咬",
+          "explain": "用牙齒夾住東西，叫做「<b>咬</b>」。牙齒在嘴巴裡，所以是口字旁。"
+        },
+        {
+          "text": "哪一句話<b>沒有</b>錯字？",
+          "options": [
+            "媽媽煮了一盤水跤。",
+            "小米把作業交給老師。",
+            "小樂不小心跌了一餃。"
+          ],
+          "answer": "小米把作業交給老師。",
+          "explain": "把東西拿給別人，叫做「<b>交</b>給」，所以這一句是對的。<br>「水跤」要改成「水<b>餃</b>」，「跌了一餃」要改成「跌了一<b>跤</b>」。",
+          "say": "哪一句話沒有錯字？"
+        },
+        {
+          "text": "小樂（　）了一口熱熱的水（　）。<br>兩個（　）裡，依照順序要填哪一組？",
+          "options": [
+            "餃、咬",
+            "咬、跤",
+            "交、餃",
+            "咬、餃"
+          ],
+          "answer": "咬、餃",
+          "explain": "第一格是用嘴巴吃的動作，用口字旁的「<b>咬</b>」。<br>第二格是吃的東西，用食字旁的「<b>餃</b>」。合起來是「咬了一口熱熱的水餃」。",
+          "say": "小樂，什麼，了一口熱熱的水，什麼。兩個空格裡，依照順序要填哪一組？"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Opening presents 拆禮物",
+      "record": false,
+      "battle": {
+        "theme": "shrine",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "九尾狐",
+          "icon": "svg:kitsune"
+        },
+        "video": "daily/videos/2026-12-25-english.mp4"
+      },
+      "items": [
+        {
+          "q": "How do you feel when you open a present?",
+          "zh": "拆禮物的時候，你的心情怎麼樣？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "😄 開心",
+                  "en": "I feel happy when I open a present.",
+                  "zh": "我拆禮物的時候很開心。"
+                },
+                {
+                  "pick": "🤩 興奮",
+                  "en": "I feel excited when I open a present.",
+                  "zh": "我拆禮物的時候很興奮。"
+                },
+                {
+                  "pick": "😮 驚喜",
+                  "en": "I feel surprised when I open a present.",
+                  "zh": "我拆禮物的時候很驚喜。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you do after you get a gift?",
+          "zh": "收到禮物以後，你會做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🙏 說謝謝",
+                  "en": "I say thank you with a smile.",
+                  "zh": "我會微笑著說謝謝。"
+                },
+                {
+                  "pick": "💌 寫卡片",
+                  "en": "I write a thank you card.",
+                  "zh": "我會寫一張謝謝卡。"
+                },
+                {
+                  "pick": "🤗 抱家人",
+                  "en": "I give my family a big hug.",
+                  "zh": "我會給家人一個大擁抱。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "This gift is for you.",
+          "zh": "這份禮物是送給你的。",
+          "emoji": "🎁"
+        },
+        {
+          "en": "I feel happy when I open a present.",
+          "zh": "我拆禮物的時候很開心。",
+          "emoji": "😄🎁"
+        }
+      ],
+      "words": [
+        {
+          "en": "present",
+          "zh": "禮物",
+          "emoji": "🎁"
+        },
+        {
+          "en": "ribbon",
+          "zh": "緞帶",
+          "emoji": "🎀"
+        },
+        {
+          "en": "smile",
+          "zh": "微笑",
+          "emoji": "😊"
+        },
+        {
+          "en": "hug",
+          "zh": "擁抱",
+          "emoji": "🤗"
+        },
+        {
+          "en": "excited",
+          "zh": "興奮的",
+          "emoji": "🤩"
+        },
+        {
+          "en": "surprised",
+          "zh": "驚訝的",
+          "emoji": "😮"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「surprised」是什麼意思？",
+          "options": [
+            "生氣的",
+            "無聊的",
+            "驚訝的",
+            "害羞的"
+          ],
+          "answer": "驚訝的",
+          "explain": "<b>surprised</b> 是驚訝的，沒想到會發生的時候就會 surprised！<br>生氣的是 angry，無聊的是 bored，害羞的是 shy。",
+          "say": "surprised",
+          "lang": "en"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "There is a rabbit on the box.",
+            "There is a ribbon on the box.",
+            "There is a ribbon in the box."
+          ],
+          "answer": "There is a ribbon on the box.",
+          "explain": "你聽到的是 There is a <b>ribbon on</b> the box.（盒子上有一條緞帶。）<br>rabbit 是兔子；on 是「在上面」，in 是「在裡面」。",
+          "say": "There is a ribbon on the box.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>This present is for my sister. Please give it to ___.",
+          "options": [
+            "she",
+            "her",
+            "he"
+          ],
+          "answer": "her",
+          "explain": "sister 是女生。放在 to 的後面，要用 <b>her</b>（她）。<br>she 要放在句子的最前面，例如 She is my sister.；he 是「他」，說的是男生。",
+          "say": "This present is for my sister. Please give it to, blank.",
+          "lang": "en"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "Can you help me open this box?",
+            "Can help you me open this box?",
+            "Can you me help open this box?",
+            "Can you help open me this box?"
+          ],
+          "answer": "Can you help me open this box?",
+          "explain": "請別人幫忙，順序是 Can you → help me → 要做的事。<br><b>Can you help me open this box?</b> 意思是「你可以幫我打開這個盒子嗎？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Leo 的帽子是誰送的？",
+          "options": [
+            "his uncle",
+            "his mom",
+            "his grandma"
+          ],
+          "answer": "his grandma",
+          "explain": "帽子在<b>紅色</b>盒子裡（There is a warm hat in the red box.）。<br>紅色盒子是奶奶送的（The red box is from his <b>grandma</b>.），所以帽子是奶奶送的。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Leo gets two presents today. The red box is from his grandma. The blue box is from his uncle. There is a warm hat in the red box. Leo puts on the hat and smiles.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "重量比較：用天平比一比、用積木量一量",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "akaba",
+        "foe": {
+          "name": "唐傘妖怪",
+          "icon": "svg:kasa-obake"
+        },
+        "video": "daily/videos/2026-12-25-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "把兩樣東西放在天平的兩邊。<br>比較<b>低</b>的那一邊，東西怎麼樣？",
+          "options": [
+            "比較輕",
+            "比較重",
+            "一樣重"
+          ],
+          "answer": "比較重",
+          "explain": "重的東西會把天平往下壓，所以低的那一邊<b>比較重</b>。<br>就像玩蹺蹺板，比較重的人會往下沉。",
+          "say": "把兩樣東西放在天平的兩邊。比較低的那一邊，東西怎麼樣？"
+        },
+        {
+          "text": "看圖，哪一個禮物比較重？",
+          "options": [
+            "紅色禮物",
+            "藍色禮物",
+            "一樣重"
+          ],
+          "answer": "藍色禮物",
+          "explain": "藍色禮物那一邊比較低，所以<b>藍色禮物</b>比較重。<br>紅色禮物雖然比較大，可是比較輕。大的東西不一定比較重喔！",
+          "visual": "<svg viewBox=\"0 0 320 170\" width=\"320\" style=\"max-width:100%\"><path d=\"M160 95 L135 160 L185 160 Z\" fill=\"#8d6e4f\"/><line x1=\"70\" y1=\"73\" x2=\"250\" y2=\"117\" stroke=\"#6b4f35\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"67\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><rect x=\"198\" y=\"111\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><rect x=\"46\" y=\"19\" width=\"48\" height=\"48\" rx=\"4\" fill=\"#e0524d\"/><rect x=\"67\" y=\"19\" width=\"6\" height=\"48\" fill=\"#ffe08a\"/><rect x=\"236\" y=\"83\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3f7fd6\"/><rect x=\"247\" y=\"83\" width=\"6\" height=\"28\" fill=\"#ffe08a\"/></svg>"
+        },
+        {
+          "text": "紅球比黃球重，黃球比綠球重。<br>哪一個球最重？",
+          "options": [
+            "綠球",
+            "黃球",
+            "紅球"
+          ],
+          "answer": "紅球",
+          "explain": "把球從重到輕排一排：紅球 → 黃球 → 綠球。<br>紅球比黃球重，黃球又比綠球重，所以<b>紅球</b>最重。"
+        },
+        {
+          "text": "每個積木都一樣重。<br>玩具車和 8 個積木一樣重，玩具熊和 13 個積木一樣重。<br>哪一個比較重？重幾個積木？",
+          "options": [
+            "玩具熊，重 21 個積木",
+            "玩具車，重 5 個積木",
+            "玩具熊，重 5 個積木"
+          ],
+          "answer": "玩具熊，重 5 個積木",
+          "explain": "13 個比 8 個多，所以玩具熊比較重。<br>重多少用減法：13 − 8 = <b>5</b>，重 5 個積木。<br>21 是把兩個數加起來，不對喔！"
+        },
+        {
+          "text": "1 個蘋果和 6 個積木一樣重。<br>3 個一樣重的蘋果，和幾個積木一樣重？",
+          "options": [
+            "18 個",
+            "9 個",
+            "12 個"
+          ],
+          "answer": "18 個",
+          "explain": "1 個蘋果是 6 個積木，3 個蘋果就是 3 個 6。<br>6 × 3 = <b>18</b>，口訣「六三十八」。",
+          "visual": "<svg viewBox=\"0 0 320 170\" width=\"320\" style=\"max-width:100%\"><path d=\"M160 95 L135 160 L185 160 Z\" fill=\"#8d6e4f\"/><line x1=\"70\" y1=\"95\" x2=\"250\" y2=\"95\" stroke=\"#6b4f35\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"89\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><rect x=\"198\" y=\"89\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><text x=\"70\" y=\"85\" font-size=\"34\" text-anchor=\"middle\">🍎</text><rect x=\"211\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"224\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"237\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"250\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"263\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"276\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/></svg>"
+        },
+        {
+          "text": "天平兩邊一樣重，每個積木也一樣重。<br>左邊是 1 個禮物和 3 個積木，右邊是 12 個積木。<br>1 個禮物和幾個積木一樣重？",
+          "options": [
+            "15 個",
+            "12 個",
+            "9 個"
+          ],
+          "answer": "9 個",
+          "explain": "兩邊都拿走 3 個積木，天平還是一樣平。<br>右邊剩下 12 − 3 = <b>9</b> 個，所以禮物和 9 個積木一樣重。",
+          "visual": "<svg viewBox=\"0 0 320 170\" width=\"320\" style=\"max-width:100%\"><path d=\"M160 95 L135 160 L185 160 Z\" fill=\"#8d6e4f\"/><line x1=\"70\" y1=\"95\" x2=\"250\" y2=\"95\" stroke=\"#6b4f35\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"89\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><rect x=\"198\" y=\"89\" width=\"104\" height=\"8\" rx=\"4\" fill=\"#b08968\"/><rect x=\"28\" y=\"55\" width=\"34\" height=\"34\" rx=\"4\" fill=\"#e0524d\"/><rect x=\"42\" y=\"55\" width=\"6\" height=\"34\" fill=\"#ffe08a\"/><rect x=\"69\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"82\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"95\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"211\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"224\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"237\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"250\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"263\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"276\" y=\"76\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"211\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"224\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"237\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"250\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"263\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/><rect x=\"276\" y=\"63\" width=\"12\" height=\"12\" fill=\"#f4a93b\" stroke=\"#a86a12\"/></svg>"
+        },
+        {
+          "text": "1 本書和 4 個積木一樣重，1 個鉛筆盒和 7 個積木一樣重。<br>2 本一樣的書加 1 個鉛筆盒，和幾個積木一樣重？<br><span style=\"color:#e67e22\">💡 提示：先算 2 本書是幾個積木（乘法），再加上鉛筆盒的積木。</span>",
+          "options": [
+            "11 個",
+            "15 個",
+            "13 個",
+            "18 個"
+          ],
+          "answer": "15 個",
+          "explain": "先算 2 本書：4 × 2 = 8，口訣「四二得八」。<br>再加鉛筆盒：8 + 7 = <b>15</b>，所以和 15 個積木一樣重。<br>11 是只算了 1 本書。"
+        },
+        {
+          "text": "每個積木都一樣重。<br>5 個一樣的小鈴鐺，每個和 3 個積木一樣重；1 個雪人玩偶和 20 個積木一樣重。<br>雪人玩偶比 5 個小鈴鐺重幾個積木？<br><span style=\"color:#e67e22\">💡 提示：先算 5 個小鈴鐺是幾個積木（乘法），再用 20 去減。</span>",
+          "options": [
+            "17 個",
+            "5 個",
+            "12 個",
+            "35 個"
+          ],
+          "answer": "5 個",
+          "explain": "先算 5 個小鈴鐺：3 × 5 = 15，口訣「三五十五」。<br>再比一比：20 − 15 = <b>5</b>，雪人玩偶重 5 個積木。<br>17 是只減掉 1 個小鈴鐺。"
+        }
+      ]
+    }
+  }
+}
