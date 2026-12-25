@@ -406,5 +406,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "週末複習：山上露營去",
+      "summary": "幫字寶寶找部首帳篷、補「交」字家族日記，再用句型、成語和短文闖過營地五關。",
+      "file": "daily/2026-12-26/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Camping 去露營",
+      "summary": "學 tent、campfire、flashlight 等露營單字，說說想在營地做什麼、天黑了怎麼辦，再分清楚 How many 和 How much。",
+      "file": "daily/2026-12-26/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "週末複習：露營闖關",
+      "summary": "用露營的故事複習多 10 多 100、經過幾小時、幾排幾個、看表格和估一估價錢。",
+      "file": "daily/2026-12-26/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "白天的星星躲在哪裡？",
+      "summary": "拉一拉讓太陽下山，看看星星怎麼出現，再關掉城市的燈、連出獵戶座，發現星星眨眼睛的祕密。",
+      "file": "daily/2026-12-26/lessons/science.html"
+    }
+  ]
 }

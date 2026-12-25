@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白天的星星躲在哪裡？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式（這一份教材自己的動畫）寫在這裡 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 58px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.go.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; opacity: 1; }
+.go.no { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.exp { min-height: 3.2em; margin: 8px 0; font-size: clamp(21px, 5vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b, .k { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.stage svg { display: block; width: 100%; max-width: 580px; border-radius: 18px; }
+.pic { min-height: 90px; font-size: 68px; line-height: 1.3; text-align: center; }
+.cnt { font-size: 17px; font-weight: 900; color: #8a7350; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+.rg { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; font-size: 34px; }
+.rg input { flex: 1; height: 52px; accent-color: #2e9d5b; }
+#ball, #halo { transition: r .8s; }
+.tap { cursor: pointer; }
+.nxt { animation: nxt .8s ease-in-out infinite alternate; }
+@keyframes nxt { to { stroke-opacity: .2; } }
+.wv { opacity: 0; transition: opacity .5s; }
+.air .wv { opacity: .8; animation: wv 1.2s ease-in-out infinite alternate; }
+@keyframes wv { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+.air .tk { animation: tk .5s ease-in-out infinite alternate; }
+.air .tk:nth-child(2n) { animation-duration: .7s; }
+@keyframes tk { from { opacity: 1; } to { opacity: .2; } }
+.rg input { -webkit-appearance: none; appearance: none; margin: 0; background: linear-gradient(#cfe6d6, #cfe6d6) center / 100% 14px no-repeat; outline: none; }
+.rg input::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 48px; border: 5px solid #fff; border-radius: 50%; background: #2e9d5b; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="白天的時候，星星跑去哪裡了？拉一拉，讓太陽下山看看！">
+<h1>🌟 白天的星星躲在哪裡？</h1>
+<div class="stage col"><svg viewBox="0 0 560 300" id="v0"></svg>
+<label class="rg">☀️<input type="range" id="r0" min="0" max="100" value="0" aria-label="從白天到晚上">🌙</label></div>
+<p class="exp" id="e0"></p>
+</section>
+<section class="step" data-auto="太陽也是一顆星星！會自己發光的星球叫做恆星。把太陽推遠一點，看看會變怎樣？">
+<h1>☀️ 太陽也是一顆星星</h1>
+<div class="stage col"><svg viewBox="0 0 560 280" id="v1"></svg>
+<div class="btns"><button class="go w" id="nr">🔙 靠近一點</button><button class="go" id="fr">🚀 推遠一點</button></div></div>
+<p class="exp" id="e1"></p>
+<p class="small">⚠️ 眼睛<b>不可以</b>直接看太陽，會受傷！</p>
+</section>
+<section class="step" data-auto="為什麼山上看到的星星比較多？把城市的燈一盞一盞關掉看看！">
+<h1>🏙️ 城市和山上</h1>
+<div class="stage col"><svg viewBox="0 0 560 300" id="v2"></svg>
+<div class="btns"><button class="go" id="of">💡 關掉一棟的燈</button><button class="go w" id="al">🔁 全部打開</button></div></div>
+<p class="exp" id="e2"></p>
+</section>
+<section class="step" data-auto="冬天的晚上，可以找到獵戶座。照著數字點星星，把獵人連起來！">
+<h1>🏹 連連看：獵戶座</h1>
+<div class="stage col"><svg viewBox="0 0 560 440" id="v3"></svg><button class="go w" id="r3">🔁 重新連</button></div>
+<p class="exp" id="e3"></p>
+</section>
+<section class="step" data-auto="星星為什麼一閃一閃的？按一下，讓空氣動一動。">
+<h1>✨ 星星為什麼會眨眼睛？</h1>
+<div class="stage col"><svg viewBox="0 0 560 300" id="v4"></svg>
+<div class="btns" id="ar"></div></div>
+<p class="exp" id="e4"></p>
+</section>
+<section class="step" data-auto="小測驗！第一題，白天為什麼看不到星星？">
+<h1>✏️ 小測驗</h1>
+<div>
+<p class="big">1. 白天為什麼看不到星星？</p>
+<div class="quiz" data-why="星星一直都在，只是白天的天空太亮，把星光蓋過去了。"><button>星星白天會關燈</button><button data-right>白天的天空太亮了</button><button>星星白天會掉下來</button></div><div class="fb"></div>
+</div>
+<div class="q2">
+<p class="big">2. 想看到最多星星，要去哪裡？</p>
+<p class="center"><button class="say" data-say="想在晴朗的晚上看到最多星星，要去哪裡？">🔊 聽題目</button></p>
+<p class="small">（天氣晴朗的晚上）</p>
+<div class="quiz" data-why="沒有燈光的地方比較暗，暗暗的星星也看得到。記得要和大人一起去喔！"><button>很多路燈的街上</button><button>亮亮的球場</button><button data-right>沒有燈光的山上</button></div><div class="fb"></div>
+</div>
+</section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function btn(host, html, f, cls) { var b = document.createElement('button'); b.className = cls || 'go w'; b.innerHTML = html; b.onclick = function () { f(b); }; $(host).appendChild(b); return b; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* 闖關小遊戲：R 每一關 {e 圖, t 題目, s 念題目, o 選項, a 答案, d 答對後的句子, y 為什麼, h 提示} */
+function game(id, R, lang) {
+  var n = 0, box = $(id);
+  box.innerHTML = '<div class="cnt"></div><div class="pic"></div><div class="exp"></div><div class="btns" id="' + id + 'o"></div><div class="exp ex2"></div><button class="go nx"></button>';
+  var q = function (c) { return box.querySelector(c); };
+  function show(talk) {
+    var r = R[n], done = false;
+    q('.cnt').textContent = '第 ' + (n + 1) + ' 關，共 ' + R.length + ' 關'; q('.pic').innerHTML = r.e; pop(q('.pic')); q('.exp').innerHTML = r.t;
+    q('.ex2').innerHTML = '<small>👆 選選看</small>'; $(id + 'o').innerHTML = ''; q('.nx').disabled = true; q('.nx').textContent = n < R.length - 1 ? '下一關 ➜' : '🔁 再玩一次';
+    (r.keep ? r.o : shuffle(r.o)).forEach(function (o) {
+      btn(id + 'o', o, function (b) {
+        if (done) return;
+        if (o === r.a) { done = true; b.classList.add('ok'); q('.nx').disabled = false; if (r.d) { q('.exp').innerHTML = r.d; pop(q('.exp')); } q('.ex2').innerHTML = '🎉 ' + r.y; if (lang) say(r.v, lang); else say('答對了！' + (r.v || q('.ex2').textContent.slice(2))); }
+        else { b.classList.add('no'); q('.ex2').innerHTML = '🤔 ' + r.h; say(r.h); }
+      });
+    });
+    if (talk) say(r.s, lang);
+  }
+  q('.nx').onclick = function () { n = (n + 1) % R.length; show(true); };
+  n = 0; show(false);
+}
+/* 固定位置的星星（m 越小越亮） */
+var ST = [], sd = 7; function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+for (var k = 0; k < 90; k++) ST.push([10 + rnd() * 540, 8 + rnd() * 175, k / 90]);
+function dots(id, lim) { $(id).innerHTML = ST.map(function (s) { var o = Math.max(0, Math.min(1, (lim - s[2]) * 6)); return o ? '<circle cx="' + s[0].toFixed(1) + '" cy="' + s[1].toFixed(1) + '" r="' + (3.6 - s[2] * 2.2).toFixed(1) + '" fill="#fff8d0" opacity="' + o.toFixed(2) + '"/>' : ''; }).join(''); }
+function mix(a, b, t) { return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(',') + ')'; }
+var DAY = [122, 200, 245], DUSK = [240, 150, 95], NIGHT = [18, 26, 66];
+$('v0').innerHTML = '<rect id="s0" width="560" height="300"/><g id="t0"></g><circle id="su" cx="430" r="34" fill="#ffd23c"/><path d="M0 240 120 170 240 235 390 160 560 240V300H0Z" fill="#3f7a4e"/><path d="M230 210 180 280H280Z" fill="#f28c38"/><path d="M230 210 215 280H245Z" fill="#7a3d0c"/>';
+var z = -1;
+function sky(v, talk) {
+  var t = v / 100; $('s0').setAttribute('fill', t < .5 ? mix(DAY, DUSK, t * 2) : mix(DUSK, NIGHT, t * 2 - 1)); $('su').setAttribute('cy', 55 + t * 260); dots('t0', t < .55 ? 0 : (t - .55) / .45 * 1.2);
+  var q = t < .35 ? 0 : t < .8 ? 1 : 2, X = ['白天，太陽把天空照得<b>好亮</b>。<br>星星的光被蓋過去，看不到。', '太陽下山了，天空慢慢變暗……', '天黑了，星星出現了！<br>其實星星<b>一直都在</b>天上。'];
+  if (q !== z) { z = q; $('e0').innerHTML = X[q]; if (talk) say($('e0').textContent); }
+}
+$('r0').oninput = function () { sky(+this.value, true); };
+/* 第 2 頁 */
+$('v1').innerHTML = '<rect width="560" height="280" fill="#121a42"/><g id="t1"></g><circle id="halo" cx="280" cy="125" fill="#ffb62e" opacity=".3"/><circle id="ball" cx="280" cy="125" fill="#ffd23c"/><path d="M0 280Q280 205 560 280Z" fill="#3f7a4e"/><text x="280" y="272" font-size="44" text-anchor="middle">👦</text>';
+var ds, RR = [84, 46, 20, 3.6], D = ['太陽離我們<b>最近</b>，所以看起來又大又亮。', '推遠一點，看起來變小了……', '再遠一點，更小了……', '好遠好遠，太陽變成<b>一顆小星星</b>！<small>星星看起來小，是因為離我們非常遠。</small>'];
+function far(talk) { $('ball').setAttribute('r', RR[ds]); $('halo').setAttribute('r', RR[ds] * 1.3); $('t1').setAttribute('opacity', ds / 3); $('fr').disabled = ds > 2; $('nr').disabled = ds < 1; $('e1').innerHTML = D[ds]; if (talk) say($('e1').textContent); }
+$('fr').onclick = function () { ds++; far(true); }; $('nr').onclick = function () { ds--; far(true); };
+dots('t1', .6);
+/* 第 3 頁 */
+var lit, BD = [[20, 120], [125, 160], [235, 105], [340, 150], [450, 125]];
+function city(talk) {
+  var s = '<rect width="560" height="300" fill="' + mix(NIGHT, [120, 104, 122], lit / 5) + '"/><g id="t2"></g>';
+  BD.forEach(function (b, i) { var on = i < lit, x, y; s += '<rect x="' + b[0] + '" y="' + (300 - b[1]) + '" width="90" height="' + b[1] + '" fill="' + (on ? '#4a5170' : '#0c1130') + '"/>'; for (y = 312 - b[1]; y < 285; y += 28) for (x = 0; x < 3; x++) s += '<rect x="' + (b[0] + 11 + x * 25) + '" y="' + y + '" width="17" height="17" rx="3" fill="' + (on ? '#ffe27a' : '#1a2148') + '"/>'; });
+  $('v2').innerHTML = s; dots('t2', [1.2, .75, .5, .32, .2, .1][lit]);
+  $('of').disabled = !lit; $('al').disabled = lit === 5;
+  $('e2').innerHTML = lit === 5 ? '城市的燈好亮，把天空也照亮了。<br>只看得到<b>幾顆</b>最亮的星星。' : lit ? '關掉 ' + (5 - lit) + ' 棟的燈，星星變多了！' : '燈都關了，滿天都是星星！<small>山上燈光少，所以看得到的星星比較多。</small>';
+  if (talk) say($('e2').textContent);
+}
+$('of').onclick = function () { lit--; city(true); }; $('al').onclick = function () { lit = 5; city(true); };
+/* 第 4 頁：獵戶座（北方在上，左上紅色、右下藍白色） */
+var O = [[190, 95, '#ff9a6b'], [352, 118, '#dfe8ff'], [306, 218, '#dfe8ff'], [364, 362, '#a9c8ff'], [222, 346, '#dfe8ff'], [250, 240, '#dfe8ff']], M = [278, 229], on;
+function orion() {
+  var s = '<rect width="560" height="440" rx="18" fill="#121a42"/>', i; ST.slice(0, 40).forEach(function (p) { s += '<circle cx="' + p[0].toFixed(0) + '" cy="' + (p[1] * 2.3).toFixed(0) + '" r="1.5" fill="#fff" opacity=".45"/>'; });
+  for (i = 1; i < on; i++) s += '<path d="M' + O[i - 1][0] + ' ' + O[i - 1][1] + 'L' + O[i][0] + ' ' + O[i][1] + '" stroke="#8fd3a8" stroke-width="4"/>';
+  if (on === 6) s += '<path d="M250 240 190 95M250 240 306 218" stroke="#8fd3a8" stroke-width="4"/><ellipse cx="278" cy="229" rx="58" ry="24" transform="rotate(-21 278 229)" fill="none" stroke="#ffd23c" stroke-width="4" stroke-dasharray="8 7"/><text x="452" y="222" font-size="24" font-weight="900" text-anchor="middle" fill="#ffd23c">獵人的腰帶</text>';
+  s += '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="8" fill="#dfe8ff"/>';
+  O.forEach(function (p, i) { s += '<g class="tap" data-i="' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === 2 || i === 5 ? 25 : 34) + '" fill="transparent"/>' + (i === on ? '<circle class="nxt" cx="' + p[0] + '" cy="' + p[1] + '" r="20" fill="none" stroke="#ffd23c" stroke-width="4"/>' : '') + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === 0 || i === 3 ? 12 : 8) + '" fill="' + p[2] + '"/>' + (on < 6 ? '<text x="' + (p[0] + (i === 1 || i === 2 || i === 3 ? 34 : -34)) + '" y="' + (p[1] + 9) + '" font-size="25" font-weight="900" text-anchor="middle" fill="#fff">' + (i + 1) + '</text>' : '') + '</g>'; });
+  $('v3').innerHTML = s;
+  $('e3').innerHTML = on < 6 ? '<small>👆 找到 ' + (on + 1) + ' 號星星，點一下</small>' : '連好了！中間<b>三顆排成一排</b>，是獵人的腰帶。<small>古時候的人把星星連成圖案，叫做「星座」。</small>';
+  [].forEach.call(document.querySelectorAll('#v3 .tap'), function (g) { g.addEventListener('click', function () { if (on > 5) return; if (+g.dataset.i !== on) { say('找找看 ' + (on + 1) + ' 號'); return; } on++; orion(); say(on < 6 ? String(on) : $('e3').textContent); }); });
+}
+$('r3').onclick = function () { on = 0; orion(); };
+/* 第 5 頁 */
+$('v4').innerHTML = '<rect width="560" height="300" fill="#121a42"/><g>' + [[80, 50], [180, 85], [280, 40], [385, 80], [485, 48]].map(function (p) { return '<g class="tk"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#fff3b0" opacity=".3"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#fff8d0"/></g>'; }).join('') + '</g>' + [140, 168, 196].map(function (y, i) { return '<path class="wv" style="animation-delay:-' + i * .4 + 's" d="M20 ' + y + 'q32 -20 65 0t65 0 65 0 65 0 65 0 65 0 65 0 65 0" fill="none" stroke="#8ed0f2" stroke-width="6" stroke-linecap="round"/>'; }).join('') + '<path d="M0 300Q280 225 560 300Z" fill="#3f7a4e"/><text x="280" y="292" font-size="46" text-anchor="middle">👧</text>';
+function air(v, talk) { $('v4').setAttribute('class', v ? 'air' : ''); only('ar', $('ar').children[v ? 0 : 1]); $('e4').innerHTML = v ? '星光要穿過<b>流動的空氣</b>，才到我們的眼睛。<br>空氣晃啊晃，星星就一閃一閃！' : '在太空裡沒有空氣擋著，<br>星星就<b>不會閃</b>，一直亮亮的。'; if (talk) say($('e4').textContent); }
+btn('ar', '🌬️ 地球上：有空氣', function () { air(true, true); }); btn('ar', '🚀 太空裡：沒有空氣', function () { air(false, true); });
+window.onStep = function (i) {
+  if (i === 0) { $('r0').value = 0; z = -1; sky(0); }
+  if (i === 1) { ds = 0; far(); }
+  if (i === 2) { lit = 5; city(); }
+  if (i === 3) { on = 0; orion(); }
+  if (i === 4) { only('ar'); $('v4').setAttribute('class', ''); $('e4').innerHTML = '<small>👆 點一點，比一比</small>'; }
+};
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
