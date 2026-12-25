@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-26",
+  "theme": "週末複習：山上露營去",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "本週複習：部首（飠、車、辶、走）、「交」字家族、句型、成語故事、短文閱讀",
+      "battle": {
+        "theme": "shrine",
+        "ally": "akaba",
+        "foe": {
+          "name": "貓又",
+          "icon": "svg:nekomata"
+        },
+        "video": "daily/videos/2026-12-26-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「餅」的部首是哪一個？",
+          "options": [
+            "車字旁",
+            "食字旁（飠）",
+            "米字旁"
+          ],
+          "answer": "食字旁（飠）",
+          "explain": "餅乾是吃的東西，「餅」的左邊是「飠」，就是<b>食字旁</b>。<br>「飯、餃、館」也都是食字旁。",
+          "visual": "<div style=\"font-size:56px\">餅 🍪</div>"
+        },
+        {
+          "text": "下面哪一個字是<b>走之旁</b>（辶）？",
+          "say": "下面哪一個字是走之旁？",
+          "options": [
+            "趕",
+            "跑",
+            "遠",
+            "輪"
+          ],
+          "answer": "遠",
+          "explain": "「<b>遠</b>」有一個長長的「辶」，像一條彎彎的路，是走之旁。<br>「趕」是走字旁，「跑」是足字旁，「輪」是車字旁。"
+        },
+        {
+          "text": "這個睡袋好（　）喔，我用一根手指頭就提得起來！<br>（　）裡要填哪一個字？",
+          "say": "這個睡袋好，什麼，喔，我用一根手指頭就提得起來！空格裡要填哪一個字？",
+          "options": [
+            "輪",
+            "輕",
+            "軟"
+          ],
+          "answer": "輕",
+          "explain": "一根手指頭就提得起來，表示一點也不重，所以是「<b>輕</b>」。<br>「輪」是輪子的輪；「軟」是摸起來軟軟的，和重不重沒有關係。"
+        },
+        {
+          "text": "小樂（　）了一口烤地瓜，甜甜的，真好吃！<br>（　）裡要填哪一個字？",
+          "say": "小樂，什麼，了一口烤地瓜，甜甜的，真好吃！空格裡要填哪一個字？",
+          "options": [
+            "餃",
+            "跤",
+            "交",
+            "咬"
+          ],
+          "answer": "咬",
+          "explain": "吃東西要用嘴巴，所以用口字旁的「<b>咬</b>」。<br>「餃」是水餃，「跤」是跌一跤，「交」是交朋友。",
+          "visual": "<div style=\"font-size:48px\">🍠</div>"
+        },
+        {
+          "text": "天（　）黑，爸爸（　）馬上把燈打開。<br>（　）裡要填哪一組？",
+          "say": "天，什麼，黑，爸爸，什麼，馬上把燈打開。空格裡要填哪一組？",
+          "options": [
+            "有的……有的……",
+            "一……就……",
+            "除了……還……"
+          ],
+          "answer": "一……就……",
+          "explain": "天黑了，爸爸馬上開燈，兩件事接得很緊，要用「<b>一……就……</b>」。<br>合起來是「天一黑，爸爸就馬上把燈打開」。"
+        },
+        {
+          "text": "哪一句的「除了……還……」用得對？",
+          "options": [
+            "除了天黑了，還打開燈。",
+            "除了肚子餓，還吃飯糰。",
+            "小米除了帶水壺，還帶了手電筒。"
+          ],
+          "answer": "小米除了帶水壺，還帶了手電筒。",
+          "explain": "「除了……還……」是說<b>不只一樣，還有另外一樣</b>。小米帶了水壺，也帶了手電筒，所以這句對。<br>「天黑」和「開燈」、「肚子餓」和「吃飯糰」是原因和結果，要用「因為……所以……」。"
+        },
+        {
+          "text": "豆豆的帽子忘在公車上，公車已經開走了。<br>他卻一直在站牌旁邊找，還說：「我就是在這裡下車的呀！」<br>這像哪一個成語？",
+          "options": [
+            "刻舟求劍",
+            "狐假虎威",
+            "對牛彈琴"
+          ],
+          "answer": "刻舟求劍",
+          "explain": "帽子跟著公車走了，在站牌旁邊當然找不到。<br>就像劍掉進河裡，船已經開走了，還照著船上的記號找劍，這就是「<b>刻舟求劍</b>」：事情變了，卻還用老方法。",
+          "visual": "<div style=\"font-size:40px\">🧢🚌💨</div>"
+        },
+        {
+          "text": "讀一讀短文：<br>誰去撿樹枝？",
+          "options": [
+            "爸爸和媽媽",
+            "小安和妹妹",
+            "小安和爸爸"
+          ],
+          "answer": "小安和妹妹",
+          "explain": "短文裡說「<b>小安和妹妹</b>去撿樹枝」。<br>爸爸在搭帳篷，媽媽在煮熱湯。",
+          "visual": "<div class=\"passage\">📖 星期六，小安一家人到山上露營。爸爸搭帳篷，媽媽煮熱湯，小安和妹妹去撿樹枝。因為晚上很冷，大家圍著營火喝熱湯。小安抬頭看，滿天都是星星。他說：「山上的星星比家裡看到的多好多！」</div>"
+        },
+        {
+          "text": "讀一讀短文：<br>大家為什麼圍著營火喝熱湯？",
+          "options": [
+            "因為晚上很冷",
+            "因為找不到帳篷",
+            "因為天上沒有星星"
+          ],
+          "answer": "因為晚上很冷",
+          "explain": "短文裡說「<b>因為晚上很冷</b>，大家圍著營火喝熱湯」。<br>看到「因為」，後面說的就是原因。帳篷爸爸搭好了，天上也有滿滿的星星。",
+          "visual": "<div class=\"passage\">📖 星期六，小安一家人到山上露營。爸爸搭帳篷，媽媽煮熱湯，小安和妹妹去撿樹枝。因為晚上很冷，大家圍著營火喝熱湯。小安抬頭看，滿天都是星星。他說：「山上的星星比家裡看到的多好多！」</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Camping 去露營",
+      "record": false,
+      "battle": {
+        "theme": "snowfield",
+        "ally": "kuroga",
+        "foe": {
+          "name": "一反木綿",
+          "icon": "svg:ittan-momen"
+        },
+        "video": "daily/videos/2026-12-26-english.mp4"
+      },
+      "items": [
+        {
+          "q": "What would you like to do at a campsite?",
+          "zh": "你想在露營區做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "⭐ 看星星",
+                  "en": "I would like to look at the stars.",
+                  "zh": "我想看星星。"
+                },
+                {
+                  "pick": "⛺ 睡帳篷",
+                  "en": "I would like to sleep in a tent.",
+                  "zh": "我想睡在帳篷裡。"
+                },
+                {
+                  "pick": "🔥 圍營火唱歌",
+                  "en": "I would like to sing by the campfire.",
+                  "zh": "我想在營火旁邊唱歌。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you do when it gets dark outside?",
+          "zh": "外面天黑的時候，你會做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🔦 開手電筒",
+                  "en": "I turn on my flashlight.",
+                  "zh": "我會打開我的手電筒。"
+                },
+                {
+                  "pick": "👪 靠近家人",
+                  "en": "I stay close to my family.",
+                  "zh": "我會待在家人身邊。"
+                },
+                {
+                  "pick": "🧥 穿外套",
+                  "en": "I put on a warm jacket.",
+                  "zh": "我會穿上溫暖的外套。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I turn on my flashlight.",
+          "zh": "我會打開我的手電筒。",
+          "emoji": "🔦"
+        },
+        {
+          "en": "I would like to look at the stars.",
+          "zh": "我想看星星。",
+          "emoji": "⭐👀"
+        }
+      ],
+      "words": [
+        {
+          "en": "tent",
+          "zh": "帳篷",
+          "emoji": "⛺"
+        },
+        {
+          "en": "campfire",
+          "zh": "營火",
+          "emoji": "🔥"
+        },
+        {
+          "en": "flashlight",
+          "zh": "手電筒",
+          "emoji": "🔦"
+        },
+        {
+          "en": "star",
+          "zh": "星星",
+          "emoji": "⭐"
+        },
+        {
+          "en": "sleeping bag",
+          "zh": "睡袋"
+        },
+        {
+          "en": "dark",
+          "zh": "黑暗的",
+          "emoji": "🌑"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「sleeping bag」是什麼意思？",
+          "options": [
+            "枕頭",
+            "睡袋",
+            "書包",
+            "睡衣"
+          ],
+          "answer": "睡袋",
+          "explain": "sleeping 是「睡覺」，bag 是「袋子」，合起來 <b>sleeping bag</b> 就是睡袋。<br>枕頭是 pillow，書包是 school bag，睡衣是 pajamas。",
+          "say": "sleeping bag",
+          "lang": "en"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "kite",
+            "umbrella",
+            "tent",
+            "towel"
+          ],
+          "answer": "tent",
+          "explain": "這是帳篷，英文是 <b>tent</b>，露營的時候可以睡在裡面。<br>kite 是風箏，umbrella 是雨傘，towel 是毛巾。",
+          "visual": "<div style=\"font-size:64px\">⛺</div>"
+        },
+        {
+          "text": "選出正確的字：<br>How ___ stars can you see?",
+          "options": [
+            "much",
+            "many",
+            "long"
+          ],
+          "answer": "many",
+          "explain": "星星可以一顆一顆數，而且 stars 後面有 s，所以問「幾顆」要用 How <b>many</b>。<br>much 用在不能一個一個數的東西，例如 How much water；How long 是問「多長、多久」。",
+          "say": "How, blank, stars can you see?",
+          "lang": "en",
+          "visual": "<div style=\"font-size:40px\">🌟🌟🌟🌟🌟</div>"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "We sleep in a big bed.",
+            "We sleep in a red tent.",
+            "We sleep in a big tent."
+          ],
+          "answer": "We sleep in a big tent.",
+          "explain": "你聽到的是 We sleep in a <b>big tent</b>.（我們睡在大帳篷裡。）<br>bed 是床，red 是紅色的，聽起來有一點像，要仔細聽喔！",
+          "say": "We sleep in a big tent.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "讀一讀，Nina 和誰一起煮湯？",
+          "options": [
+            "her dad",
+            "her brother",
+            "her mom"
+          ],
+          "answer": "her mom",
+          "explain": "短文裡說 Nina and <b>her mom</b> make hot soup.（Nina 和媽媽一起煮熱湯。）<br>爸爸在搭帳篷（puts up the tent），哥哥或弟弟在撿樹枝（picks up sticks）。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Nina goes camping with her family. Her dad puts up the tent. Her brother picks up sticks. Nina and her mom make hot soup. At night, they sit by the fire and sing.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "本週複習：多 10 多 100、上午下午、幾排幾個、看表格、估算、重量比較",
+      "battle": {
+        "theme": "gale",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "雷神鬼",
+          "icon": "svg:raijin"
+        },
+        "video": "daily/videos/2026-12-26-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "298 多 10 是多少？",
+          "options": [
+            "299",
+            "308",
+            "398"
+          ],
+          "answer": "308",
+          "explain": "多 10，就是十位多 1。298 的十位是 9，再多 1 變成 10 個十，要進位到百位。<br>298 + 10 = <b>308</b>。299 只多了 1，398 多了 100。"
+        },
+        {
+          "text": "365、465、565、□、765<br>□ 裡是多少？",
+          "say": "三百六十五、四百六十五、五百六十五、空格、七百六十五。空格裡是多少？",
+          "options": [
+            "575",
+            "566",
+            "665"
+          ],
+          "answer": "665",
+          "explain": "每一個數都比前一個多 100，只有百位在變。<br>565 + 100 = <b>665</b>，再多 100 就是 765，剛剛好！"
+        },
+        {
+          "text": "營地的帳篷排成 3 排，每排 7 頂。<br>一共有幾頂帳篷？",
+          "options": [
+            "10 頂",
+            "24 頂",
+            "21 頂"
+          ],
+          "answer": "21 頂",
+          "explain": "每排 7 頂，有 3 排，就是 3 個 7。<br>7 × 3 = <b>21</b>，口訣「七三二十一」。<br>10 是把 7 和 3 加起來，不對喔！",
+          "visual": "<div style=\"font-size:26px;line-height:1.5\">⛺⛺⛺⛺⛺⛺⛺<br>⛺⛺⛺⛺⛺⛺⛺<br>⛺⛺⛺⛺⛺⛺⛺</div>"
+        },
+        {
+          "text": "小安一家人上午 10 時出發，下午 1 時到營地。<br>路上經過幾小時？",
+          "options": [
+            "3 小時",
+            "9 小時",
+            "2 小時"
+          ],
+          "answer": "3 小時",
+          "explain": "先走到中午：上午 10 時到中午 12 時是 2 小時。<br>再從中午 12 時到下午 1 時是 1 小時。<br>2 + 1 = <b>3</b> 小時。",
+          "visual": "<div style=\"font-size:36px\">🕙 🚗 ➡️ 🕐 ⛺</div>"
+        },
+        {
+          "text": "營地問大家最想做什麼，每人選一種，記在表格裡。<br>想看星星的，比想烤地瓜的多幾人？",
+          "options": [
+            "25 人",
+            "7 人",
+            "8 人"
+          ],
+          "answer": "7 人",
+          "explain": "看表格：看星星 16 人，烤地瓜 9 人。<br>「多幾人」用減法：16 − 9 = <b>7</b> 人。<br>25 是把兩個數加起來；8 是和騎腳踏車比。",
+          "visual": "<table style=\"border-collapse:collapse;margin:6px auto;font-size:20px\"><tr><th style=\"border:2px solid #b08968;padding:6px 14px\">活動</th><th style=\"border:2px solid #b08968;padding:6px 14px\">🍠 烤地瓜</th><th style=\"border:2px solid #b08968;padding:6px 14px\">⭐ 看星星</th><th style=\"border:2px solid #b08968;padding:6px 14px\">🚲 騎腳踏車</th></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px\">人數</td><td style=\"border:2px solid #b08968;padding:6px 14px\">9</td><td style=\"border:2px solid #b08968;padding:6px 14px\">16</td><td style=\"border:2px solid #b08968;padding:6px 14px\">8</td></tr></table>"
+        },
+        {
+          "text": "看表格：每人都只選一種，一共有幾個人？",
+          "options": [
+            "25 人",
+            "23 人",
+            "33 人"
+          ],
+          "answer": "33 人",
+          "explain": "「一共」要把三種全部加起來。<br>9 + 16 = 25，25 + 8 = <b>33</b> 人。<br>25 是忘了加騎腳踏車的人，23 是忘了進位。",
+          "visual": "<table style=\"border-collapse:collapse;margin:6px auto;font-size:20px\"><tr><th style=\"border:2px solid #b08968;padding:6px 14px\">活動</th><th style=\"border:2px solid #b08968;padding:6px 14px\">🍠 烤地瓜</th><th style=\"border:2px solid #b08968;padding:6px 14px\">⭐ 看星星</th><th style=\"border:2px solid #b08968;padding:6px 14px\">🚲 騎腳踏車</th></tr><tr><td style=\"border:2px solid #b08968;padding:6px 14px\">人數</td><td style=\"border:2px solid #b08968;padding:6px 14px\">9</td><td style=\"border:2px solid #b08968;padding:6px 14px\">16</td><td style=\"border:2px solid #b08968;padding:6px 14px\">8</td></tr></table>"
+        },
+        {
+          "text": "一張露營椅 395 元，一支手電筒 206 元。<br>兩樣一共大約多少元？（選最接近的）<br><span style=\"color:#e67e22\">💡 提示：先把兩個價錢都換成最接近的「幾百」，再加起來。</span>",
+          "options": [
+            "500 元",
+            "600 元",
+            "700 元"
+          ],
+          "answer": "600 元",
+          "explain": "395 最接近 400，206 最接近 200。<br>400 + 200 = <b>600</b>，所以大約 600 元。",
+          "visual": "<div style=\"font-size:40px\">🪑 ＋ 🔦</div>"
+        },
+        {
+          "text": "小樂上午 11 時開始爬山，爬了 3 小時，又休息 1 小時才回營地。<br>回營地的時候是幾時？<br><span style=\"color:#e67e22\">💡 提示：先算爬完山是幾時，再往後數休息的時間。</span>",
+          "options": [
+            "下午 2 時",
+            "下午 3 時",
+            "下午 4 時"
+          ],
+          "answer": "下午 3 時",
+          "explain": "上午 11 時過 1 小時是中午 12 時，再過 2 小時是下午 2 時，爬山就結束了。<br>休息 1 小時，就是<b>下午 3 時</b>。<br>下午 2 時是忘了加休息的時間。"
+        },
+        {
+          "text": "每個積木都一樣重。<br>1 個水壺和 5 個積木一樣重，1 個睡袋和 26 個積木一樣重。<br>睡袋比 4 個一樣的水壺重幾個積木？<br><span style=\"color:#e67e22\">💡 提示：先算 4 個水壺是幾個積木（乘法），再用 26 去減。</span>",
+          "options": [
+            "21 個",
+            "17 個",
+            "6 個",
+            "46 個"
+          ],
+          "answer": "6 個",
+          "explain": "先算 4 個水壺：5 × 4 = 20，口訣「五四二十」。<br>再比一比：26 − 20 = <b>6</b>，睡袋重 6 個積木。<br>21 是只減掉 1 個水壺，46 是把兩邊加起來。"
+        }
+      ]
+    }
+  }
+}
