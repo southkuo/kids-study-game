@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-27",
+  "theme": "健康好習慣",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：肉字旁（月）和病字頭（疒）",
+      "battle": {
+        "theme": "river",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "海坊主",
+          "icon": "svg:umibozu"
+        },
+        "video": "daily/videos/2026-12-27-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「臉、腳、腿、肚」的左邊都有「月」。<br>這些字都和什麼有關？",
+          "options": [
+            "天上的月亮",
+            "身體的部位",
+            "吃飯的碗盤"
+          ],
+          "answer": "身體的部位",
+          "explain": "臉、腳、腿、肚都長在我們的<b>身體</b>上。<br>這裡的「月」其實是「肉」變來的，叫做<b>肉字旁</b>，不是天上的月亮喔！",
+          "visual": "<div style=\"font-size:44px\">臉 腳 腿 肚</div>"
+        },
+        {
+          "text": "下面哪一個字是<b>病字頭</b>（疒）？",
+          "options": [
+            "店",
+            "床",
+            "痛"
+          ],
+          "answer": "痛",
+          "explain": "「<b>痛</b>」的外面是「疒」，左邊多了兩筆，是病字頭，和生病、不舒服有關。<br>「店」和「床」的外面是「广」，左邊沒有那兩筆。",
+          "say": "下面哪一個字是病字頭？"
+        },
+        {
+          "text": "小樂吃了太多冰，（　）子好痛。<br>（　）裡要填哪一個字？",
+          "options": [
+            "吐",
+            "肚",
+            "杜"
+          ],
+          "answer": "肚",
+          "explain": "肚子是身體的部位，所以用肉字旁的「<b>肚</b>」。<br>「吐」是口字旁，是從嘴巴吐出來；「杜」是木字旁，不是身體的部位。",
+          "say": "小樂吃了太多冰，什麼，子好痛。空格裡要填哪一個字？",
+          "visual": "<div style=\"font-size:48px\">🍧😣</div>"
+        },
+        {
+          "text": "小米今天生（　）了，要去看醫生。<br>（　）裡要填哪一個字？",
+          "options": [
+            "疼",
+            "瘦",
+            "病"
+          ],
+          "answer": "病",
+          "explain": "身體不舒服、要看醫生，叫做「生<b>病</b>」。<br>「疼」是會痛的感覺，「瘦」是不胖。三個字都有病字頭，要看意思來選。",
+          "say": "小米今天生，什麼，了，要去看醫生。空格裡要填哪一個字？",
+          "visual": "<div style=\"font-size:48px\">🤒🏥</div>"
+        },
+        {
+          "text": "外面好冷，奶奶把圍巾圍在（　）子上，保護喉嚨。<br>（　）裡要填哪一個字？",
+          "options": [
+            "脖",
+            "肚",
+            "鼻"
+          ],
+          "answer": "脖",
+          "explain": "喉嚨就在<b>脖</b>子裡面，圍巾圍在脖子上，喉嚨就不會冷。<br>「脖」是肉字旁，因為脖子是身體的部位。",
+          "say": "外面好冷，奶奶把圍巾圍在，什麼，子上，保護喉嚨。空格裡要填哪一個字？",
+          "visual": "<div style=\"font-size:48px\">🧣</div>"
+        },
+        {
+          "text": "大白貓圓滾滾的，好胖。<br>小黑貓的身體細細的，好（　）。<br>（　）裡要填哪一個字？",
+          "options": [
+            "痛",
+            "瘦",
+            "腿"
+          ],
+          "answer": "瘦",
+          "explain": "身體細細的，和「胖」相反，就是「<b>瘦</b>」。<br>「胖」是肉字旁，「瘦」是病字頭，兩個字是一對相反詞。",
+          "say": "大白貓圓滾滾的，好胖。小黑貓的身體細細的，好，什麼。空格裡要填哪一個字？"
+        },
+        {
+          "text": "哪一組字，<b>三個都是</b>肉字旁（月）？",
+          "options": [
+            "臉、眼、嘴",
+            "腳、跑、踢",
+            "腿、臉、脖"
+          ],
+          "answer": "腿、臉、脖",
+          "explain": "「<b>腿、臉、脖</b>」的左邊都是「月」，三個都是肉字旁。<br>「眼」是目字旁，「嘴」是口字旁；「跑、踢」是足字旁。",
+          "say": "哪一組字，三個都是肉字旁？"
+        },
+        {
+          "text": "哪一句話<b>沒有</b>錯字？",
+          "options": [
+            "弟弟生痛了，在家休息。",
+            "長頸鹿的退又細又長。",
+            "妹妹的臉紅紅的，像蘋果。"
+          ],
+          "answer": "妹妹的臉紅紅的，像蘋果。",
+          "explain": "「妹妹的<b>臉</b>」寫對了，臉是身體的部位，用肉字旁。<br>「生痛」要改成「生<b>病</b>」；「長頸鹿的退」要改成「長頸鹿的<b>腿</b>」，少了肉字旁就變成後退的「退」了。"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Feeling better 感冒快快好",
+      "record": false,
+      "battle": {
+        "theme": "onigashima",
+        "ally": "akaba",
+        "foe": {
+          "name": "輪入道",
+          "icon": "svg:wanyudo"
+        },
+        "video": "daily/videos/2026-12-27-english.mp4"
+      },
+      "items": [
+        {
+          "q": "What do you do when you have a cold?",
+          "zh": "你感冒的時候，會做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "💧 喝溫水",
+                  "en": "I drink warm water.",
+                  "zh": "我會喝溫水。"
+                },
+                {
+                  "pick": "😷 戴口罩",
+                  "en": "I wear a mask.",
+                  "zh": "我會戴口罩。"
+                },
+                {
+                  "pick": "🛌 休息",
+                  "en": "I rest in bed.",
+                  "zh": "我會躺在床上休息。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Who takes care of you when you are sick?",
+          "zh": "你生病的時候，誰照顧你？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👩 媽媽",
+                  "en": "My mom takes care of me.",
+                  "zh": "我媽媽照顧我。"
+                },
+                {
+                  "pick": "👨 爸爸",
+                  "en": "My dad takes care of me.",
+                  "zh": "我爸爸照顧我。"
+                },
+                {
+                  "pick": "👵 奶奶",
+                  "en": "My grandma takes care of me.",
+                  "zh": "我奶奶照顧我。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I drink warm water.",
+          "zh": "我會喝溫水。",
+          "emoji": "💧"
+        },
+        {
+          "en": "I wash my hands before I eat.",
+          "zh": "我吃東西以前會洗手。",
+          "emoji": "🧼🍽️"
+        }
+      ],
+      "words": [
+        {
+          "en": "sick",
+          "zh": "生病的",
+          "emoji": "🤒"
+        },
+        {
+          "en": "mask",
+          "zh": "口罩",
+          "emoji": "😷"
+        },
+        {
+          "en": "doctor",
+          "zh": "醫生",
+          "emoji": "🩺"
+        },
+        {
+          "en": "water",
+          "zh": "水",
+          "emoji": "💧"
+        },
+        {
+          "en": "soap",
+          "zh": "肥皂",
+          "emoji": "🧼"
+        },
+        {
+          "en": "rest",
+          "zh": "休息",
+          "emoji": "🛌"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "He has a cold.",
+            "He has a coat.",
+            "She has a cold."
+          ],
+          "answer": "He has a cold.",
+          "explain": "你聽到的是 <b>He</b> has a <b>cold</b>.（他感冒了。）<br>coat 是外套，She 是「她」，聽起來有一點像，要仔細聽喔！",
+          "say": "He has a cold.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "soup",
+            "soap",
+            "sock",
+            "spoon"
+          ],
+          "answer": "soap",
+          "explain": "這是肥皂，英文是 <b>soap</b>，洗手的時候會用到。<br>soup 是湯，sock 是襪子，spoon 是湯匙。",
+          "visual": "<div style=\"font-size:64px\">🧼</div>"
+        },
+        {
+          "text": "選出正確的字：<br>You should ___ your hands before lunch.",
+          "options": [
+            "washing",
+            "wash",
+            "washes"
+          ],
+          "answer": "wash",
+          "explain": "should 是「應該」，後面的動詞用<b>原來的樣子</b>，不加 s、es，也不加 ing，所以選 <b>wash</b>。<br>整句是「你吃午餐以前應該洗手。」",
+          "say": "You should, blank, your hands before lunch.",
+          "lang": "en"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "How many times a day you do brush your teeth?",
+            "How many do you times a day brush your teeth?",
+            "How many times a day do you brush your teeth?"
+          ],
+          "answer": "How many times a day do you brush your teeth?",
+          "explain": "問「一天幾次」，要先說 <b>How many times a day</b>，再接 <b>do you</b>，最後接動作 brush your teeth。<br>意思是「你一天刷幾次牙？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Tom 的媽媽給他什麼？",
+          "options": [
+            "warm soup",
+            "cold milk",
+            "a new book"
+          ],
+          "answer": "warm soup",
+          "explain": "短文裡說 His mom gives him some <b>warm soup</b>.（媽媽給他一些溫熱的湯。）<br>Tom 感冒了，喝了湯，也好好睡覺，晚上就覺得好多了。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Tom has a cold. He stays home today. His mom gives him some warm soup. After lunch, he sleeps for two hours. In the evening, he feels much better.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "面積比較：疊疊看、數方格",
+      "battle": {
+        "theme": "river",
+        "ally": "kuroga",
+        "foe": {
+          "name": "八岐大蛇",
+          "icon": "svg:orochi"
+        },
+        "video": "daily/videos/2026-12-27-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "把紅色的紙疊在藍色的紙上面，對齊左上角。<br>看圖，哪一張紙比較大？",
+          "options": [
+            "紅色的紙",
+            "藍色的紙",
+            "一樣大"
+          ],
+          "answer": "藍色的紙",
+          "explain": "紅色的紙蓋不住藍色的紙，旁邊還露出一大片藍色。<br>所以<b>藍色的紙</b>比較大。疊在一起，就能比出誰大誰小！",
+          "visual": "<svg viewBox=\"0 0 200 130\" width=\"230\" height=\"150\"><rect x=\"5\" y=\"5\" width=\"190\" height=\"120\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"5\" y=\"5\" width=\"120\" height=\"80\" fill=\"#ec7063\" stroke=\"#922b21\" stroke-width=\"2\"/></svg>"
+        },
+        {
+          "text": "每一個小方格都一樣大。<br>這個圖形和幾格一樣大？",
+          "options": [
+            "12 格",
+            "7 格",
+            "14 格"
+          ],
+          "answer": "12 格",
+          "explain": "每排有 4 格，有 3 排，就是 3 個 4。<br>4 × 3 = <b>12</b>，口訣「四三十二」。<br>7 是把 4 和 3 加起來，不對喔！",
+          "visual": "<div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟦🟦🟦🟦<br>🟦🟦🟦🟦<br>🟦🟦🟦🟦</div>"
+        },
+        {
+          "text": "每一個小方格都一樣大。<br>這個圖形每一排的格數不一樣，它和幾格一樣大？",
+          "options": [
+            "15 格",
+            "9 格",
+            "10 格"
+          ],
+          "answer": "10 格",
+          "explain": "每一排的格數不一樣，要一排一排數再加起來。<br>5 + 3 + 2 = <b>10</b> 格。<br>15 是把每一排都當成 5 格了。",
+          "visual": "<div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟧🟧🟧🟧🟧<br>🟧🟧🟧<br>🟧🟧</div>"
+        },
+        {
+          "text": "每一個小方格都一樣大。<br>藍色和綠色的圖形，哪一個比較大？",
+          "options": [
+            "藍色",
+            "綠色",
+            "一樣大"
+          ],
+          "answer": "綠色",
+          "explain": "藍色有 9 格；綠色每排 4 格，有 3 排，4 × 3 = 12 格。<br>12 比 9 多，所以<b>綠色</b>比較大。<br>藍色看起來比較長，可是長的不一定比較大喔！",
+          "visual": "<div style=\"display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:22px\"><div><div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟦🟦🟦🟦🟦🟦🟦🟦🟦</div><div style=\"font-size:20px\">藍色</div></div><div><div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟩🟩🟩🟩<br>🟩🟩🟩🟩<br>🟩🟩🟩🟩</div><div style=\"font-size:20px\">綠色</div></div></div>"
+        },
+        {
+          "text": "每一個小方格都一樣大。<br>哪兩個圖形一樣大？",
+          "options": [
+            "甲和乙",
+            "甲和丙",
+            "乙和丙"
+          ],
+          "answer": "甲和乙",
+          "explain": "甲：6 × 2 = 12 格。<br>乙：4 × 3 = 12 格。<br>丙：5 × 2 = 10 格。<br><b>甲和乙</b>都是 12 格，形狀不同，也可以一樣大！",
+          "visual": "<div style=\"display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:22px\"><div><div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟦🟦🟦🟦🟦🟦<br>🟦🟦🟦🟦🟦🟦</div><div style=\"font-size:20px\">甲</div></div><div><div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟩🟩🟩🟩<br>🟩🟩🟩🟩<br>🟩🟩🟩🟩</div><div style=\"font-size:20px\">乙</div></div><div><div style=\"font-size:26px;line-height:1.15;text-align:left;display:inline-block;white-space:nowrap\">🟧🟧🟧🟧🟧<br>🟧🟧🟧🟧🟧</div><div style=\"font-size:20px\">丙</div></div></div>"
+        },
+        {
+          "text": "小安用一樣大的方形軟墊鋪地板。<br>每排鋪 8 塊，鋪了 4 排，剛好鋪滿。<br>地板和幾塊軟墊一樣大？",
+          "options": [
+            "12 塊",
+            "32 塊",
+            "24 塊"
+          ],
+          "answer": "32 塊",
+          "explain": "每排 8 塊，有 4 排，就是 4 個 8。<br>8 × 4 = <b>32</b>，口訣「八四三十二」。<br>12 是把 8 和 4 加起來；24 是只算了 3 排。"
+        },
+        {
+          "text": "藍色的是 1 格，黃色的是半格。<br>兩個半格可以拼成 1 格。<br>整個圖形和幾格一樣大？",
+          "options": [
+            "6 格",
+            "10 格",
+            "8 格"
+          ],
+          "answer": "8 格",
+          "explain": "藍色有 6 格。黃色有 4 個半格，兩個拼成 1 格，可以拼成 2 格。<br>6 + 2 = <b>8</b> 格。<br>10 是把半格也當成 1 格；6 是忘了算黃色的。",
+          "visual": "<svg viewBox=\"-3 -3 206 86\" width=\"260\" height=\"109\"><rect x=\"40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"40\" y=\"40\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"80\" y=\"0\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"80\" y=\"40\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"120\" y=\"0\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><rect x=\"120\" y=\"40\" width=\"40\" height=\"40\" fill=\"#5dade2\" stroke=\"#1b4f72\" stroke-width=\"2\"/><polygon points=\"40,0 40,40 0,40\" fill=\"#f9e79f\" stroke=\"#1b4f72\" stroke-width=\"2\"/><polygon points=\"0,40 40,40 40,80\" fill=\"#f9e79f\" stroke=\"#1b4f72\" stroke-width=\"2\"/><polygon points=\"160,0 200,40 160,40\" fill=\"#f9e79f\" stroke=\"#1b4f72\" stroke-width=\"2\"/><polygon points=\"160,40 200,40 160,80\" fill=\"#f9e79f\" stroke=\"#1b4f72\" stroke-width=\"2\"/></svg>"
+        },
+        {
+          "text": "每一個小方格都一樣大。<br>紅色運動墊每排 6 格，有 5 排；黃色運動墊一共有 26 格。<br>紅色運動墊比黃色大幾格？<br><span style=\"color:#e67e22\">💡 提示：先算紅色運動墊有幾格（乘法），再減掉黃色的格數。</span>",
+          "options": [
+            "4 格",
+            "15 格",
+            "6 格"
+          ],
+          "answer": "4 格",
+          "explain": "先算紅色：6 × 5 = 30 格，口訣「六五三十」。<br>再比一比：30 − 26 = <b>4</b>，紅色大 4 格。<br>15 是把 6 × 5 算成 6 + 5 = 11，再用 26 去減。"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
