@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeling Better 感冒快快好</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.words button { min-width: 0; padding: 8px 2px; border: 0; border-radius: 18px; background: #eaf0ff; box-shadow: 0 4px 0 #b5c6f3; font: inherit; font-size: clamp(19px, 4.9vw, 24px); font-weight: 900; color: #23449c; cursor: pointer; }
+.words em { display: block; font-style: normal; font-size: 46px; line-height: 1.25; }
+.words small { display: block; font-size: 17px; color: #6a5536; }
+.words button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.bed { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 130px; border-radius: 18px; background: linear-gradient(#dfeaff 72%, #c79a6b 72%); font-size: 80px; line-height: 1; }
+.bed span { animation: sway 2.6s ease-in-out infinite alternate; }
+.bed span + span { font-size: 50px; animation-delay: .6s; }
+@keyframes sway { from { transform: translateY(4px) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
+.act { min-height: 116px; font-size: 92px; line-height: 1.25; text-align: center; white-space: nowrap; }
+.sent { min-height: 2.9em; margin: 10px 0; font-size: clamp(23px, 5.8vw, 31px); font-weight: 900; line-height: 1.45; text-align: center; }
+.sent b { color: #d63a14; }
+.sent small { display: block; font-size: 19px; color: #6a5536; }
+.hand { position: relative; width: 240px; height: 170px; }
+.hand > b { position: absolute; left: 0; right: 0; top: 16px; font-size: 120px; line-height: 1.1; text-align: center; font-weight: 400; }
+.hand i { position: absolute; font-style: normal; font-size: 34px; transition: opacity .4s, transform .4s; }
+.hand i.off { opacity: 0; transform: translateY(40px) scale(.3); }
+.teeth { min-height: 64px; font-size: 52px; line-height: 1.2; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 14px; font-size: 22px; font-weight: 900; background: #ffe6de; }
+.chips span:nth-child(2) { background: #fff3c0; }
+.chips span:nth-child(3) { background: #d8f3df; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="Oh no! Tom is sick. Tap a picture and listen." data-lang="en-US">
+    <h1>🤒 Feeling Better 感冒快快好</h1>
+    <div class="stage col">
+      <div class="bed"><span>🤒</span><span>🧸</span></div>
+      <div class="words" id="words">
+        <button data-say="sick" data-lang="en-US"><em>🤒</em>sick<small>生病的</small></button>
+        <button data-say="mask" data-lang="en-US"><em>😷</em>mask<small>口罩</small></button>
+        <button data-say="doctor" data-lang="en-US"><em>🩺</em>doctor<small>醫生</small></button>
+        <button data-say="water" data-lang="en-US"><em>💧</em>water<small>水</small></button>
+        <button data-say="soap" data-lang="en-US"><em>🧼</em>soap<small>肥皂</small></button>
+        <button data-say="rest" data-lang="en-US"><em>🛌</em>rest<small>休息</small></button>
+      </div>
+    </div>
+    <p class="small">👆 點圖片，聽一聽、跟著念</p>
+  </section>
+
+  <section class="step" data-auto="What do you do when you have a cold?" data-lang="en-US">
+    <h1>🤧 I have a cold.</h1>
+    <p class="big">What do you do<br>when you have a cold?</p>
+    <div class="stage col">
+      <div class="act" id="act">🤧</div>
+      <div class="btns" id="acts">
+        <button class="go w sm">💧 喝溫水</button><button class="go w sm">😷 戴口罩</button><button class="go w sm">🛌 躺著休息</button><button class="go w sm">🩺 看醫生</button>
+      </div>
+    </div>
+    <p class="sent" id="s1"></p>
+    <p class="big">說自己用 <span class="k">have</span>，說他或她用 <span class="k">has</span></p>
+    <p class="center"><button class="say" data-say="I have a cold." data-lang="en-US">🔊 I have a cold.</button><button class="say" data-say="He has a cold." data-lang="en-US">👦 He has a cold.</button><button class="say" data-say="She has a cold." data-lang="en-US">👧 She has a cold.</button></p>
+  </section>
+
+  <section class="step" data-auto="Who takes care of you when you are sick?" data-lang="en-US">
+    <h1>💗 Who takes care of you?</h1>
+    <p class="big">Who takes care of you<br>when you are sick?</p>
+    <div class="stage col">
+      <div class="act" id="who">❓🤒</div>
+      <div class="btns" id="whos">
+        <button class="go w sm">👩 媽媽</button><button class="go w sm">👨 爸爸</button><button class="go w sm">👵 奶奶</button><button class="go w sm">👴 爺爺</button>
+      </div>
+    </div>
+    <p class="sent" id="s2"></p>
+    <p class="small"><b>take care of</b> ＝ 照顧。一個人（媽媽、爸爸）照顧我，要說 take<b class="k">s</b>。</p>
+  </section>
+
+  <section class="step" data-auto="You should wash your hands before you eat. Tap wash!" data-lang="en-US">
+    <h1>🧼 You should wash!</h1>
+    <div class="stage col">
+      <div class="hand" id="hand"><b>✋</b><i style="left:20px;top:20px">🦠</i><i style="right:20px;top:14px">🦠</i><i style="left:10px;top:92px">🦠</i><i style="right:14px;top:96px">🦠</i></div>
+      <div class="btns"><button class="go" id="wash">🧼 Wash!</button><button class="go w" id="rew">🔁 Again</button></div>
+    </div>
+    <p class="sent" id="s3"></p>
+    <p class="big"><span class="k">should</span>（應該）＋ 動作原來的樣子</p>
+    <p class="center"><button class="say" data-say="You should drink water." data-lang="en-US">💧 You should drink water.</button><button class="say" data-say="You should rest." data-lang="en-US">🛌 You should rest.</button></p>
+  </section>
+
+  <section class="step" data-auto="How many times a day do you brush your teeth?" data-lang="en-US">
+    <h1>🪥 How many times?</h1>
+    <p class="big">How many times a day<br>do you brush your teeth?</p>
+    <div class="stage col">
+      <div class="teeth" id="teeth"></div>
+      <div class="btns"><button class="go w" id="less">➖</button><button class="go" id="more">➕ 多刷一次</button></div>
+    </div>
+    <p class="sent" id="s4"></p>
+    <p class="small">問句的順序：</p>
+    <div class="chips"><span>How many times a day</span><span>do you</span><span>brush your teeth?</span></div>
+    <p class="small">先問「一天幾次」➜ do you ➜ 做什麼</p>
+  </section>
+
+  <section class="step" data-auto="Quiz time! Number one. Which one is soap?" data-lang="en-US">
+    <h1>✏️ Quiz 小測驗</h1>
+    <div>
+      <p class="big">1. Which one is <span class="k">soap</span>?</p>
+      <p class="center"><button class="say" data-say="Which one is soap?" data-lang="en-US">🔊 Listen</button></p>
+      <div class="quiz" data-why="洗手用的肥皂是 soap。喝的湯是 soup，不一樣喔！">
+        <button>🍲</button>
+        <button>🧦</button>
+        <button data-right>🧼</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. My sister ＿＿＿ a cold.<br><span class="small">我妹妹感冒了。</span></p>
+      <div class="quiz" data-why="妹妹是「她」，要用 has。">
+        <button data-right>has</button>
+        <button>have</button>
+        <button>having</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function sent(id, en, zh, talk) { $(id).innerHTML = en + '<small>' + zh + '</small>'; if (talk) say(en.replace(/<[^>]+>/g, ''), 'en-US'); }
+each('words', function (b) { b.addEventListener('click', function () { only('words', b); }); });
+var A = [['💧😊', 'I <b>drink warm water</b>.', '我會喝溫水。'], ['😷', 'I <b>wear a mask</b>.', '我會戴口罩。'], ['🛌💤', 'I <b>rest in bed</b>.', '我會躺在床上休息。'], ['🩺🙂', 'I <b>see a doctor</b>.', '我會去看醫生。']];
+each('acts', function (b, i) { b.onclick = function () { only('acts', b); $('act').textContent = A[i][0]; pop($('act')); sent('s1', A[i][1], A[i][2], true); }; });
+var W = [['👩', 'mom', '媽媽'], ['👨', 'dad', '爸爸'], ['👵', 'grandma', '奶奶'], ['👴', 'grandpa', '爺爺']];
+each('whos', function (b, i) { b.onclick = function () { only('whos', b); $('who').textContent = W[i][0] + '💗🤒'; pop($('who')); sent('s2', 'My <b>' + W[i][1] + '</b> takes care of me.', '我' + W[i][2] + '照顧我。', true); }; });
+var germs = [].slice.call(document.querySelectorAll('#hand i')), w, n;
+function wash(talk) {
+  germs.forEach(function (g, i) { g.classList.toggle('off', i < w); });
+  $('hand').firstChild.textContent = w === 4 ? '👏' : '✋'; $('wash').disabled = w === 4;
+  if (w === 4) sent('s3', 'I <b>wash my hands</b> before I eat.', '洗乾淨了！我吃東西以前會洗手。', talk);
+  else { sent('s3', 'You <b>should wash</b> your hands.', '你應該洗手。還有 ' + (4 - w) + ' 個細菌，繼續洗！'); if (talk) say('Wash, wash, wash!', 'en-US'); }
+}
+$('wash').onclick = function () { w++; pop($('hand').firstChild); wash(true); };
+$('rew').onclick = function () { w = 0; wash(); say('You should wash your hands.', 'en-US'); };
+var T = ['', 'once', 'two times', 'three times', 'four times'], Z = ['', '一', '兩', '三', '四'];
+function brush(talk) {
+  $('teeth').textContent = new Array(n + 1).join('🪥'); $('less').disabled = n < 2; $('more').disabled = n > 3;
+  sent('s4', 'I brush my teeth <b>' + T[n] + ' a day</b>.', '我一天刷' + Z[n] + '次牙。' + (n === 1 ? '（一次說 once）' : ''), talk);
+}
+$('more').onclick = function () { n++; brush(true); }; $('less').onclick = function () { n--; brush(true); };
+window.onStep = function (i) {
+  if (i === 0) only('words');
+  if (i === 1) { only('acts'); $('act').textContent = '🤧'; $('s1').textContent = '👆 按一個，念念看'; }
+  if (i === 2) { only('whos'); $('who').textContent = '❓🤒'; $('s2').textContent = '👆 選一個人，念念看'; }
+  if (i === 3) { w = 0; wash(); }
+  if (i === 4) { n = 2; brush(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

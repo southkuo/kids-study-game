@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肉字旁（月）和病字頭（疒）</title>
+<style>
+:root { --c: #c0573b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.meat { position: relative; width: 120px; height: 120px; font-size: 100px; font-weight: 900; line-height: 120px; text-align: center; color: #d63a14; }
+.meat span { position: absolute; inset: 0; animation: mt 5s ease-in-out infinite; }
+.meat span + span { animation-name: mt2; }
+@keyframes mt { 0%, 35% { opacity: 1; transform: none; } 50%, 85% { opacity: 0; transform: scale(.6, 1.1); } 100% { opacity: 1; } }
+@keyframes mt2 { 0%, 35% { opacity: 0; transform: scale(1.4, .9); } 50%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.kid { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; width: 100%; }
+.kid [data-p] { transition: filter .2s; }
+.kid .hit { filter: drop-shadow(0 0 5px #ff3b1f) drop-shadow(0 0 5px #ff3b1f); }
+.mk { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(50px, 14vw, 78px); font-weight: 900; line-height: 1.2; }
+.mk i { font-style: normal; font-size: 34px; color: #a08c6a; }
+.mk .r { color: #d63a14; }
+.mk .bl { color: #2468b8; }
+.mk .res { min-width: 1.3em; padding: 4px 10px; border-radius: 18px; background: #fff3c9; text-align: center; }
+.parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.parts button { width: 72px; height: 72px; border: 0; border-radius: 18px; background: #fff0e8; box-shadow: 0 4px 0 #efc7b0; font: inherit; font-size: 40px; line-height: 1; font-weight: 900; color: var(--ink); cursor: pointer; }
+.parts button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.st path { fill: none; stroke: #2b2112; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.st .two { stroke: #2468b8; stroke-dasharray: 60; stroke-dashoffset: 60; opacity: 0; transition: stroke-dashoffset .6s; }
+.st.on .two { stroke-dashoffset: 0; opacity: 1; }
+.st.on .two + .two { transition-delay: .5s; }
+.row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.cards button { min-height: 120px; padding: 8px 4px; border: 0; border-radius: 18px; background: #e8f2fd; box-shadow: 0 4px 0 #a9cbea; font: inherit; font-size: 21px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.cards em { display: block; font-style: normal; font-size: 48px; line-height: 1.25; }
+.cards button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.now { font-size: 100px; font-weight: 900; line-height: 1.15; min-height: 115px; }
+.bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.bins button { min-height: 128px; padding: 8px 4px; border: 3px dashed #d9b99f; border-radius: 18px; background: #fffaf4; font: inherit; font-size: 18px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.bins em { display: block; font-style: normal; font-size: 36px; line-height: 1.2; color: #d63a14; }
+.bins span { display: block; min-height: 34px; font-size: 25px; color: #2e7d32; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="古時候的肉字，放在字的左邊，慢慢變成了月。所以有肉字旁的字，常常和身體有關。點點看，小安的身體！">
+    <h1>🧒 身體上的「月」</h1>
+    <div class="stage col">
+      <div class="kid">
+        <div class="meat"><span>肉</span><span>月</span></div>
+        <svg viewBox="0 0 200 270" width="200" height="270">
+          <g data-p="3"><rect x="70" y="180" width="24" height="60" rx="8" fill="#f6c79b"/><rect x="106" y="180" width="24" height="60" rx="8" fill="#f6c79b"/></g>
+          <g data-p="4"><ellipse cx="76" cy="248" rx="24" ry="13" fill="#e9a873"/><ellipse cx="124" cy="248" rx="24" ry="13" fill="#e9a873"/></g>
+          <rect x="30" y="118" width="30" height="16" rx="8" fill="#f6c79b" transform="rotate(35 45 126)"/><rect x="140" y="118" width="30" height="16" rx="8" fill="#f6c79b" transform="rotate(-35 155 126)"/>
+          <g data-p="1"><rect x="87" y="92" width="26" height="26" fill="#eeb584"/></g>
+          <path d="M62 114H138L142 176H58Z" fill="#5aa9e6"/><path d="M58 172H142L140 196H104L100 186 96 196H60Z" fill="#3f6fb0"/>
+          <g data-p="2"><circle cx="100" cy="150" r="22" fill="#cfe8fb"/><path d="M92 150h16" stroke="#5a8fbd" stroke-width="3"/></g>
+          <g data-p="0"><circle cx="100" cy="56" r="42" fill="#f8d2ab"/><path d="M58 52C58 8 142 8 142 52 122 34 80 34 58 52Z" fill="#4a3220"/><circle cx="85" cy="60" r="4.5"/><circle cx="115" cy="60" r="4.5"/><path d="M86 76Q100 88 114 76" fill="none" stroke="#a4442a" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="72" r="7" fill="#f5a596"/><circle cx="126" cy="72" r="7" fill="#f5a596"/></g>
+        </svg>
+      </div>
+      <div class="parts" id="body"><button>臉</button><button>脖</button><button>肚</button><button>腿</button><button>腳</button></div>
+    </div>
+    <p class="exp" id="x0"></p>
+  </section>
+
+  <section class="step" data-auto="左邊的月，叫做肉字旁。點一個零件，看看會變成身體的哪裡，或是什麼字！">
+    <h1>💪 肉字旁：月</h1>
+    <div class="stage col">
+      <div class="mk"><span class="r">月</span><i>＋</i><span id="a1">？</span><i>＝</i><span class="res" id="a2">？</span></div>
+      <div class="parts" id="ap"></div>
+    </div>
+    <p class="exp" id="a3"></p>
+    <p class="small">🌙 小心！「日<b>期</b>」的期、「晴<b>朗</b>」的朗，<br>右邊的月是「月亮」的月，不是肉字旁。</p>
+  </section>
+
+  <section class="step" data-auto="這是广字頭，像一間房子，店和床都有它。按按鈕，在左邊加上兩筆，就變成病字頭了！">
+    <h1>🤒 病字頭：疒</h1>
+    <div class="stage col">
+      <div class="row">
+        <svg class="st" id="st" viewBox="0 0 200 200" width="140" height="140"><path d="M104 16 116 36M66 54H180M68 54C68 112 62 152 38 188"/><path class="two" d="M28 78 42 100"/><path class="two" d="M22 144 58 122"/></svg>
+        <button class="go" id="add">✏️ 加兩筆</button>
+      </div>
+      <p class="big" id="st1" style="margin:0"></p>
+      <div class="mk"><span class="bl">疒</span><i>＋</i><span id="b1">？</span><i>＝</i><span class="res" id="b2">？</span></div>
+      <div class="parts" id="bp"></div>
+    </div>
+    <p class="exp" id="b3"></p>
+  </section>
+
+  <section class="step" data-auto="胖和瘦，是一對相反詞。拉一拉，看看小貓怎麼變！">
+    <h1>🐈 胖和瘦</h1>
+    <div class="stage col">
+      <svg viewBox="0 0 320 190" width="320" height="190"><ellipse cx="160" cy="180" rx="130" ry="9" fill="#efe6d4"/><path id="tail" d="M200 150Q270 150 262 96" fill="none" stroke="#e99a4b" stroke-width="13" stroke-linecap="round"/><ellipse id="cat" cx="160" cy="132" rx="55" ry="46" fill="#f2ad63"/><path d="M122 50 126 14 152 34ZM198 50 194 14 168 34Z" fill="#e99a4b"/><circle cx="160" cy="62" r="40" fill="#f2ad63"/><circle cx="146" cy="58" r="5"/><circle cx="174" cy="58" r="5"/><path d="M155 70h10l-5 6ZM160 76Q154 84 147 79M160 76Q166 84 173 79" fill="#b0503a" stroke="#7a3a22" stroke-width="2.5" stroke-linejoin="round"/><path d="M132 70 108 66M132 76 108 80M188 70 212 66M188 76 212 80" stroke="#7a5a3a" stroke-width="2.5"/></svg>
+      <input type="range" id="fat" min="0" max="2" step="1" value="1" aria-label="瘦或胖">
+      <div style="display:flex;justify-content:space-between;width:100%;max-width:480px;font-size:24px;font-weight:900"><span>瘦</span><span>胖</span></div>
+    </div>
+    <p class="exp" id="c1"></p>
+    <p class="big">生病和疼痛，也是<span class="k">病字頭</span>：</p>
+    <div class="cards" id="ill">
+      <button><em>🤒</em>生病</button><button><em>😣</em>肚子痛</button><button><em>🤕</em>頭疼</button>
+    </div>
+    <p class="exp" id="c2"></p>
+  </section>
+
+  <section class="step" data-auto="換你當小郵差！看看上面的字，它是肉字旁，還是病字頭？送到對的盒子裡。">
+    <h1>📮 把字送回家</h1>
+    <div class="stage col">
+      <div class="now" id="now"></div>
+      <div class="bins" id="bins">
+        <button><em>月</em>肉字旁<span></span></button>
+        <button><em>疒</em>病字頭<span></span></button>
+        <button><em>🙅</em>都不是<span></span></button>
+      </div>
+    </div>
+    <p class="exp" id="d1"></p>
+    <p class="center"><button class="go w" id="again">🔁 重玩</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，哪一個字是肉字旁？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 哪一個字是<span class="k">肉字旁</span>？</p>
+      <div class="quiz" data-why="「腳」的左邊是月，是肉字旁。「踢」是足字旁，「痛」是病字頭。">
+        <button>踢</button>
+        <button data-right>腳</button>
+        <button>痛</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 豆豆跌倒了，膝蓋好（　）。</p>
+      <p class="center"><button class="say" data-say="豆豆跌倒了，膝蓋好，什麼？括號裡要填哪一個字？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="跌倒受傷會痛，「痛」是病字頭。">
+        <button>瘦</button>
+        <button>胖</button>
+        <button data-right>痛</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+var P = [['臉', '圓圓的臉'], ['脖', '長長的脖子'], ['肚', '飽飽的肚子'], ['腿', '會跑的腿'], ['腳', '穿鞋子的腳']];
+function part(i) {
+  [].forEach.call(document.querySelectorAll('[data-p]'), function (g) { g.classList.toggle('hit', +g.dataset.p === i); });
+  each('body', function (b, j) { b.classList.toggle('on', j === i); });
+  if (i < 0) { $('x0').innerHTML = '👆 點一個字，或點小安的身體'; return; }
+  $('x0').innerHTML = P[i][1].replace(P[i][0], '<b>' + P[i][0] + '</b>') + '<br>左邊有「月」，是<b>肉字旁</b>'; say(P[i][1] + '。');
+}
+each('body', function (b, i) { b.onclick = function () { part(i); }; });
+[].forEach.call(document.querySelectorAll('[data-p]'), function (g) { g.style.cursor = 'pointer'; g.addEventListener('click', function () { part(+g.dataset.p); }); });
+var A = [['僉', '臉', '眼睛、鼻子、嘴巴都在這裡', '笑臉'], ['土', '肚', '吃飽了會圓圓的', '肚子'], ['退', '腿', '走路、跑步都要用到', '大腿'], ['卻', '腳', '穿襪子和鞋子的地方', '雙腳'], ['孛', '脖', '連著頭和身體', '脖子'], ['半', '胖', '身體圓滾滾的', '胖胖的']];
+var B = [['丙', '病', '身體不舒服，要看醫生', '生病'], ['甬', '痛', '受傷或不舒服的感覺', '肚子痛'], ['冬', '疼', '也是痛的意思', '頭疼'], ['叟', '瘦', '身體細細的，不胖', '瘦瘦的'], ['養', '癢', '想要抓一抓的感覺', '好癢']];
+function maker(list, box, part, res, exp) {
+  list.forEach(function (x) {
+    var b = document.createElement('button'); b.textContent = x[0];
+    b.onclick = function () {
+      only(box.id, b); part.textContent = x[0]; res.textContent = x[1]; pop(res);
+      exp.innerHTML = '「' + x[3].split(x[1]).join('<b>' + x[1] + '</b>') + '」<br>' + x[2]; say(x[3] + '，' + x[2] + '。');
+    };
+    box.appendChild(b);
+  });
+}
+maker(A, $('ap'), $('a1'), $('a2'), $('a3')); maker(B, $('bp'), $('b1'), $('b2'), $('b3'));
+function roof(on, talk) {
+  $('st').classList.toggle('on', on); $('add').textContent = on ? '🔁 拿掉兩筆' : '✏️ 加兩筆';
+  $('st1').innerHTML = on ? '<span class="k">病字頭</span>：和生病、不舒服有關' : '广：<span class="k">店</span>、<span class="k">床</span> 的外面';
+  if (talk) say(on ? '左邊多了兩筆，變成病字頭，常常和生病、不舒服有關。' : '沒有那兩筆，是店和床的外面。');
+}
+$('add').onclick = function () { roof(!$('st').classList.contains('on'), true); };
+var F = [[34, '好<b>瘦</b>的小貓', '「瘦」是<b>病字頭</b>'], [55, '剛剛好的小貓', '往左拉變瘦，往右拉變胖'], [98, '好<b>胖</b>的小貓', '「胖」是<b>肉字旁</b>']];
+function cat(talk) { var f = F[$('fat').value]; $('cat').setAttribute('rx', f[0]); $('tail').setAttribute('transform', 'translate(' + (f[0] - 55) + ',0)'); $('c1').innerHTML = f[1] + '<br>' + f[2]; if (talk) say($('c1').innerHTML.replace(/<br>/, '，').replace(/<[^>]+>/g, '')); }
+$('fat').oninput = function () { cat(true); };
+var L = [['小米<b>生病</b>了，要去看醫生。'], ['吃太快，<b>肚子痛</b>。'], ['沒睡飽，<b>頭疼</b>。疼就是痛。']];
+each('ill', function (b, i) { b.onclick = function () { only('ill', b); $('c2').innerHTML = L[i][0]; say($('c2').textContent); }; });
+var Q = [['腿', 0], ['病', 1], ['臉', 0], ['店', 2, '「店」的外面是「广」，左邊沒有那兩筆。'], ['瘦', 1], ['肚', 0], ['跑', 2, '「跑」的左邊是「足」，是足字旁。'], ['疼', 1], ['脖', 0]], NAME = ['肉字旁', '病字頭'], qi;
+function showQ() { $('now').textContent = qi < Q.length ? Q[qi][0] : '🎉'; pop($('now')); }
+function startQ() { qi = 0; [].forEach.call(document.querySelectorAll('#bins span'), function (s) { s.textContent = ''; }); $('d1').textContent = '👆 點一個盒子'; showQ(); }
+each('bins', function (b, i) {
+  b.onclick = function () {
+    if (qi >= Q.length) return;
+    var q = Q[qi];
+    if (i !== q[1]) { $('d1').textContent = '再看一次，左邊和外面長什麼樣子？'; say('再看一次，左邊和外面長什麼樣子？'); return; }
+    b.querySelector('span').textContent += q[0]; qi++;
+    var t = q[1] === 2 ? q[2] : '「' + q[0] + '」是' + NAME[q[1]] + '！';
+    if (qi === Q.length) t += '全部送到家了！';
+    $('d1').textContent = '✅ ' + t; say('答對了！' + t); showQ();
+  };
+});
+$('again').onclick = function () { startQ(); say('再玩一次！'); };
+window.onStep = function (i) {
+  if (i === 0) part(-1);
+  if (i === 1 || i === 2) { var p = i === 1 ? 'a' : 'b'; $(p + '1').textContent = $(p + '2').textContent = '？'; $(p + '3').textContent = '👆 點一個零件'; only(p + 'p'); }
+  if (i === 2) roof(false);
+  if (i === 3) { $('fat').value = 1; cat(); only('ill'); $('c2').textContent = '👆 點一點，聽一聽'; }
+  if (i === 4) startQ();
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

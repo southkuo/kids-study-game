@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傷口怎麼好起來？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.cards button { min-height: 112px; padding: 8px 4px; border: 0; border-radius: 18px; background: #e6f6ea; box-shadow: 0 4px 0 #a5d6b2; font: inherit; font-size: 19px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.cards em { display: block; font-style: normal; font-size: 44px; line-height: 1.25; }
+.cards button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.cards.c4 { grid-template-columns: repeat(2, 1fr); }
+.skin { width: 100%; max-width: 560px; border-radius: 18px; }
+.skin .g { transition: transform .8s, opacity .5s; }
+.flow { animation: flow 1.4s linear infinite; }
+@keyframes flow { from { transform: translateY(0); } to { transform: translateY(-46px); opacity: 0; } }
+.pl { animation: come .7s ease-out; }
+@keyframes come { from { transform: translate(-90px, 60px); opacity: 0; } }
+.now { min-height: 150px; font-size: 80px; line-height: 1.3; text-align: center; }
+.now small { display: block; font-size: 24px; font-weight: 900; }
+.drip { animation: drip .9s linear infinite; }
+@keyframes drip { from { transform: translateY(-10px); } to { transform: translateY(34px); opacity: .2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="皮膚包住我們的身體，像一件不會脫下來的外套。皮膚有什麼本領？點點看！">
+    <h1>🧥 皮膚是身體的外套</h1>
+    <div class="stage col">
+      <svg class="skin" viewBox="0 0 560 210" id="s0"></svg>
+      <div class="cards" id="ab"><button><em>🛡️</em>擋住細菌</button><button><em>💦</em>流汗降溫</button><button><em>👆</em>摸一摸</button></div>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="哎呀，跌倒了，皮膚破了一個小洞，流出一點點血。別擔心，血裡面有小幫手，叫做血小板。按按鈕，請它們來幫忙！">
+    <h1>🩸 血小板來幫忙</h1>
+    <div class="stage col">
+      <svg class="skin" viewBox="0 0 560 250" id="s1"></svg>
+      <div class="btns"><button class="go" id="call">📣 血小板，快來！</button><button class="go w" id="r1">🔁 重來</button></div>
+    </div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="血止住以後，傷口會慢慢變好。拉一拉，看看過了幾天，會變成什麼樣子！">
+    <h1>🌱 傷口慢慢長好</h1>
+    <div class="stage col">
+      <svg class="skin" viewBox="0 0 560 250" id="s2"></svg>
+      <input type="range" id="day" min="0" max="3" step="1" value="0" aria-label="傷口變好的過程">
+      <div style="display:flex;justify-content:space-between;width:100%;max-width:480px;font-size:20px;font-weight:900"><span>剛受傷</span><span>長好了</span></div>
+    </div>
+    <p class="exp" id="e2"></p>
+    <p class="small">傷口大小不一樣，長好的時間也不一樣喔！</p>
+  </section>
+
+  <section class="step" data-auto="有小傷口，要怎麼照顧呢？照著一、二、三、四，點點看！">
+    <h1>🩹 照顧小傷口</h1>
+    <div class="stage col">
+      <svg viewBox="0 0 300 170" width="300" height="170" id="s3"></svg>
+      <div class="cards c4" id="care"><button><em>🙋</em>1. 告訴大人</button><button><em>🧼</em>2. 先洗手</button><button><em>🚰</em>3. 沖乾淨</button><button><em>🩹</em>4. 蓋起來</button></div>
+    </div>
+    <p class="exp" id="e3"></p>
+    <p class="small">⚠️ 傷口很大、很深，或是血一直流，要馬上請大人幫忙、看醫生。</p>
+  </section>
+
+  <section class="step" data-auto="當小小護理師！看看他們做的事，對傷口好，還是不好？">
+    <h1>🧑‍⚕️ 對傷口好不好？</h1>
+    <div class="stage col">
+      <div class="now" id="now"></div>
+      <div class="btns" id="yn"><button class="go">👍 好</button><button class="go w">👎 不好</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="center"><button class="go w" id="r4">🔁 重玩</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，流血的時候，誰會聚在一起，把破洞塞住？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 流血的時候，誰會聚在一起，把破洞塞住？</p>
+      <div class="quiz" data-why="血小板會聚在破洞的地方，幫忙止血。">
+        <button>細菌</button>
+        <button data-right>血小板</button>
+        <button>汗水</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 傷口結痂了，有一點癢，怎麼做最好？</p>
+      <p class="center"><button class="say" data-say="傷口結痂了，有一點癢，怎麼做最好？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="痂下面正在長新皮膚，長好了，痂會自己掉下來。">
+        <button>用力把痂摳掉</button>
+        <button>用髒髒的手抓一抓</button>
+        <button data-right>不要摳，等它自己掉</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function germ(x, y, c) { return '<g class="' + (c || 'g') + '"><circle cx="' + x + '" cy="' + y + '" r="15" fill="#8bc34a" stroke="#558b2f" stroke-width="3" stroke-dasharray="6 4"/><circle cx="' + (x - 5) + '" cy="' + (y - 2) + '" r="2.5"/><circle cx="' + (x + 5) + '" cy="' + (y - 2) + '" r="2.5"/></g>'; }
+/* 皮膚剖面：上面是空氣，中間是皮膚，下面有血管。hole = 有沒有破洞 */
+function skin(hole, extra) {
+  return '<rect width="560" height="250" fill="#e9f6fd"/><rect y="110" width="560" height="140" fill="#fbd9bd"/><rect y="104" width="560" height="22" fill="#eeb184"/><path d="M0 214H560" stroke="#e57373" stroke-width="42"/><path d="M0 195H560M0 233H560" stroke="#c94f4f" stroke-width="4"/>' +
+    (hole ? '<path d="M232 103H328L298 ' + (hole === '#e57373' ? '196H262Z' : '193H262Z') + '" fill="' + hole + '"/>' : '') + (extra || '');
+}
+var AB = [['皮膚把細菌<b>擋在外面</b>，保護身體。', germ(120, 40) + germ(280, 30) + germ(430, 44)], ['天氣熱，皮膚會<b>流汗</b>，汗水乾掉時會帶走熱。', [90, 200, 310, 420, 500].map(function (x) { return '<path class="flow" d="M' + x + ' 72q-11 16 0 22q11-6 0-22Z" fill="#42a5f5"/>'; }).join('')], ['皮膚摸得出<b>冷熱、軟硬</b>，還有痛不痛。', '<text x="150" y="98" font-size="62">🧊</text><text x="340" y="98" font-size="62">🧸</text>']];
+function abil(i) { $('s0').innerHTML = skin('', i < 0 ? '<text x="280" y="82" font-size="62" text-anchor="middle">🧒</text>' : AB[i][1]) + '<text x="280" y="164" font-size="26" font-weight="900" text-anchor="middle" fill="#8a4b22">皮膚</text>'; $('e0').innerHTML = i < 0 ? '👆 點一個本領' : AB[i][0]; if (i >= 0) say($('e0').textContent); }
+each('ab', function (b, i) { b.onclick = function () { only('ab', b); abil(i); }; });
+/* 第 2 頁：血小板 */
+var PX = [[270, 180], [292, 176], [262, 156], [284, 152], [304, 150], [250, 130], [274, 126], [298, 124], [318, 122]], np;
+function plate(p, c) { return '<g class="' + c + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="14" fill="#ffd54f" stroke="#c99a12" stroke-width="2.5"/><circle cx="' + (p[0] - 4) + '" cy="' + (p[1] - 2) + '" r="2"/><circle cx="' + (p[0] + 4) + '" cy="' + (p[1] - 2) + '" r="2"/><path d="M' + (p[0] - 4) + ' ' + (p[1] + 4) + 'q4 4 8 0" fill="none" stroke="#5a4306" stroke-width="2"/></g>'; }
+function block(talk) {
+  var done = np >= 9, s = done ? '' : '<circle class="flow" cx="262" cy="118" r="8" fill="#e05555"/><circle class="flow" cx="298" cy="112" r="7" fill="#e05555" style="animation-delay:.5s"/>';
+  PX.slice(0, np).forEach(function (p, i) { s += plate(p, i >= np - 3 ? 'pl' : ''); });
+  $('s1').innerHTML = skin('#e57373', s); $('call').disabled = done;
+  $('e1').innerHTML = done ? '洞塞住了，<b>止血</b>成功！🎉<br>血小板像小小的塞子' : np ? '血小板<b>聚在一起</b>，塞住破洞<br>還不夠，再叫一些！' : '皮膚破了，血流出來了';
+  if (talk) say(done ? '洞塞住了，止血成功！血小板就像小小的塞子。' : '來了三個！還不夠，再叫一些！');
+}
+$('call').onclick = function () { np += 3; block(true); }; $('r1').onclick = function () { np = 0; block(); say('再試一次，請血小板來幫忙。'); };
+/* 第 3 頁：0 止血 1 結痂 2 長新皮膚 3 痂掉了 */
+var SCAB = '<path class="g" d="M222 106Q236 84 280 82 326 84 338 106Q280 118 222 106Z" fill="#8d4a2b" stroke="#6b3319" stroke-width="3"/>', NEW = '<path d="M232 104H328L318 134H242Z" fill="#f8bfa6"/>';
+var D = [['血小板把洞塞住，<b>血止住了</b>。<br>白血球也來抓細菌！', function () { return skin('#e57373', PX.map(function (p) { return plate(p, ''); }).join('') + '<circle cx="200" cy="212" r="16" fill="#fff" stroke="#b0bec5" stroke-width="3"/><circle cx="360" cy="212" r="16" fill="#fff" stroke="#b0bec5" stroke-width="3"/>'); }],
+  ['表面乾掉、變硬，變成<b>痂</b>。<br>痂像蓋子，保護傷口。', function () { return skin('#eb9a86', SCAB); }],
+  ['痂的下面，正在長<b>新皮膚</b>！<br>有時候會有一點癢。', function () { return skin('#fbd9bd', NEW + SCAB + '<text x="280" y="172" font-size="30" text-anchor="middle">🌱 🌱</text>'); }],
+  ['新皮膚長好了，<b>痂自己掉下來</b>！🎉', function () { return skin('', '<rect x="232" y="104" width="96" height="22" fill="#f8bfa6"/><g transform="translate(150,-34) rotate(14 280 100)">' + SCAB + '</g>'); }]];
+function day(talk) { var d = D[$('day').value]; $('s2').innerHTML = d[1](); $('e2').innerHTML = d[0]; if (talk) say(d[0].replace(/<br>|🎉/g, '').replace(/<[^>]+>/g, '')); }
+$('day').oninput = function () { day(true); };
+/* 第 4 頁 */
+var C = [['先<b>告訴大人</b>，請大人幫忙。', '🙋'], ['碰傷口以前，先<b>把手洗乾淨</b>。', '🧼'], ['用<b>乾淨的水</b>，把沙子沖掉。', '🚰'], ['蓋上<b>乾淨的紗布</b>，保護傷口。', '🩹']];
+function knee(i) {
+  $('s3').innerHTML = '<rect width="300" height="170" rx="16" fill="#e9f6fd"/><path d="M40 60Q150 10 200 62L214 170H132L122 112 40 128Z" fill="#f6c79b"/>' + (i < 3 ? '<ellipse cx="164" cy="72" rx="20" ry="13" fill="#e57373"/>' : '<rect x="132" y="52" width="64" height="40" rx="6" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M122 62H206M122 82H206" stroke="#f3e3c8" stroke-width="7"/>') +
+    (i < 2 ? '<g fill="#8d6e4f"><circle cx="152" cy="66" r="4"/><circle cx="172" cy="78" r="4"/><circle cx="180" cy="62" r="3"/><circle cx="142" cy="80" r="3"/></g>' : '') + (i === 2 ? '<path class="drip" d="M150 22v26M164 16v28M178 22v26" stroke="#42a5f5" stroke-width="6" stroke-linecap="round"/>' : '') + (i >= 0 ? '<text x="252" y="66" font-size="46" text-anchor="middle">' + C[i][1] + '</text>' : '');
+  $('e3').innerHTML = i < 0 ? '膝蓋擦傷了，還有沙子。<br>👆 從 1 開始點' : C[i][0]; if (i >= 0) say($('e3').textContent);
+}
+each('care', function (b, i) { b.onclick = function () { only('care', b); knee(i); }; });
+/* 第 5 頁：[圖, 做的事, 好=0 不好=1, 為什麼] */
+var Q = [['💧🦵', '小安用乾淨的水沖傷口', 0, '沙子和髒東西沖掉了，細菌變少。'], ['👆🤎', '小樂用手摳痂', 1, '新皮膚還沒長好，摳掉會再流血。'], ['🥚🥦', '阿寶吃蛋、吃青菜', 0, '身體有營養，才能長出新皮膚。'], ['🖐️🟤', '小米用沾泥巴的手摸傷口', 1, '手上的細菌會跑進傷口裡。'], ['😴🌙', '豆豆早早上床睡覺', 0, '睡得飽，身體才有力氣修補傷口。']], qi;
+function show(talk) { var q = Q[qi]; $('now').innerHTML = q ? q[0] + '<small>' + q[1] + '</small>' : '🏅<small>你是小小護理師！</small>'; pop($('now')); each('yn', function (b) { b.disabled = !q; }); if (talk && q) say(q[1] + '，好不好？'); }
+each('yn', function (b, i) {
+  b.onclick = function () {
+    var q = Q[qi]; if (!q) return;
+    if (i !== q[2]) { $('e4').textContent = '再想想看，傷口會更乾淨、更快好嗎？'; say($('e4').textContent); return; }
+    qi++; $('e4').innerHTML = '✅ ' + (q[2] ? '這樣<b>不好</b>。' : '這樣<b>很好</b>！') + '<br>' + q[3]; show(); say('答對了！' + q[3] + (Q[qi] ? '下一個，' + Q[qi][1] + '，好不好？' : '你是小小護理師！'));
+  };
+});
+function start() { qi = 0; $('e4').textContent = '👆 選「好」或「不好」'; show(); }
+$('r4').onclick = function () { start(); say(Q[0][1] + '，好不好？'); };
+window.onStep = function (i) {
+  if (i === 0) { only('ab'); abil(-1); }
+  if (i === 1) { np = 0; block(); }
+  if (i === 2) { $('day').value = 0; day(); }
+  if (i === 3) { only('care'); knee(-1); }
+  if (i === 4) start();
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

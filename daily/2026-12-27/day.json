@@ -383,5 +383,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "肉字旁（月）和病字頭（疒）",
+      "summary": "看「肉」變成左邊的「月」，幫「广」加兩筆變成病字頭，再把字送回家。",
+      "file": "daily/2026-12-27/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Feeling Better 感冒快快好",
+      "summary": "學 sick、mask、soap 等單字，說說感冒時做什麼、誰照顧你，再學 should 和一天幾次。",
+      "file": "daily/2026-12-27/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "面積比較：疊疊看、數方格",
+      "summary": "把紙疊起來比大小，用乘法數方格，發現形狀不同也能一樣大，還會把半格拼成 1 格。",
+      "file": "daily/2026-12-27/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "傷口怎麼好起來？",
+      "summary": "請血小板來止血，看結痂和新皮膚怎麼長出來，再學會照顧小傷口。",
+      "file": "daily/2026-12-27/lessons/science.html"
+    }
+  ]
 }
