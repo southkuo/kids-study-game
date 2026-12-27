@@ -385,5 +385,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "句型（四）：「把」和「被」",
+      "summary": "看兔子吃紅蘿蔔，學會「把」和「被」誰在前、誰在後，再用變身機交換句子。",
+      "file": "daily/2026-12-28/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Treasure Hunt 尋寶遊戲",
+      "summary": "學 map、treasure、key 等單字，說說想去哪裡找寶藏，再照 turn left、turn right 走地圖。",
+      "file": "daily/2026-12-28/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "看地圖：走幾格、哪條路近",
+      "summary": "在地圖上數格子，把兩段路加起來比遠近，再算還要走多遠、一格代表幾公尺。",
+      "file": "daily/2026-12-28/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "東南西北：太陽和指南針",
+      "summary": "用太陽和指南針找方向，看看磁鐵怎麼讓針不準，再照線索尋寶。",
+      "file": "daily/2026-12-28/lessons/science.html"
+    }
+  ]
 }

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看地圖：走幾格、哪條路近</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.stage .grid { width: 100%; max-width: 360px; }
+.eq { min-height: 1.5em; margin: 6px 0; text-align: center; font-size: clamp(26px, 6.8vw, 36px); font-weight: 900; color: #1c6aa8; }
+.mv { transition: transform .4s ease; }
+.pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 440px; }
+.pad .go { padding: 8px 4px; }
+.road { width: 100%; max-width: 560px; }
+.walk { stroke-dasharray: 100; animation: walk 1s ease-out; }
+@keyframes walk { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="小青蛙要跳去荷花那裡。牠站的那一格，不能算一喔！按跳一格，數數看。">
+    <h1>🐸 走幾格，怎麼數？</h1>
+    <div class="stage col">
+      <svg class="road" viewBox="0 0 440 120" id="g0"></svg>
+      <div class="btns"><button class="go" id="hop">🐸 跳一格</button><button class="go w" id="r0">🔁 重來</button></div>
+    </div>
+    <p class="eq" id="q0"></p>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="看地圖走走看！按上、下、左、右，走到要找的東西那裡。">
+    <h1>🗺️ 上下左右走走看</h1>
+    <p class="big" id="t1"></p>
+    <div class="stage col">
+      <svg class="grid" viewBox="0 0 316 256" id="g1"></svg>
+      <div class="pad" id="pad"><button class="go w sm">⬅️ 左</button><button class="go w sm">⬆️ 上</button><button class="go w sm">⬇️ 下</button><button class="go w sm">➡️ 右</button></div>
+      <button class="go sm" id="n1">換一個 ➡️</button>
+    </div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="從小屋到寶箱有兩條路，哪一條比較近？先把紅色的兩段加起來，再比一比！">
+    <h1>🛤️ 哪條路比較近？</h1>
+    <div class="stage col">
+      <svg class="road" viewBox="0 0 440 210" id="g2"></svg>
+      <div class="btns"><button class="go w sm" id="red">🔴 算紅色的路</button><button class="go sm" id="cmp">⚖️ 比一比</button><button class="go w sm" id="n2">換地圖 ➡️</button></div>
+    </div>
+    <p class="eq" id="q2"></p>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="這條路全長兩百四十公尺。拉一拉，讓小朋友往前走。還要再走幾公尺？">
+    <h1>🚶 還要走多遠？</h1>
+    <div class="stage col">
+      <svg class="road" viewBox="0 0 440 140" id="g3"></svg>
+      <input type="range" id="sl" min="0" max="240" step="20" value="0" aria-label="已經走了幾公尺">
+    </div>
+    <p class="eq" id="q3"></p>
+    <p class="exp" id="e3"></p>
+    <p class="small">全部的路 − 走過的路 ＝ 剩下的路</p>
+  </section>
+
+  <section class="step" data-auto="地圖上的一格，可以代表好幾公尺。選一格是幾公尺，再走走看，一共走了幾公尺？">
+    <h1>📏 1 格代表幾公尺？</h1>
+    <div class="stage col">
+      <div class="btns" id="per"><button class="go w sm">1 格 2 公尺</button><button class="go w sm">1 格 3 公尺</button><button class="go w sm">1 格 5 公尺</button></div>
+      <svg class="road" viewBox="0 0 440 110" id="g4"></svg>
+      <div class="btns"><button class="go w" id="m4">➖ 退一格</button><button class="go" id="p4">➕ 走一格</button></div>
+    </div>
+    <p class="eq" id="q4"></p>
+    <p class="exp" id="e4"></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，小雞往右走兩格，再往下走兩格，會走到哪裡？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 小雞<span class="k">往右走 2 格，再往下走 2 格</span>，會走到哪裡？</p>
+      <div class="stage"><svg viewBox="0 0 256 196" id="z1" style="width:100%;max-width:300px"></svg></div>
+      <div class="quiz" data-why="從小雞旁邊的格子開始數，右 1、2，下 1、2，就到花了。">
+        <button>🍓 草莓</button>
+        <button data-right>🌻 花</button>
+        <button>⭐ 星星</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 紅色的路有兩段：32 公尺和 29 公尺。<br>藍色的路是 65 公尺。<br>哪一條比較近？</p>
+      <p class="center"><button class="say" data-say="紅色的路有兩段，32 公尺和 29 公尺。藍色的路是 65 公尺。哪一條比較近？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="32 + 29 = 61，61 比 65 小，所以紅色的路比較近。">
+        <button data-right>紅色的路</button>
+        <button>藍色的路</button>
+        <button>一樣遠</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function cell(x, y, s, f) { return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" fill="' + f + '" stroke="#a9793b" stroke-width="2"/>'; }
+function em(x, y, s, t) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle">' + t + '</text>'; }
+function num(x, y, s, t, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" font-weight="900" text-anchor="middle" fill="' + (c || '#d63a14') + '">' + t + '</text>'; }
+/* 第 1 頁：起點 + 5 格 */
+var h;
+(function () { var s = '', i; for (i = 0; i < 6; i++) s += cell(10 + i * 70, 40, 70, i ? '#d5f0fb' : '#fdf2d0') + '<g class="nu">' + num(45 + i * 70, 30, 24, i || '起點', i ? '' : '#6a5536') + '</g>'; $('g0').innerHTML = s + em(395, 92, 44, '🪷') + '<g class="mv" id="fr">' + em(45, 92, 46, '🐸') + '</g>'; })();
+function hop(talk) {
+  $('fr').style.transform = 'translateX(' + h * 70 + 'px)'; [].forEach.call(document.querySelectorAll('.nu'), function (n, i) { n.style.opacity = i <= h ? 1 : 0; });
+  $('hop').disabled = h === 5; $('q0').textContent = h ? '走了 ' + h + ' 格' : '還沒走，是 0 格';
+  $('e0').innerHTML = h === 5 ? '到了！一共走 <b>5</b> 格 🎉<br>從<b>旁邊那一格</b>開始數 1' : h ? '每跳一次，就是走 1 格' : '站著的那一格<b>不能算 1</b>';
+  if (talk) say(h === 5 ? '五，到了！一共走五格。' : ['', '一', '二', '三', '四'][h]);
+}
+$('hop').onclick = function () { h++; hop(true); }; $('r0').onclick = function () { h = 0; hop(); say('從起點再數一次。'); };
+/* 第 2 頁：5×4 格，每一關 [起點x, 起點y, 目標] */
+var T = [['🔑', '鑰匙', 2, 0], ['🍎', '蘋果', 4, 2], ['💎', '寶石', 0, 1]], S0 = [[0, 3], [1, 1], [3, 3]], D = [[-1, 0, '左'], [0, -1, '上'], [0, 1, '下'], [1, 0, '右']], ti, px, py, path;
+function gx(x) { return 8 + x * 60; }
+function draw() {
+  var s = '', i, j; for (j = 0; j < 4; j++) for (i = 0; i < 5; i++) s += cell(gx(i), gx(j), 60, i === S0[ti][0] && j === S0[ti][1] ? '#ffe9a8' : '#fdf8e8');
+  path.forEach(function (p, k) { if (k < path.length - 1) s += num(gx(p[0]) + 30, gx(p[1]) + 40, 26, k + 1); });
+  T.forEach(function (t) { s += em(gx(t[2]) + 30, gx(t[3]) + 44, 36, t[0]); }); $('g1').innerHTML = s + em(gx(px) + 30, gx(py) + 46, 42, '🐶');
+}
+function way() { /* 把走法合併成「往右 2 格、往上 3 格」 */
+  var a = []; path.forEach(function (p) { var l = a[a.length - 1]; if (l && l[0] === p[2]) l[1]++; else a.push([p[2], 1]); });
+  return a.map(function (p) { return '往' + p[0] + ' ' + p[1] + ' 格'; }).join('，');
+}
+function task(talk) {
+  px = S0[ti][0]; py = S0[ti][1]; path = []; $('t1').innerHTML = '帶小狗走到 ' + T[ti][0] + ' <span class="k">' + T[ti][1] + '</span>'; $('e1').innerHTML = '👆 按按鈕，一次走 1 格'; each('pad', function (b) { b.disabled = false; }); draw();
+  if (talk) say('帶小狗走到' + T[ti][1] + '。');
+}
+each('pad', function (b, i) {
+  b.onclick = function () {
+    var nx = px + D[i][0], ny = py + D[i][1], t = T[ti], least = Math.abs(S0[ti][0] - t[2]) + Math.abs(S0[ti][1] - t[3]);
+    if (nx < 0 || ny < 0 || nx > 4 || ny > 3) { $('e1').innerHTML = '走到地圖邊邊了！<br>換一個方向吧'; say('走到地圖邊邊了，換一個方向吧。'); return; }
+    px = nx; py = ny; path.push([nx, ny, D[i][2]]); draw();
+    if (px === t[2] && py === t[3]) {
+      each('pad', function (b) { b.disabled = true; });
+      $('e1').innerHTML = '🎉 到了！' + way() + '<br>一共 <b>' + path.length + '</b> 格' + (path.length > least ? '<small>其實最少只要 ' + least + ' 格，再試一次！</small>' : '，是最近的走法！');
+      say('到了！' + (way() + '。一共 ' + path.length + ' 格' + (path.length > least ? '。其實最少只要 ' + least + ' 格，再試一次！' : '，是最近的走法！')).replace(/ /g, ''));
+    } else { $('e1').innerHTML = way() + '<br>已經走了 <b>' + path.length + '</b> 格'; say('往' + D[i][2] + '。'); }
+  };
+});
+$('n1').onclick = function () { ti = (ti + 1) % T.length; task(true); };
+/* 第 3 頁：[紅一, 紅二, 藍] */
+var R = [[28, 36, 59], [17, 25, 47], [45, 38, 83]], ri, st;
+function road(talk) {
+  var a = R[ri], sum = a[0] + a[1], w = sum < a[2] ? '紅色' : sum > a[2] ? '藍色' : '', df = Math.abs(sum - a[2]);
+  $('g2').innerHTML = '<path d="M50 140L220 50" pathLength="100" stroke="#e74c3c" stroke-width="9" stroke-linecap="round" fill="none"' + (st === 1 ? ' class="walk"' : '') + '/><path d="M220 50L390 140" pathLength="100" stroke="#e74c3c" stroke-width="9" stroke-linecap="round" fill="none"' + (st === 1 ? ' class="walk"' : '') + '/><path d="M50 140H390" pathLength="100" stroke="#3498db" stroke-width="9" stroke-linecap="round"' + (st === 2 ? ' class="walk"' : '') + '/><circle cx="220" cy="50" r="10" fill="#fff" stroke="#e74c3c" stroke-width="5"/>' +
+    num(98, 76, 23, a[0] + ' 公尺', '#b92d1f') + num(342, 76, 23, a[1] + ' 公尺', '#b92d1f') + num(220, 180, 23, a[2] + ' 公尺', '#1c6aa8') + em(42, 156, 50, '🏠') + em(398, 156, 50, '🎁');
+  $('cmp').disabled = st !== 1; $('q2').textContent = st ? a[0] + ' + ' + a[1] + ' = ' + sum : '紅色 ' + a[0] + ' + ' + a[1] + '，藍色 ' + a[2];
+  $('e2').innerHTML = st === 2 ? (w ? '紅色 ' + sum + '，藍色 ' + a[2] + '<br><b>' + w + '</b>的路近 <b>' + df + '</b> 公尺！' : '紅色 ' + sum + '，藍色 ' + a[2] + '<br>兩條路<b>一樣遠</b>！') : st ? '紅色的路一共 <b>' + sum + '</b> 公尺<br>個位 ' + a[0] % 10 + ' + ' + a[1] % 10 + ' = ' + (a[0] % 10 + a[1] % 10) + '，要進位' : '👀 先猜猜看，哪條比較近？';
+  if (talk) say(st === 2 ? '紅色 ' + sum + ' 公尺，藍色 ' + a[2] + ' 公尺。' + (w ? w + '的路近 ' + df + ' 公尺！' : '兩條路一樣遠！') : st ? a[0] + ' 加 ' + a[1] + ' 等於 ' + sum + '。紅色的路一共 ' + sum + ' 公尺。' : '換一張地圖，先猜猜看，哪條比較近？');
+}
+$('red').onclick = function () { st = 1; road(true); }; $('cmp').onclick = function () { st = 2; road(true); }; $('n2').onclick = function () { ri = (ri + 1) % R.length; st = 0; road(true); };
+/* 第 4 頁 */
+function left(talk) {
+  var v = +$('sl').value, x = 40 + v * 1.5, r = 240 - v;
+  $('g3').innerHTML = '<path d="M40 90H400" stroke="#d5dbe0" stroke-width="14" stroke-linecap="round"/><path d="M40 90H' + (x + .01) + '" stroke="#f0a93b" stroke-width="14" stroke-linecap="round"/>' + (v >= 40 ? num((40 + x) / 2, 126, 21, '走了 ' + v, '#b9770e') : '') + (r >= 40 ? num((400 + x) / 2, 126, 21, '還有 ' + r, '#1c6aa8') : '') + em(404, 76, 44, '🏫') + em(x, 82, 44, '🧒');
+  $('q3').textContent = '240 − ' + v + ' = ' + r; $('e3').innerHTML = v === 240 ? '走到學校了！🎉' : v ? '走了 ' + v + ' 公尺<br>還要再走 <b>' + r + '</b> 公尺' : '全長 240 公尺<br>👆 拉一拉上面的圓點';
+  if (talk) say(v === 240 ? '走到學校了！' : v ? '240 減 ' + v + ' 等於 ' + r + '，還要再走 ' + r + ' 公尺。' : '還沒有出發。');
+}
+$('sl').oninput = function () { left(); }; $('sl').onchange = function () { left(true); };
+/* 第 5 頁 */
+var U = [2, 3, 5], K = { 2: ['二一得二', '二二得四', '二三得六', '二四得八', '二五一十', '二六十二'], 3: ['三一得三', '三二得六', '三三得九', '三四十二', '三五十五', '三六十八'], 5: ['五一得五', '五二一十', '五三十五', '五四二十', '五五二十五', '五六三十'] }, u, c;
+function scale(talk) {
+  var s = '', i; for (i = 0; i < 7; i++) s += cell(10 + i * 60, 30, 60, i === 0 ? '#ffe9a8' : i <= c ? '#bfe3f7' : '#fdf8e8') + (i && i <= c ? num(40 + i * 60, 22, 20, u * i) : '');
+  $('g4').innerHTML = s + em(40 + c * 60, 76, 42, '🐢'); only('per', $('per').children[U.indexOf(u)]); $('m4').disabled = c < 2; $('p4').disabled = c > 5;
+  $('q4').textContent = u + ' × ' + c + ' = ' + u * c; $('e4').innerHTML = '每格 ' + u + ' 公尺，走 ' + c + ' 格<br>「' + K[u][c - 1] + '」，一共 <b>' + u * c + '</b> 公尺';
+  if (talk) say('每格 ' + u + ' 公尺，走 ' + c + ' 格。' + K[u][c - 1] + '，一共 ' + u * c + ' 公尺。');
+}
+each('per', function (b, i) { b.onclick = function () { u = U[i]; scale(true); }; });
+$('p4').onclick = function () { c++; scale(true); }; $('m4').onclick = function () { c--; scale(true); };
+/* 小測驗的圖：4×3 格 */
+(function () { var s = '', i, j; for (j = 0; j < 3; j++) for (i = 0; i < 4; i++) s += cell(8 + i * 60, 8 + j * 60, 60, '#fdf8e8'); $('z1').innerHTML = s + em(38, 52, 40, '🐥') + em(98, 112, 38, '🍓') + em(158, 172, 38, '🌻') + em(218, 172, 38, '⭐'); })();
+window.onStep = function (i) {
+  if (i === 0) { h = 0; hop(); }
+  if (i === 1) { ti = 0; task(); }
+  if (i === 2) { ri = 0; st = 0; road(); }
+  if (i === 3) { $('sl').value = 0; left(); }
+  if (i === 4) { u = 5; c = 1; scale(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

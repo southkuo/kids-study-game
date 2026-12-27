@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Hunt 尋寶遊戲</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.words button { min-width: 0; padding: 8px 2px; border: 0; border-radius: 18px; background: #eaf0ff; box-shadow: 0 4px 0 #b5c6f3; font: inherit; font-size: clamp(19px, 4.9vw, 24px); font-weight: 900; color: #23449c; cursor: pointer; }
+.words em { display: block; font-style: normal; font-size: 46px; line-height: 1.25; }
+.words small { display: block; font-size: 17px; color: #6a5536; }
+.words button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sea { position: relative; width: 100%; height: 120px; border-radius: 18px; background: linear-gradient(#cfeaff 60%, #59b2e6 60%); overflow: hidden; }
+.sea span { position: absolute; bottom: 14px; left: 0; font-size: 70px; line-height: 1; animation: sail 9s ease-in-out infinite alternate; }
+.sea b { position: absolute; right: 12px; bottom: 6px; font-size: 64px; line-height: 1; }
+@keyframes sail { from { transform: translateX(10px) rotate(-4deg); } to { transform: translateX(min(52vw, 430px)) rotate(4deg); } }
+.act { min-height: 116px; font-size: 84px; line-height: 1.35; text-align: center; white-space: nowrap; }
+.sent { min-height: 2.9em; margin: 10px 0; font-size: clamp(23px, 5.8vw, 31px); font-weight: 900; line-height: 1.45; text-align: center; }
+.sent b { color: #d63a14; }
+.sent small { display: block; font-size: 19px; color: #6a5536; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 14px; font-size: 22px; font-weight: 900; background: #ffe6de; }
+.chips span:nth-child(2) { background: #fff3c0; }
+.chips span:nth-child(3) { background: #d8f3df; }
+.stage .map { width: 100%; max-width: 300px; }
+#me { transition: transform .45s ease; }
+.room { width: 100%; max-width: 520px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="Let's go on a treasure hunt! Tap a picture and listen." data-lang="en-US">
+    <h1>🗺️ Treasure Hunt 尋寶遊戲</h1>
+    <div class="stage col">
+      <div class="sea"><span>⛵</span><b>🏝️</b></div>
+      <div class="words" id="words">
+        <button data-say="map" data-lang="en-US"><em>🗺️</em>map<small>地圖</small></button>
+        <button data-say="treasure" data-lang="en-US"><em>💎</em>treasure<small>寶藏</small></button>
+        <button data-say="key" data-lang="en-US"><em>🔑</em>key<small>鑰匙</small></button>
+        <button data-say="beach" data-lang="en-US"><em>🏖️</em>beach<small>海灘</small></button>
+        <button data-say="left" data-lang="en-US"><em>⬅️</em>left<small>左邊</small></button>
+        <button data-say="right" data-lang="en-US"><em>➡️</em>right<small>右邊</small></button>
+      </div>
+    </div>
+    <p class="small">👆 點圖片，聽一聽、跟著念</p>
+  </section>
+
+  <section class="step" data-auto="Where do you want to look for treasure?" data-lang="en-US">
+    <h1>🔦 Where do you want to look?</h1>
+    <p class="big">Where do you want to look for treasure?</p>
+    <div class="stage col">
+      <div class="act" id="act">❓</div>
+      <div class="btns" id="acts"><button class="go w sm">🏖️ 海灘</button><button class="go w sm">🌳 森林</button><button class="go w sm">🏡 花園</button></div>
+    </div>
+    <p class="sent" id="s1"></p>
+    <p class="big"><span class="k">look for</span> ＝ 尋找</p>
+    <p class="small">海灘用 <b>on</b> the beach；森林和花園用 <b>in</b> the …</p>
+  </section>
+
+  <section class="step" data-auto="How can I get to the treasure? Go straight, and turn left at the tree." data-lang="en-US">
+    <h1>🧭 Go straight! Turn left!</h1>
+    <p class="sent" id="m3"></p>
+    <div class="stage col">
+      <svg class="map" viewBox="0 0 320 260" id="map"></svg>
+      <div class="btns" id="mv"><button class="go w sm">⬅️ Turn left</button><button class="go sm">⬆️ Go straight</button><button class="go w sm">➡️ Turn right</button></div>
+      <button class="go w sm" id="nm">🔁 Next map</button>
+    </div>
+    <p class="sent" id="s2"></p>
+    <p class="small">問路的順序：</p>
+    <div class="chips"><span>How</span><span>can I</span><span>get to the treasure?</span></div>
+  </section>
+
+  <section class="step" data-auto="Where is the key? Tap a button and look." data-lang="en-US">
+    <h1>🔑 Where is the key?</h1>
+    <div class="stage col">
+      <svg class="room" viewBox="0 0 520 230" id="room"></svg>
+      <div class="btns" id="pos"><button class="go w sm">on</button><button class="go w sm">under</button><button class="go w sm">between</button><button class="go w sm">behind</button></div>
+    </div>
+    <p class="sent" id="s3"></p>
+    <p class="big"><span class="k">between</span> A <span class="k">and</span> B ＝ 在 A 和 B 的中間</p>
+  </section>
+
+  <section class="step" data-auto="What do you want to find in the treasure box? Open the box!" data-lang="en-US">
+    <h1>🎁 Open the treasure box!</h1>
+    <p class="big">What do you want to find<br>in the treasure box?</p>
+    <div class="stage col">
+      <div class="act" id="box">🎁</div>
+      <div class="btns" id="wants"><button class="go w sm">🪙 金幣</button><button class="go w sm">🤖 玩具機器人</button><button class="go w sm">🍬 糖果</button><button class="go w sm">👑 皇冠</button></div>
+    </div>
+    <p class="sent" id="s4"></p>
+    <p class="big"><span class="k">I want to</span> ＋ 動作 ＝ 我想要…</p>
+    <p class="center"><button class="say" data-say="I want to look." data-lang="en-US">🔊 I want to look.</button><button class="say" data-say="I want to find." data-lang="en-US">🔊 I want to find.</button></p>
+  </section>
+
+  <section class="step" data-auto="Quiz time! Number one. Turn right at the tree." data-lang="en-US">
+    <h1>✏️ Quiz 小測驗</h1>
+    <div>
+      <p class="big">1. 聽一聽，要怎麼走？</p>
+      <p class="center"><button class="say" data-say="Turn right at the tree." data-lang="en-US">🔊 Listen</button></p>
+      <div class="quiz" data-why="turn right 是右轉，at the tree 是在樹那裡。">
+        <button>🌳 ⬅️ 在樹那裡左轉</button>
+        <button data-right>🌳 ➡️ 在樹那裡右轉</button>
+        <button>🌉 ➡️ 在橋那裡右轉</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. The ball is ＿＿＿ the table.</p>
+      <div class="stage"><svg viewBox="0 0 260 150" width="260" height="150"><g id="t2"></g><text x="130" y="138" font-size="46" text-anchor="middle">⚽</text></svg></div>
+      <div class="quiz" data-why="球在桌子的下面，用 under。">
+        <button>on</button>
+        <button data-right>under</button>
+        <button>behind</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function sent(id, en, zh, talk) { $(id).innerHTML = en + '<small>' + zh + '</small>'; if (talk) say(en.replace(/<[^>]+>/g, ''), 'en-US'); }
+each('words', function (b) { b.addEventListener('click', function () { only('words', b); }); });
+var A = [['🏖️🔦', 'I want to look <b>on the beach</b>.', '我想去海灘上找。'], ['🌳🔦🌳', 'I want to look <b>in the forest</b>.', '我想去森林裡找。'], ['🌷🔦🌻', 'I want to look <b>in the garden</b>.', '我想去花園裡找。']];
+each('acts', function (b, i) { b.onclick = function () { only('acts', b); $('act').textContent = A[i][0]; pop($('act')); sent('s1', A[i][1], A[i][2], true); }; });
+/* 第 3 頁：5×4 地圖，一格 60。每張：[寶箱 x, 任務英文, 中文]；樹在 (2,1)，從 (2,3) 往上出發 */
+var M = [[0, 'Go straight and <b>turn left</b> at the tree.', '直走，在樹那裡左轉。'], [4, 'Go straight and <b>turn right</b> at the tree.', '直走，在樹那裡右轉。']], mi = 0, x, y, d, won, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+function drawMap() {
+  var s = '<rect width="320" height="260" rx="16" fill="#bfe6b0"/>', i, j;
+  for (i = 0; i < 5; i++) for (j = 0; j < 4; j++) s += '<rect x="' + (10 + i * 60) + '" y="' + (10 + j * 60) + '" width="60" height="60" fill="' + (j === 1 || (i === 2 && j > 1) ? '#fdf0cc' : '#cdeec0') + '" stroke="#a7cf97" stroke-width="2"/>';
+  s += '<text x="160" y="56" font-size="44" text-anchor="middle">🌳</text><text x="' + (40 + M[mi][0] * 60) + '" y="115" font-size="40" text-anchor="middle">🎁</text>';
+  /* 樹畫在路口上方那一格，路口在 (2,1) */
+  $('map').innerHTML = s + '<g id="me"><circle r="24" fill="#3f6fe0" stroke="#fff" stroke-width="3"/><path d="M0 -19L13 8 0 2 -13 8Z" fill="#ffe38a"/></g>';
+}
+function place() { $('me').style.transform = 'translate(' + (40 + x * 60) + 'px,' + (40 + y * 60) + 'px) rotate(' + d * 90 + 'deg)'; }
+function newMap(talk) { x = 2; y = 3; d = 0; won = false; drawMap(); place(); $('s2').innerHTML = '👆 黃色箭頭是你面對的方向<small>照上面那一句話走走看</small>'; sent('m3', M[mi][1], M[mi][2], talk); each('mv', function (b) { b.disabled = false; }); }
+each('mv', function (b, i) {
+  b.onclick = function () {
+    if (won) return;
+    if (i !== 1) { d += i ? 1 : -1; place(); sent('s2', i ? 'Turn <b>right</b>.' : 'Turn <b>left</b>.', i ? '右轉' : '左轉', true); return; }
+    var k = ((d % 4) + 4) % 4, nx = x + DX[k], ny = y + DY[k];
+    if (!(ny === 1 && nx >= 0 && nx < 5) && !(nx === 2 && ny > 1 && ny < 4)) { sent('s2', 'Oops! Turn first.', '前面沒有路，先轉彎。', true); return; }
+    x = nx; y = ny; place(); won = y === 1 && x === M[mi][0];
+    if (won) { each('mv', function (b) { b.disabled = true; }); sent('s2', '🎉 You find the <b>treasure</b>!', '你找到寶藏了！按 Next map 再玩一張。'); say('You find the treasure!', 'en-US'); }
+    else sent('s2', 'Go <b>straight</b>.', x === 2 && y === 1 ? '直走。到樹這裡了，要轉彎！' : '直走', true);
+  };
+});
+$('nm').onclick = function () { mi = 1 - mi; newMap(true); };
+/* 第 4 頁：桌子、箱子、鑰匙 */
+function table(cx, top) { return '<rect x="' + (cx - 80) + '" y="' + top + '" width="160" height="16" rx="5" fill="#b9793f"/><rect x="' + (cx - 70) + '" y="' + (top + 16) + '" width="12" height="80" fill="#95602f"/><rect x="' + (cx + 58) + '" y="' + (top + 16) + '" width="12" height="80" fill="#95602f"/>'; }
+function key(x, y) { return '<g class="pop" style="transform-box:fill-box;transform-origin:center"><circle cx="' + x + '" cy="' + y + '" r="13" fill="none" stroke="#e0a100" stroke-width="8"/><path d="M' + (x + 13) + ' ' + y + 'h36v14M' + (x + 36) + ' ' + y + 'v12" fill="none" stroke="#e0a100" stroke-width="8"/></g>'; }
+var P = [['The key is <b>on</b> the table.', '鑰匙在桌子上面。', 100, 72], ['The key is <b>under</b> the table.', '鑰匙在桌子下面。', 100, 172], ['The key is <b>between</b> the table <b>and</b> the box.', '鑰匙在桌子和箱子的中間。', 243, 172], ['The key is <b>behind</b> the box.', '鑰匙在箱子後面。', 438, 118]];
+function room(i, talk) {
+  $('room').innerHTML = '<rect width="520" height="230" rx="16" fill="#fff3da"/><rect y="190" width="520" height="40" fill="#e2c79a"/>' + table(120, 94) + (i === 3 ? key(P[3][2], P[3][3]) : '') +
+    '<rect x="340" y="104" width="116" height="86" rx="6" fill="#d8954f" stroke="#8f5a26" stroke-width="4"/><path d="M340 134H456" stroke="#8f5a26" stroke-width="4"/><rect x="388" y="124" width="20" height="22" rx="4" fill="#ffd54f" stroke="#8f5a26" stroke-width="3"/>' + (i >= 0 && i < 3 ? key(P[i][2], P[i][3]) : '');
+  if (i >= 0) sent('s3', P[i][0], P[i][1], talk); else $('s3').textContent = '👆 按一個字，看鑰匙跑到哪裡';
+}
+each('pos', function (b, i) { b.onclick = function () { only('pos', b); room(i, true); }; });
+var W = [['🪙🪙🪙', '<b>gold coins</b>', '金幣'], ['🤖', '<b>a toy robot</b>', '一個玩具機器人'], ['🍬🍭🍬', '<b>some candy</b>', '一些糖果'], ['👑', '<b>a crown</b>', '一頂皇冠']];
+each('wants', function (b, i) { b.onclick = function () { only('wants', b); $('box').textContent = '✨' + W[i][0] + '✨'; pop($('box')); sent('s4', 'I want to find ' + W[i][1] + '.', '我想找到' + W[i][2] + '。', true); }; });
+$('t2').innerHTML = table(130, 44);
+window.onStep = function (i) {
+  if (i === 0) only('words');
+  if (i === 1) { only('acts'); $('act').textContent = '🧒🔦❓'; $('s1').textContent = '👆 選一個地方，念念看'; }
+  if (i === 2) { mi = 0; newMap(); }
+  if (i === 3) { only('pos'); room(-1); }
+  if (i === 4) { only('wants'); $('box').textContent = '🎁'; $('s4').textContent = '👆 選一個，念念看'; }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

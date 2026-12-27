@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東南西北：太陽和指南針</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.sky { width: 100%; max-width: 560px; border-radius: 18px; }
+.stage .comp { width: 100%; max-width: 290px; }
+.turn { transition: transform .9s cubic-bezier(.3,1.5,.5,1); }
+.body { transition: transform .7s ease; }
+.pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 440px; }
+.pad .go { padding: 8px 4px; }
+.ends { display: flex; justify-content: space-between; width: 100%; max-width: 480px; font-size: 20px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="迷路了，怎麼知道哪邊是東，哪邊是西？太陽會幫忙！拉一拉，看太陽從哪裡升起來。">
+    <h1>🌅 太陽從哪邊升起？</h1>
+    <div class="stage col">
+      <svg class="sky" viewBox="0 0 560 230" id="s0"></svg>
+      <input type="range" id="sun" min="0" max="4" step="1" value="0" aria-label="從早上到傍晚">
+      <div class="ends"><span>早上</span><span>中午</span><span>傍晚</span></div>
+    </div>
+    <p class="exp" id="e0"></p>
+    <p class="small">⚠️ 不可以用眼睛直接看太陽，會傷眼睛！</p>
+  </section>
+
+  <section class="step" data-auto="早上，面對太陽升起的那一邊，前面就是東邊。把手張開，點點看，其他三邊是什麼方向？">
+    <h1>🙆 用身體找方向</h1>
+    <div class="stage col">
+      <svg class="comp" viewBox="0 0 330 284" id="s1"></svg>
+      <div class="btns" id="bd"><button class="go w sm">👀 前面</button><button class="go w sm">🎒 後面</button><button class="go w sm">🫲 左手</button><button class="go w sm">🫱 右手</button></div>
+    </div>
+    <p class="exp" id="e1"></p>
+    <p class="small">從天空往下看，小朋友早上正面對著太陽</p>
+  </section>
+
+  <section class="step" data-auto="沒有太陽的時候，可以用指南針。按向右轉，看看身體轉了，紅色的針會不會跟著轉？">
+    <h1>🧭 指南針的本領</h1>
+    <div class="stage col">
+      <svg class="comp" viewBox="0 0 330 330" id="s2"></svg>
+      <div class="btns"><button class="go w" id="tl">⬅️ 向左轉</button><button class="go" id="tr">➡️ 向右轉</button></div>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="指南針的針，是一根小磁鐵。地球也像一塊大磁鐵，所以針會指著北邊和南邊。如果旁邊放了別的東西，會怎麼樣？試試看！">
+    <h1>🧲 針是一根小磁鐵</h1>
+    <div class="stage col">
+      <svg class="sky" viewBox="0 0 480 250" id="s3"></svg>
+      <div class="btns" id="ob"><button class="go w sm">🧲 磁鐵</button><button class="go w sm">🍎 蘋果</button><button class="go w sm">🪵 木頭</button><button class="go sm">✋ 拿開</button></div>
+    </div>
+    <p class="exp" id="e3"></p>
+    <p class="small">用指南針的時候，磁鐵、手機和鐵做的東西都要拿遠一點。</p>
+  </section>
+
+  <section class="step" data-auto="小小探險家出發！在這張地圖上，上面是北，下面是南，左邊是西，右邊是東。照著線索走，找到寶石！">
+    <h1>🗺️ 上北下南，左西右東</h1>
+    <p class="big" id="t4"></p>
+    <div class="stage col">
+      <svg class="comp" viewBox="0 0 330 300" id="s4"></svg>
+      <div class="pad" id="pad"><button class="go w">北</button><button class="go w">南</button><button class="go w">西</button><button class="go w">東</button></div>
+      <button class="go sm" id="n4">換一張地圖 ➡️</button>
+    </div>
+    <p class="exp" id="e4"></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，早上，太陽從哪一邊升起？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 早上，太陽從哪一邊升起？</p>
+      <div class="quiz" data-why="太陽早上從東邊升起，傍晚從西邊落下。">
+        <button>西邊</button>
+        <button>北邊</button>
+        <button data-right>東邊</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 拿著指南針轉了一圈，<br>針停下來以後會怎麼樣？</p>
+      <p class="center"><button class="say" data-say="拿著指南針轉了一圈，針停下來以後會怎麼樣？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="針是小磁鐵，不管身體怎麼轉，都會指著北邊和南邊。">
+        <button data-right>一樣指著北邊和南邊</button>
+        <button>指著我的臉</button>
+        <button>指著太陽</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function em(x, y, s, t) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle">' + t + '</text>'; }
+function txt(x, y, s, t, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" font-weight="900" text-anchor="middle" fill="' + (c || '#2b2112') + '">' + t + '</text>'; }
+/* 第 1 頁：面向南邊看，左邊是東、右邊是西 */
+var SUN = [[70, 150, '#ffe1c2', '早上，太陽從<b>東邊</b>升起。'], [165, 82, '#d8f0ff', '太陽越爬越高。'], [280, 52, '#bfe5ff', '中午，太陽在天空<b>最高</b>的地方。'], [395, 82, '#d8f0ff', '下午，太陽慢慢往西邊走。'], [490, 150, '#ffcfae', '傍晚，太陽從<b>西邊</b>落下。']];
+function sun(talk) {
+  var p = SUN[$('sun').value];
+  $('s0').innerHTML = '<rect width="560" height="230" fill="' + p[2] + '"/><path d="M70 150Q280 -46 490 150" fill="none" stroke="#f0a93b" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="34" fill="#ffb52e"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="25" fill="#ffd95e"/><path d="M0 176Q140 140 280 172T560 168V230H0Z" fill="#8ccf7e"/>' + txt(70, 216, 30, '東', '#9c3d10') + txt(280, 216, 30, '南', '#1b5e34') + txt(490, 216, 30, '西', '#9c3d10');
+  $('e0').innerHTML = p[3]; if (talk) say($('e0').textContent);
+}
+$('sun').oninput = function () { sun(true); };
+/* 第 2 頁：從上往下看，太陽在右邊（東），小朋友面向右邊 */
+var BD = [['前面', '東', 262, 145], ['後面', '西', 58, 145], ['左手', '北', 160, 40], ['右手', '南', 160, 256]], seen;
+function bodyMap(k) {
+  var s = '<rect width="330" height="284" rx="18" fill="#dff3d8"/>' + em(308, 146, 36, '🌞') + '<g><rect x="149" y="64" width="22" height="142" rx="11" fill="#f6c79b"/><ellipse cx="156" cy="135" rx="27" ry="40" fill="#4a90d9"/><rect x="112" y="112" width="26" height="46" rx="8" fill="#e2703a"/><circle cx="162" cy="135" r="24" fill="#5b3a21"/><path d="M170 112a24 24 0 0 1 0 46Z" fill="#f6c79b"/><path d="M184 128l12 7-12 7Z" fill="#f6c79b"/></g><path d="M204 135H232m-9 -8l9 8-9 8" stroke="#6a5536" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  BD.forEach(function (b, i) { s += '<circle cx="' + b[2] + '" cy="' + (b[3] - 10) + '" r="24" fill="' + (i === k ? '#ffd23f' : '#fff') + '" stroke="#2e9d5b" stroke-width="3"/>' + txt(b[2], b[3], 28, seen[i] ? b[1] : '？', '#1b5e34'); });
+  $('s1').innerHTML = s;
+}
+each('bd', function (b, i) {
+  b.onclick = function () {
+    seen[i] = 1; only('bd', b); bodyMap(i); var all = seen[0] && seen[1] && seen[2] && seen[3];
+    $('e1').innerHTML = BD[i][0] + '是<b>' + BD[i][1] + '邊</b>' + (all ? '！<br>前東、後西、左北、右南 🎉' : '！'); say(BD[i][0] + '是' + BD[i][1] + '邊！' + (all ? '前面東，後面西，左手北，右手南。' : ''));
+  };
+});
+/* 指南針 */
+function needle(cx, cy, r, id) { return '<g id="' + id + '" class="turn" style="transform-origin:' + cx + 'px ' + cy + 'px"><path d="M' + cx + ' ' + (cy - r) + 'l14 ' + r + 'h-28Z" fill="#e53935"/><path d="M' + cx + ' ' + (cy + r) + 'l14 -' + r + 'h-28Z" fill="#90a4ae"/></g><circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#fff" stroke="#455a64" stroke-width="4"/>'; }
+function dial(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="#c99a3c" stroke-width="10"/>' + txt(cx, cy - r + 34, 26, '北', '#c62828') + txt(cx, cy + r - 14, 26, '南') + txt(cx + r - 24, cy + 9, 26, '東') + txt(cx - r + 24, cy + 9, 26, '西'); }
+/* 第 3 頁：針不動，身體（藍色箭頭）繞著轉 */
+$('s2').innerHTML = '<rect width="330" height="330" rx="18" fill="#e9f6fd"/><g id="bdy" class="body" style="transform-origin:165px 165px"><path d="M165 4l24 30h-48Z" fill="#2f6fd0"/></g>' + dial(165, 165, 118) + needle(165, 165, 72, 'nd');
+var tn, DIR = ['北', '東', '南', '西'];
+function turn(talk) {
+  $('bdy').style.transform = 'rotate(' + tn * 90 + 'deg)'; var k = ((tn % 4) + 4) % 4;
+  if (talk) { var n = $('nd'); n.style.transition = 'none'; n.style.transform = 'rotate(' + (talk > 0 ? 26 : -26) + 'deg)'; void n.getBoundingClientRect(); n.style.transition = ''; n.style.transform = ''; }
+  $('e2').innerHTML = '<span style="color:#2f6fd0">藍色箭頭</span>：你面向<b>' + DIR[k] + '邊</b><br>紅色的針還是指著<b>北邊</b>！';
+  if (talk) say('你面向' + DIR[k] + '邊，紅色的針，還是指著北邊！');
+}
+$('tr').onclick = function () { tn++; turn(1); }; $('tl').onclick = function () { tn--; turn(-1); };
+/* 第 4 頁：磁鐵的 S 極靠近，紅色（N）那一頭被吸過去 */
+$('s3').innerHTML = '<rect width="480" height="250" fill="#fff3da"/>' + dial(150, 125, 100) + needle(150, 125, 58, 'n3') + '<g id="thing"></g>';
+var OB = [['磁鐵把針<b>吸過去</b>了！<br>現在指的方向<b>不準</b>了。', '<rect x="290" y="100" width="75" height="50" fill="#90a4ae"/><rect x="365" y="100" width="75" height="50" fill="#e53935"/>' + txt(328, 135, 28, 'S', '#fff') + txt(402, 135, 28, 'N', '#fff')], ['蘋果不是磁鐵，也不是鐵。<br>針<b>不會動</b>。', em(350, 155, 80, '🍎')], ['木頭不是磁鐵，也不是鐵。<br>針<b>不會動</b>。', em(350, 155, 80, '🪵')], ['拿開以後，針又指著<b>北邊</b>了！', '']];
+function near(i, talk) { $('thing').innerHTML = OB[i][1]; if (i < 3) pop($('thing')); $('n3').style.transform = i ? '' : 'rotate(90deg)'; $('e3').innerHTML = talk ? OB[i][0] : '👆 選一個東西，放在指南針旁邊'; if (talk) say($('e3').textContent); }
+each('ob', function (b, i) { b.onclick = function () { only('ob', b); near(i, true); }; });
+/* 第 5 頁：5×4 格。[起點x, 起點y, [[方向, 格數], …]] */
+var MV = { 北: [0, -1], 南: [0, 1], 西: [-1, 0], 東: [1, 0] }, MP = [[0, 3, [['東', 2], ['北', 2]]], [4, 0, [['南', 3], ['西', 3]]], [1, 1, [['西', 1], ['南', 2], ['東', 3]]]], mi, sp, X, Y, trail;
+function list() { var a = []; MP[mi][2].forEach(function (s) { for (var i = 0; i < s[1]; i++) a.push(s[0]); }); return a; }
+function clue() { return MP[mi][2].map(function (s) { return '往' + s[0] + '走 ' + s[1] + ' 格'; }).join('，再'); }
+function map() {
+  var s = '<rect width="330" height="300" rx="18" fill="#f3e2b8"/>' + txt(165, 27, 24, '北', '#c62828') + txt(165, 294, 24, '南') + txt(18, 158, 24, '西') + txt(312, 158, 24, '東'), i, j, e = [MP[mi][0], MP[mi][1]];
+  for (j = 0; j < 4; j++) for (i = 0; i < 5; i++) s += '<rect x="' + (35 + i * 52) + '" y="' + (40 + j * 58) + '" width="52" height="58" fill="#fffaf0" stroke="#c9a86a" stroke-width="2"/>';
+  trail.forEach(function (t) { s += '<circle cx="' + (61 + t[0] * 52) + '" cy="' + (69 + t[1] * 58) + '" r="8" fill="#f0a93b"/>'; });
+  if (sp === list().length) s += em(61 + X * 52, 66 + Y * 58, 30, '💎') + em(61 + X * 52, 92 + Y * 58, 28, '🧒'); else s += em(61 + X * 52, 84 + Y * 58, 38, '🧒');
+  $('s4').innerHTML = s;
+}
+function go4(talk) { X = MP[mi][0]; Y = MP[mi][1]; sp = 0; trail = []; $('t4').innerHTML = '線索：<span class="k">' + clue() + '</span>'; $('e4').innerHTML = '👆 照線索，按方向走'; each('pad', function (b) { b.disabled = false; }); map(); if (talk) say('線索，' + clue().replace(/ /g, '') + '。'); }
+each('pad', function (b) {
+  b.onclick = function () {
+    var L = list(), t = b.textContent;
+    if (t !== L[sp]) { $('e4').innerHTML = '再看看線索！<br>現在要往<b>' + L[sp] + '</b>走'; say('再看看線索，現在要往' + L[sp] + '走。'); return; }
+    trail.push([X, Y]); X += MV[t][0]; Y += MV[t][1]; sp++; map();
+    if (sp === L.length) { each('pad', function (b) { b.disabled = true; }); $('e4').innerHTML = '🎉 找到寶石了！<br>你是小小探險家！'; say('找到寶石了！你是小小探險家！'); }
+    else { $('e4').innerHTML = '往<b>' + t + '</b>走 1 格'; say('往' + t + '。'); }
+  };
+});
+$('n4').onclick = function () { mi = (mi + 1) % MP.length; go4(true); };
+window.onStep = function (i) {
+  if (i === 0) { $('sun').value = 0; sun(); }
+  if (i === 1) { seen = [1]; only('bd'); bodyMap(0); $('e1').innerHTML = '前面有太陽，是<b>東邊</b>。<br>👆 猜猜看，再點其他三邊'; }
+  if (i === 2) { tn = 0; turn(); }
+  if (i === 3) { only('ob'); near(3); }
+  if (i === 4) { mi = 0; go4(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
