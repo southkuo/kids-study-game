@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-28",
+  "theme": "藏寶圖大冒險",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "句型（四）：「把」和「被」",
+      "battle": {
+        "theme": "snowfield",
+        "ally": "kuroga",
+        "foe": {
+          "name": "雪女",
+          "icon": "svg:yuki-onna"
+        }
+      },
+      "questions": [
+        {
+          "text": "小狗（　）骨頭吃光了。<br>（　）裡要填哪一個字？",
+          "options": [
+            "把",
+            "被",
+            "向"
+          ],
+          "answer": "把",
+          "explain": "吃骨頭的是小狗。<br>做動作的「小狗」在前面，就用「<b>把</b>」：小狗把骨頭吃光了。<br>用「被」就變成骨頭吃小狗，好奇怪！",
+          "say": "小狗，什麼，骨頭吃光了。空格裡要填哪一個字？",
+          "visual": "<div style=\"font-size:48px\">🐶🦴</div>"
+        },
+        {
+          "text": "帽子（　）大風吹走了。<br>（　）裡要填哪一個字？",
+          "options": [
+            "把",
+            "向",
+            "被"
+          ],
+          "answer": "被",
+          "explain": "帽子自己不會吹，是大風吹的。<br>帽子「受到」大風的動作，就用「<b>被</b>」：帽子被大風吹走了。",
+          "say": "帽子，什麼，大風吹走了。空格裡要填哪一個字？",
+          "visual": "<div style=\"font-size:48px\">🧢💨</div>"
+        },
+        {
+          "text": "「小米被豆豆找到了。」<br>這句話裡，是誰找到誰？",
+          "options": [
+            "小米找到豆豆",
+            "豆豆找到小米",
+            "兩個人都沒找到"
+          ],
+          "answer": "豆豆找到小米",
+          "explain": "「被」的<b>後面</b>，是做動作的人。<br>「被豆豆找到」就是<b>豆豆</b>去找，找到了小米。"
+        },
+        {
+          "text": "「小樂把寶箱打開了。」<br>哪一句的意思和它一樣？",
+          "options": [
+            "寶箱被小樂打開了。",
+            "小樂被寶箱打開了。",
+            "寶箱把小樂打開了。"
+          ],
+          "answer": "寶箱被小樂打開了。",
+          "explain": "打開寶箱的人是小樂。<br>換成「被」的時候，<b>寶箱</b>要搬到前面，<b>小樂</b>放在「被」的後面：寶箱被小樂打開了。",
+          "visual": "<div style=\"font-size:48px\">🧒🎁</div>"
+        },
+        {
+          "text": "「餅乾被弟弟吃掉了。」<br>哪一句的意思和它一樣？",
+          "options": [
+            "餅乾把弟弟吃掉了。",
+            "弟弟被餅乾吃掉了。",
+            "弟弟把餅乾吃掉了。"
+          ],
+          "answer": "弟弟把餅乾吃掉了。",
+          "explain": "吃餅乾的人是弟弟。<br>換成「把」的時候，做動作的<b>弟弟</b>要搬到最前面：弟弟把餅乾吃掉了。",
+          "visual": "<div style=\"font-size:48px\">👦🍪</div>"
+        },
+        {
+          "text": "下雨了，阿寶趕快（　）雨傘打開，可是褲子還是（　）雨水弄溼了。<br>兩個（　）裡，依照順序要填哪一組？",
+          "options": [
+            "被、把",
+            "把、被",
+            "把、把"
+          ],
+          "answer": "把、被",
+          "explain": "打開雨傘的是阿寶，所以用「<b>把</b>」雨傘打開。<br>褲子是受到雨水的動作，所以用「<b>被</b>」雨水弄溼。",
+          "say": "下雨了，阿寶趕快，什麼，雨傘打開，可是褲子還是，什麼，雨水弄溼了。兩個空格，依照順序要填哪一組？",
+          "visual": "<div style=\"font-size:48px\">☔👖</div>"
+        },
+        {
+          "text": "哪一句話用得<b>對</b>？",
+          "options": [
+            "小安被功課寫完了。",
+            "地圖把小安畫好了。",
+            "黑板被老師擦乾淨了。"
+          ],
+          "answer": "黑板被老師擦乾淨了。",
+          "explain": "擦黑板的是老師，黑板受到動作，所以「黑板<b>被</b>老師擦乾淨了」是對的。<br>另外兩句要改成「小安<b>把</b>功課寫完了」「地圖<b>被</b>小安畫好了」。",
+          "say": "哪一句話用得對？"
+        },
+        {
+          "text": "讀一讀短文：<br>鑰匙為什麼不在花盆下面？",
+          "options": [
+            "被妹妹拿走了",
+            "被小貓咬走了",
+            "小安忘了放"
+          ],
+          "answer": "被小貓咬走了",
+          "explain": "短文最後說「鑰匙<b>被小貓咬走了</b>」。<br>「被」的後面是小貓，所以咬走鑰匙的是小貓，不是妹妹。",
+          "say": "小安和妹妹玩尋寶遊戲。小安把鑰匙放在花盆下面，請妹妹去找。妹妹把花盆搬開，下面什麼也沒有！原來，鑰匙被小貓咬走了，正躺在小貓的床上呢。鑰匙為什麼不在花盆下面？",
+          "visual": "<div class=\"passage\">小安和妹妹玩尋寶遊戲。小安把鑰匙放在花盆下面，請妹妹去找。妹妹把花盆搬開，下面什麼也沒有！原來，鑰匙被小貓咬走了，正躺在小貓的床上呢。</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Treasure hunt 尋寶遊戲",
+      "record": false,
+      "battle": {
+        "theme": "onigashima",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "鵺",
+          "icon": "svg:nue"
+        }
+      },
+      "items": [
+        {
+          "q": "Where do you want to look for treasure?",
+          "zh": "你想去哪裡找寶藏？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🏖️ 海灘",
+                  "en": "I want to look on the beach.",
+                  "zh": "我想去海灘上找。"
+                },
+                {
+                  "pick": "🌳 森林",
+                  "en": "I want to look in the forest.",
+                  "zh": "我想去森林裡找。"
+                },
+                {
+                  "pick": "🏡 花園",
+                  "en": "I want to look in the garden.",
+                  "zh": "我想去花園裡找。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you want to find in the treasure box?",
+          "zh": "你想在寶箱裡找到什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🪙 金幣",
+                  "en": "I want to find gold coins.",
+                  "zh": "我想找到金幣。"
+                },
+                {
+                  "pick": "🤖 機器人",
+                  "en": "I want to find a toy robot.",
+                  "zh": "我想找到一個玩具機器人。"
+                },
+                {
+                  "pick": "🍬 糖果",
+                  "en": "I want to find some candy.",
+                  "zh": "我想找到一些糖果。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I want to find gold coins.",
+          "zh": "我想找到金幣。",
+          "emoji": "🪙"
+        },
+        {
+          "en": "Go straight and turn left at the big tree.",
+          "zh": "直走，在大樹那裡左轉。",
+          "emoji": "🌳⬅️"
+        }
+      ],
+      "words": [
+        {
+          "en": "map",
+          "zh": "地圖",
+          "emoji": "🗺️"
+        },
+        {
+          "en": "treasure",
+          "zh": "寶藏",
+          "emoji": "💎"
+        },
+        {
+          "en": "key",
+          "zh": "鑰匙",
+          "emoji": "🔑"
+        },
+        {
+          "en": "beach",
+          "zh": "海灘",
+          "emoji": "🏖️"
+        },
+        {
+          "en": "left",
+          "zh": "左邊",
+          "emoji": "⬅️"
+        },
+        {
+          "en": "right",
+          "zh": "右邊",
+          "emoji": "➡️"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「treasure」是什麼意思？",
+          "options": [
+            "地圖",
+            "寶藏",
+            "鑰匙",
+            "海灘"
+          ],
+          "answer": "寶藏",
+          "explain": "<b>treasure</b> 是寶藏，藏起來的珍貴東西。<br>地圖是 map，鑰匙是 key，海灘是 beach。",
+          "say": "treasure",
+          "lang": "en"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Turn left at the bridge.",
+            "Turn right at the beach.",
+            "Turn right at the bridge."
+          ],
+          "answer": "Turn right at the bridge.",
+          "explain": "你聽到的是 Turn <b>right</b> at the <b>bridge</b>.（在橋那裡右轉。）<br>left 是左邊，beach 是海灘，要仔細聽喔！",
+          "say": "Turn right at the bridge.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "看圖，選出正確的字：<br>The key is ___ the box and the chair.",
+          "options": [
+            "between",
+            "under",
+            "on"
+          ],
+          "answer": "between",
+          "explain": "鑰匙在箱子和椅子的<b>中間</b>，用 <b>between</b> … and …（在……和……之間）。<br>under 是「在下面」，on 是「在上面」。",
+          "say": "The key is, blank, the box and the chair.",
+          "lang": "en",
+          "visual": "<div style=\"font-size:52px\">📦 🔑 🪑</div>"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "How can I get to the old tree?",
+            "How I can get to the old tree?",
+            "How can get I to the old tree?"
+          ],
+          "answer": "How can I get to the old tree?",
+          "explain": "問路的時候，<b>can</b> 要搬到 I 的前面：How <b>can I</b> get to …?<br>意思是「我要怎麼走到那棵老樹？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，紅色的盒子在哪裡？",
+          "options": [
+            "on the bridge",
+            "behind the tree",
+            "under the tree"
+          ],
+          "answer": "behind the tree",
+          "explain": "短文裡說 There is a red box <b>behind the tree</b>.（樹的後面有一個紅色盒子。）<br>behind 是「在後面」，under 是「在下面」。Lily 在橋那裡右轉，但盒子不在橋上。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Lily has a treasure map. She goes straight and turns right at the bridge. Then she sees an old tree. There is a red box behind the tree. She opens it and finds a gold key.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "看地圖：走幾格、哪條路比較近",
+      "battle": {
+        "theme": "river",
+        "ally": "akaba",
+        "foe": {
+          "name": "大蝦蟆",
+          "icon": "svg:gama"
+        }
+      },
+      "questions": [
+        {
+          "text": "走到旁邊的格子，算走 1 格。<br>小狗<b>往右走 3 格，再往上走 2 格</b>，會走到哪裡？",
+          "options": [
+            "🔑 鑰匙",
+            "💎 寶石",
+            "🍎 蘋果"
+          ],
+          "answer": "💎 寶石",
+          "explain": "從小狗<b>旁邊</b>的格子開始數：往右 1、2、3，再往上 1、2，就走到<b>寶石</b>。<br>小狗站的那一格不能算 1 喔！",
+          "visual": "<svg viewBox=\"-2 -2 224 180\" width=\"224\" height=\"180\"><rect x=\"0\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"132\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"132\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"132\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"132\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"132\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><text x=\"22\" y=\"164\" font-size=\"27\" text-anchor=\"middle\">🐶</text><text x=\"154\" y=\"76\" font-size=\"27\" text-anchor=\"middle\">💎</text><text x=\"110\" y=\"32\" font-size=\"27\" text-anchor=\"middle\">🔑</text><text x=\"110\" y=\"120\" font-size=\"27\" text-anchor=\"middle\">🍎</text></svg>"
+        },
+        {
+          "text": "走到旁邊的格子，算走 1 格。<br>小貓要怎麼走，才會走到寶箱？",
+          "options": [
+            "往左走 4 格，再往下走 1 格",
+            "往右走 4 格，再往下走 1 格",
+            "往左走 1 格，再往下走 4 格"
+          ],
+          "answer": "往左走 4 格，再往下走 1 格",
+          "explain": "寶箱在小貓的<b>左下方</b>。<br>從小貓旁邊的格子開始數：往左 1、2、3、4，再往下 1 格，就到了。",
+          "visual": "<svg viewBox=\"-2 -2 224 136\" width=\"224\" height=\"136\"><rect x=\"0\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><text x=\"198\" y=\"32\" font-size=\"27\" text-anchor=\"middle\">🐱</text><text x=\"22\" y=\"76\" font-size=\"27\" text-anchor=\"middle\">🎁</text></svg>"
+        },
+        {
+          "text": "從大門經過小橋，再走到大樹。<br>一共要走幾公尺？",
+          "options": [
+            "73 公尺",
+            "13 公尺",
+            "83 公尺"
+          ],
+          "answer": "83 公尺",
+          "explain": "兩段路接在一起，用加法。<br>35 + 48 = <b>83</b>。個位 5 + 8 = 13，要進位。<br>73 是忘了進位；13 是用減的。",
+          "visual": "<svg viewBox=\"0 0 340 86\" width=\"340\" height=\"86\"><line x1=\"40\" y1=\"45\" x2=\"170\" y2=\"45\" stroke=\"#b9770e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"170\" y1=\"45\" x2=\"300\" y2=\"45\" stroke=\"#b9770e\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"40\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">🚪</text><text x=\"40\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">大門</text><text x=\"105\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#333\">35 公尺</text><text x=\"170\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">🌉</text><text x=\"170\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">小橋</text><text x=\"235\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#333\">48 公尺</text><text x=\"300\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">🌳</text><text x=\"300\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">大樹</text></svg>"
+        },
+        {
+          "text": "從小屋到寶箱有兩條路。<br>哪一條路比較近？",
+          "options": [
+            "紅色的路",
+            "藍色的路",
+            "一樣遠"
+          ],
+          "answer": "藍色的路",
+          "explain": "紅色的路有兩段：26 + 37 = 63 公尺。<br>藍色的路是 58 公尺。<br>58 比 63 小，所以<b>藍色的路</b>比較近。",
+          "visual": "<svg viewBox=\"0 0 300 150\" width=\"300\" height=\"150\"><line x1=\"40\" y1=\"100\" x2=\"150\" y2=\"30\" stroke=\"#e74c3c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"30\" x2=\"260\" y2=\"100\" stroke=\"#e74c3c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"100\" x2=\"260\" y2=\"100\" stroke=\"#3498db\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"32\" y=\"110\" font-size=\"32\" text-anchor=\"middle\" fill=\"#333\">🏠</text><text x=\"268\" y=\"110\" font-size=\"32\" text-anchor=\"middle\" fill=\"#333\">🎁</text><text x=\"66\" y=\"52\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">26 公尺</text><text x=\"236\" y=\"52\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">37 公尺</text><text x=\"150\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">58 公尺</text></svg>"
+        },
+        {
+          "text": "小安從家裡走到公園，再從公園走到圖書館。<br>一共走了幾公尺？",
+          "options": [
+            "365 公尺",
+            "115 公尺",
+            "265 公尺"
+          ],
+          "answer": "365 公尺",
+          "explain": "兩段路合起來，用加法。<br>125 + 240 = <b>365</b>。<br>115 是用減的；265 是百位少加了 1。",
+          "visual": "<svg viewBox=\"0 0 340 86\" width=\"340\" height=\"86\"><line x1=\"40\" y1=\"45\" x2=\"170\" y2=\"45\" stroke=\"#b9770e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"170\" y1=\"45\" x2=\"300\" y2=\"45\" stroke=\"#b9770e\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"40\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">🏠</text><text x=\"40\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">家</text><text x=\"105\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#333\">125 公尺</text><text x=\"170\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">🛝</text><text x=\"170\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">公園</text><text x=\"235\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#333\">240 公尺</text><text x=\"300\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#333\">📚</text><text x=\"300\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#333\">圖書館</text></svg>"
+        },
+        {
+          "text": "小米家到學校的路長 320 公尺。<br>小米從家裡出發，已經走了 150 公尺。<br>還要再走幾公尺才到學校？",
+          "options": [
+            "230 公尺",
+            "170 公尺",
+            "470 公尺"
+          ],
+          "answer": "170 公尺",
+          "explain": "全部的路減掉走過的路，就是剩下的路。<br>320 − 150 = <b>170</b>。<br>十位 2 減 5 不夠減，要向百位借 1。<br>230 是用 5 去減 2 了；470 是用加的。",
+          "visual": "<div style=\"font-size:48px\">🏠🚶🏫</div>"
+        },
+        {
+          "text": "這張地圖上，走 1 格就是走 5 公尺。<br>小狗往右走 4 格，再往上走 2 格，就會走到骨頭。<br>小狗一共走了幾公尺？<br><span style=\"color:#e67e22\">💡 提示：先算一共走了幾格（加法），再算是幾個 5 公尺（乘法）。</span>",
+          "options": [
+            "20 公尺",
+            "11 公尺",
+            "30 公尺"
+          ],
+          "answer": "30 公尺",
+          "explain": "先算格數：4 + 2 = 6 格。<br>每格 5 公尺，有 6 格，就是 6 個 5：5 × 6 = <b>30</b>，口訣「五六三十」。<br>20 是只算了往右的 4 格；11 是把 5 和 6 加起來。",
+          "visual": "<svg viewBox=\"-2 -2 224 136\" width=\"224\" height=\"136\"><rect x=\"0\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"0\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"44\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"0\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"44\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"88\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"132\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><rect x=\"176\" y=\"88\" width=\"44\" height=\"44\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><text x=\"22\" y=\"120\" font-size=\"27\" text-anchor=\"middle\">🐶</text><text x=\"198\" y=\"32\" font-size=\"27\" text-anchor=\"middle\">🦴</text></svg>"
+        },
+        {
+          "text": "去藏寶洞有兩條路。<br>甲路線有 3 段，每段都是 8 公尺。<br>乙路線有 2 段，一段 15 公尺，一段 14 公尺。<br>哪一條比較近？近幾公尺？<br><span style=\"color:#e67e22\">💡 提示：先分別算出兩條路線有多長（甲用乘法、乙用加法），再比一比、相減。</span>",
+          "options": [
+            "乙路線近 5 公尺",
+            "甲路線近 5 公尺",
+            "甲路線近 6 公尺"
+          ],
+          "answer": "甲路線近 5 公尺",
+          "explain": "甲：8 × 3 = 24 公尺，口訣「八三二十四」。<br>乙：15 + 14 = 29 公尺。<br>29 − 24 = 5，24 比較小，所以<b>甲路線近 5 公尺</b>。",
+          "visual": "<div style=\"font-size:48px\">🗺️💎</div>"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
