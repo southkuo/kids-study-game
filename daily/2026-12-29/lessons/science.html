@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火箭怎麼飛上天？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.sky { width: 100%; max-width: 560px; border-radius: 18px; }
+.tall { width: 100%; max-width: 380px; border-radius: 18px; }
+.mv { transition: transform 1.6s cubic-bezier(.5,0,.6,1); }
+.flame { transform-box: fill-box; transform-origin: 50% 0; animation: flick .18s linear infinite alternate; }
+@keyframes flick { from { transform: scaleY(.86); } to { transform: scaleY(1.06); } }
+.puff { animation: puff 1s ease-out infinite; }
+@keyframes puff { from { opacity: 1; } to { opacity: 0; transform: translateX(-60px); } }
+.shake { animation: shake .12s linear infinite alternate; }
+@keyframes shake { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.ends { display: flex; justify-content: space-between; width: 100%; max-width: 480px; font-size: 20px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="火箭又高又重，為什麼可以飛上天呢？按下按鈕，倒數發射！">
+    <h1>🚀 火箭要發射了！</h1>
+    <div class="stage col">
+      <svg class="tall" viewBox="0 0 380 300" id="s0"></svg>
+      <button class="go" id="b0">🔴 倒數發射</button>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="先玩氣球火箭！拉一拉，把氣球吹大。再按放手，看看氣往哪邊跑，氣球往哪邊跑？">
+    <h1>🎈 氣球火箭</h1>
+    <div class="stage col">
+      <svg class="sky" viewBox="0 0 560 200" id="s1"></svg>
+      <input type="range" id="air" min="1" max="3" step="1" value="1" aria-label="吹多少氣">
+      <div class="ends"><span>吹一點</span><span>吹飽飽</span></div>
+      <button class="go" id="b1">✋ 放手！</button>
+    </div>
+    <p class="exp" id="e1"></p>
+    <p class="small">在家玩的時候，請大人幫忙吹氣球、綁繩子。</p>
+  </section>
+
+  <section class="step" data-auto="火箭和氣球很像！燃料燒起來，熱熱的氣往下噴，火箭就被往上推。試試看，要噴多大力才飛得起來？">
+    <h1>🔥 往下噴，往上飛</h1>
+    <div class="stage col">
+      <svg class="tall" viewBox="0 0 380 300" id="s2"></svg>
+      <div class="btns" id="pw"><button class="go w sm">💨 噴一點點</button><button class="go w sm">🔥 用力噴</button></div>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="很多火箭是一節一節接起來的。燒完的那一節，就會丟掉。按按看！">
+    <h1>🧩 一節一節丟掉</h1>
+    <div class="stage col">
+      <svg class="tall" viewBox="0 0 380 320" id="s3"></svg>
+      <button class="go" id="b3"></button>
+    </div>
+    <p class="exp" id="e3"></p>
+    <p class="small">有些火箭的第一節會自己飛回來，下次再用！</p>
+  </section>
+
+  <section class="step" data-auto="太空裡幾乎沒有空氣。飛機、直升機和火箭，誰可以飛到太空去？點點看！">
+    <h1>🌌 誰能飛到太空？</h1>
+    <div class="stage col">
+      <svg class="tall" viewBox="0 0 380 300" id="s4"></svg>
+      <div class="btns" id="vh"><button class="go w sm">✈️ 飛機</button><button class="go w sm">🚁 直升機</button><button class="go w sm">🚀 火箭</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，氣球的氣往左邊噴，氣球會往哪邊跑？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 氣球的氣往<b class="k">左邊</b>噴，<br>氣球會往哪邊跑？</p>
+      <div class="quiz" data-why="氣往左邊噴，氣球就被往右邊推，方向相反。">
+        <button>⬅️ 左邊</button>
+        <button data-right>➡️ 右邊</button>
+        <button>不會動</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 太空幾乎沒有空氣，<br>火箭為什麼還能飛？</p>
+      <p class="center"><button class="say" data-say="太空幾乎沒有空氣，火箭為什麼還能飛？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="火箭自己帶了燃料和氧氣，往後噴氣，就能把自己往前推。">
+        <button>因為太空的風很大</button>
+        <button>因為火箭會拍翅膀</button>
+        <button data-right>因為火箭會往後噴氣</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+function em(x, y, s, t) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle">' + t + '</text>'; }
+function txt(x, y, s, t, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" font-weight="900" text-anchor="middle" fill="' + (c || '#2b2112') + '">' + t + '</text>'; }
+/* 火箭：底部中心在 (0,0)，高 130；fire 是火焰長度 */
+function rocket(fire) {
+  return (fire ? '<path class="flame" d="M-15 -2Q0 ' + fire * 2 + ' 15 -2Z" fill="#ff8a1f"/><path class="flame" d="M-8 -2Q0 ' + fire + ' 8 -2Z" fill="#ffe16b"/>' : '') +
+    '<path d="M-22 -44L-42 0H-20ZM22 -44L42 0H20Z" fill="#e5533d"/><path d="M0 -130Q28 -92 22 0H-22Q-28 -92 0 -130Z" fill="#f7f9fc" stroke="#8ea3ba" stroke-width="3"/><path d="M0 -130Q15 -110 21 -86H-21Q-15 -110 0 -130Z" fill="#e5533d"/><circle cy="-62" r="11" fill="#6ec1f0" stroke="#4b6c8f" stroke-width="4"/>';
+}
+function stars(w, h, n) { var s = '', i; for (i = 0; i < n; i++) s += '<circle cx="' + (i * 97 + 31) % w + '" cy="' + (i * 53 + 17) % h + '" r="' + (i % 3 + 1.5) + '" fill="#fff"/>'; return s; }
+var GROUND = '<rect width="380" height="300" fill="#bfe5ff"/><path d="M0 252Q190 236 380 252V300H0Z" fill="#8ccf7e"/><rect x="130" y="246" width="120" height="14" rx="4" fill="#78909c"/>', tms = [];
+function later(f, t) { tms.push(setTimeout(f, t)); }
+function stop() { tms.forEach(clearTimeout); tms = []; }
+/* 第 1 頁 */
+function pad(fire) { $('s0').innerHTML = GROUND + '<g transform="translate(190 246)"><g class="mv" id="r0">' + rocket(fire) + '</g></g><g id="n0"></g>'; }
+$('b0').onclick = function () {
+  stop(); pad(0); $('b0').disabled = true; $('e0').textContent = '準備……';
+  [3, 2, 1].forEach(function (n, k) { later(function () { $('n0').innerHTML = txt(70, 110, 84, n, '#d63a14'); say(String(n)); }, k * 1000); });
+  later(function () { pad(44); void $('r0').getBoundingClientRect(); $('r0').style.transform = 'translateY(-330px)'; $('e0').innerHTML = '發射！你有沒有看到，<br>火和氣往<b>哪一邊</b>噴？'; say('發射！你有沒有看到，火和氣往哪一邊噴？'); }, 3000);
+  later(function () { $('b0').disabled = false; }, 4800);
+};
+/* 第 2 頁：開口在左邊，氣往左噴、氣球往右跑 */
+function balloon(go) {
+  var a = +$('air').value, r = 24 + a * 11;
+  $('s1').innerHTML = '<rect width="560" height="200" fill="#e9f6fd"/><path d="M0 46H560" stroke="#8d6e63" stroke-width="4"/><g class="mv" id="bl"><g transform="translate(90 0)"><rect x="-26" y="39" width="52" height="14" rx="4" fill="#ffd54f"/><g id="ba" class="mv"><path d="M' + -(r + 16) + ' 100l18 -12v24Z" fill="#c62828"/><ellipse cy="100" rx="' + (r + 8) + '" ry="' + r * .82 + '" fill="#ef5350"/><ellipse cx="' + r * .3 + '" cy="' + (100 - r * .36) + '" rx="' + r * .28 + '" ry="' + r * .14 + '" fill="#fff" opacity=".6"/></g><g id="pf"></g></g></g>';
+  $('ba').style.transformOrigin = '0px 60px';
+}
+$('air').oninput = function () { stop(); $('b1').disabled = false; balloon(); $('e1').innerHTML = '吹好了，按「放手」！'; };
+$('b1').onclick = function () {
+  var a = +$('air').value; stop(); balloon(); $('b1').disabled = true;
+  $('pf').innerHTML = '<g class="puff">' + em(-70, 112, 34, '💨') + '</g>';
+  void $('bl').getBoundingClientRect(); $('bl').style.transform = 'translateX(' + [0, 110, 230, 360][a] + 'px)'; $('ba').style.transform = 'scale(.45)';
+  $('e1').innerHTML = '氣往<b>左</b>噴，氣球往<b>右</b>跑！' + ['', '<br>氣少少的，跑一點點。', '<br>氣多一點，跑遠一點。', '<br>氣很多，跑得最遠！'][a]; say($('e1').textContent);
+  later(function () { $('pf').innerHTML = ''; $('b1').disabled = false; }, 1700);
+};
+/* 第 3 頁 */
+function arrow(x, y, up, c, t) { return '<path d="M' + x + ' ' + y + 'l' + (up ? '-22 30h13v44h18v-44h13Z' : '-22 -30h13v-44h18v44h13Z') + '" fill="' + c + '"/>' + txt(x, up ? y + 102 : y - 84, 24, t, c); }
+function power(i) {
+  $('s2').innerHTML = GROUND + '<g transform="translate(190 246)"><g class="mv" id="r2"><g class="' + (i === 0 ? 'shake' : '') + '">' + rocket([14, 46][i]) + '</g></g></g>' + (i === 1 ? arrow(66, 70, true, '#1565c0', '火箭往上') + arrow(314, 200, false, '#d84315', '氣往下噴') : '');
+  if (i === 1) { void $('r2').getBoundingClientRect(); $('r2').style.transform = 'translateY(-96px)'; }
+  $('e2').innerHTML = i == null ? '👆 選一個，看看火箭飛不飛得起來' : i ? '氣用力<b>往下</b>噴，火箭就被<b>往上</b>推。<br>飛起來了！' : '火箭太重了，推的力氣<b>不夠大</b>，<br>飛不起來。'; if (i != null) say($('e2').textContent);
+}
+each('pw', function (b, i) { b.onclick = function () { only('pw', b); power(i); }; });
+/* 第 4 頁：三節火箭 */
+var st;
+function part(i) { return ['<path d="M-24 0L-46 40V54H-24ZM24 0L46 40V54H24Z" fill="#e5533d"/><rect x="-25" y="-40" width="50" height="94" fill="#f7f9fc" stroke="#8ea3ba" stroke-width="3"/>' + txt(0, 18, 26, '1'), '<rect x="-25" y="-106" width="50" height="66" fill="#d8e9f7" stroke="#8ea3ba" stroke-width="3"/>' + txt(0, -64, 26, '2'), '<path d="M0 -172Q26 -146 25 -106H-25Q-26 -146 0 -172Z" fill="#ffd166" stroke="#b58a25" stroke-width="3"/><circle cy="-128" r="9" fill="#6ec1f0" stroke="#4b6c8f" stroke-width="3"/>'][i]; }
+function stage3(talk) {
+  var end = [54, -40, -106][st], drop = st ? st - 1 : -1, s = '<rect width="380" height="320" fill="' + ['#8ecbf2', '#3a62a8', '#14204a'][st] + '"/>' + (st ? stars(380, 320, st * 16) : '');
+  s += '<g transform="translate(190 210)">' + (drop < 0 ? '' : '<g class="mv" id="dp">' + part(drop) + '</g>');
+  s += '<g class="mv" id="up">' + (st < 2 ? '<g transform="translate(0 ' + (end + 2) + ')"><path class="flame" d="M-15 0Q0 80 15 0Z" fill="#ff8a1f"/><path class="flame" d="M-8 0Q0 44 8 0Z" fill="#ffe16b"/></g>' : '');
+  for (var i = st; i < 3; i++) s += part(i);
+  $('s3').innerHTML = s + '</g></g>';
+  if (drop >= 0) { void $('dp').getBoundingClientRect(); $('dp').style.transform = 'translate(-90px, 260px) rotate(-50deg)'; $('up').style.transform = 'translateY(' + [0, 10, 40][st] + 'px)'; }
+  $('b3').textContent = ['✂️ 第 1 節燒完了，丟掉', '✂️ 第 2 節燒完了，丟掉', '🔁 再看一次'][st];
+  $('e3').innerHTML = ['第 1 節先噴火，把火箭<b>推離地面</b>。', '第 1 節丟掉了，換第 2 節噴火。<br>火箭變<b>輕</b>，飛得更<b>快</b>！', '🎉 太空船到太空了！<br>丟掉用完的，才不會背著太重的東西。'][st];
+  if (talk) say($('e3').textContent.replace('🎉 ', ''));
+}
+$('b3').onclick = function () { st = (st + 1) % 3; stage3(true); };
+/* 第 5 頁 */
+var VH = [['✈️', '飛機的翅膀要靠<b>空氣</b>托著。<br>太空幾乎沒有空氣，飛機上不去。'], ['🚁', '直升機的葉片要轉動<b>空氣</b>才能飛。<br>太空幾乎沒有空氣，它也上不去。'], ['', '🎉 火箭自己帶<b>燃料和氧氣</b>，<br>靠噴氣推自己，沒有空氣也能飛！']];
+function sky(i) {
+  $('s4').innerHTML = '<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a40"/><stop offset=".36" stop-color="#1f3777"/><stop offset=".5" stop-color="#7dbdf0"/><stop offset="1" stop-color="#cfeaff"/></linearGradient></defs><rect width="380" height="300" fill="url(#g4)"/>' + stars(380, 96, 18) + txt(56, 40, 24, '太空', '#fff') + txt(56, 212, 24, '天空', '#0d47a1') + '<path d="M0 264Q190 250 380 264V300H0Z" fill="#8ccf7e"/>' +
+    (i == null ? '' : '<g transform="translate(210 262)"><g class="mv" id="v4">' + (i === 2 ? '<g transform="scale(.6)">' + rocket(40) + '</g>' : em(0, 0, 62, VH[i][0])) + '</g></g>');
+  if (i != null) { void $('v4').getBoundingClientRect(); $('v4').style.transform = 'translateY(' + -[88, 56, 168][i] + 'px)'; }
+  $('e4').innerHTML = i == null ? '👆 選一個，看它飛多高' : VH[i][1]; if (i != null) say($('e4').textContent.replace('🎉 ', ''));
+}
+each('vh', function (b, i) { b.onclick = function () { only('vh', b); sky(i); }; });
+window.onStep = function (i) {
+  stop();
+  if (i === 0) { pad(0); $('b0').disabled = false; $('e0').textContent = '👆 按紅色按鈕，看仔細喔！'; }
+  if (i === 1) { $('air').value = 1; $('b1').disabled = false; balloon(); $('e1').textContent = '👆 先拉一拉，把氣球吹大'; }
+  if (i === 2) { only('pw'); power(); }
+  if (i === 3) { st = 0; stage3(); }
+  if (i === 4) { only('vh'); sky(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

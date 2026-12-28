@@ -392,5 +392,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "讀短文小偵探：小樂的紙火箭",
+      "summary": "讀一篇小短文，練習找線索、從動作猜心情、排先後順序，還有幫短文取題目。",
+      "file": "daily/2026-12-29/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Fly to Space! 飛向太空",
+      "summary": "學 rocket、planet、astronaut 等單字，說說想看什麼，再練習 see／saw 和 How far 問句。",
+      "file": "daily/2026-12-29/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "正方體和長方體：面、邊、頂點",
+      "summary": "轉一轉立體積木，數出 6 個面、8 個頂點、12 條邊，再比比正方體和長方體哪裡不一樣。",
+      "file": "daily/2026-12-29/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "火箭怎麼飛上天？",
+      "summary": "玩氣球火箭，發現氣往下噴、火箭往上飛，再看看為什麼火箭能飛到太空。",
+      "file": "daily/2026-12-29/lessons/science.html"
+    }
+  ]
 }
