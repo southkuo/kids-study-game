@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-29",
+  "theme": "飛向太空",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "短文閱讀：小安看月亮",
+      "battle": {
+        "theme": "shrine",
+        "ally": "akaba",
+        "foe": {
+          "name": "大天狗",
+          "icon": "svg:tengu"
+        }
+      },
+      "questions": [
+        {
+          "text": "誰和小安一起去看月亮？",
+          "options": [
+            "爺爺",
+            "爸爸",
+            "哥哥"
+          ],
+          "answer": "爸爸",
+          "explain": "短文說「小安和<b>爸爸</b>到公園看月亮」。<br>找「誰」，就去找一起做這件事的人。",
+          "say": "今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」。問題：誰和小安一起去看月亮？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "他們在哪裡看月亮？",
+          "options": [
+            "公園",
+            "海邊",
+            "學校"
+          ],
+          "answer": "公園",
+          "explain": "短文說「小安和爸爸到<b>公園</b>看月亮」。<br>「到」的後面，就是他們去的地方。",
+          "say": "他們在哪裡看月亮？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "小安用什麼東西看月亮？",
+          "options": [
+            "放大鏡",
+            "手電筒",
+            "望遠鏡"
+          ],
+          "answer": "望遠鏡",
+          "explain": "短文說「小安用<b>望遠鏡</b>一看」。<br>望遠鏡可以把很遠的東西看清楚；放大鏡是用來看很近、很小的東西。",
+          "say": "小安用什麼東西看月亮？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "爸爸說，月亮上的坑洞是怎麼來的？",
+          "options": [
+            "太空裡的石頭撞出來的",
+            "下大雨沖出來的",
+            "太空人挖出來的"
+          ],
+          "answer": "太空裡的石頭撞出來的",
+          "explain": "爸爸說：「那是很久以前，<b>太空裡的石頭撞出來的</b>。」<br>「那」指的就是前一句說的坑洞。",
+          "say": "爸爸說，月亮上的坑洞是怎麼來的？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "小安看到坑洞，「叫了起來」。<br>他心裡覺得怎麼樣？",
+          "options": [
+            "很想睡覺",
+            "很驚訝",
+            "很難過"
+          ],
+          "answer": "很驚訝",
+          "explain": "小安第一次看清楚月亮上有好多坑洞，沒想到會這樣，所以<b>很驚訝</b>，忍不住叫了起來。<br>後來他還說想去月亮上走一走，可見他不難過，也不想睡。",
+          "say": "小安看到坑洞，叫了起來。他心裡覺得怎麼樣？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "小安長大以後想當太空人，他想做什麼？",
+          "options": [
+            "去賣望遠鏡",
+            "去公園撿石頭",
+            "去月亮上走一走"
+          ],
+          "answer": "去月亮上走一走",
+          "explain": "小安說：「我要當太空人，<b>去月亮上走一走</b>！」<br>他想做的事，就寫在「當太空人」的後面。",
+          "say": "小安長大以後想當太空人，他想做什麼？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "短文裡的事情，哪一個順序是對的？",
+          "options": [
+            "到公園 → 看到坑洞 → 說想當太空人",
+            "看到坑洞 → 到公園 → 說想當太空人",
+            "說想當太空人 → 到公園 → 看到坑洞"
+          ],
+          "answer": "到公園 → 看到坑洞 → 說想當太空人",
+          "explain": "照短文從頭找：<br>① 先<b>到公園</b><br>② 用望遠鏡<b>看到坑洞</b><br>③ 最後<b>說想當太空人</b>。",
+          "say": "短文裡的事情，哪一個順序是對的？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        },
+        {
+          "text": "幫這篇短文取一個題目，哪一個最適合？",
+          "options": [
+            "爸爸的生日",
+            "和爸爸一起看月亮",
+            "公園裡的溜滑梯"
+          ],
+          "answer": "和爸爸一起看月亮",
+          "explain": "整篇短文都在說小安<b>和爸爸看月亮</b>的事。<br>短文沒有寫到生日，也沒有寫到溜滑梯。<br>好的題目，要說出整篇最重要的事。",
+          "say": "幫這篇短文取一個題目，哪一個最適合？",
+          "visual": "<div style=\"font-size:18px;line-height:1.7;text-align:left;background:#fff8e1;color:#333;border-radius:10px;padding:8px 12px\">📖 今天晚上沒有雲，小安和爸爸到公園看月亮。小安用望遠鏡一看，叫了起來：「月亮上面有好多圓圓的坑洞！」爸爸說：「那是很久以前，太空裡的石頭撞出來的。」小安說：「長大以後，我要當太空人，去月亮上走一走！」</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "立體形體：正方體和長方體（面、邊、頂點）",
+      "battle": {
+        "theme": "snowfield",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "青面獠牙鬼",
+          "icon": "svg:blue-oni"
+        }
+      },
+      "questions": [
+        {
+          "text": "下面哪一樣東西，形狀最像<b>正方體</b>？",
+          "options": [
+            "骰子",
+            "足球",
+            "罐頭"
+          ],
+          "answer": "骰子",
+          "explain": "<b>骰子</b>每一面都是正方形，而且一樣大，所以像正方體。<br>足球是圓圓的球；罐頭上下兩面是圓形，像圓柱。",
+          "say": "下面哪一樣東西，形狀最像正方體？",
+          "visual": "<div style=\"font-size:52px\">🎲 ⚽ 🥫</div>"
+        },
+        {
+          "text": "這是一個正方體的盒子。<br>它一共有幾個<b>面</b>？",
+          "options": [
+            "3 個",
+            "4 個",
+            "6 個"
+          ],
+          "answer": "6 個",
+          "explain": "上、下、前、後、左、右，一共 <b>6 個面</b>。<br>圖上只看得到 3 個面，另外 3 個面躲在後面和下面，也要數喔！",
+          "say": "這是一個正方體的盒子。它一共有幾個面？",
+          "visual": "<svg viewBox=\"0 0 168 168\" width=\"168\" height=\"168\"><polygon points=\"16,56 112,56 112,152 16,152\" fill=\"#fff3c4\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"16,56 56,16 152,16 112,56\" fill=\"#fffae5\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"112,56 152,16 152,112 112,152\" fill=\"#ffe08a\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+        },
+        {
+          "text": "看圖，這個長方體有幾個<b>頂點</b>？<br>（尖尖的角就是頂點，虛線是被擋住的邊）",
+          "options": [
+            "8 個",
+            "7 個",
+            "4 個"
+          ],
+          "answer": "8 個",
+          "explain": "上面有 4 個頂點，下面也有 4 個頂點，4 + 4 = <b>8 個</b>。<br>有 1 個頂點躲在後面（虛線碰在一起的地方），沒數到就會變成 7 個。",
+          "say": "看圖，這個長方體有幾個頂點？尖尖的角就是頂點，虛線是被擋住的邊。",
+          "visual": "<svg viewBox=\"0 0 222 152\" width=\"222\" height=\"152\"><polygon points=\"16,56 166,56 166,136 16,136\" fill=\"#cfe8ff\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"16,56 56,16 206,16 166,56\" fill=\"#e8f4ff\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"166,56 206,16 206,96 166,136\" fill=\"#a9d3fa\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"56\" y1=\"96\" x2=\"56\" y2=\"16\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"96\" x2=\"16\" y2=\"136\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"96\" x2=\"206\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/></svg>"
+        },
+        {
+          "text": "看圖，這個長方體有幾條<b>邊</b>？<br>（虛線是被擋住的邊，也要數）",
+          "options": [
+            "8 條",
+            "12 條",
+            "9 條"
+          ],
+          "answer": "12 條",
+          "explain": "上面 4 條、下面 4 條、直直站著的 4 條，就是 3 個 4：4 × 3 = <b>12 條</b>，口訣「四三十二」。<br>9 條是忘了數 3 條虛線；8 是頂點的數量。",
+          "say": "看圖，這個長方體有幾條邊？虛線是被擋住的邊，也要數。",
+          "visual": "<svg viewBox=\"0 0 222 152\" width=\"222\" height=\"152\"><polygon points=\"16,56 166,56 166,136 16,136\" fill=\"#cfe8ff\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"16,56 56,16 206,16 166,56\" fill=\"#e8f4ff\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"166,56 206,16 206,96 166,136\" fill=\"#a9d3fa\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"56\" y1=\"96\" x2=\"56\" y2=\"16\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"96\" x2=\"16\" y2=\"136\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"96\" x2=\"206\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/></svg>"
+        },
+        {
+          "text": "關於正方體，哪一句話是<b>對</b>的？",
+          "options": [
+            "正方體有 12 個頂點。",
+            "正方體的面都是三角形。",
+            "正方體的 6 個面都一樣大。"
+          ],
+          "answer": "正方體的 6 個面都一樣大。",
+          "explain": "正方體的 6 個面都是<b>一樣大的正方形</b>。<br>它有 8 個頂點、12 條邊，不要把頂點和邊記反了。",
+          "say": "關於正方體，哪一句話是對的？",
+          "visual": "<svg viewBox=\"0 0 168 168\" width=\"168\" height=\"168\"><polygon points=\"16,56 112,56 112,152 16,152\" fill=\"#fff3c4\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"16,56 56,16 152,16 112,56\" fill=\"#fffae5\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"112,56 152,16 152,112 112,152\" fill=\"#ffe08a\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"56\" y1=\"112\" x2=\"56\" y2=\"16\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"112\" x2=\"16\" y2=\"152\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"112\" x2=\"152\" y2=\"112\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/></svg>"
+        },
+        {
+          "text": "小米做太空積木。<br>1 個正方體積木，每個面都貼 1 張星星貼紙。<br>5 個積木分開貼，一共要幾張貼紙？",
+          "options": [
+            "11 張",
+            "30 張",
+            "20 張"
+          ],
+          "answer": "30 張",
+          "explain": "1 個正方體有 6 個面，要貼 6 張。<br>5 個積木就是 5 個 6：6 × 5 = <b>30</b>，口訣「六五三十」。<br>11 是把 6 和 5 加起來；20 是只算了 4 個面。",
+          "visual": "<div style=\"font-size:44px\">🧊🧊🧊🧊🧊 ⭐</div>"
+        },
+        {
+          "text": "阿寶用小棒當<b>邊</b>，用黏土球當<b>頂點</b>，做 1 個正方體。<br>他要準備多少材料？",
+          "options": [
+            "小棒 8 根、黏土球 12 顆",
+            "小棒 12 根、黏土球 8 顆",
+            "小棒 6 根、黏土球 8 顆"
+          ],
+          "answer": "小棒 12 根、黏土球 8 顆",
+          "explain": "正方體有 12 條邊，所以要 <b>12 根小棒</b>；有 8 個頂點，所以要 <b>8 顆黏土球</b>。<br>6 是面的數量，不是邊的數量。",
+          "say": "阿寶用小棒當邊，用黏土球當頂點，做一個正方體。他要準備多少材料？",
+          "visual": "<svg viewBox=\"0 0 168 168\" width=\"168\" height=\"168\"><polygon points=\"16,56 112,56 112,152 16,152\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"16,56 56,16 152,16 112,56\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"112,56 152,16 152,112 112,152\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"56\" y1=\"112\" x2=\"56\" y2=\"16\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"112\" x2=\"16\" y2=\"152\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"56\" y1=\"112\" x2=\"152\" y2=\"112\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/></svg>"
+        },
+        {
+          "text": "小樂有 30 根小棒。<br>做 1 個正方體要用 12 根，他做了 2 個。<br>還剩下幾根小棒？<br><span style=\"color:#e67e22\">💡 提示：先算 2 個正方體一共用了幾根（加法），再用 30 根去減。</span>",
+          "options": [
+            "18 根",
+            "14 根",
+            "6 根"
+          ],
+          "answer": "6 根",
+          "explain": "先算用掉的：12 + 12 = 24 根。<br>再算剩下的：30 − 24 = <b>6</b> 根。<br>18 是只減了 1 個正方體；14 是十位忘了退位。",
+          "say": "小樂有三十根小棒。做一個正方體要用十二根，他做了兩個。還剩下幾根小棒？",
+          "visual": "<div style=\"font-size:44px\">🥢🧊🧊</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Space 飛向太空",
+      "record": false,
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kuroga",
+        "foe": {
+          "name": "化狸",
+          "icon": "svg:tanuki"
+        }
+      },
+      "items": [
+        {
+          "q": "What do you want to see in space?",
+          "zh": "你想在太空看到什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🌙 月亮",
+                  "en": "I want to see the moon up close.",
+                  "zh": "我想很近的看月亮。"
+                },
+                {
+                  "pick": "🌍 地球",
+                  "en": "I want to see the Earth from space.",
+                  "zh": "我想從太空看地球。"
+                },
+                {
+                  "pick": "🪐 行星",
+                  "en": "I want to see a big planet.",
+                  "zh": "我想看一顆很大的行星。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Do you want to ride in a rocket?",
+          "zh": "你想坐火箭嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🚀 想",
+                  "en": "Yes, I want to fly to the moon.",
+                  "zh": "想，我想飛到月亮上。"
+                },
+                {
+                  "pick": "🏠 不想",
+                  "en": "No, I want to stay at home.",
+                  "zh": "不想，我想待在家裡。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "Look at the moon!",
+          "zh": "你看月亮！",
+          "emoji": "🌙"
+        },
+        {
+          "en": "I want to see the Earth from space.",
+          "zh": "我想從太空看地球。",
+          "emoji": "🌍🚀"
+        }
+      ],
+      "words": [
+        {
+          "en": "rocket",
+          "zh": "火箭",
+          "emoji": "🚀"
+        },
+        {
+          "en": "moon",
+          "zh": "月亮",
+          "emoji": "🌙"
+        },
+        {
+          "en": "star",
+          "zh": "星星",
+          "emoji": "⭐"
+        },
+        {
+          "en": "Earth",
+          "zh": "地球",
+          "emoji": "🌍"
+        },
+        {
+          "en": "planet",
+          "zh": "行星",
+          "emoji": "🪐"
+        },
+        {
+          "en": "astronaut",
+          "zh": "太空人",
+          "emoji": "🧑‍🚀"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "robot",
+            "rocket",
+            "pocket",
+            "rock"
+          ],
+          "answer": "rocket",
+          "explain": "圖上是火箭，英文是 <b>rocket</b>。<br>robot 是機器人，pocket 是口袋，rock 是石頭，長得很像，要看清楚喔！",
+          "lang": "en",
+          "say": "What is this?",
+          "visual": "<div style=\"font-size:64px\">🚀</div>"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The moon is big and white tonight.",
+            "The moon is big and bright tonight.",
+            "The room is big and bright tonight."
+          ],
+          "answer": "The moon is big and bright tonight.",
+          "explain": "你聽到的是 The <b>moon</b> is big and <b>bright</b> tonight.（今晚的月亮又大又亮。）<br>white 是白色的，room 是房間，聲音很像，要仔細聽喔！",
+          "say": "The moon is big and bright tonight.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>I ___ a bright star last night.",
+          "options": [
+            "see",
+            "seeing",
+            "saw"
+          ],
+          "answer": "saw",
+          "explain": "last night 是「昨天晚上」，已經過去了，所以要用過去式。<br>see 的過去式是 <b>saw</b>。<br>整句是「我昨天晚上看到一顆很亮的星星。」",
+          "say": "I, blank, a bright star last night.",
+          "lang": "en",
+          "visual": "<div style=\"font-size:52px\">🌃⭐</div>"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "How far is the moon from here?",
+            "How far the moon is from here?",
+            "How is far the moon from here?"
+          ],
+          "answer": "How far is the moon from here?",
+          "explain": "問「多遠」用 <b>How far</b>，這兩個字要放在一起，後面接 <b>is</b>，再接 the moon。<br>意思是「月亮離這裡有多遠？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Mia 長大以後想當什麼？",
+          "options": [
+            "a teacher",
+            "a pilot",
+            "an astronaut"
+          ],
+          "answer": "an astronaut",
+          "explain": "短文最後說 She wants to be <b>an astronaut</b> when she grows up.（她長大以後想當太空人。）<br>teacher 是老師，短文裡當老師的是她媽媽；pilot 是開飛機的人，短文沒有寫到。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Mia loves the stars and planets. Her mom is a teacher, and they read books about space together. Mia has a toy rocket in her room. She wants to be an astronaut when she grows up.</div>"
+        }
+      ]
+    }
+  }
+}
