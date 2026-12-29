@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-30",
+  "theme": "披薩小廚房",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "比喻句：好像……、像……一樣",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "鐵鼠",
+          "icon": "svg:tesso"
+        }
+      },
+      "questions": [
+        {
+          "text": "「弟弟的臉紅紅的，像一顆蘋果。」<br>這句話把弟弟的臉比成什麼？",
+          "options": [
+            "太陽",
+            "蘋果",
+            "番茄"
+          ],
+          "answer": "蘋果",
+          "explain": "「像」的後面就是用來比的東西：像一顆<b>蘋果</b>。<br>因為臉和蘋果都紅紅的，所以可以這樣比。",
+          "say": "弟弟的臉紅紅的，像一顆蘋果。這句話把弟弟的臉比成什麼？"
+        },
+        {
+          "text": "大象的鼻子長長的，好像一條（　）。<br>（　）裡要填哪一個？",
+          "options": [
+            "水管",
+            "皮球",
+            "雨傘"
+          ],
+          "answer": "水管",
+          "explain": "大象的鼻子又長又會噴水，<b>水管</b>也是長長的、會噴水，所以很像。<br>皮球是圓的，雨傘也不會說「一條」。",
+          "say": "大象的鼻子長長的，好像一條什麼？"
+        },
+        {
+          "text": "妹妹的眼睛亮亮的，好（　）星星一樣。<br>（　）裡要填哪一個字？",
+          "options": [
+            "象",
+            "向",
+            "像"
+          ],
+          "answer": "像",
+          "explain": "說兩樣東西「看起來差不多」，要用人字旁的「<b>像</b>」。<br>「象」是大象，「向」是方向。",
+          "say": "妹妹的眼睛亮亮的，好像星星一樣。好像的像，要填哪一個字？"
+        },
+        {
+          "text": "「天上的雲，好像一大團棉花糖。」<br>為什麼可以說雲像棉花糖？",
+          "options": [
+            "因為都可以吃",
+            "因為都住在天上",
+            "因為看起來都白白軟軟的"
+          ],
+          "answer": "因為看起來都白白軟軟的",
+          "explain": "比喻要找兩樣東西<b>一樣的地方</b>。<br>雲不能吃，棉花糖也不在天上，但它們看起來都白白軟軟的。"
+        },
+        {
+          "text": "小白兔跑得好快，像（　）一樣，一下子就不見了。<br>（　）裡要填哪一個？",
+          "options": [
+            "一塊石頭",
+            "一陣風",
+            "一棵大樹"
+          ],
+          "answer": "一陣風",
+          "explain": "風吹過去很快，所以跑得快可以說「像<b>一陣風</b>一樣」。<br>石頭和大樹都不會跑，不能用來比「快」。",
+          "say": "小白兔跑得好快，像什麼一樣，一下子就不見了？"
+        },
+        {
+          "text": "哪一句話把一樣東西<b>比成</b>另一樣東西？",
+          "options": [
+            "媽媽做的披薩很好吃。",
+            "我和哥哥一起吃披薩。",
+            "披薩圓圓的，好像一個車輪。"
+          ],
+          "answer": "披薩圓圓的，好像一個車輪。",
+          "explain": "這句話用「像」，把一樣東西比成另一樣東西。<br>披薩和車輪都是圓圓的，所以把披薩比成<b>車輪</b>。另外兩句沒有拿東西來比。"
+        },
+        {
+          "text": "哪一句話比得<b>最合理</b>？",
+          "options": [
+            "哥哥長得很高，像一隻螞蟻。",
+            "哥哥長得很高，像一棵大樹。",
+            "哥哥長得很高，像一顆豆子。"
+          ],
+          "answer": "哥哥長得很高，像一棵大樹。",
+          "explain": "要說「很高」，就要找一樣也很高的東西來比，所以是<b>大樹</b>。<br>螞蟻和豆子都小小的，不能用來比「高」。"
+        },
+        {
+          "text": "讀一讀短文：<br>什麼東西「好像下了一場小雪」？",
+          "options": [
+            "小米壓的麵團",
+            "爸爸撒的起司絲",
+            "烤好的披薩"
+          ],
+          "answer": "爸爸撒的起司絲",
+          "explain": "短文說「爸爸撒上白白的<b>起司絲</b>，好像下了一場小雪」。<br>起司絲白白的，從上面掉下來，就像下雪。麵團是比成盤子喔！",
+          "say": "小米和爸爸一起做披薩。小米把麵團壓得扁扁圓圓的，好像一個盤子。爸爸撒上白白的起司絲，好像下了一場小雪。披薩烤好了，香噴噴的，大家都好開心！什麼東西好像下了一場小雪？",
+          "visual": "<div class=\"passage\">小米和爸爸一起做披薩。小米把麵團壓得扁扁圓圓的，好像一個盤子。爸爸撒上白白的起司絲，好像下了一場小雪。披薩烤好了，香噴噴的，大家都好開心！</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Making pizza 一起做披薩",
+      "record": false,
+      "battle": {
+        "theme": "river",
+        "ally": "akaba",
+        "foe": {
+          "name": "鯰大王",
+          "icon": "svg:namazu"
+        }
+      },
+      "items": [
+        {
+          "q": "What do you want to put on your pizza?",
+          "zh": "你想在披薩上放什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🧀 起司",
+                  "en": "I want to put cheese on my pizza.",
+                  "zh": "我想在我的披薩上放起司。"
+                },
+                {
+                  "pick": "🌽 玉米",
+                  "en": "I want to put corn on my pizza.",
+                  "zh": "我想在我的披薩上放玉米。"
+                },
+                {
+                  "pick": "🍄 蘑菇",
+                  "en": "I want to put mushrooms on my pizza.",
+                  "zh": "我想在我的披薩上放蘑菇。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "Who do you want to share your pizza with?",
+          "zh": "你想和誰分享你的披薩？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👩 媽媽",
+                  "en": "I want to share it with my mom.",
+                  "zh": "我想和媽媽分享。"
+                },
+                {
+                  "pick": "👵 奶奶",
+                  "en": "I want to share it with my grandma.",
+                  "zh": "我想和奶奶分享。"
+                },
+                {
+                  "pick": "🧒 朋友",
+                  "en": "I want to share it with my friends.",
+                  "zh": "我想和朋友們分享。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "The pizza smells good.",
+          "zh": "披薩聞起來好香。",
+          "emoji": "🍕"
+        },
+        {
+          "en": "I want to put cheese on my pizza.",
+          "zh": "我想在我的披薩上放起司。",
+          "emoji": "🧀🍕"
+        }
+      ],
+      "words": [
+        {
+          "en": "pizza",
+          "zh": "披薩",
+          "emoji": "🍕"
+        },
+        {
+          "en": "cheese",
+          "zh": "起司",
+          "emoji": "🧀"
+        },
+        {
+          "en": "mushroom",
+          "zh": "蘑菇",
+          "emoji": "🍄"
+        },
+        {
+          "en": "corn",
+          "zh": "玉米",
+          "emoji": "🌽"
+        },
+        {
+          "en": "tomato",
+          "zh": "番茄",
+          "emoji": "🍅"
+        },
+        {
+          "en": "share",
+          "zh": "分享"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "chicken",
+            "cheese",
+            "cherry",
+            "chair"
+          ],
+          "answer": "cheese",
+          "explain": "這是起司，英文是 <b>cheese</b>，放在披薩上烤一烤會牽絲。<br>chicken 是雞肉，cherry 是櫻桃，chair 是椅子。",
+          "lang": "en",
+          "say": "What is this?",
+          "visual": "<div style=\"font-size:64px\">🧀</div>"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The pizza is on the table.",
+            "The pie is in the oven.",
+            "The pizza is in the oven."
+          ],
+          "answer": "The pizza is in the oven.",
+          "explain": "你聽到的是 The <b>pizza</b> is in the <b>oven</b>.（披薩在烤箱裡。）<br>oven 是烤箱，table 是桌子，pie 是派，要仔細聽喔！",
+          "lang": "en",
+          "say": "The pizza is in the oven.",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>Look! Mom is ___ a pizza now.",
+          "options": [
+            "makes",
+            "making",
+            "make"
+          ],
+          "answer": "making",
+          "explain": "now 是「現在」，正在做的事要用 <b>is + 動詞 ing</b>：Mom is <b>making</b> a pizza now.<br>意思是「媽媽現在正在做披薩」。",
+          "lang": "en",
+          "say": "Look! Mom is, blank, a pizza now."
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "Would you like some more pizza?",
+            "Would like you some more pizza?",
+            "Would you some like more pizza?"
+          ],
+          "answer": "Would you like some more pizza?",
+          "explain": "問別人想不想要，用 <b>Would you like</b> …? 開頭，後面再接東西。<br>意思是「你想再吃一些披薩嗎？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，他們為什麼沒有放蘑菇？",
+          "options": [
+            "Ben does not like them.",
+            "They cannot find any mushrooms.",
+            "Grandpa does not like them."
+          ],
+          "answer": "Grandpa does not like them.",
+          "explain": "短文裡說 <b>Grandpa does not like mushrooms</b>, so they use tomatoes.（爺爺不喜歡蘑菇，所以他們用番茄。）<br>so 是「所以」，它前面說的就是原因。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Ben and Grandpa make a pizza together. Ben puts corn and cheese on it. Grandpa does not like mushrooms, so they use tomatoes. The pizza smells great!</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "單數和雙數：兩個兩個數一數",
+      "battle": {
+        "theme": "shrine",
+        "ally": "kuroga",
+        "foe": {
+          "name": "洗豆妖",
+          "icon": "svg:azukiarai"
+        }
+      },
+      "questions": [
+        {
+          "text": "洗豆妖有 8 顆豆子，2 顆 2 顆圈起來，剛好圈完。<br>8 是單數還是雙數？",
+          "options": [
+            "雙數",
+            "單數"
+          ],
+          "answer": "雙數",
+          "explain": "2 個 2 個一數，<b>剛好數完</b>、沒有剩下，就是<b>雙數</b>。<br>8 顆可以圈成 4 組，沒有剩下，所以 8 是雙數。",
+          "visual": "<svg viewBox=\"0 0 196 84\" width=\"196\" height=\"84\"><rect x=\"4\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"24\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><rect x=\"52\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"72\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><rect x=\"100\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"120\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><rect x=\"148\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"168\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"168\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/></svg>"
+        },
+        {
+          "text": "這裡有 7 顆豆子，2 顆 2 顆圈起來。<br>7 是單數還是雙數？",
+          "options": [
+            "雙數",
+            "單數"
+          ],
+          "answer": "單數",
+          "explain": "2 個 2 個一數，最後<b>剩下 1 個</b>，就是<b>單數</b>。<br>7 顆圈成 3 組，還剩 1 顆，所以 7 是單數。",
+          "visual": "<svg viewBox=\"0 0 196 84\" width=\"196\" height=\"84\"><rect x=\"4\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"24\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><rect x=\"52\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"72\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><rect x=\"100\" y=\"4\" width=\"40\" height=\"76\" rx=\"18\" fill=\"#fdf2d0\" stroke=\"#a9793b\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"120\" cy=\"60\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"168\" cy=\"24\" r=\"12\" fill=\"#b5483a\"/></svg>"
+        },
+        {
+          "text": "下面哪一個數是<b>雙數</b>？",
+          "options": [
+            "9",
+            "17",
+            "14",
+            "21"
+          ],
+          "answer": "14",
+          "explain": "看個位：個位是 0、2、4、6、8 的數是雙數。<br><b>14</b> 的個位是 4，所以是雙數。9、17、21 的個位是 9、7、1，都是單數。"
+        },
+        {
+          "text": "下面哪一個數是<b>單數</b>？",
+          "options": [
+            "35",
+            "28",
+            "40",
+            "52"
+          ],
+          "answer": "35",
+          "explain": "看個位：個位是 1、3、5、7、9 的數是單數。<br><b>35</b> 的個位是 5，所以是單數。28、40、52 的個位是 8、0、2，都是雙數。"
+        },
+        {
+          "text": "356 是單數還是雙數？要看哪一位？",
+          "options": [
+            "看百位的 3，是單數",
+            "看十位的 5，是單數",
+            "看個位的 6，是雙數"
+          ],
+          "answer": "看個位的 6，是雙數",
+          "explain": "幾百和幾十都可以 2 個 2 個剛好數完，所以只要看<b>個位</b>。<br>個位是 6，6 是雙數，所以 356 是雙數。"
+        },
+        {
+          "text": "有 23 個小朋友，2 個人一組。<br>分完以後會怎麼樣？",
+          "options": [
+            "剛好分完",
+            "剩下 1 個人",
+            "剩下 2 個人"
+          ],
+          "answer": "剩下 1 個人",
+          "explain": "23 的個位是 3，是<b>單數</b>，2 個 2 個分會剩下 1 個。<br>2 × 11 = 22，23 − 22 = 1，所以剩下 1 個人。"
+        },
+        {
+          "text": "這條路的門牌照順序是：<br>11、13、15、□、19<br>□ 裡是多少？",
+          "options": [
+            "16",
+            "17",
+            "18"
+          ],
+          "answer": "17",
+          "explain": "這些門牌都是<b>單數</b>，每次多 2。<br>15 + 2 = 17，17 + 2 = 19，所以 □ 是 17。",
+          "say": "這條路的門牌照順序是：11、13、15、空格、19。空格裡是多少？"
+        },
+        {
+          "text": "小樂想了一個數：<br>它比 40 大，比 43 小，而且是雙數。<br>這個數是多少？",
+          "options": [
+            "41",
+            "42",
+            "44",
+            "40"
+          ],
+          "answer": "42",
+          "explain": "比 40 大、比 43 小的數有 41 和 42。<br>41 是單數，42 是雙數，所以答案是 <b>42</b>。"
+        },
+        {
+          "text": "小安有 3 袋豆子，每袋 5 顆，後來又撿到 4 顆。<br>現在一共有幾顆？是單數還是雙數？<br><span style=\"color:#e67e22\">💡 提示：先算 3 袋有幾顆（乘法），再加上撿到的，最後看個位。</span>",
+          "options": [
+            "12 顆，雙數",
+            "19 顆，雙數",
+            "19 顆，單數"
+          ],
+          "answer": "19 顆，單數",
+          "explain": "3 袋、每袋 5 顆：5 × 3 = 15（五三十五）。<br>再加上撿到的：15 + 4 = 19。<br>19 的個位是 9，所以是<b>單數</b>。",
+          "say": "小安有 3 袋豆子，每袋 5 顆，後來又撿到 4 顆。現在一共有幾顆？是單數還是雙數？提示：先算 3 袋有幾顆，再加上撿到的，最後看個位。"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
