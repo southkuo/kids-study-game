@@ -448,6 +448,134 @@
           "video": "daily/videos/2026-12-27-math.mp4"
         }
       }
+    },
+    "2026-12-28": {
+      "chinese": {
+        "battle": {
+          "theme": "snowfield",
+          "ally": "kuroga",
+          "foe": {
+            "name": "雪女",
+            "icon": "svg:yuki-onna"
+          }
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "gale",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "山彥",
+            "icon": "svg:yamabiko"
+          }
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "river",
+          "ally": "akaba",
+          "foe": {
+            "name": "大蝦蟆",
+            "icon": "svg:gama"
+          }
+        }
+      }
+    },
+    "2026-12-29": {
+      "chinese": {
+        "battle": {
+          "theme": "shrine",
+          "ally": "akaba",
+          "foe": {
+            "name": "天邪鬼",
+            "icon": "svg:amanojaku"
+          }
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "snowfield",
+          "ally": "kuroga",
+          "foe": {
+            "name": "獏",
+            "icon": "svg:baku"
+          }
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "bamboo",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "塗壁",
+            "icon": "svg:nurikabe"
+          }
+        }
+      }
+    },
+    "2026-12-30": {
+      "chinese": {
+        "battle": {
+          "theme": "bamboo",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "鐵鼠",
+            "icon": "svg:tesso"
+          }
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "river",
+          "ally": "akaba",
+          "foe": {
+            "name": "鯰大王",
+            "icon": "svg:namazu"
+          }
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "shrine",
+          "ally": "kuroga",
+          "foe": {
+            "name": "洗豆妖",
+            "icon": "svg:azukiarai"
+          }
+        }
+      }
+    },
+    "2026-12-31": {
+      "chinese": {
+        "battle": {
+          "theme": "gale",
+          "ally": "kuroga",
+          "foe": {
+            "name": "風神鬼",
+            "icon": "svg:fujin"
+          }
+        }
+      },
+      "english": {
+        "battle": {
+          "theme": "bamboo",
+          "ally": "kinmaru",
+          "foe": {
+            "name": "大百足",
+            "icon": "svg:omukade"
+          }
+        }
+      },
+      "math": {
+        "battle": {
+          "theme": "onigashima",
+          "ally": "akaba",
+          "foe": {
+            "name": "餓者髑髏",
+            "icon": "svg:gashadokuro"
+          }
+        }
+      }
     }
   }
 }

@@ -248,7 +248,9 @@
       + '</svg>',
   };
   // 只有插畫、沒有 SVG 的妖怪（2026-12-17 家長加的第二批）。橫長的圖放進 WIDE。
-  const MORE_YOKAI = ['kitsune', 'kasa-obake', 'chochin', 'nekomata', 'raijin', 'ittan-momen', 'tanuki', 'gama', 'umibozu', 'nue', 'wanyudo', 'orochi'];
+  const MORE_YOKAI = ['kitsune', 'kasa-obake', 'chochin', 'nekomata', 'raijin', 'ittan-momen', 'tanuki', 'gama', 'umibozu', 'nue', 'wanyudo', 'orochi',
+    // 第三批（2026-12-29 家長加的）
+    'amanojaku', 'tesso', 'yamabiko', 'baku', 'azukiarai', 'omukade', 'nurikabe', 'fujin', 'namazu', 'gashadokuro'];
   const WIDE = new Set(['ittan-momen']);
   const FOE_ART = Object.fromEntries(Object.keys(FOE_SVG).concat(MORE_YOKAI).map((k) => [k,
     USE_IMAGES || !FOE_SVG[k] ? img('yokai/' + k, 'foe-svg big' + (WIDE.has(k) ? ' wide' : '')) : FOE_SVG[k]]));
@@ -271,6 +273,16 @@
     nue: [['鵺之啼聲', '🎶'], ['黑雲雷擊', '⚡'], ['蛇尾鞭擊', '🐍']],
     wanyudo: [['火輪滾滾', '🔥'], ['地獄車輪', '🛞'], ['烈焰突進', '💥']],
     orochi: [['八頭齊咬', '🐍'], ['紫霧吐息', '🌫️'], ['大蛇翻浪', '🌊']],
+    amanojaku: [['顛倒妖術', '🙃'], ['反話結界', '🔮'], ['倒立飛踢', '💢']],
+    tesso: [['鐵牙啃咬', '🦷'], ['千鼠突擊', '🐀'], ['經卷飛舞', '📜']],
+    yamabiko: [['回音砲', '📢'], ['山谷共鳴', '⛰️'], ['大聲公吼', '🔊']],
+    baku: [['吞夢漩渦', '🌀'], ['瞌睡泡泡', '💤'], ['星夜催眠', '🌙']],
+    azukiarai: [['紅豆連彈', '🔴'], ['沙沙妖音', '🎶'], ['豆子暴雨', '🌧️']],
+    omukade: [['百足連踢', '🦶'], ['鎧甲衝撞', '💢'], ['纏繞迴旋', '🌀']],
+    nurikabe: [['銅牆鐵壁', '🧱'], ['石磚飛彈', '🪨'], ['大牆壓頂', '💥']],
+    fujin: [['風袋暴風', '💨'], ['龍捲亂舞', '🌪️'], ['疾風飛踢', '🦶']],
+    namazu: [['地震甩尾', '💥'], ['鬍鬚電擊', '⚡'], ['泥水噴射', '💦']],
+    gashadokuro: [['骨頭迴力鏢', '🦴'], ['百骨夜行', '👻'], ['大手拍擊', '💢']],
   };
 
   window.STYLES = {
