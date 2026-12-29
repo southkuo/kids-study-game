@@ -489,7 +489,8 @@
           "foe": {
             "name": "天邪鬼",
             "icon": "svg:amanojaku"
-          }
+          },
+          "video": "daily/videos/2026-12-29-chinese.mp4"
         }
       },
       "english": {
@@ -499,7 +500,8 @@
           "foe": {
             "name": "獏",
             "icon": "svg:baku"
-          }
+          },
+          "video": "daily/videos/2026-12-29-english.mp4"
         }
       },
       "math": {
@@ -509,7 +511,8 @@
           "foe": {
             "name": "塗壁",
             "icon": "svg:nurikabe"
-          }
+          },
+          "video": "daily/videos/2026-12-29-math.mp4"
         }
       }
     },
