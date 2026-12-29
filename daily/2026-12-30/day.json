@@ -386,5 +386,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "比喻句：好像、像……一樣",
+      "summary": "看月亮變成小船和香蕉，學會找兩樣東西一樣的地方，自己做出比喻句。",
+      "file": "daily/2026-12-30/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Making Pizza 一起做披薩",
+      "summary": "動手放配料、分享披薩，練習 I want to put… on my pizza、is ＋ 動詞 ing 和 Would you like some more…?",
+      "file": "daily/2026-12-30/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "單數和雙數：兩個兩個數一數",
+      "summary": "小雞兩個兩個手牽手，發現單數會剩下 1 個，再學會只看個位分辨單數和雙數。",
+      "file": "daily/2026-12-30/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "麵團為什麼會變胖？酵母",
+      "summary": "認識很小很小的酵母，看它吃糖放出氣體，再用氣球實驗找出它喜歡的溫度。",
+      "file": "daily/2026-12-30/lessons/science.html"
+    }
+  ]
 }

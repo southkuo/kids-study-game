@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麵團為什麼會變胖？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 18px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.stage .box { width: 100%; max-width: 440px; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.ends { display: flex; justify-content: space-between; width: 100%; max-width: 480px; font-size: 19px; font-weight: 900; }
+.box text { font-weight: 900; }
+.b { animation: up 1.6s ease-out infinite; }
+@keyframes up { from { transform: translateY(16px); opacity: 0; } 50% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+.wig { animation: wig 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes wig { from { transform: rotate(-9deg); } to { transform: rotate(9deg) scale(1.06); } }
+#bal { transition: transform 1.8s ease-out; transform-origin: 210px 96px; }
+.warn { margin: 12px 0; padding: 10px 14px; border-radius: 16px; background: #fff0d6; font-size: 18px; font-weight: 900; text-align: center; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="做披薩要先揉麵團。把麵團放在溫暖的地方，等一等。拉一拉時間，看看會怎麼樣？">
+    <h1>🍕 麵團變胖了！</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 240" id="b0"></svg>
+      <input type="range" id="tm" min="0" max="60" step="5" value="0" aria-label="等多久">
+      <div class="ends"><span>剛揉好</span><span>1 小時後</span></div>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="祕密就是酵母！酵母是很小很小的生物，要用顯微鏡才看得清楚。照順序點點看！">
+    <h1>🔬 小幫手：酵母</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 220" id="b1"></svg>
+      <div class="btns" id="y1"><button class="go w sm">1 乾酵母</button><button class="go w sm">2 加溫水</button><button class="go w sm">3 放大看</button></div>
+    </div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="酵母吃了糖，會放出氣體。氣體在麵團裡，變成一顆一顆的小泡泡。餵餵看！">
+    <h1>🍬 吃糖，吐泡泡</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 240" id="b2"></svg>
+      <button class="go" id="fd">🍬 餵酵母吃糖</button>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="來做實驗！瓶子裡有酵母、糖和水，瓶口套上氣球。換不同的水，哪一個氣球會變大？">
+    <h1>🎈 氣球實驗</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 270"><g id="bal"><path d="M203 98C150 70 160 10 210 10S270 70 217 98Z" fill="#ff7d8c"/><path d="M185 32Q178 45 183 56" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/></g><rect x="196" y="94" width="28" height="12" rx="5" fill="#d9485a"/><path d="M198 106V134Q160 146 160 176V244Q160 260 176 260H244Q260 260 260 244V176Q260 146 222 134V106Z" fill="#eef8fc" stroke="#9cc3d4" stroke-width="4"/><path d="M163 190H257V244Q257 257 244 257H176Q163 257 163 244Z" id="wat" fill="#e9d7a8"/><g id="bub"></g><text id="fc" x="210" y="238" font-size="34" text-anchor="middle"></text></svg>
+      <div class="btns" id="wt"><button class="go w sm">🧊 冰水</button><button class="go w sm">🌤️ 溫水</button><button class="go w sm">♨️ 滾燙的水</button></div>
+    </div>
+    <p class="exp" id="e3"></p>
+    <p class="warn">⚠️ 想自己做實驗，要請大人幫忙，不要自己碰熱水！</p>
+  </section>
+
+  <section class="step" data-auto="送進烤箱！切開來看看，有酵母和沒有酵母，哪裡不一樣？">
+    <h1>🍞 切開看看</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 230" id="b4"></svg>
+      <div class="btns" id="yn"><button class="go w sm">有酵母</button><button class="go w sm">沒有酵母</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="warn">⚠️ 生的麵團不能吃，要烤熟才可以吃喔！</p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，麵團為什麼會變胖？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 麵團為什麼會變胖？</p>
+      <div class="quiz" data-why="酵母吃了糖，放出氣體，小泡泡把麵團撐大了。">
+        <button>麵團偷偷吃了飯</button>
+        <button data-right>酵母放出氣體</button>
+        <button>有人加了更多麵粉</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 想讓麵團快一點變胖，<br>要放在哪裡？</p>
+      <p class="center"><button class="say" data-say="想讓麵團快一點變胖，要放在哪裡？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="酵母喜歡溫暖的地方。太冷，它會變得懶懶的，麵團就胖得很慢。">
+        <button>冰冰的冰箱裡</button>
+        <button data-right>溫暖的地方</button>
+        <button>裝滿冰塊的盒子裡</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+/* 固定位置的泡泡（不用亂數，每次都一樣） */
+var B = [[0, -.35], [-.45, -.3], [.45, -.32], [-.2, -.62], [.24, -.64], [-.68, -.14], [.68, -.14], [0, -.1], [-.3, -.1], [.32, -.12], [.02, -.84], [-.5, -.55], [.52, -.55]];
+function dough(cx, y, w, h) { return '<path d="M' + (cx - w) + ' ' + y + 'C' + (cx - w * 1.08) + ' ' + (y - h * 1.32) + ' ' + (cx + w * 1.08) + ' ' + (y - h * 1.32) + ' ' + (cx + w) + ' ' + y + 'Q' + cx + ' ' + (y + 16) + ' ' + (cx - w) + ' ' + y + 'Z" fill="#f6e2b8" stroke="#d9b877" stroke-width="4"/>'; }
+function holes(cx, y, w, h, n, r) { return B.slice(0, n).map(function (p, i) { return '<circle cx="' + (cx + p[0] * w * .85).toFixed(1) + '" cy="' + (y + p[1] * h * .95).toFixed(1) + '" r="' + (r * (i % 3 ? .75 : 1)).toFixed(1) + '" fill="#fffaf0" stroke="#dcbf86" stroke-width="2"/>'; }).join(''); }
+/* 第 1 頁 */
+var big = 0;
+function rise(talk) {
+  var t = +$('tm').value, k = t / 60, w = 88 + 24 * k, h = 78 + 47 * k;
+  $('b0').innerHTML = dough(210, 205, w, h) + '<circle cx="190" cy="' + (205 - h * .45) + '" r="5" fill="#5a4320"/><circle cx="230" cy="' + (205 - h * .45) + '" r="5" fill="#5a4320"/><path d="M198 ' + (205 - h * .3) + 'q12 ' + (6 + 8 * k) + ' 24 0" stroke="#5a4320" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 205H340Q330 236 290 236H130Q90 236 80 205Z" fill="#6fb5d8"/>';
+  $('e0').innerHTML = !t ? '剛揉好的麵團，小小的。' : t < 60 ? '等了 <b>' + t + '</b> 分鐘，慢慢變胖了……' : '1 小時後，變得<b>又大又鬆</b>！<br>是誰把它變胖的呢？';
+  if (talk && t === 60 && !big) say($('e0').textContent); big = t === 60;
+}
+$('tm').oninput = function () { rise(true); };
+/* 第 2 頁 */
+function cell(x, y, r, face) { return '<g class="wig"><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * .86 + '" fill="#fbe7a6" stroke="#c99a3c" stroke-width="4"/><circle cx="' + (x + r * .95) + '" cy="' + (y - r * .7) + '" r="' + r * .38 + '" fill="#fbe7a6" stroke="#c99a3c" stroke-width="4"/>' + (face ? '<circle cx="' + (x - r * .3) + '" cy="' + (y - 2) + '" r="4" fill="#5a4320"/><circle cx="' + (x + r * .3) + '" cy="' + (y - 2) + '" r="4" fill="#5a4320"/><path d="M' + (x - 8) + ' ' + (y + 9) + 'q8 8 16 0" stroke="#5a4320" stroke-width="3" fill="none" stroke-linecap="round"/>' : '') + '</g>'; }
+function yeast(i, talk) {
+  var s = '', k;
+  if (i === 0) { for (k = 0; k < 46; k++) s += '<ellipse cx="' + (130 + (k * 37) % 160) + '" cy="' + (178 - ((k * 23) % 60) * (1 - Math.abs(130 + (k * 37) % 160 - 210) / 100)).toFixed(0) + '" rx="7" ry="5" fill="' + (k % 2 ? '#c79a5b' : '#b3854a') + '"/>'; s += '<text x="318" y="90" font-size="40">💤</text>'; }
+  if (i === 1) { s = '<path d="M110 60H310L292 200H128Z" fill="#eef8fc" stroke="#9cc3d4" stroke-width="4"/><path d="M116 100H304L291 197H129Z" fill="#ead6a4"/>'; for (k = 0; k < 11; k++) s += '<circle cx="' + (132 + k * 16) + '" cy="' + (98 - (k % 3) * 5) + '" r="' + (9 + k % 3 * 2) + '" fill="#fff8e4" stroke="#d9c48d" stroke-width="2"/>'; for (k = 0; k < 5; k++) s += '<circle class="b" style="animation-delay:' + k * .3 + 's" cx="' + (150 + k * 30) + '" cy="150" r="6" fill="#fff"/>'; }
+  if (i === 2) s = '<circle cx="195" cy="108" r="100" fill="#eaf7ee" stroke="#54606c" stroke-width="10"/><path d="M268 176L304 200" stroke="#54606c" stroke-width="20" stroke-linecap="round"/>' + cell(160, 82, 30, 1) + cell(228, 122, 32, 1) + cell(152, 150, 22, 1);
+  $('b1').innerHTML = s; only('y1', $('y1').children[i]);
+  $('e1').innerHTML = ['一粒一粒乾乾的，<br>酵母正在<b>休息</b>。', '碰到溫水，酵母<b>醒過來</b>，<br>開始冒泡泡了！', '圓圓的就是酵母，它是<b>活的</b>！<br>它和香菇一樣，都是「真菌」。'][i];
+  if (talk) say($('e1').textContent);
+}
+each('y1', function (b, i) { b.onclick = function () { yeast(i, true); }; });
+/* 第 3 頁 */
+var fed;
+function feed(talk) {
+  var w = 100 + fed * 11, h = 80 + fed * 17;
+  $('b2').innerHTML = dough(210, 220, w, h) + holes(210, 216, w, h, fed * 2 + (fed === 5 ? 3 : 0), 11) + cell(150, 200, 14) + cell(265, 202, 14) + cell(208, 196, 14);
+  $('e2').innerHTML = !fed ? '👆 按按鈕，看麵團裡面會怎麼樣' : fed < 5 ? '酵母吃糖，放出<b>二氧化碳</b>，<br>麵團裡有泡泡了！' : '🎉 泡泡好多，<br>把麵團<b>撐得又大又胖</b>！';
+  $('fd').textContent = fed === 5 ? '🔁 再玩一次' : '🍬 餵酵母吃糖';
+  if (talk) say($('e2').textContent.replace('🎉 ', ''));
+}
+$('fd').onclick = function () { fed = fed === 5 ? 0 : fed + 1; feed(fed > 0); };
+/* 第 4 頁 */
+function temp(i) {
+  only('wt', $('wt').children[i]); $('bal').style.transform = 'scale(' + (i === 1 ? 1 : i === 0 ? .3 : .22) + ')'; $('fc').textContent = i == null ? '' : ['🥶', '😋', '😵'][i];
+  $('wat').setAttribute('fill', i === 0 ? '#cfe6ee' : i === 2 ? '#f2c79a' : '#e9d7a8');
+  var s = ''; if (i === 1) for (var k = 0; k < 6; k++) s += '<circle class="b" style="animation-delay:' + k * .25 + 's" cx="' + (175 + k * 14) + '" cy="205" r="6" fill="#fff"/>'; $('bub').innerHTML = s;
+  $('e3').innerHTML = i == null ? '👆 選一種水，看氣球' : ['太冷了，酵母懶懶的，<br>氣體<b>很少</b>，氣球幾乎沒有變大。', '溫溫的，酵母最喜歡！<br>放出<b>很多氣體</b>，氣球變大了。', '太燙了，酵母會<b>死掉</b>，<br>不能放出氣體了。'][i];
+  if (i != null) say($('e3').textContent);
+}
+each('wt', function (b, i) { b.onclick = function () { temp(i); }; });
+/* 第 5 頁 */
+function cut(i, talk) {
+  var w = i ? 128 : 142, h = i ? 38 : 135, y = 195;
+  $('b4').innerHTML = '<rect x="30" y="200" width="360" height="18" rx="9" fill="#b98552"/>' + dough(210, y, w, h).replace('#f6e2b8', '#fbe9c4').replace('#d9b877', '#b8722f').replace('stroke-width="4"', 'stroke-width="10"') + (i ? '' : holes(210, y - 6, w, h * .9, 13, 12));
+  only('yn', $('yn').children[i]);
+  $('e4').innerHTML = i ? '沒有泡泡，烤出來<b>扁扁的、比較硬</b>。' : '裡面有好多小洞，吃起來<b>軟軟的</b>。<br>小洞就是泡泡住過的地方！';
+  if (talk) say($('e4').textContent);
+}
+each('yn', function (b, i) { b.onclick = function () { cut(i, true); }; });
+window.onStep = function (i) {
+  if (i === 0) { $('tm').value = 0; rise(); }
+  if (i === 1) yeast(0);
+  if (i === 2) { fed = 0; feed(); }
+  if (i === 3) temp();
+  if (i === 4) cut(0);
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
