@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-31",
+  "theme": "跨年夜倒數",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "時間的詞語：昨天、明天、去年、明年、以前、馬上",
+      "battle": {
+        "theme": "gale",
+        "ally": "kuroga",
+        "foe": {
+          "name": "風神鬼",
+          "icon": "svg:fujin"
+        },
+        "video": "daily/videos/2026-12-31-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "今天是星期四。<br><b>昨天</b>是星期幾？",
+          "options": [
+            "星期三",
+            "星期四",
+            "星期五"
+          ],
+          "answer": "星期三",
+          "explain": "「昨天」是今天的<b>前一天</b>。<br>星期四的前一天是<b>星期三</b>。星期五是明天。"
+        },
+        {
+          "text": "照時間的順序排一排：<br>去年 → 今年 →（　）<br>（　）裡要填哪一個？",
+          "options": [
+            "前年",
+            "明年",
+            "昨天"
+          ],
+          "answer": "明年",
+          "explain": "今年過完了，下一年就是<b>明年</b>。<br>「前年」比去年還要早，「昨天」說的是日子，不是年。",
+          "say": "照時間的順序排一排：去年、今年，再來是什麼？"
+        },
+        {
+          "text": "<b>昨天的前一天</b>，叫做什麼？",
+          "options": [
+            "後天",
+            "明天",
+            "前天"
+          ],
+          "answer": "前天",
+          "explain": "越往前，就是越早以前：<b>前天</b> → 昨天 → 今天 → 明天 → 後天。<br>昨天的前一天是「前天」。「後天」是明天的下一天，方向相反喔！"
+        },
+        {
+          "text": "（　）我要去奶奶家，所以我現在先把背包整理好。<br>（　）裡要填哪一個？",
+          "options": [
+            "昨天",
+            "去年",
+            "明天"
+          ],
+          "answer": "明天",
+          "explain": "「要去」表示<b>還沒有去</b>，所以要填還沒到的時間：<b>明天</b>。<br>昨天和去年都已經過去了。",
+          "say": "什麼時候我要去奶奶家，所以我現在先把背包整理好？"
+        },
+        {
+          "text": "只剩下三秒鐘，新的一年（　）就要到了！<br>（　）裡要填哪一個？",
+          "options": [
+            "馬上",
+            "從前",
+            "昨天"
+          ],
+          "answer": "馬上",
+          "explain": "只剩三秒，表示很快很快就到了，所以用「<b>馬上</b>」。<br>「從前」和「昨天」說的都是已經過去的時間。",
+          "say": "只剩下三秒鐘，新的一年什麼就要到了？"
+        },
+        {
+          "text": "「奶奶說，<b>從前</b>這裡是一大片稻田。」<br>哪一個詞和「從前」的意思最像？",
+          "options": [
+            "以後",
+            "以前",
+            "現在"
+          ],
+          "answer": "以前",
+          "explain": "「從前」說的是很久以前、已經過去的時間，和「<b>以前</b>」意思一樣。<br>「以後」是還沒到的時間，意思剛好相反。"
+        },
+        {
+          "text": "哪一句話用得<b>對</b>？",
+          "options": [
+            "明天我們已經吃過蛋糕了。",
+            "去年我快要上三年級了。",
+            "昨天晚上，我看了一本故事書。"
+          ],
+          "answer": "昨天晚上，我看了一本故事書。",
+          "explain": "「昨天晚上」已經過去了，「看了」也是做完了，前後<b>合得起來</b>。<br>明天還沒到，不能說「已經吃過」；去年已經過去了，不能說「快要」。"
+        },
+        {
+          "text": "讀一讀短文：<br>小安想在<b>什麼時候</b>學會游泳？",
+          "options": [
+            "今天晚上",
+            "明年",
+            "去年"
+          ],
+          "answer": "明年",
+          "explain": "短文最後說，小安的願望是「<b>明年</b>要學會游泳」。<br>今天晚上他是去看煙火；去年已經過去了，不能再許願。",
+          "say": "今天是一年的最後一天。晚上，小安全家到河邊等煙火。天氣好冷，媽媽幫小安圍上圍巾。大家一起大聲倒數：「三、二、一！」煙火好像一朵朵大花，真漂亮！小安許了一個願望：明年要學會游泳。小安想在什麼時候學會游泳？",
+          "visual": "<div class=\"passage\">今天是一年的最後一天。晚上，小安全家到河邊等煙火。天氣好冷，媽媽幫小安圍上圍巾。大家一起大聲倒數：「三、二、一！」煙火好像一朵朵大花，真漂亮！小安許了一個願望：明年要學會游泳。</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "New Year's Eve 跨年夜",
+      "record": false,
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "大百足",
+          "icon": "svg:omukade"
+        },
+        "video": "daily/videos/2026-12-31-english.mp4"
+      },
+      "items": [
+        {
+          "q": "What do you want to do on New Year's Eve?",
+          "zh": "跨年夜你想做什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎆 看煙火",
+                  "en": "I want to watch the fireworks.",
+                  "zh": "我想看煙火。"
+                },
+                {
+                  "pick": "👪 和家人倒數",
+                  "en": "I want to count down with my family.",
+                  "zh": "我想和家人一起倒數。"
+                },
+                {
+                  "pick": "🌙 晚一點睡",
+                  "en": "I want to stay up late.",
+                  "zh": "我想晚一點睡。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you want to learn next year?",
+          "zh": "你明年想學什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🏊 游泳",
+                  "en": "I want to learn to swim next year.",
+                  "zh": "我明年想學游泳。"
+                },
+                {
+                  "pick": "🍳 煮東西",
+                  "en": "I want to learn to cook next year.",
+                  "zh": "我明年想學煮東西。"
+                },
+                {
+                  "pick": "🎨 畫畫",
+                  "en": "I want to learn to draw next year.",
+                  "zh": "我明年想學畫畫。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "Happy New Year, everyone!",
+          "zh": "大家新年快樂！",
+          "emoji": "🎉"
+        },
+        {
+          "en": "I want to learn to swim next year.",
+          "zh": "我明年想學游泳。",
+          "emoji": "🏊"
+        }
+      ],
+      "words": [
+        {
+          "en": "fireworks",
+          "zh": "煙火",
+          "emoji": "🎆"
+        },
+        {
+          "en": "midnight",
+          "zh": "半夜十二點",
+          "emoji": "🕛"
+        },
+        {
+          "en": "count down",
+          "zh": "倒數"
+        },
+        {
+          "en": "wish",
+          "zh": "願望",
+          "emoji": "🌠"
+        },
+        {
+          "en": "next year",
+          "zh": "明年"
+        },
+        {
+          "en": "party",
+          "zh": "派對",
+          "emoji": "🎉"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「midnight」是什麼意思？",
+          "options": [
+            "中午十二點",
+            "半夜十二點",
+            "早上六點",
+            "下午三點"
+          ],
+          "answer": "半夜十二點",
+          "explain": "<b>midnight</b> 是半夜十二點，night 就是「夜晚」。<br>中午十二點是 noon。新的一年就是從 midnight 開始的！",
+          "say": "midnight",
+          "lang": "en"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Let's count down from five.",
+            "Let's sit down at ten.",
+            "Let's count down from ten."
+          ],
+          "answer": "Let's count down from ten.",
+          "explain": "你聽到的是 Let's <b>count down</b> from <b>ten</b>.（我們從十開始倒數吧。）<br>count down 是倒數，sit down 是坐下；ten 是十，five 是五。",
+          "say": "Let's count down from ten.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>We are ___ to watch the fireworks tonight.",
+          "options": [
+            "going",
+            "go",
+            "goes"
+          ],
+          "answer": "going",
+          "explain": "說「打算要做的事」，可以用 <b>be going to</b> + 動詞：We are <b>going</b> to watch…<br>意思是「我們今天晚上要去看煙火」。前面有 are，後面就要用 going。",
+          "say": "We are, blank, to watch the fireworks tonight.",
+          "lang": "en"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "What time the party does start?",
+            "What time does the party start?",
+            "What does time the party start?"
+          ],
+          "answer": "What time does the party start?",
+          "explain": "問「幾點」用 <b>What time</b> 開頭，再接 <b>does</b>，然後才是 the party 和動詞 start。<br>意思是「派對幾點開始？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，誰和 Mia 一起看煙火？",
+          "options": [
+            "her brother",
+            "her mom",
+            "her dad"
+          ],
+          "answer": "her dad",
+          "explain": "短文裡說 Mia watches the fireworks <b>with her dad</b>.（Mia 和爸爸一起看煙火。）<br>弟弟十一點就睡著了（falls asleep），所以沒看到。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">It is New Year's Eve. Mia and her little brother want to stay up late. Her brother falls asleep at eleven o'clock. At midnight, Mia watches the fireworks with her dad. \"Happy New Year!\" they say.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "大月和小月：跨過月底，數一數有幾天",
+      "battle": {
+        "theme": "onigashima",
+        "ally": "akaba",
+        "foe": {
+          "name": "餓者髑髏",
+          "icon": "svg:gashadokuro"
+        },
+        "video": "daily/videos/2026-12-31-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "看圖，紅色是<b>大月</b>，一個月有 31 天。<br>下面哪一個月是大月？",
+          "options": [
+            "4 月",
+            "6 月",
+            "8 月",
+            "9 月"
+          ],
+          "answer": "8 月",
+          "explain": "大月是 1、3、5、7、<b>8</b>、10、12 月，每個月有 31 天。<br>4 月、6 月、9 月都是小月，只有 30 天。",
+          "visual": "<div style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:420px;margin:0 auto;font-size:18px;font-weight:900\"><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">1 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#8d8d8d\">2 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">3 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#2e7dbf\">4 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">5 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#2e7dbf\">6 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">7 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">8 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#2e7dbf\">9 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">10 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#2e7dbf\">11 月</span><span style=\"width:60px;padding:6px 0;border-radius:10px;text-align:center;color:#fff;background:#e74c3c\">12 月</span></div><div style=\"font-size:16px;margin-top:6px\">🟥 大月 31 天　🟦 小月 30 天　灰色的 2 月比較特別</div>"
+        },
+        {
+          "text": "今天是 12 月 31 日。<br>明天是幾月幾日？",
+          "options": [
+            "12 月 32 日",
+            "1 月 1 日",
+            "12 月 1 日"
+          ],
+          "answer": "1 月 1 日",
+          "explain": "12 月只有 31 天，<b>沒有 32 日</b>。<br>12 月過完，一年就結束了，明天是新的一年的 <b>1 月 1 日</b>。"
+        },
+        {
+          "text": "明天 1 月 1 日是星期五。<br>從 1 月 1 日再過<b>一個星期</b>，是哪一天？",
+          "options": [
+            "1 月 7 日，星期五",
+            "1 月 8 日，星期六",
+            "1 月 8 日，星期五"
+          ],
+          "answer": "1 月 8 日，星期五",
+          "explain": "一個星期有 7 天，1 + 7 = 8，所以是 1 月 8 日。<br>過了剛好一個星期，會<b>回到一樣的星期幾</b>，還是星期五。"
+        },
+        {
+          "text": "1 月是大月，有 31 天。<br>從 1 月 20 日再過幾天，就是 1 月 31 日？",
+          "options": [
+            "11 天",
+            "10 天",
+            "12 天",
+            "51 天"
+          ],
+          "answer": "11 天",
+          "explain": "同一個月裡，用後面的日期減前面的日期：<br>31 − 20 = <b>11</b>，所以再過 11 天。"
+        },
+        {
+          "text": "11 月是小月，有 30 天；12 月是大月，有 31 天。<br>這兩個月一共有幾天？",
+          "options": [
+            "60 天",
+            "61 天",
+            "62 天",
+            "51 天"
+          ],
+          "answer": "61 天",
+          "explain": "把兩個月的天數加起來：30 + 31 = <b>61</b>。<br>兩個月不一樣長，不能都當成 30 天或 31 天喔！"
+        },
+        {
+          "text": "4 月是小月，只有 30 天。<br>從 4 月 28 日再過 5 天，是幾月幾日？",
+          "options": [
+            "4 月 33 日",
+            "5 月 2 日",
+            "5 月 3 日",
+            "5 月 5 日"
+          ],
+          "answer": "5 月 3 日",
+          "explain": "先走到月底：從 28 日到 30 日，過了 2 天。<br>還剩 5 − 2 = 3 天，從 5 月 1 日開始數 3 天，就是 <b>5 月 3 日</b>。",
+          "visual": "<div style=\"font-size:18px;font-weight:700\">4/28 ➜ 4/29 ➜ 4/30 ➜ 5/1 ➜ …</div>"
+        },
+        {
+          "text": "小米再過 2 個星期又 3 天，就要去旅行。<br>她還要等幾天？<br><span style=\"color:#e67e22\">💡 提示：先算 2 個星期有幾天（乘法），再加上多出來的天數。</span>",
+          "options": [
+            "17 天",
+            "14 天",
+            "23 天",
+            "5 天"
+          ],
+          "answer": "17 天",
+          "explain": "一個星期有 7 天，2 個星期就是 7 × 2 = 14（七二十四）。<br>再加上 3 天：14 + 3 = <b>17</b>，所以要等 17 天。"
+        },
+        {
+          "text": "小樂從 12 月 27 日到 12 月 31 日，<b>每天</b>都看 4 頁故事書。<br>他一共看了幾頁？<br><span style=\"color:#e67e22\">💡 提示：先數一數有幾天（第一天和最後一天都要算），再用乘法。</span>",
+          "options": [
+            "16 頁",
+            "24 頁",
+            "9 頁",
+            "20 頁"
+          ],
+          "answer": "20 頁",
+          "explain": "有看書的日子是 27、28、29、30、31 日，一共 5 天。<br>每天 4 頁，看 5 天：4 × 5 = <b>20</b>（四五二十）。<br>如果忘了算第一天，就會少算 4 頁喔！",
+          "visual": "<div style=\"font-size:22px;font-weight:700\">📖 27　28　29　30　31</div>"
+        }
+      ]
+    }
+  }
+}
