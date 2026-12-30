@@ -721,11 +721,11 @@
       },
       "english": {
         "battle": {
-          "theme": "gale",
+          "theme": "shrine",
           "ally": "akaba",
           "foe": {
-            "name": "山彥",
-            "icon": "svg:yamabiko"
+            "name": "九尾狐",
+            "icon": "svg:kitsune"
           }
         }
       },
