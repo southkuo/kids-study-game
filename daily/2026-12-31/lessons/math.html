@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大月和小月：跨過月底數日子</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 16px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.stage .box { width: 100%; max-width: 440px; }
+.night { background: #1d2550; box-shadow: 0 5px 0 #121836; color: #fff; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+.fw { animation: fw 1s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes fw { from { transform: scale(.05); opacity: .3; } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.warn { margin: 12px 0; padding: 10px 14px; border-radius: 16px; background: #fff0d6; font-size: 18px; font-weight: 900; text-align: center; }
+.tear { width: 190px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 3px #d9d9d9, 0 8px 0 #c9c9c9; text-align: center; font-weight: 900; }
+.tear div { padding: 6px; background: #e74c3c; color: #fff; font-size: 26px; }
+.tear b { display: block; font-size: 92px; line-height: 1.15; }
+.tear span { display: block; padding-bottom: 8px; font-size: 22px; }
+.mons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; width: 100%; max-width: 480px; }
+.mons button { min-height: 54px; padding: 0; border: 0; border-radius: 14px; background: #eef2f5; box-shadow: 0 3px 0 #c4ced6; font: inherit; font-size: 18px; font-weight: 900; color: #2b2112; cursor: pointer; }
+.mons .L { background: #e74c3c; color: #fff; } .mons .S { background: #2e7dbf; color: #fff; } .mons .X { background: #757575; color: #fff; }
+.mons .on { outline: 4px solid #ffc93c; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; max-width: 480px; text-align: center; font-size: 18px; font-weight: 900; }
+.cal button { min-height: 48px; padding: 0; border: 0; border-radius: 12px; background: #eef6fd; font: inherit; font-size: 20px; color: #2b2112; cursor: pointer; }
+.cal .st { background: #ffc93c; } .cal .in { background: #bfe0fa; } .cal .en { background: #2f8fd8; color: #fff; }
+.hop { display: flex; justify-content: center; gap: 4px; width: 100%; max-width: 560px; padding-top: 44px; }
+.hop div { position: relative; flex: 1; max-width: 72px; min-width: 0; padding: 8px 0; border-radius: 12px; background: #e3f2fd; text-align: center; font-size: 26px; font-weight: 900; line-height: 1.3; }
+.hop div small { display: block; font-size: 17px; }
+.hop .m2 { background: #fdeac4; }
+.hop .at::before { content: '🐸'; position: absolute; left: 0; right: 0; top: -44px; font-size: 32px; animation: jump .5s ease-out; }
+@keyframes jump { from { transform: translate(-60px, 0); } 50% { transform: translate(-30px, -26px); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="撕日曆囉！十二月三十一日的下一天，會是十二月三十二日嗎？撕撕看！">
+    <h1>📅 撕日曆</h1>
+    <div class="stage col">
+      <div class="tear" id="te"></div>
+      <button class="go" id="tb">👋 撕掉一張</button>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="一個月有幾天？握起拳頭就知道！凸起來的是大月，凹下去的是小月。點月份看看！">
+    <h1>✊ 拳頭數大小月</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 210" id="fi"></svg>
+      <div class="mons" id="mo"></div>
+    </div>
+    <p class="exp" id="e1"></p>
+    <p class="big">大月 <span class="k">31</span> 天　小月 <span class="k">30</span> 天<br>2 月最特別：28 天，有些年 29 天</p>
+  </section>
+
+  <section class="step" data-auto="在同一個月裡，數日子可以用減法。從一月八日開始，點一個後面的日子，看看要再過幾天！">
+    <h1>➖ 同一個月，用減的</h1>
+    <div class="stage col">
+      <p class="big" style="margin:0">1 月</p>
+      <div class="cal" id="ca"></div>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="跨過月底怎麼數？先跳到月底，再從下個月的一日接著跳。按按鈕，幫小青蛙跳！">
+    <h1>🐸 跳過月底</h1>
+    <div class="btns" id="hs"><button class="go w sm">題 1</button><button class="go w sm">題 2</button><button class="go w sm">題 3</button></div>
+    <div class="stage col">
+      <p class="big" id="hq" style="margin:0"></p>
+      <div class="hop" id="ho"></div>
+      <button class="go" id="hb">🐸 跳一天</button>
+    </div>
+    <p class="exp" id="e3"></p>
+  </section>
+
+  <section class="step" data-auto="再過幾天，和一共有幾天，數法不一樣喔！點兩個按鈕，比一比。">
+    <h1>🤔 兩種問法不一樣</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 170" id="tw"></svg>
+      <div class="btns" id="tk"><button class="go w sm">🐸 再過幾天？</button><button class="go w sm">⭐ 一共有幾天？</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，哪一個月是小月，只有三十天？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 哪一個月是小月，只有 30 天？</p>
+      <div class="quiz" data-why="小月是 4、6、9、11 月。7 月和 12 月都是大月，有 31 天。">
+        <button>7 月</button>
+        <button data-right>11 月</button>
+        <button>12 月</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 5 月是大月，有 31 天。<br>5 月 30 日再過 3 天，是哪一天？</p>
+      <p class="center"><button class="say" data-say="五月是大月，有三十一天。五月三十日再過三天，是哪一天？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="先過 1 天到 5 月 31 日，還剩 2 天，就是 6 月 2 日。">
+        <button>5 月 33 日</button>
+        <button>6 月 3 日</button>
+        <button data-right>6 月 2 日</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+/* 念畫面上的字：拿掉標籤和表情符號，把算式符號換成中文 */
+function tell(h) { say(h.replace(/<[^>]+>/g, '').replace(/[\u2190-\u21ff\u2600-\u27bf\ufe0f\u{1f000}-\u{1faff}]/gu, '').replace(/ − /g, '減').replace(/ × /g, '乘以').replace(/ = /g, '等於').replace(/ ＋ /g, '加')); }
+/* 計時器：換頁時全部取消 */
+var timers = [];
+function later(f, ms) { timers.push(setTimeout(function () { if (document.querySelector('.step')) f(); }, ms)); }
+function stopAll() { timers.forEach(clearTimeout); timers = []; }
+/* 一朵煙火 */
+function burst(x, y, r, c) { var s = '', i, a; for (i = 0; i < 24; i++) { a = i * Math.PI / 6 + (i > 11 ? Math.PI / 12 : 0); var q = i > 11 ? r * .6 : r; s += '<path d="M' + (x + q * .35 * Math.cos(a)).toFixed(1) + ' ' + (y + q * .35 * Math.sin(a)).toFixed(1) + 'L' + (x + q * .86 * Math.cos(a)).toFixed(1) + ' ' + (y + q * .86 * Math.sin(a)).toFixed(1) + '" stroke="' + c + '" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="' + (x + q * Math.cos(a)).toFixed(1) + '" cy="' + (y + q * Math.sin(a)).toFixed(1) + '" r="5" fill="' + c + '"/>'; } return '<g class="fw">' + s + '</g>'; }
+function days(m) { return m === 2 ? 28 : [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31; }
+/* 第 1 頁：撕日曆 */
+var td = 0;
+function tear(talk) {
+  var d = new Date(2026, 11, 30 + td);
+  $('te').innerHTML = '<div>' + (d.getMonth() + 1) + ' 月</div><b>' + d.getDate() + '</b><span>星期' + '日一二三四五六'[d.getDay()] + '</span>'; pop($('te'));
+  $('e0').innerHTML = ['12 月 30 日，今年快過完了。', '12 月 31 日，今年的<b>最後一天</b>！<br>下一張是幾月幾日呢？', '是 <b>1 月 1 日</b>！12 月只有 31 天，<br>沒有 32 日，新的一年從頭開始。'][td];
+  $('tb').textContent = td === 2 ? '🔁 再撕一次' : '👋 撕掉一張'; if (talk) tell($('e0').innerHTML);
+}
+$('tb').onclick = function () { td = (td + 1) % 3; tear(true); };
+/* 第 2 頁：拳頭（1～7 月從左到右，8 月回到第一個凸起來的地方） */
+$('mo').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (m) { return '<button>' + m + '月</button>'; }).join('');
+function fist(m) {
+  var p = m > 7 ? m - 8 : m - 1, s = '<path d="M30 205V115' + [0, 1, 2, 3].map(function (i) { var x = 30 + i * 90; return 'C' + (x + 4) + ' 62 ' + (x + 86) + ' 62 ' + (x + 90) + ' 115'; }).join('') + 'V205Z" fill="#ffd9b0" stroke="#c98d55" stroke-width="5" stroke-linejoin="round"/>';
+  for (var i = 0; i < 7; i++) s += '<text x="' + (75 + i * 45) + '" y="' + (i % 2 ? 165 : 115) + '" font-size="20" font-weight="900" text-anchor="middle" fill="' + (i % 2 ? '#1f659e' : '#b8281a') + '">' + (i % 2 ? '凹' : '凸') + '</text>';
+  if (m) s += '<g class="pop" style="transform-box:fill-box;transform-origin:center"><text x="' + (75 + p * 45) + '" y="' + (p % 2 ? 100 : 65) + '" font-size="36" text-anchor="middle">👇</text><text x="' + (75 + p * 45) + '" y="' + (p % 2 ? 62 : 27) + '" font-size="26" font-weight="900" text-anchor="middle">' + m + '月</text></g>';
+  $('fi').innerHTML = s;
+}
+each('mo', function (b, i) { b.onclick = function () {
+  var m = i + 1, k = days(m); only('mo', b); b.classList.add(k === 31 ? 'L' : k === 30 ? 'S' : 'X'); fist(m);
+  $('e1').innerHTML = m === 2 ? '2 月在凹下去的地方，<br>可是它更短，只有 <b>28</b> 或 <b>29</b> 天。' : m + ' 月在' + (k === 31 ? '<b>凸</b>起來' : '<b>凹</b>下去') + '的地方，<br>是' + (k === 31 ? '大月' : '小月') + '，有 <b>' + k + '</b> 天。' + (m === 8 ? '<small>7 月數完了，8 月要從頭數，所以也是大月！</small>' : '');
+  tell($('e1').innerHTML);
+}; });
+/* 第 3 頁：2027 年 1 月的月曆 */
+var first = new Date(2027, 0, 1).getDay(), cal = '';
+'日一二三四五六'.split('').forEach(function (w) { cal += '<span>' + w + '</span>'; });
+for (var q = 0; q < first; q++) cal += '<span></span>';
+for (q = 1; q <= 31; q++) cal += '<button data-d="' + q + '">' + q + '</button>';
+$('ca').innerHTML = cal;
+var CB = [].slice.call($('ca').querySelectorAll('button'));
+function pick(d) { CB.forEach(function (b, i) { b.className = i === 7 ? 'st' : d > 8 && i + 1 === d ? 'en' : d > 8 && i > 7 && i + 1 < d ? 'in' : ''; }); }
+CB.forEach(function (b, i) { b.onclick = function () {
+  var d = i + 1, g = d - 8; pick(d);
+  $('e2').innerHTML = g < 1 ? '要點 8 日<b>後面</b>的日子喔！' : d + ' − 8 = ' + g + '，再過 <b>' + g + '</b> 天，<br>就是 1 月 ' + d + ' 日。' + (g % 7 ? '' : '<small>剛好 ' + g / 7 + ' 個星期，一樣是星期五！</small>');
+  tell($('e2').innerHTML);
+}; });
+/* 第 4 頁：青蛙 [月, 日, 再過幾天] */
+var H = [[6, 29, 4], [10, 30, 3], [9, 27, 6]], hi = 0, hn = 0;
+function hop(talk) {
+  var h = H[hi], end = days(h[0]), k = end - h[1], left = h[2] - k, s = '';
+  for (var i = 0; i <= h[2]; i++) { var o = h[1] + i > end; s += '<div class="' + (o ? 'm2' : '') + (i === hn ? ' at' : '') + '"><small>' + (o ? h[0] + 1 : h[0]) + '月</small>' + (i <= hn ? (o ? h[1] + i - end : h[1] + i) : '？') + '</div>'; }
+  $('ho').innerHTML = s; only('hs', $('hs').children[hi]);
+  $('hq').innerHTML = h[0] + ' 月有 ' + end + ' 天。<br>' + h[0] + ' 月 ' + h[1] + ' 日再過 <span class="k">' + h[2] + '</span> 天是哪一天？';
+  $('e3').innerHTML = !hn ? '👆 按「跳一天」' : hn === h[2] ? '🎉 到了！是 <b>' + (h[0] + 1) + ' 月 ' + left + ' 日</b>。<small>到月底走 ' + k + ' 天，剩下 ' + h[2] + ' − ' + k + ' = ' + left + ' 天</small>' : hn < k ? '跳了 ' + hn + ' 天。' : hn === k ? '到<b>月底</b>了！跳了 ' + k + ' 天，<br>還剩 ' + h[2] + ' − ' + k + ' = <b>' + left + '</b> 天。' : '跳了 ' + hn + ' 天，<br>現在是 <b>' + (h[0] + 1) + ' 月 ' + (hn - k) + ' 日</b>。';
+  $('hb').textContent = hn === h[2] ? '🔁 再跳一次' : '🐸 跳一天';
+  if (talk) tell(hn ? $('e3').innerHTML.replace('<small>', '').replace('</b> 天', '天').replace(/ = <b>/, ' = ') : $('hq').innerHTML);
+}
+$('hb').onclick = function () { hn = hn === H[hi][2] ? 0 : hn + 1; hop(true); };
+each('hs', function (b, i) { b.onclick = function () { hi = i; hn = 0; hop(true); }; });
+/* 第 5 頁：間隔和天數 */
+function two(i, talk) {
+  var s = '', j, x;
+  for (j = 0; j < 4; j++) { x = 60 + j * 100; s += '<rect x="' + (x - 38) + '" y="82" width="76" height="76" rx="14" fill="' + (i === 1 ? '#ffe38a' : '#e3f2fd') + '" stroke="#2f8fd8" stroke-width="3"/><text x="' + x + '" y="131" font-size="27" font-weight="900" text-anchor="middle">' + (3 + j) + '日</text>'; if (i === 1) s += '<text class="pop" style="transform-box:fill-box;transform-origin:center;animation-delay:' + j * .25 + 's;animation-fill-mode:backwards" x="' + x + '" y="66" font-size="40" text-anchor="middle">⭐</text>'; }
+  if (i === 0) for (j = 0; j < 3; j++) { x = 60 + j * 100; s += '<path d="M' + x + ' 76Q' + (x + 50) + ' 12 ' + (x + 96) + ' 72" fill="none" stroke="#2e9d5b" stroke-width="6" stroke-linecap="round"/><path d="M' + (x + 100) + ' 78L' + (x + 81) + ' 69L' + (x + 97) + ' 56Z" fill="#2e9d5b"/><text x="' + (x + 50) + '" y="28" font-size="25" font-weight="900" text-anchor="middle" fill="#1d7541">' + (j + 1) + '</text>'; }
+  $('tw').innerHTML = s; only('tk', $('tk').children[i]);
+  $('e4').innerHTML = i == null ? '從 3 日到 6 日，兩種問法答案一樣嗎？' : i ? '每天看 2 頁書，頭和尾都要算，<b>一共 4 天</b>。<small>2 × 4 = 8，二四得八，看了 8 頁</small>' : '從 3 日到 6 日，要跳 3 次：<br>6 − 3 = 3，<b>再過 3 天</b>。';
+  if (talk) tell($('e4').innerHTML);
+}
+each('tk', function (b, i) { b.onclick = function () { two(i, true); }; });
+window.onStep = function (i) {
+  if (i === 0) { td = 0; tear(); }
+  if (i === 1) { each('mo', function (b) { b.className = ''; }); fist(); $('e1').innerHTML = '👆 從 1 月開始點點看'; }
+  if (i === 2) { pick(); $('e2').innerHTML = '從 <b>1 月 8 日</b>開始，<br>👆 點一個後面的日子'; }
+  if (i === 3) { hi = hn = 0; hop(); }
+  if (i === 4) two();
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

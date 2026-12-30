@@ -379,5 +379,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "時間的詞語：昨天、明天、去年、明年",
+      "summary": "跨年倒數看「明年」變成「今年」，坐時間小火車，學會分辨已經過去和還沒到的時間。",
+      "file": "daily/2026-12-31/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "New Year's Eve 跨年夜",
+      "summary": "一起倒數迎接新年，練習 I want to…、be going to 和 What time does … start?",
+      "file": "daily/2026-12-31/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "大月和小月：跨過月底數日子",
+      "summary": "用拳頭記住大月小月，幫小青蛙跳過月底，再分清楚「再過幾天」和「一共幾天」。",
+      "file": "daily/2026-12-31/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "煙火為什麼先亮再響？光和聲音賽跑",
+      "summary": "放煙火、比賽跑，發現光比聲音快得多，站得越遠要等越久才聽到聲音。",
+      "file": "daily/2026-12-31/lessons/science.html"
+    }
+  ]
 }

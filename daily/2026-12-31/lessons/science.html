@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>煙火為什麼先亮再響？光和聲音賽跑</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 60px; padding: 10px 24px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.sm { padding: 10px 16px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.k { color: #d63a14; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.stage .box { width: 100%; max-width: 440px; }
+.night { background: #1d2550; box-shadow: 0 5px 0 #121836; color: #fff; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+.fw { animation: fw 1s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes fw { from { transform: scale(.05); opacity: .3; } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.warn { margin: 12px 0; padding: 10px 14px; border-radius: 16px; background: #fff0d6; font-size: 18px; font-weight: 900; text-align: center; }
+.box text { font-weight: 900; }
+.run { transition: transform linear; }
+.ends { display: flex; justify-content: space-between; width: 100%; max-width: 480px; font-size: 19px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="放煙火囉！仔細看，仔細等。是先看到光，還是先聽到聲音？">
+    <h1>🎆 煙火的祕密</h1>
+    <div class="stage col night">
+      <svg class="box" viewBox="0 0 420 250" id="b0"></svg>
+      <button class="go" id="f0">🚀 放煙火</button>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="煙火一爆開，光和聲音同時出發，跑向我們。猜猜看，誰會先到？">
+    <h1>🏁 光和聲音賽跑</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 210"><rect x="20" y="40" width="380" height="56" rx="16" fill="#fff6d0"/><rect x="20" y="126" width="380" height="56" rx="16" fill="#e2f0fb"/><text x="20" y="28" font-size="20">🎆 出發</text><text x="400" y="28" font-size="20" text-anchor="end">到了 👦</text><path d="M362 40V182" stroke="#d63a14" stroke-width="4" stroke-dasharray="8 7"/><g class="run" id="r1"><text x="28" y="80" font-size="34">💡</text></g><g class="run" id="r2"><text x="28" y="166" font-size="34">🔊</text></g></svg>
+      <button class="go" id="f1">🏁 預備，跑！</button>
+    </div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="站得越遠，聲音要跑越久。拉一拉，改變距離，再放煙火，數一數等幾秒！">
+    <h1>📏 站遠一點會怎樣？</h1>
+    <div class="stage col night">
+      <svg class="box" viewBox="0 0 420 200" id="b2"></svg>
+      <input type="range" id="ds" min="1" max="5" step="1" value="1" aria-label="離煙火多遠">
+      <div class="ends"><span>近</span><span>遠</span></div>
+      <button class="go" id="f2">🚀 放煙火</button>
+    </div>
+    <p class="exp" id="e2"></p>
+  </section>
+
+  <section class="step" data-auto="煙火為什麼有好多顏色？因為裡面加了不同的金屬材料，燒起來會發出不同顏色的光。選一個顏色！">
+    <h1>🎨 煙火的顏色</h1>
+    <div class="stage col night">
+      <svg class="box" viewBox="0 0 420 220" id="b3"></svg>
+      <div class="btns" id="cl"><button class="go w sm">🔴 紅</button><button class="go w sm">🟡 黃</button><button class="go w sm">🟢 綠</button><button class="go w sm">🔵 藍</button></div>
+    </div>
+    <p class="exp" id="e3"></p>
+  </section>
+
+  <section class="step" data-auto="生活裡也找得到先看到、後聽到的事。點點看！">
+    <h1>⚡ 還有誰先看到、後聽到？</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 420 200" id="b4"></svg>
+      <div class="btns" id="lf"><button class="go w sm">⚡ 打雷</button><button class="go w sm">🥁 遠遠的大鼓</button></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="warn">⚠️ 看煙火要站遠一點，太大聲就摀住耳朵。<br>地上的煙火不能撿。打雷時，快進屋子裡！</p>
+    <p class="center"><button class="say" data-say="看煙火要站遠一點，太大聲就摀住耳朵。地上的煙火不能撿。打雷時，快進屋子裡！">🔊 聽安全提醒</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，為什麼我們先看到煙火，過一下才聽到砰？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 為什麼先看到煙火，<br>過一下才聽到「砰」？</p>
+      <div class="quiz" data-why="光和聲音同時出發，可是光快得多，所以先到。">
+        <button>聲音比較晚出發</button>
+        <button data-right>光跑得比聲音快</button>
+        <button>耳朵在睡覺</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 誰看到煙火以後，<br>要等<span class="k">最久</span>才聽到聲音？</p>
+      <p class="center"><button class="say" data-say="誰看到煙火以後，要等最久才聽到聲音？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="站得越遠，聲音要跑的路越長，就要等越久。">
+        <button>站在近處的小安</button>
+        <button>站在中間的豆豆</button>
+        <button data-right>站在最遠處的小樂</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+/* 念畫面上的字：拿掉標籤和表情符號，把算式符號換成中文 */
+function tell(h) { say(h.replace(/<[^>]+>/g, '').replace(/[\u2190-\u21ff\u2600-\u27bf\ufe0f\u{1f000}-\u{1faff}]/gu, '').replace(/ − /g, '減').replace(/ × /g, '乘以').replace(/ = /g, '等於').replace(/ ＋ /g, '加')); }
+/* 計時器：換頁時全部取消 */
+var timers = [];
+function later(f, ms) { timers.push(setTimeout(function () { if (document.querySelector('.step')) f(); }, ms)); }
+function stopAll() { timers.forEach(clearTimeout); timers = []; }
+/* 一朵煙火 */
+function burst(x, y, r, c) { var s = '', i, a; for (i = 0; i < 24; i++) { a = i * Math.PI / 6 + (i > 11 ? Math.PI / 12 : 0); var q = i > 11 ? r * .6 : r; s += '<path d="M' + (x + q * .35 * Math.cos(a)).toFixed(1) + ' ' + (y + q * .35 * Math.sin(a)).toFixed(1) + 'L' + (x + q * .86 * Math.cos(a)).toFixed(1) + ' ' + (y + q * .86 * Math.sin(a)).toFixed(1) + '" stroke="' + c + '" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="' + (x + q * Math.cos(a)).toFixed(1) + '" cy="' + (y + q * Math.sin(a)).toFixed(1) + '" r="5" fill="' + c + '"/>'; } return '<g class="fw">' + s + '</g>'; }
+var GROUND = '<path d="M0 222Q210 200 420 222V250H0Z" fill="#2c3a2a"/>';
+/* 第 1 頁：先亮，2 秒後才響 */
+function show(k) {
+  $('b0').innerHTML = GROUND + '<text x="50" y="236" font-size="44">👦</text>' + (k ? burst(270, 90, 78, '#ffe066') : '<text x="256" y="226" font-size="34">🎇</text>') + (k > 1 ? '<g class="pop" style="transform-box:fill-box;transform-origin:center"><text x="100" y="150" font-size="44" fill="#fff">砰！</text></g>' : '');
+}
+$('f0').onclick = function () {
+  stopAll(); $('f0').disabled = true; show(1); $('e0').innerHTML = '👀 <b>看到光</b>了！聲音呢？等一等……'; try { speechSynthesis.cancel(); } catch (e) {}
+  later(function () { show(2); say('砰！'); $('e0').innerHTML = '👂 現在才<b>聽到聲音</b>！'; }, 2000);
+  later(function () { $('f0').disabled = false; $('f0').textContent = '🔁 再放一次'; $('e0').innerHTML = '<b>先看到光，後聽到聲音。</b><br>為什麼呢？翻下一頁找答案！'; tell($('e0').innerHTML); }, 3600);
+};
+/* 第 2 頁：賽跑 */
+function lane(id, x, s) { $(id).style.transitionDuration = s + 's'; $(id).style.transform = 'translateX(' + x + 'px)'; }
+function ready() { lane('r1', 0, 0); lane('r2', 0, 0); $('f1').disabled = false; $('e1').innerHTML = '👆 按按鈕，開始比賽'; }
+$('f1').onclick = function () {
+  stopAll(); lane('r1', 0, 0); lane('r2', 0, 0); void $('r1').getBoundingClientRect(); $('f1').disabled = true; $('e1').innerHTML = '跑！';
+  later(function () { lane('r1', 318, .15); lane('r2', 318, 4); }, 60);
+  later(function () { $('e1').innerHTML = '💡 光<b>一下子</b>就到了！'; tell($('e1').innerHTML); }, 300);
+  later(function () { $('f1').disabled = false; $('e1').innerHTML = '光一秒鐘可以繞地球<b>七圈半</b>！<br>聲音一秒鐘大約跑 <b>340 公尺</b>。<small>所以光先到，聲音後到</small>'; tell($('e1').innerHTML.replace('<small>', '')); }, 4200);
+};
+/* 第 3 頁：距離（聲音 1 秒大約 340 公尺） */
+function far(k, wait) {
+  var n = +$('ds').value, x = 300 - n * 52;
+  $('b2').innerHTML = '<path d="M0 176Q210 164 420 176V200H0Z" fill="#2c3a2a"/>' + (k ? burst(350, 76, 58, '#ff9ecb') : '<text x="334" y="176" font-size="30">🎇</text>') + '<text x="' + x + '" y="184" font-size="38">👧</text><path d="M' + (x + 44) + ' 190H345" stroke="#ffe066" stroke-width="4" stroke-dasharray="7 6"/>' + (k > 1 ? '<text x="' + Math.max(4, x - 20) + '" y="130" font-size="32" fill="#fff">砰！</text>' : wait ? '<text x="' + (x + 6) + '" y="130" font-size="36" fill="#fff">' + wait + '</text>' : '');
+  if (!k) $('e2').innerHTML = '離煙火大約 <b>' + n * 340 + '</b> 公尺<small>聲音要跑大約 ' + n + ' 秒</small>';
+}
+$('ds').oninput = function () { stopAll(); $('f2').disabled = false; far(0); };
+$('f2').onclick = function () {
+  stopAll(); $('f2').disabled = true; var n = +$('ds').value; far(1); $('e2').innerHTML = '👀 亮了！數一數……'; try { speechSynthesis.cancel(); } catch (e) {}
+  for (var i = 1; i < n; i++) (function (i) { later(function () { far(1, i); $('b2').querySelector('.fw').style.animation = 'none'; say(String(i)); }, i * 1000); })(i);
+  later(function () { far(2); $('b2').querySelector('.fw').style.animation = 'none'; say('砰！'); }, n * 1000);
+  later(function () { $('f2').disabled = false; $('e2').innerHTML = '等了大約 <b>' + n + '</b> 秒才聽到。<br>' + (n < 3 ? '很近，一下子就聽到了。' : '<b>越遠，等越久！</b>'); tell($('e2').innerHTML); }, n * 1000 + 1200);
+};
+/* 第 4 頁：顏色 */
+var K = [['#ff5a52', '紅色', '鍶'], ['#ffd93b', '黃色', '鈉'], ['#4ee07a', '綠色', '鋇'], ['#5aa9ff', '藍色', '銅']];
+function color(i, talk) { only('cl', $('cl').children[i]); $('b3').innerHTML = burst(210, 110, 96, K[i][0]); $('e3').innerHTML = '<b>' + K[i][1] + '</b>的煙火，加了含有「' + K[i][2] + '」的材料。<small>' + (i === 3 ? '電線裡面也有銅喔！' : i === 1 ? '我們吃的鹽裡面，也有鈉喔！' : '名字很難，不用背，知道有不同材料就好！') + '</small>'; if (talk) say(i === 3 || i === 1 ? $('e3').textContent : K[i][1] + '的煙火，加了特別的金屬材料。'); }
+each('cl', function (b, i) { b.onclick = function () { color(i, true); }; });
+/* 第 5 頁：生活裡 */
+function life(i, k) {
+  $('b4').innerHTML = '<rect width="420" height="200" rx="18" fill="' + (i ? '#dff2fd' : '#56627d') + '"/>' + (i ? '<path d="M0 160H420V182Q420 200 402 200H18Q0 200 0 182Z" fill="#a9d98a"/>' : '') + '<text x="40" y="184" font-size="50">' + (i ? '👦' : '🏠') + '</text>' + (i ? '<text x="310" y="170" font-size="48">🥁</text>' : '<text x="270" y="78" font-size="70">☁️</text>') + (k ? i ? '<text class="pop" x="318" y="112" font-size="34">✨</text>' : '<path d="M322 80L292 130H314L300 176L346 114H322L340 80Z" fill="#ffe066"/>' : '') + (k > 1 ? '<text x="110" y="' + (i ? 110 : 130) + '" font-size="36" fill="' + (i ? '#2b2112' : '#fff') + '">' + (i ? '咚！' : '轟隆！') + '</text>' : '');
+}
+each('lf', function (b, i) { b.onclick = function () {
+  stopAll(); only('lf', b); life(i, 1); $('e4').innerHTML = i ? '👀 看到鼓棒<b>打下去</b>了……' : '👀 看到<b>閃電</b>了……'; try { speechSynthesis.cancel(); } catch (e) {}
+  later(function () { life(i, 2); say(i ? '咚！' : '轟隆！'); }, i ? 1000 : 2500);
+  later(function () { $('e4').innerHTML = i ? '站得很遠時，<b>過一下</b>才聽到咚！' : '閃電和雷聲<b>同時</b>發生，<br>可是光跑得快，所以先看到閃電。'; tell($('e4').innerHTML); }, i ? 2300 : 4000);
+}; });
+window.onStep = function (i) {
+  stopAll();
+  if (i === 0) { show(0); $('f0').disabled = false; $('f0').textContent = '🚀 放煙火'; $('e0').innerHTML = '👆 按按鈕，<br>注意看，也注意聽！'; }
+  if (i === 1) ready();
+  if (i === 2) { $('ds').value = 1; $('f2').disabled = false; far(0); }
+  if (i === 3) color(0);
+  if (i === 4) { only('lf'); life(0, 0); $('e4').innerHTML = '👆 選一個，注意先後順序'; }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
