@@ -583,11 +583,11 @@
     "2027-01-01": {
       "chinese": {
         "battle": {
-          "theme": "shrine",
+          "theme": "snowfield",
           "ally": "akaba",
           "foe": {
-            "name": "九尾狐",
-            "icon": "svg:kitsune"
+            "name": "獏",
+            "icon": "svg:baku"
           }
         }
       },
@@ -596,8 +596,8 @@
           "theme": "gale",
           "ally": "kuroga",
           "foe": {
-            "name": "雷神鬼",
-            "icon": "svg:raijin"
+            "name": "山彥",
+            "icon": "svg:yamabiko"
           }
         }
       },
@@ -615,11 +615,11 @@
     "2027-01-02": {
       "chinese": {
         "battle": {
-          "theme": "onigashima",
+          "theme": "shrine",
           "ally": "kinmaru",
           "foe": {
-            "name": "提燈妖怪",
-            "icon": "svg:chochin"
+            "name": "天邪鬼",
+            "icon": "svg:amanojaku"
           }
         }
       },
@@ -635,11 +635,11 @@
       },
       "math": {
         "battle": {
-          "theme": "river",
+          "theme": "bamboo",
           "ally": "kuroga",
           "foe": {
-            "name": "河童大王",
-            "icon": "svg:kappa"
+            "name": "塗壁",
+            "icon": "svg:nurikabe"
           }
         }
       }
@@ -647,31 +647,31 @@
     "2027-01-03": {
       "chinese": {
         "battle": {
-          "theme": "shrine",
+          "theme": "bamboo",
           "ally": "kuroga",
           "foe": {
-            "name": "貓又",
-            "icon": "svg:nekomata"
+            "name": "鐵鼠",
+            "icon": "svg:tesso"
           }
         }
       },
       "english": {
         "battle": {
-          "theme": "bamboo",
+          "theme": "river",
           "ally": "kinmaru",
           "foe": {
-            "name": "唐傘妖怪",
-            "icon": "svg:kasa-obake"
+            "name": "鯰大王",
+            "icon": "svg:namazu"
           }
         }
       },
       "math": {
         "battle": {
-          "theme": "river",
+          "theme": "shrine",
           "ally": "akaba",
           "foe": {
-            "name": "海坊主",
-            "icon": "svg:umibozu"
+            "name": "洗豆妖",
+            "icon": "svg:azukiarai"
           }
         }
       }
@@ -679,11 +679,11 @@
     "2027-01-04": {
       "chinese": {
         "battle": {
-          "theme": "shrine",
+          "theme": "gale",
           "ally": "akaba",
           "foe": {
-            "name": "大天狗",
-            "icon": "svg:tengu"
+            "name": "風神鬼",
+            "icon": "svg:fujin"
           }
         }
       },
@@ -692,8 +692,8 @@
           "theme": "bamboo",
           "ally": "kuroga",
           "foe": {
-            "name": "化狸",
-            "icon": "svg:tanuki"
+            "name": "大百足",
+            "icon": "svg:omukade"
           }
         }
       },
@@ -702,8 +702,8 @@
           "theme": "onigashima",
           "ally": "kinmaru",
           "foe": {
-            "name": "輪入道",
-            "icon": "svg:wanyudo"
+            "name": "餓者髑髏",
+            "icon": "svg:gashadokuro"
           }
         }
       }
@@ -711,11 +711,11 @@
     "2027-01-05": {
       "chinese": {
         "battle": {
-          "theme": "onigashima",
+          "theme": "snowfield",
           "ally": "kinmaru",
           "foe": {
-            "name": "黑鎧巨鬼",
-            "icon": "svg:black-oni"
+            "name": "獏",
+            "icon": "svg:baku"
           }
         }
       },
@@ -724,18 +724,18 @@
           "theme": "gale",
           "ally": "akaba",
           "foe": {
-            "name": "鎌鼬",
-            "icon": "svg:kamaitachi"
+            "name": "山彥",
+            "icon": "svg:yamabiko"
           }
         }
       },
       "math": {
         "battle": {
-          "theme": "snowfield",
+          "theme": "river",
           "ally": "kuroga",
           "foe": {
-            "name": "青面獠牙鬼",
-            "icon": "svg:blue-oni"
+            "name": "河童大王",
+            "icon": "svg:kappa"
           }
         }
       }
