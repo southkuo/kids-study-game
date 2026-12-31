@@ -1,0 +1,387 @@
+{
+  "date": "2027-01-01",
+  "theme": "元旦新計畫",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：心字底（心）和貝字旁（貝）",
+      "battle": {
+        "theme": "snowfield",
+        "ally": "akaba",
+        "foe": {
+          "name": "獏",
+          "icon": "svg:baku"
+        },
+        "video": "daily/videos/2027-01-01-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「想、忘、急」這三個字，下面都有「<b>心</b>」。<br>它們說的事，大多和什麼有關係？",
+          "options": [
+            "跑步和跳高",
+            "心裡的想法和感覺",
+            "下雨和下雪"
+          ],
+          "answer": "心裡的想法和感覺",
+          "explain": "「心」在字的下面，叫做<b>心字底</b>。<br>有心字底的字，大多和<b>心裡的想法、感覺</b>有關，像是想念、忘記、著急。",
+          "say": "想念的想，忘記的忘，著急的急，這三個字下面都有心。它們說的事，大多和什麼有關係？"
+        },
+        {
+          "text": "哪一個字有<b>心字底</b>？",
+          "options": [
+            "想",
+            "相",
+            "箱"
+          ],
+          "answer": "想",
+          "explain": "心字底要看字的<b>下面</b>有沒有「心」。<br>「<b>想</b>」是上面一個「相」，下面一個「心」。「相」沒有心；「箱」上面是竹字頭。",
+          "say": "哪一個字有心字底？"
+        },
+        {
+          "text": "「財、購、賺」左邊都是「<b>貝</b>」，都和錢有關係。<br>這是為什麼？",
+          "options": [
+            "因為貝殼很好吃",
+            "因為貝殼會游泳",
+            "很久以前，人們把貝殼當成錢來用"
+          ],
+          "answer": "很久以前，人們把貝殼當成錢來用",
+          "explain": "很久以前還沒有紙鈔，人們用漂亮的<b>貝殼當錢</b>買東西。<br>所以財富、購物、賺錢這些字，都有「貝」。",
+          "say": "財富的財，購物的購，賺錢的賺，左邊都是貝，都和錢有關係。這是為什麼？"
+        },
+        {
+          "text": "農曆新年快到了，爸爸在大門旁邊（　）春聯。<br>（　）裡要填哪一個字？",
+          "options": [
+            "站",
+            "貼",
+            "財"
+          ],
+          "answer": "貼",
+          "explain": "把春聯黏在門邊，要用「<b>貼</b>」，左邊是「貝」。<br>「站」是立字旁，是站起來；「財」是財富，也有貝，可是意思不對。",
+          "say": "農曆新年快到了，爸爸在大門旁邊，什麼春聯？"
+        },
+        {
+          "text": "出門前再檢查一次書包，才不會（　）記帶作業。<br>（　）裡要填哪一個字？",
+          "options": [
+            "忘",
+            "忙",
+            "念"
+          ],
+          "answer": "忘",
+          "explain": "「<b>忘</b>記」就是沒有記在心裡，「心」在<b>下面</b>。<br>「忙」的心寫成「忄」，站在左邊，是很忙的意思。兩個字都有「亡」和心，位置不一樣喔！",
+          "say": "出門前再檢查一次書包，才不會，什麼記帶作業？"
+        },
+        {
+          "text": "公車快要開走了，小樂心裡很著（　）。<br>（　）裡要填哪一個字？",
+          "options": [
+            "及",
+            "級",
+            "急"
+          ],
+          "answer": "急",
+          "explain": "「著<b>急</b>」是心裡的感覺，所以下面有「<b>心</b>」。<br>「及」是來得及的及，「級」是年級的級，聽起來一樣，意思不一樣。",
+          "say": "公車快要開走了，小樂心裡很著急。著急的急，是哪一個字？"
+        },
+        {
+          "text": "下面哪一組字，左邊<b>全部</b>都是「貝」？",
+          "options": [
+            "財、眼、貼",
+            "財、貼、購",
+            "購、貼、頭"
+          ],
+          "answer": "財、貼、購",
+          "explain": "一個字一個字看左邊：<b>財、貼、購</b>左邊都是「貝」。<br>「眼」的左邊是「目」；「頭」的左邊是「豆」，右邊的「頁」和貝很像，要看清楚。",
+          "say": "下面哪一組字，左邊全部都是貝？"
+        },
+        {
+          "text": "讀一讀短文：<br>小米<b>為什麼</b>把卡片貼在書桌前面？",
+          "options": [
+            "每天看得到，才不會忘記",
+            "因為書桌破了一個洞",
+            "因為媽媽叫她貼的"
+          ],
+          "answer": "每天看得到，才不會忘記",
+          "explain": "答案在小米最後說的話裡：「我<b>每天都看得到</b>卡片，就<b>不會忘記</b>了！」<br>她想記住自己的三個願望。",
+          "say": "新年第一天，小米在卡片上寫下三個願望。她想每天看書，也想幫媽媽洗碗，還想學會騎腳踏車。寫完以後，她把卡片貼在書桌前面。她說：「我每天都看得到卡片，就不會忘記了！」小米為什麼把卡片貼在書桌前面？",
+          "visual": "<div class=\"passage\">新年第一天，小米在卡片上寫下三個願望。她想每天看書，也想幫媽媽洗碗，還想學會騎腳踏車。寫完以後，她把卡片貼在書桌前面。她說：「我每天都看得到卡片，就不會忘記了！」</div>"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "New Year's Day 元旦新計畫",
+      "record": false,
+      "battle": {
+        "theme": "gale",
+        "ally": "kuroga",
+        "foe": {
+          "name": "山彥",
+          "icon": "svg:yamabiko"
+        },
+        "video": "daily/videos/2027-01-01-english.mp4"
+      },
+      "items": [
+        {
+          "q": "Did you stay up late last night?",
+          "zh": "你昨天晚上很晚才睡嗎？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎆 很晚睡",
+                  "en": "Yes, I stayed up late last night.",
+                  "zh": "對，我昨天晚上很晚才睡。"
+                },
+                {
+                  "pick": "🛏️ 很早睡",
+                  "en": "No, I went to bed early last night.",
+                  "zh": "沒有，我昨天晚上很早就上床睡覺了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What good habit do you want to start this year?",
+          "zh": "今年你想開始養成什麼好習慣？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "📖 每天看書",
+                  "en": "I want to read a book every day.",
+                  "zh": "我想每天看書。"
+                },
+                {
+                  "pick": "💧 多喝水",
+                  "en": "I want to drink more water.",
+                  "zh": "我想多喝水。"
+                },
+                {
+                  "pick": "🌙 早點睡",
+                  "en": "I want to go to bed early.",
+                  "zh": "我想早點上床睡覺。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "The sunrise is beautiful.",
+          "zh": "日出好美。",
+          "emoji": "🌅"
+        },
+        {
+          "en": "I want to read a book every day.",
+          "zh": "我想每天看書。",
+          "emoji": "📖"
+        }
+      ],
+      "words": [
+        {
+          "en": "January",
+          "zh": "一月"
+        },
+        {
+          "en": "sunrise",
+          "zh": "日出",
+          "emoji": "🌅"
+        },
+        {
+          "en": "calendar",
+          "zh": "月曆",
+          "emoji": "📅"
+        },
+        {
+          "en": "habit",
+          "zh": "習慣"
+        },
+        {
+          "en": "plan",
+          "zh": "計畫",
+          "emoji": "📝"
+        },
+        {
+          "en": "early",
+          "zh": "早"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "camera",
+            "candle",
+            "calendar",
+            "clock"
+          ],
+          "answer": "calendar",
+          "explain": "這是 <b>calendar</b>（月曆），可以看今天是幾月幾日。<br>camera 是照相機，candle 是蠟燭，clock 是時鐘。",
+          "lang": "en",
+          "say": "What is this?",
+          "visual": "<div style=\"font-size:64px\">📅</div>"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "We got up early to see the sunrise.",
+            "We got up early to see the rainbow.",
+            "We got up late to see the sunrise."
+          ],
+          "answer": "We got up early to see the sunrise.",
+          "explain": "你聽到的是 We got up <b>early</b> to see the <b>sunrise</b>.（我們很早起床去看日出。）<br>early 是早，late 是晚；sunrise 是日出，rainbow 是彩虹。",
+          "say": "We got up early to see the sunrise.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>We ___ to the beach yesterday.",
+          "options": [
+            "go",
+            "went",
+            "goes"
+          ],
+          "answer": "went",
+          "explain": "<b>yesterday</b> 是昨天，已經過去了，所以 go 要變成過去式 <b>went</b>。<br>意思是「我們昨天去了海邊」。",
+          "say": "We, blank, to the beach yesterday.",
+          "lang": "en"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "How often you do exercise?",
+            "How often do you exercise?",
+            "How do often you exercise?"
+          ],
+          "answer": "How often do you exercise?",
+          "explain": "<b>How often</b>（多常）要放在一起、放在最前面，再接 <b>do you</b>，最後是動詞 exercise。<br>意思是「你多常運動？」",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Ben 把計畫貼在哪裡？",
+          "options": [
+            "on the fridge",
+            "on his bedroom door",
+            "in his school bag"
+          ],
+          "answer": "on his bedroom door",
+          "explain": "短文最後一句說 He puts the plan <b>on his bedroom door</b>.（他把計畫放在房間的門上。）<br>這樣他每天都看得到！",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">It is the first day of January. Ben makes a plan for the new year. He wants to go to bed at nine and eat more vegetables. He puts the plan on his bedroom door.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "正三角形、正方形、長方形：比一比邊的長度",
+      "battle": {
+        "theme": "river",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "八岐大蛇",
+          "icon": "svg:orochi"
+        },
+        "video": "daily/videos/2027-01-01-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "這是一個<b>正方形</b>。<br>它的 4 個邊，長度怎麼樣？",
+          "options": [
+            "4 個邊都一樣長",
+            "只有 2 個邊一樣長",
+            "4 個邊都不一樣長"
+          ],
+          "answer": "4 個邊都一樣長",
+          "explain": "用尺量一量就知道，正方形的 <b>4 個邊都一樣長</b>。<br>所以只要量 1 個邊，就知道其他 3 個邊有多長。",
+          "visual": "<svg viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><rect x=\"12\" y=\"12\" width=\"96\" height=\"96\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+        },
+        {
+          "text": "這是一個<b>正三角形</b>，3 個邊都一樣長。<br>左邊是 6 公分，下面的邊是幾公分？",
+          "options": [
+            "3 公分",
+            "6 公分",
+            "12 公分",
+            "18 公分"
+          ],
+          "answer": "6 公分",
+          "explain": "正三角形的 3 個邊<b>都一樣長</b>。<br>左邊是 6 公分，下面的邊和右邊的邊也都是 <b>6 公分</b>，不用再算。",
+          "visual": "<svg viewBox=\"0 0 200 150\" width=\"200\" height=\"150\"><polygon points=\"100,15 165,125 35,125\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"34\" y=\"68\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">6 公分</text><text x=\"155\" y=\"68\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e74c3c\">？</text><text x=\"100\" y=\"146\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e74c3c\">？</text></svg>"
+        },
+        {
+          "text": "這是一個<b>長方形</b>。上面的邊是 9 公分，右邊的邊是 4 公分。<br><b>下面</b>的邊是幾公分？",
+          "options": [
+            "4 公分",
+            "5 公分",
+            "9 公分",
+            "13 公分"
+          ],
+          "answer": "9 公分",
+          "explain": "長方形<b>相對的邊一樣長</b>：上面和下面一樣長，左邊和右邊一樣長。<br>上面是 9 公分，所以下面也是 <b>9 公分</b>。",
+          "visual": "<svg viewBox=\"0 0 270 150\" width=\"270\" height=\"150\"><rect x=\"30\" y=\"32\" width=\"180\" height=\"80\" fill=\"#bbf7d0\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"120\" y=\"22\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">9 公分</text><text x=\"242\" y=\"78\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">4 公分</text><text x=\"120\" y=\"138\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e74c3c\">？</text></svg>"
+        },
+        {
+          "text": "小安量了三個三角形的邊。<br>哪一個是<b>正三角形</b>？",
+          "options": [
+            "5 公分、5 公分、3 公分",
+            "5 公分、5 公分、5 公分",
+            "3 公分、4 公分、5 公分"
+          ],
+          "answer": "5 公分、5 公分、5 公分",
+          "explain": "正三角形的 <b>3 個邊都要一樣長</b>。<br>5、5、3 只有兩個邊一樣長；3、4、5 三個邊都不一樣長。"
+        },
+        {
+          "text": "阿寶用一樣長的小棒排正方形，每個邊用 1 根。<br>他<b>分開</b>排了 7 個正方形，一共用了幾根小棒？",
+          "options": [
+            "21 根",
+            "11 根",
+            "24 根",
+            "28 根"
+          ],
+          "answer": "28 根",
+          "explain": "1 個正方形有 4 個邊，要用 4 根小棒。<br>排 7 個就是 7 個 4：4 × 7 = <b>28</b>（四七二十八）。",
+          "visual": "<div style=\"font-size:30px\">⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜</div>"
+        },
+        {
+          "text": "兩張一樣的正方形紙，每個邊都是 8 公分。<br>把它們緊緊排在一起，拼成一個長方形。<br>長方形<b>上面</b>的邊是幾公分？",
+          "options": [
+            "8 公分",
+            "10 公分",
+            "16 公分",
+            "32 公分"
+          ],
+          "answer": "16 公分",
+          "explain": "看圖，長方形上面的邊，是<b>兩個正方形的邊接起來</b>的。<br>8 + 8 = <b>16</b>，所以是 16 公分。左邊的邊沒有接起來，還是 8 公分。",
+          "visual": "<svg viewBox=\"0 0 230 150\" width=\"230\" height=\"150\"><rect x=\"25\" y=\"42\" width=\"90\" height=\"90\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"115\" y=\"42\" width=\"90\" height=\"90\" fill=\"#fecaca\" stroke=\"#333\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"115\" y=\"26\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#e74c3c\">？</text><text x=\"70\" y=\"94\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">8 公分</text><text x=\"160\" y=\"94\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">8 公分</text></svg>"
+        },
+        {
+          "text": "小米有一條 30 公分的緞帶。<br>她剪下一些，剛好圍成一個每邊 6 公分的正三角形。<br>緞帶還剩下幾公分？<br><span style=\"color:#e67e22\">💡 提示：先算圍正三角形的 3 個邊要用幾公分（乘法），再用 30 去減。</span>",
+          "options": [
+            "12 公分",
+            "18 公分",
+            "24 公分",
+            "6 公分"
+          ],
+          "answer": "12 公分",
+          "explain": "正三角形有 3 個邊，每個邊 6 公分：6 × 3 = 18（六三十八）。<br>30 − 18 = <b>12</b>，所以還剩下 12 公分。",
+          "visual": "<div style=\"font-size:40px\">🎀 ➜ 🔺</div>"
+        },
+        {
+          "text": "小樂用鐵絲圍一個長方形相框。<br>長的邊是 9 公分，短的邊是 5 公分。<br>一共要用幾公分的鐵絲？<br><span style=\"color:#e67e22\">💡 提示：長的邊和短的邊各有 2 個。先算 2 個長邊、2 個短邊各是多少（乘法），再加起來。</span>",
+          "options": [
+            "14 公分",
+            "23 公分",
+            "28 公分",
+            "45 公分"
+          ],
+          "answer": "28 公分",
+          "explain": "2 個長的邊：9 × 2 = 18（九二十八）。<br>2 個短的邊：5 × 2 = 10（五二一十）。<br>18 + 10 = <b>28</b>。只算 9 + 5 = 14，就少算了另外兩個邊喔！",
+          "visual": "<svg viewBox=\"0 0 270 150\" width=\"270\" height=\"150\"><rect x=\"30\" y=\"32\" width=\"180\" height=\"90\" fill=\"none\" stroke=\"#8d8d8d\" stroke-width=\"6\"/><text x=\"120\" y=\"22\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">9 公分</text><text x=\"242\" y=\"82\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">5 公分</text></svg>"
+        }
+      ]
+    }
+  },
+  "lessons": []
+}
