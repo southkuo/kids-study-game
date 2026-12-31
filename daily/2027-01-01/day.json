@@ -383,5 +383,30 @@
       ]
     }
   },
-  "lessons": []
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "心字底和貝字旁",
+      "summary": "把字放到「心」上面變成新字，再用貝殼買東西，認識心字底和貝字旁。",
+      "file": "daily/2027-01-01/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Happy New Year! 元旦新計畫",
+      "summary": "一起看日出，練習昨天的事（go → went）、How often 和自己的新年計畫。",
+      "file": "daily/2027-01-01/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "正三角形、正方形、長方形的邊",
+      "summary": "點邊量長度、拉一拉圖形，發現哪些邊一樣長，再算繞一圈有多長。",
+      "file": "daily/2027-01-01/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "睡覺的時候，身體在做什麼？",
+      "summary": "關燈看看睡著的身體在忙什麼，再找出幾點上床才睡得飽。",
+      "file": "daily/2027-01-01/lessons/science.html"
+    }
+  ]
 }

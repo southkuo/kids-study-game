@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睡覺的時候，身體在做什麼？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 58px; padding: 10px 22px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.exp { min-height: 3.2em; margin: 10px 0; font-size: clamp(21px, 5.2vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.stage svg { display: block; max-width: 100%; }
+.stage .box { width: 100%; max-width: 460px; }
+.pop { animation: pop .5s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 480px; height: 48px; margin: 0; accent-color: var(--c); }
+.night { background: #1d2550; box-shadow: 0 5px 0 #121836; }
+.room { transition: fill 1s; }
+.zz { animation: zz 2.4s ease-in-out infinite; }
+@keyframes zz { from { transform: translate(0, 14px); opacity: 0; } 50% { opacity: 1; } to { transform: translate(18px, -26px); opacity: 0; } }
+.breath { animation: br 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes br { 50% { transform: scaleY(1.1); } }
+.pulse { animation: pu 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pu { 50% { transform: scale(1.18); } }
+.dim { opacity: .3; }
+.part { transition: opacity .4s; cursor: pointer; }
+.bar { position: relative; width: 100%; max-width: 480px; height: 46px; border-radius: 14px; overflow: hidden; background: #e8efe9; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 14px; transition: width .3s; }
+.bar b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; }
+.clocks { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; font-weight: 900; text-align: center; }
+.clocks svg { width: 120px; margin: 0 auto; }
+.face { font-size: 104px; line-height: 1.2; }
+.chips { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+.chips div { padding: 10px 14px; border-radius: 16px; background: #eaf6ee; font-size: 21px; font-weight: 900; text-align: center; animation: pop .5s ease-out backwards; }
+.chips.bad div { background: #fdeee0; }
+.item { font-size: 78px; line-height: 1.2; text-align: center; }
+.item small { display: block; font-size: 25px; font-weight: 900; }
+.dots { font-size: 24px; letter-spacing: 6px; min-height: 34px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+  <section class="step" data-auto="晚上了，小安要睡覺了。幫小安關燈！睡著以後，身體是不是也休息，什麼都不做呢？">
+    <h1>🌙 晚安，小安</h1>
+    <div class="stage col">
+      <svg class="box" viewBox="0 0 460 250" style="border-radius:18px" id="nv">
+        <rect class="room" id="rm" width="460" height="250"/>
+        <rect x="320" y="26" width="104" height="92" rx="8" fill="#26315f" stroke="#b98a58" stroke-width="7"/><path d="M382 48a24 24 0 1 0 14 40a20 20 0 0 1-14-40z" fill="#ffe38a"/>
+        <rect x="24" y="120" width="16" height="110" rx="6" fill="#a8713d"/><rect x="24" y="186" width="410" height="30" rx="8" fill="#a8713d"/><rect x="418" y="160" width="16" height="70" rx="6" fill="#a8713d"/>
+        <rect x="44" y="154" width="98" height="34" rx="16" fill="#fff"/>
+        <text x="64" y="178" font-size="58" id="fc">🙂</text>
+        <path class="breath" d="M134 188V166Q190 128 260 146T416 170V188Z" fill="#6aa9e0"/>
+        <g id="zs"></g>
+      </svg>
+      <button class="go" id="nb"></button>
+    </div>
+    <p class="exp" id="e0"></p>
+  </section>
+
+  <section class="step" data-auto="睡著的時候，身體裡面還有很多小幫手在工作。點一點，看看它們在忙什麼！">
+    <h1>🔎 身體的夜班小幫手</h1>
+    <div class="stage night"><svg class="box" style="max-width:300px" viewBox="0 0 300 330" id="by">
+      <path d="M118 132Q90 136 82 170L66 250Q64 264 76 264Q86 264 88 252L104 196V316H144V250H156V316H196V196L212 252Q214 264 224 264Q236 264 234 250L218 170Q210 136 182 132Z" fill="#8fb7e8"/>
+      <circle cx="150" cy="72" r="56" fill="#ffd9b0"/><path d="M118 84q10 9 20 0M162 84q10 9 20 0" fill="none" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><path d="M142 106q8 6 16 0" fill="none" stroke="#5b3a1e" stroke-width="4" stroke-linecap="round"/>
+      <g class="part" data-i="0"><circle cx="150" cy="42" r="28" fill="transparent"/><text x="150" y="58" font-size="46" text-anchor="middle">🧠</text></g>
+      <g class="part" data-i="2"><text class="breath" x="138" y="198" font-size="54" text-anchor="middle">🫁</text></g>
+      <g class="part" data-i="1"><text class="pulse" x="178" y="184" font-size="30" text-anchor="middle">❤️</text></g>
+      <g class="part" data-i="3"><text x="124" y="294" font-size="34" text-anchor="middle">🦴</text></g>
+    </svg></div>
+    <div class="btns" id="bb"><button class="go w">🧠 腦</button><button class="go w">❤️ 心臟</button><button class="go w">🫁 肺</button><button class="go w">🦴 骨頭和肌肉</button></div>
+    <p class="exp" id="e1"></p>
+  </section>
+
+  <section class="step" data-auto="國小的小朋友，一天大約要睡九到十二個小時。小安早上六點半要起床，幾點上床才睡得飽？拉拉看！">
+    <h1>⏰ 幾點上床才睡得飽？</h1>
+    <div class="stage col">
+      <div class="clocks"><div><svg viewBox="0 0 120 120" id="c1"></svg><span id="t1"></span></div><span>😴➡️</span><div><svg viewBox="0 0 120 120" id="c2"></svg>早上 6:30</div></div>
+      <input type="range" id="br" min="0" max="7" step="1" aria-label="上床時間">
+      <div class="bar"><i id="bi"></i><b id="bx"></b></div>
+    </div>
+    <p class="exp" id="e2"></p>
+    <p class="small">國小小朋友，一天大約要睡 9 到 12 個小時</p>
+  </section>
+
+  <section class="step" data-auto="睡飽和沒睡飽，第二天會有什麼不一樣？點點看！">
+    <h1>😀 睡飽了沒？</h1>
+    <div class="btns" id="fb0"><button class="go w">🌞 睡飽了</button><button class="go w">🥱 沒睡飽</button></div>
+    <div class="stage col"><div class="face" id="ff"></div><div class="chips" id="ch"></div></div>
+    <p class="exp" id="e3"></p>
+  </section>
+
+  <section class="step" data-auto="睡覺以前做什麼，會睡得比較好？按按鈕，分一分！">
+    <h1>🛏️ 睡前小幫手</h1>
+    <div class="stage col">
+      <div class="item" id="it"></div>
+      <div class="btns" id="ib"><button class="go">👍 幫助睡覺</button><button class="go">👎 會睡不著</button></div>
+      <div class="dots" id="id"></div>
+    </div>
+    <p class="exp" id="e4"></p>
+    <p class="center"><button class="go w" id="in">下一個 ▶</button></p>
+  </section>
+
+  <section class="step" data-auto="小測驗！第一題，睡著的時候，心臟在做什麼？">
+    <h1>✏️ 小測驗</h1>
+    <div>
+      <p class="big">1. 睡著的時候，心臟在做什麼？</p>
+      <div class="quiz" data-why="心臟整晚都在工作，只是跳得比較慢。">
+        <button>停下來不跳了</button>
+        <button data-right>繼續跳，跳得比較慢</button>
+        <button>跳得像跑步一樣快</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="q2">
+      <p class="big">2. 睡覺前，做哪一件事比較好？</p>
+      <p class="center"><button class="say" data-say="睡覺前，做哪一件事比較好？玩平板，喝可樂，還是聽故事？">🔊 聽題目</button></p>
+      <div class="quiz" data-why="聽故事會讓身體慢慢安靜下來，比較容易睡著。">
+        <button>📱 玩平板</button>
+        <button>🥤 喝可樂</button>
+        <button data-right>📖 聽故事</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+function $(i) { return document.getElementById(i); }
+function each(id, f) { [].forEach.call($(id).children, f); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { each(id, function (x) { x.classList.toggle('on', x === b); }); }
+/* 念畫面上的字：拿掉標籤和表情符號，把算式符號換成中文 */
+function plain(h) { return h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/[\u2190-\u21ff\u2600-\u27bf\ufe0f\u{1f000}-\u{1faff}]/gu, '').replace(/ − /g, '減').replace(/ × /g, '乘以').replace(/ = /g, '等於').replace(/ \+ /g, '加'); }
+function tell(h) { say(plain(h)); }
+/* 第 1 頁：關燈 */
+var off = false;
+function night(talk) {
+  $('rm').style.fill = off ? '#3a4678' : '#fff0c9'; $('fc').textContent = off ? '😴' : '🙂'; $('nb').textContent = off ? '💡 開燈' : '🌙 關燈睡覺';
+  $('zs').innerHTML = off ? [0, 1, 2].map(function (i) { return '<text class="zz" style="animation-delay:' + i * .8 + 's" x="' + (138 + i * 24) + '" y="' + (118 - i * 22) + '" font-size="' + (24 + i * 7) + '" font-weight="900" fill="#fff">Z</text>'; }).join('') : '';
+  $('e0').innerHTML = off ? '噓……小安睡著了。<br>看，被子還在<b>一上一下</b>，身體還在工作！' : '小安躺在床上，準備睡覺了。';
+  if (talk) tell($('e0').innerHTML);
+}
+$('nb').onclick = function () { off = !off; night(true); };
+/* 第 2 頁：身體的小幫手 */
+var H = ['<b>腦</b>在整理今天學到的事，<br>幫你記得更牢。', '<b>心臟</b>整晚都在跳，<br>只是跳得比較慢。', '<b>肺</b>一直在呼吸，<br>睡熟時呼吸又慢又平穩。', '<b>骨頭和肌肉</b>在長大、修補，<br>睡得好，幫助你長高。'];
+var parts = [].slice.call(document.querySelectorAll('.part'));
+function part(i, talk) {
+  only('bb', $('bb').children[i]); parts.forEach(function (p) { p.classList.toggle('dim', i != null && +p.dataset.i !== i); });
+  $('e1').innerHTML = i == null ? '👆 點一點身體裡的小幫手' : H[i]; if (talk) tell(H[i]);
+}
+each('bb', function (b, i) { b.onclick = function () { part(i, true); }; });
+parts.forEach(function (p) { p.onclick = function () { part(+p.dataset.i, true); }; });
+/* 第 3 頁：睡幾個小時（晚上 8:00 到 11:30，每格半小時；早上 6:30 起床） */
+function clock(h, m) {
+  var s = '<circle cx="60" cy="60" r="54" fill="#fff" stroke="#2e9d5b" stroke-width="6"/>';
+  for (var i = 1; i <= 12; i++) s += '<text x="' + (60 + 41 * Math.sin(i * Math.PI / 6)).toFixed(1) + '" y="' + (60 - 41 * Math.cos(i * Math.PI / 6)).toFixed(1) + '" font-size="14" font-weight="900" text-anchor="middle" dominant-baseline="central">' + i + '</text>';
+  return s + '<line x1="60" y1="60" x2="60" y2="38" stroke="#d63a14" stroke-width="7" stroke-linecap="round" transform="rotate(' + (h % 12 * 30 + m / 2) + ' 60 60)"/><line x1="60" y1="60" x2="60" y2="28" stroke="#1f659e" stroke-width="4" stroke-linecap="round" transform="rotate(' + m * 6 + ' 60 60)"/>';
+}
+$('c2').innerHTML = clock(6, 30);
+function hours(n) { return Math.floor(n / 2) + (n % 2 ? ' 個半小時' : ' 個小時'); }
+function bed(talk) {
+  var v = +$('br').value, h = 8 + Math.floor(v / 2), m = v % 2 * 30, n = 21 - v, ok = n >= 18;
+  $('c1').innerHTML = clock(h, m); $('t1').textContent = '晚上 ' + h + ':' + (m ? '30' : '00');
+  $('bi').style.width = n / 24 * 100 + '%'; $('bi').style.background = ok ? '#8fdca8' : '#f6b28a'; $('bx').textContent = '睡了 ' + hours(n);
+  $('e2').innerHTML = ok ? '😀 睡了 <b>' + hours(n) + '</b>，睡得飽！' : '🥱 只睡了 <b>' + hours(n) + '</b>，<br>不到 9 個小時，要早一點上床！';
+  if (talk) say('晚上' + h + '點' + (m ? '半' : '') + '上床，' + plain($('e2').innerHTML));
+}
+$('br').oninput = function () { bed(); }; $('br').onchange = function () { bed(true); };
+/* 第 4 頁：睡飽和沒睡飽 */
+var F = [['😄', ['🏃 有精神', '👂 上課比較專心', '😊 心情比較好'], '睡飽了，做什麼事都比較<b>有力氣</b>！'], ['🥱', ['🥱 一直打呵欠', '💭 比較容易忘東忘西', '😠 比較容易生氣'], '沒睡飽，腦和身體都<b>還很累</b>。<br>今天晚上早點睡吧！']];
+function feel(i, talk) {
+  only('fb0', $('fb0').children[i]);
+  $('ff').textContent = i == null ? '🤔' : F[i][0]; pop($('ff')); $('ch').className = 'chips' + (i ? ' bad' : '');
+  $('ch').innerHTML = i == null ? '' : F[i][1].map(function (t, j) { return '<div style="animation-delay:' + j * .35 + 's">' + t + '</div>'; }).join('');
+  $('e3').innerHTML = i == null ? '👆 選一個看看' : F[i][2];
+  if (talk) tell(F[i][1].join('，') + '。' + F[i][2]);
+}
+each('fb0', function (b, i) { b.onclick = function () { feel(i, true); }; });
+/* 第 5 頁：分一分 [圖, 名稱, 幫助睡覺=1, 為什麼] */
+var T = [['📖', '聽故事', 1, '聽故事讓身體慢慢安靜下來。'], ['📱', '躺在床上玩平板', 0, '亮亮的螢幕會讓腦一直醒著。'], ['🌑', '把燈關暗', 1, '房間暗暗的，比較容易睡著。'], ['🥤', '喝可樂', 0, '可樂裡有咖啡因，會讓人睡不著。'], ['🕘', '每天同一個時間上床', 1, '身體會記住時間，到了就想睡。'], ['🤸', '在床上一直跳', 0, '跳來跳去，身體會太興奮。']], ti = 0, dn = false, fin = '';
+function item() { dn = false; $('it').innerHTML = T[ti][0] + '<small>' + T[ti][1] + '</small>'; pop($('it')); $('id').textContent = fin; $('e4').innerHTML = '「' + T[ti][1] + '」，<br>會幫助睡覺嗎？'; $('in').disabled = true; $('in').textContent = ti === 5 ? '🔁 再玩一次' : '下一個 ▶'; each('ib', function (b) { b.disabled = false; }); }
+each('ib', function (b, i) { b.onclick = function () {
+  if (dn) return;
+  if ((i === 0) !== !!T[ti][2]) { $('e4').innerHTML = '再想想看！<br>做了這件事，身體會安靜下來嗎？'; return tell($('e4').innerHTML); }
+  dn = true; fin += '⭐'; $('id').textContent = fin; each('ib', function (x) { x.disabled = true; }); $('in').disabled = false;
+  $('e4').innerHTML = '答對了！<b>' + (i ? '會睡不著' : '幫助睡覺') + '</b>。<br>' + T[ti][3]; tell($('e4').innerHTML);
+}; });
+$('in').onclick = function () { ti = (ti + 1) % 6; if (!ti) fin = ''; item(); tell($('e4').innerHTML); };
+window.onStep = function (i) {
+  if (i === 0) { off = false; night(); }
+  if (i === 1) part();
+  if (i === 2) { $('br').value = 5; bed(); }
+  if (i === 3) feel();
+  if (i === 4) { ti = 0; fin = ''; item(); }
+};
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
