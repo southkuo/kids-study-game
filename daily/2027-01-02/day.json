@@ -1,0 +1,414 @@
+{
+  "date": "2027-01-02",
+  "theme": "週末複習：一起看電影",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "本週複習：病字頭、心字底、貝字旁、「把」和「被」、比喻句、時間的詞語、短文閱讀",
+      "battle": {
+        "theme": "shrine",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "天邪鬼",
+          "icon": "svg:amanojaku"
+        },
+        "video": "daily/videos/2027-01-02-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「病、痛、疼」這三個字，都有「<b>疒</b>」（病字頭）。<br>它們說的事，大多和什麼有關係？",
+          "options": [
+            "吃東西",
+            "生病和不舒服",
+            "天氣冷熱"
+          ],
+          "answer": "生病和不舒服",
+          "explain": "「疒」叫做<b>病字頭</b>，有病字頭的字，大多和<b>生病、不舒服</b>有關。<br>像是生病、頭痛、牙齒疼。",
+          "say": "生病的病，頭痛的痛，牙齒疼的疼，這三個字都有病字頭。它們說的事，大多和什麼有關係？"
+        },
+        {
+          "text": "電影真好看，媽媽（　）動得流下眼淚。<br>（　）裡要填哪一個字？",
+          "options": [
+            "減",
+            "喊",
+            "感"
+          ],
+          "answer": "感",
+          "explain": "「感動」是心裡的感覺，所以要用有<b>心字底</b>的「<b>感</b>」。<br>「喊」是口字旁，是大聲叫；「減」是減少。",
+          "say": "電影真好看，媽媽什麼動得流下眼淚？"
+        },
+        {
+          "text": "爸爸先上網（　）買電影票。<br>（　）裡要填哪一個字？",
+          "options": [
+            "購",
+            "溝",
+            "構"
+          ],
+          "answer": "購",
+          "explain": "買東西要用錢，所以用<b>貝字旁</b>的「<b>購</b>」，「購買」就是買東西。<br>「溝」是三點水，是水溝；「構」是木字旁。三個字右邊一樣，要看左邊！",
+          "say": "爸爸先上網，什麼買電影票？"
+        },
+        {
+          "text": "爆米花（　）妹妹打翻了，媽媽（　）地板掃乾淨。<br>兩個（　）裡，依照順序要填哪一組？",
+          "options": [
+            "把、被",
+            "被、把",
+            "把、把"
+          ],
+          "answer": "被、把",
+          "explain": "打翻的人是妹妹，爆米花是「<b>被</b>」妹妹打翻的。<br>掃地的人是媽媽，是媽媽「<b>把</b>」地板掃乾淨。<br>先想一想「是誰做的」，就不會弄錯。",
+          "say": "爆米花，什麼，妹妹打翻了。媽媽，什麼，地板掃乾淨？"
+        },
+        {
+          "text": "「大野狼被小豬趕走了。」<br>哪一句的意思和它<b>一樣</b>？",
+          "options": [
+            "小豬把大野狼趕走了。",
+            "大野狼把小豬趕走了。",
+            "小豬被大野狼趕走了。"
+          ],
+          "answer": "小豬把大野狼趕走了。",
+          "explain": "「大野狼<b>被</b>小豬趕走」，動手趕的是<b>小豬</b>，走掉的是大野狼。<br>換成「把」，就要說「小豬<b>把</b>大野狼趕走了」。"
+        },
+        {
+          "text": "電影院的燈一關，四周黑黑的，好像突然變成了（　）。<br>（　）裡要填哪一個？",
+          "options": [
+            "中午",
+            "早上",
+            "晚上"
+          ],
+          "answer": "晚上",
+          "explain": "比喻要找<b>很像的地方</b>。四周「黑黑的」，晚上也是黑黑的，所以說「好像變成了<b>晚上</b>」。<br>早上和中午都很亮，就不像了。",
+          "say": "電影院的燈一關，四周黑黑的，好像突然變成了什麼？"
+        },
+        {
+          "text": "今年是 2027 年。<br>這部電影是 2026 年拍的，也就是（　）拍的。<br>（　）裡要填哪一個？",
+          "options": [
+            "去年",
+            "前年",
+            "明年"
+          ],
+          "answer": "去年",
+          "explain": "今年的<b>前一年</b>叫做「<b>去年</b>」。今年是 2027 年，去年就是 2026 年。<br>「前年」是 2025 年，「明年」是 2028 年，還沒到呢！",
+          "say": "今年是二零二七年。這部電影是二零二六年拍的，也就是什麼時候拍的？"
+        },
+        {
+          "text": "讀一讀短文：<br>企鵝媽媽怎麼找到小企鵝的？",
+          "options": [
+            "看到牠的腳印",
+            "聽到牠的歌聲",
+            "小樂告訴牠"
+          ],
+          "answer": "聽到牠的歌聲",
+          "visual": "<div class=\"passage\">星期六下午，小樂和妹妹去看電影。電影裡的小企鵝迷路了，小樂急得握緊拳頭。後來，企鵝媽媽聽到小企鵝的歌聲，終於找到牠了。小樂笑著說：「太好了！」</div>",
+          "explain": "短文說「企鵝媽媽<b>聽到小企鵝的歌聲</b>，終於找到牠了」。<br>找答案時，先找到短文裡有「企鵝媽媽」的那一句。",
+          "say": "星期六下午，小樂和妹妹去看電影。電影裡的小企鵝迷路了，小樂急得握緊拳頭。後來，企鵝媽媽聽到小企鵝的歌聲，終於找到牠了。小樂笑著說：「太好了！」企鵝媽媽怎麼找到小企鵝的？"
+        },
+        {
+          "text": "再讀一次短文：<br>小樂為什麼「握緊拳頭」？",
+          "options": [
+            "他想和妹妹打架",
+            "他的手很冷",
+            "他替小企鵝著急"
+          ],
+          "answer": "他替小企鵝著急",
+          "visual": "<div class=\"passage\">星期六下午，小樂和妹妹去看電影。電影裡的小企鵝迷路了，小樂急得握緊拳頭。後來，企鵝媽媽聽到小企鵝的歌聲，終於找到牠了。小樂笑著說：「太好了！」</div>",
+          "explain": "短文說「小企鵝迷路了，小樂<b>急得</b>握緊拳頭」。<br>「急」就是著急，他很擔心小企鵝找不到媽媽。",
+          "say": "星期六下午，小樂和妹妹去看電影。電影裡的小企鵝迷路了，小樂急得握緊拳頭。後來，企鵝媽媽聽到小企鵝的歌聲，終於找到牠了。小樂笑著說：「太好了！」小樂為什麼「握緊拳頭」？"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Movie day 看電影",
+      "record": false,
+      "battle": {
+        "theme": "snowfield",
+        "ally": "akaba",
+        "foe": {
+          "name": "一反木綿",
+          "icon": "svg:ittan-momen"
+        },
+        "video": "daily/videos/2027-01-02-english.mp4"
+      },
+      "items": [
+        {
+          "q": "What kind of movies do you like?",
+          "zh": "你喜歡哪一種電影？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "😂 好笑的",
+                  "en": "I like funny movies.",
+                  "zh": "我喜歡好笑的電影。"
+                },
+                {
+                  "pick": "🐶 動物",
+                  "en": "I like movies about animals.",
+                  "zh": "我喜歡和動物有關的電影。"
+                },
+                {
+                  "pick": "🚀 太空",
+                  "en": "I like movies about space.",
+                  "zh": "我喜歡和太空有關的電影。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you like to eat when you watch a movie?",
+          "zh": "你看電影的時候喜歡吃什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🍿 爆米花",
+                  "en": "I like to eat popcorn.",
+                  "zh": "我喜歡吃爆米花。"
+                },
+                {
+                  "pick": "🍪 餅乾",
+                  "en": "I like to eat cookies.",
+                  "zh": "我喜歡吃餅乾。"
+                },
+                {
+                  "pick": "🍎 水果",
+                  "en": "I like to eat fruit.",
+                  "zh": "我喜歡吃水果。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I like funny movies.",
+          "zh": "我喜歡好笑的電影。",
+          "emoji": "😂🎬"
+        },
+        {
+          "en": "We eat popcorn when we watch a movie.",
+          "zh": "我們看電影的時候吃爆米花。",
+          "emoji": "🍿🎬"
+        }
+      ],
+      "words": [
+        {
+          "en": "movie",
+          "zh": "電影",
+          "emoji": "🎬"
+        },
+        {
+          "en": "popcorn",
+          "zh": "爆米花",
+          "emoji": "🍿"
+        },
+        {
+          "en": "ticket",
+          "zh": "票",
+          "emoji": "🎫"
+        },
+        {
+          "en": "seat",
+          "zh": "座位",
+          "emoji": "💺"
+        },
+        {
+          "en": "screen",
+          "zh": "螢幕"
+        },
+        {
+          "en": "funny",
+          "zh": "好笑的",
+          "emoji": "😂"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「screen」是什麼意思？",
+          "options": [
+            "座位",
+            "門票",
+            "螢幕",
+            "爆米花"
+          ],
+          "answer": "螢幕",
+          "say": "screen",
+          "lang": "en",
+          "explain": "<b>screen</b> 是螢幕。電影院的大螢幕、iPad 的螢幕，都叫做 screen。<br>座位是 seat，門票是 ticket。"
+        },
+        {
+          "text": "看圖選單字：這是什麼？",
+          "options": [
+            "popcorn",
+            "pumpkin",
+            "pancake",
+            "potato"
+          ],
+          "answer": "popcorn",
+          "say": "What is this?",
+          "lang": "en",
+          "visual": "<div style=\"font-size:64px\">🍿</div>",
+          "explain": "這是 <b>popcorn</b>（爆米花），corn 就是玉米。<br>pumpkin 是南瓜，pancake 是鬆餅，potato 是馬鈴薯。"
+        },
+        {
+          "text": "選出正確的字：<br>This movie is ___ than that one.",
+          "options": [
+            "funny",
+            "funnier",
+            "funniest"
+          ],
+          "answer": "funnier",
+          "say": "This movie is, blank, than that one.",
+          "lang": "en",
+          "explain": "看到 <b>than</b>（比），就是兩個在比較，funny 要變成 <b>funnier</b>（比較好笑）。<br>意思是「這部電影比那部好笑」。funniest 是「最好笑的」。"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "Our seats are in the back row.",
+            "Their seats are in the front row.",
+            "Our seats are in the front row."
+          ],
+          "answer": "Our seats are in the front row.",
+          "say": "Our seats are in the front row.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>",
+          "explain": "你聽到的是 <b>Our</b> seats are in the <b>front</b> row.（我們的座位在最前面一排。）<br>our 是我們的，their 是他們的；front 是前面，back 是後面。"
+        },
+        {
+          "text": "讀一讀，大家最後為什麼拍手？",
+          "options": [
+            "The puppy gets home.",
+            "The popcorn is free.",
+            "The movie is very short."
+          ],
+          "answer": "The puppy gets home.",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Amy and her brother go to the movies on Saturday. The movie is about a lost puppy. Amy feels sad at first. At the end, the puppy finds its way home, and everyone claps.</div>",
+          "explain": "短文最後說 the puppy <b>finds its way home</b>, and everyone claps.（小狗找到回家的路，大家都拍手。）<br>所以答案是 The puppy gets home.（小狗回到家了。）"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "本週複習：面積、單數和雙數、立體形體、正方形的邊、大月和小月、比路的遠近、乘法應用",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kuroga",
+        "foe": {
+          "name": "塗壁",
+          "icon": "svg:nurikabe"
+        },
+        "video": "daily/videos/2027-01-02-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "塗壁蓋了甲、乙兩面牆，每一格都一樣大。<br>數一數，哪一面牆比較大？",
+          "options": [
+            "甲牆",
+            "乙牆",
+            "一樣大"
+          ],
+          "answer": "甲牆",
+          "visual": "<svg viewBox=\"0 0 300 130\" width=\"300\" height=\"130\"><text x=\"85\" y=\"20\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">甲</text><rect x=\"10\" y=\"32\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"40\" y=\"32\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"70\" y=\"32\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"100\" y=\"32\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"130\" y=\"32\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"10\" y=\"62\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"40\" y=\"62\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"70\" y=\"62\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"100\" y=\"62\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"130\" y=\"62\" width=\"30\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"235\" y=\"20\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">乙</text><rect x=\"190\" y=\"32\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"220\" y=\"32\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"250\" y=\"32\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"190\" y=\"62\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"220\" y=\"62\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"250\" y=\"62\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"190\" y=\"92\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"220\" y=\"92\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"250\" y=\"92\" width=\"30\" height=\"30\" fill=\"#fde68a\" stroke=\"#333\" stroke-width=\"2\"/></svg>",
+          "explain": "數方格就知道大小：甲牆有 <b>10 格</b>，乙牆有 <b>9 格</b>。<br>10 格比 9 格多，所以<b>甲牆</b>比較大。乙牆比較高，不一定比較大喔！"
+        },
+        {
+          "text": "電影院有兩個門：<br>單數號走<b>左邊</b>的門，雙數號走<b>右邊</b>的門。<br>小安的票是 28 號，要走哪一個門？",
+          "options": [
+            "左邊的門",
+            "右邊的門"
+          ],
+          "answer": "右邊的門",
+          "visual": "<div style=\"font-size:40px\">🚪 🎫 🚪</div>",
+          "explain": "看個位：28 的個位是 <b>8</b>，兩個兩個數剛好數完，是<b>雙數</b>。<br>雙數號要走<b>右邊的門</b>。"
+        },
+        {
+          "text": "小米的餅乾盒是<b>長方體</b>。<br>哪一句話是<b>對</b>的？",
+          "options": [
+            "它有 4 個頂點",
+            "它有 8 條邊",
+            "它有 6 個面"
+          ],
+          "answer": "它有 6 個面",
+          "explain": "長方體有上、下、前、後、左、右，一共 <b>6 個面</b>。<br>它有 <b>8 個頂點</b>、<b>12 條邊</b>，不要弄混喔！"
+        },
+        {
+          "text": "一條<b>正方形</b>手帕，每個邊都是 7 公分。<br>沿著手帕的邊繞一圈，是幾公分？",
+          "options": [
+            "14 公分",
+            "28 公分",
+            "21 公分",
+            "11 公分"
+          ],
+          "answer": "28 公分",
+          "visual": "<svg viewBox=\"0 0 190 135\" width=\"190\" height=\"135\"><rect x=\"25\" y=\"12\" width=\"110\" height=\"110\" fill=\"#fecaca\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"163\" y=\"73\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#333\">7 公分</text></svg>",
+          "explain": "正方形有 <b>4 個一樣長的邊</b>，繞一圈就是 4 個 7 公分。<br>7 × 4 = <b>28</b>（七四二十八），所以是 28 公分。"
+        },
+        {
+          "text": "1 月是<b>大月</b>，有 31 天。<br>從 1 月 29 日再過 5 天，是幾月幾日？",
+          "options": [
+            "1 月 34 日",
+            "2 月 2 日",
+            "2 月 3 日",
+            "2 月 4 日"
+          ],
+          "answer": "2 月 3 日",
+          "explain": "1 月只有 31 天。從 29 日再過 2 天，是 1 月 31 日。<br>5 − 2 = 3，還要再過 3 天，就是 <b>2 月 3 日</b>。"
+        },
+        {
+          "text": "小樂從家裡走到電影院，有兩條路。<br>甲路：先走 135 公尺，再走 128 公尺。<br>乙路：直直走 270 公尺。<br>哪一條路比較近？近幾公尺？<br><span style=\"color:#e67e22\">💡 提示：先把甲路的兩段加起來，再和乙路比一比，相差多少。</span>",
+          "options": [
+            "乙路近 7 公尺",
+            "甲路近 7 公尺",
+            "甲路近 17 公尺",
+            "乙路近 17 公尺"
+          ],
+          "answer": "甲路近 7 公尺",
+          "visual": "<div style=\"font-size:36px\">🏠 ➜ 🎬</div>",
+          "explain": "甲路：135 + 128 = <b>263</b> 公尺。個位 5 + 8 = 13，記得進位。<br>270 − 263 = <b>7</b>，所以甲路比較近，近 7 公尺。"
+        },
+        {
+          "text": "塗壁的牆本來有 4 排磚頭，每排 6 塊。<br>後來掉了 5 塊。<br>牆上還有幾塊磚頭？<br><span style=\"color:#e67e22\">💡 提示：先算本來一共有幾塊（乘法），再減掉掉下來的。</span>",
+          "options": [
+            "24 塊",
+            "29 塊",
+            "5 塊",
+            "19 塊"
+          ],
+          "answer": "19 塊",
+          "visual": "<svg viewBox=\"0 0 204 140\" width=\"204\" height=\"140\"><rect x=\"12\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"42\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"72\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"102\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"132\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"162\" y=\"10\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"12\" y=\"40\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"42\" y=\"40\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"132\" y=\"40\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"162\" y=\"40\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"12\" y=\"70\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"42\" y=\"70\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"162\" y=\"70\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"12\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"42\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"72\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"102\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"132\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"162\" y=\"100\" width=\"30\" height=\"30\" fill=\"#d6a77a\" stroke=\"#333\" stroke-width=\"2\"/></svg>",
+          "explain": "本來有 4 排，每排 6 塊：6 × 4 = 24（六四二十四）。<br>掉了 5 塊：24 − 5 = <b>19</b>，還有 19 塊。數一數圖上的磚頭，也是 19 塊！"
+        },
+        {
+          "text": "從 1 月 27 日到 1 月 31 日，電影院<b>每天</b>都演 6 場電影。<br>一共演了幾場？<br><span style=\"color:#e67e22\">💡 提示：先數一數有幾天（第一天和最後一天都要算），再用乘法。</span>",
+          "options": [
+            "24 場",
+            "30 場",
+            "36 場",
+            "11 場"
+          ],
+          "answer": "30 場",
+          "explain": "27、28、29、30、31，一共有 <b>5 天</b>。<br>每天 6 場：6 × 5 = <b>30</b>（六五三十）。<br>只算 31 − 27 = 4 天，就少算了一天喔！"
+        },
+        {
+          "text": "阿寶用一樣長的小棒排圖形，每個邊用 1 根。<br>他<b>分開</b>排了 6 個正三角形和 2 個正方形。<br>一共用了幾根小棒？<br><span style=\"color:#e67e22\">💡 提示：先分別算出三角形和正方形各用了幾根（乘法），再加起來。</span>",
+          "options": [
+            "8 根",
+            "18 根",
+            "26 根",
+            "32 根"
+          ],
+          "answer": "26 根",
+          "visual": "<div style=\"font-size:30px\">🔺 🔺 🔺 🔺 🔺 🔺<br>🟥 🟥</div>",
+          "explain": "正三角形有 3 個邊：3 × 6 = 18（三六十八）。<br>正方形有 4 個邊：4 × 2 = 8（四二得八）。<br>18 + 8 = <b>26</b>，一共用了 26 根。"
+        }
+      ]
+    }
+  }
+}
