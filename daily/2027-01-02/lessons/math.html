@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週末複習：電影院闖關</title>
+<style>
+:root { --c: #2f8fd8; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 58px; padding: 10px 22px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.go.ok, .go.w.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; opacity: 1; }
+.go.no, .go.w.no { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 10px 0; }
+.exp { min-height: 3.2em; margin: 8px 0; font-size: clamp(21px, 5vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b, .k { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.stage svg { display: block; width: 100%; max-width: 560px; }
+.pic { min-height: 90px; font-size: 68px; line-height: 1.3; text-align: center; }
+.cnt { font-size: 17px; font-weight: 900; color: #8a7350; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 440px; height: 48px; margin: 0; accent-color: var(--c); }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 auto; font-size: 20px; font-weight: 900; }
+.row span { flex: none; width: 130px; }
+.two { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 30px; width: 100%; }
+.two > div { text-align: center; font-size: 20px; font-weight: 900; }
+.gr { display: grid; gap: 3px; margin: 6px auto 0; } .gr i { width: 34px; height: 34px; border-radius: 5px; background: #8fc6f5; box-shadow: inset 0 0 0 2px #2f8fd8; }
+.gr.b i { background: #ffd978; box-shadow: inset 0 0 0 2px #c08a12; }
+.tk { display: inline-block; padding: 8px 30px; border-radius: 14px; background: #ffe38a; border: 4px dashed #c08a12; font-size: 52px; font-weight: 900; }
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 480px; margin: 8px auto 0; }
+.dots span { display: grid; gap: 3px; padding: 5px; border-radius: 10px; background: #e3f2fd; } .dots span.one { background: #ffd0d0; }
+.dots i { width: 18px; height: 18px; border-radius: 50%; background: #2f8fd8; } .dots .one i { background: #e5484d; }
+.hi { fill: #ff8a3c !important; fill-opacity: .8 !important; } .hl { stroke: #e5484d !important; stroke-width: 10 !important; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 500px; }
+.days div { position: relative; min-height: 78px; padding: 6px 2px; border-radius: 14px; background: #e3f2fd; text-align: center; font-size: 17px; font-weight: 900; } .days div b { display: block; font-size: 30px; line-height: 1.2; }
+.days div.n { background: #ffe9c9; } .days div.in { box-shadow: inset 0 0 0 4px #2fb35a; } .days div.at { background: #ffc93c; animation: pop .5s ease-out; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="電影院要換新銀幕！拉一拉滑桿，改變乙銀幕的大小，再比一比誰比較大。">
+<h1>🎬 誰的銀幕比較大？</h1>
+<div class="stage"><div class="two"><div>甲：12 格<div class="gr" id="ga"></div></div><div><span id="gn"></span><div class="gr b" id="gb"></div></div></div></div>
+<div class="row"><span id="c1"></span><input type="range" id="rc" min="2" max="6" value="5" aria-label="每排幾格"></div>
+<div class="row"><span id="c2"></span><input type="range" id="rr" min="1" max="5" value="2" aria-label="有幾排"></div>
+<p class="exp" id="gx"></p>
+<p class="small">⭐ 挑戰：找出不同的排法，讓乙也剛好 12 格！</p>
+</section>
+<section class="step" data-auto="單數號坐紅椅子，雙數號坐藍椅子。看看票上的號碼，兩個兩個數一數！">
+<h1>🎫 單數？雙數？</h1>
+<div class="stage col" id="g0"></div>
+<p class="small">個位是 1、3、5、7、9 是單數；個位是 0、2、4、6、8 是雙數。</p>
+</section>
+<section class="step" data-auto="爆米花盒子也有祕密。按一按，一個一個數數看，有幾個面、幾條邊、幾個頂點？">
+<h1>📦 數一數盒子</h1>
+<div class="btns" id="bk"></div>
+<div class="stage col"><svg viewBox="0 0 380 250" id="box"></svg></div>
+<div class="btns" id="bc"></div>
+<p class="exp" id="bx"></p>
+</section>
+<section class="step" data-auto="電影還有幾天才上演呢？按再過一天，走走看。走到月底要小心喔！">
+<h1>📅 跨過月底數日子</h1>
+<div class="btns" id="mo"></div>
+<div class="stage col"><div class="days" id="dy"></div></div>
+<p class="exp" id="dx"></p>
+<div class="btns"><button class="go" id="d1">🐾 再過 1 天</button><button class="go w" id="d0">🔁 重來</button></div>
+</section>
+<section class="step" data-auto="兩步應用題來了！先算第一步，再算第二步，一步一步慢慢來。">
+<h1>🧠 兩步小偵探</h1>
+<div class="stage col" id="g1"></div>
+</section>
+<section class="step" data-auto="小測驗！第一題，十一月是小月，有三十天。從十一月二十九日再過三天，是幾月幾日？">
+<h1>✏️ 小測驗</h1>
+<div>
+<p class="big">1. 11 月是<span class="k">小月</span>，有 30 天。<br>從 11 月 29 日再過 3 天，是幾月幾日？</p>
+<div class="quiz" data-why="過 1 天是 11 月 30 日，過 2 天是 12 月 1 日，過 3 天是 12 月 2 日。">
+<button>11 月 32 日</button><button>12 月 1 日</button><button data-right>12 月 2 日</button>
+</div><div class="fb"></div>
+</div>
+<div class="q2">
+<p class="big">2. 一個<span class="k">正方體</span>盒子，有幾條邊？</p>
+<p class="center"><button class="say" data-say="一個正方體盒子，有幾條邊？">🔊 聽題目</button></p>
+<div class="quiz" data-why="上面 4 條、下面 4 條、中間直直的 4 條，一共 12 條。">
+<button>6 條</button><button data-right>12 條</button><button>8 條</button>
+</div><div class="fb"></div>
+</div>
+</section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+function $(i) { return document.getElementById(i); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { [].forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); }); }
+function btn(host, html, f, cls) { var b = document.createElement('button'); b.className = cls || 'go w'; b.innerHTML = html; b.onclick = function () { f(b); }; host.appendChild(b); return b; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* 闖關：每一關 {e 圖, t 題目, s 念題目, o 選項, a 答案, d 完成的句子, y 為什麼, h 提示} */
+function game(id, R) {
+  var n = 0, box = $(id);
+  box.innerHTML = '<div class="cnt"></div><div class="pic"></div><div class="exp"></div><button class="say re">🔊 聽題目</button><div class="btns"></div><div class="exp ex2"></div><button class="go nx"></button>';
+  function q(c) { return box.querySelector(c); }
+  function show(talk) {
+    var r = R[n], done = false;
+    q('.cnt').textContent = '第 ' + (n + 1) + ' 關，共 ' + R.length + ' 關'; q('.pic').innerHTML = r.e; pop(q('.pic')); q('.exp').innerHTML = r.t;
+    q('.ex2').innerHTML = '<small>👆 選選看</small>'; q('.btns').innerHTML = ''; q('.nx').disabled = true; q('.nx').textContent = n < R.length - 1 ? '下一關 ➜' : '🔁 再玩一次';
+    (r.keep ? r.o : shuffle(r.o)).forEach(function (o) {
+      btn(q('.btns'), o, function (b) {
+        if (done) return;
+        if (o === r.a) { done = true; b.classList.add('ok'); q('.nx').disabled = false; if (r.d) { q('.exp').innerHTML = r.d; pop(q('.exp')); } q('.ex2').innerHTML = '🎉 ' + r.y; say('答對了！' + (r.v || q('.ex2').textContent.slice(2))); }
+        else { b.classList.add('no'); q('.ex2').innerHTML = '🤔 ' + r.h; say(r.h); }
+      });
+    });
+    if (talk) say(r.s);
+  }
+  q('.re').onclick = function () { say(R[n].s); };
+  q('.nx').onclick = function () { n = (n + 1) % R.length; show(true); };
+  show(false);
+}
+var Z = '零一二三四五六七八九';
+function kj(a, b) { var p = a * b, t = Math.floor(p / 10), o = p % 10; return Z[a] + Z[b] + (p < 10 ? '得' + Z[p] : p === 10 ? '一十' : p < 20 ? '十' + Z[o] : Z[t] + '十' + (o ? Z[o] : '')); }
+window.kj = kj;
+function grid(el, c, r) { el.style.gridTemplateColumns = 'repeat(' + c + ', 34px)'; el.style.width = (c * 37 - 3) + 'px'; el.innerHTML = new Array(c * r + 1).join('<i></i>'); }
+grid($('ga'), 4, 3);
+function wall(talk) {
+  var c = +$('rc').value, r = +$('rr').value, p = c * r; grid($('gb'), c, r); $('gn').textContent = '乙：' + p + ' 格'; $('c1').textContent = '每排 ' + c + ' 格'; $('c2').textContent = '有 ' + r + ' 排';
+  var m = p === 12 ? '兩個<b>一樣大</b>！' : p > 12 ? '<b>乙</b>比較大，多 ' + (p - 12) + ' 格。' : '<b>甲</b>比較大，多 ' + (12 - p) + ' 格。';
+  $('gx').innerHTML = c + ' × ' + r + ' = ' + p + '（' + kj(c, r) + '）<br>' + m;
+  if (talk) say(kj(c, r) + '，乙有' + p + '格。' + $('gx').textContent.split('）')[1]);
+}
+['rc', 'rr'].forEach(function (i) { $(i).oninput = function () { wall(false); }; $(i).onchange = function () { wall(true); }; }); wall();
+function tick(n) { var d = ''; if (n < 20) { for (var i = 0; i < Math.floor(n / 2); i++) d += '<span><i></i><i></i></span>'; if (n % 2) d += '<span class="one"><i></i></span>'; d = '<div class="dots">' + d + '</div>'; } return '<span class="tk">' + n + '</span>' + d; }
+var OE = ['🔴 單數，紅椅子', '🔵 雙數，藍椅子'];
+game('g0', [13, 16, 35, 50].map(function (n) { var odd = n % 2; return { e: tick(n), t: n + ' 號要坐哪一種椅子？', s: n + '號，要坐哪一種椅子？', o: OE, keep: 1, a: OE[odd ? 0 : 1],
+  y: n < 20 ? '兩個兩個數，' + (odd ? '<b>剩下 1 個</b>，是<b>單數</b>。' : '<b>剛好數完</b>，是<b>雙數</b>。') : '看個位就好！個位是 <b>' + n % 10 + '</b>，是<b>' + (odd ? '單' : '雙') + '數</b>。',
+  h: n < 20 ? '看圓點，兩個兩個一組，有沒有剩下 1 個？' : '只要看個位喔！個位是 ' + n % 10 + '。' }; }));
+/* 盒子 */
+var cube = false, tmr = 0;
+function bpts() { var x = cube ? 95 : 40, y = cube ? 82 : 92, w = cube ? 140 : 230, h = cube ? 140 : 120, dx = 62, dy = -55; var f = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; return f.concat(f.map(function (p) { return [p[0] + dx, p[1] + dy]; })); }
+var FC = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]], FN = ['前面', '後面', '上面', '下面', '左面', '右面'];
+var ED = [[0, 1], [1, 5], [5, 4], [4, 0], [3, 2], [2, 6], [6, 7], [7, 3], [0, 3], [1, 2], [5, 6], [4, 7]];
+function draw(kind, upto) {
+  var p = bpts(), s = '';
+  [1, 3, 4, 2, 5, 0].forEach(function (i) { s += '<polygon points="' + FC[i].map(function (k) { return p[k].join(); }).join(' ') + '" fill="' + (cube ? '#ffe0a3' : '#cfe6fa') + '" fill-opacity=".45"' + (kind === 0 && i === upto ? ' class="hi"' : '') + '/>'; });
+  ED.forEach(function (e, i) { var hid = e[0] === 7 || e[1] === 7; s += '<line x1="' + p[e[0]][0] + '" y1="' + p[e[0]][1] + '" x2="' + p[e[1]][0] + '" y2="' + p[e[1]][1] + '" stroke="#37566f" stroke-width="4" stroke-linecap="round"' + (hid ? ' stroke-dasharray="8 9"' : '') + (kind === 1 && i <= upto ? ' class="hl"' : '') + '/>'; });
+  if (kind === 2) p.slice(0, upto + 1).forEach(function (q, i) { s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="15" fill="#e5484d"/><text x="' + q[0] + '" y="' + (q[1] + 7) + '" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">' + (i + 1) + '</text>'; });
+  $('box').innerHTML = s;
+}
+var KD = [['面', 6, '個'], ['邊', 12, '條'], ['頂點', 8, '個']];
+function nm() { return cube ? '正方體' : '長方體'; }
+function rest() { clearInterval(tmr); only('bc', null); draw(-1, 0); $('bx').innerHTML = '這是<b>' + nm() + '</b>。<small>' + (cube ? '6 個面都是一樣大的正方形。' : '像餅乾盒、面紙盒。') + '虛線是躲在後面的邊。</small>'; }
+[['📦 長方體', false], ['🎲 正方體', true]].forEach(function (x) { btn($('bk'), x[0], function (b) { cube = x[1]; only('bk', b); rest(); say($('bx').textContent); }); });
+KD.forEach(function (k, i) { btn($('bc'), '數' + k[0], function (b) {
+  clearInterval(tmr); only('bc', b); var n = -1, box = $('box'), out = $('bx'); say('一起數一數有幾' + k[2] + k[0]);
+  function st() { if (!document.body.contains(box)) return clearInterval(tmr); n++; if (n >= k[1]) { clearInterval(tmr); out.innerHTML = '🎉 ' + nm() + '有 <b>' + k[1] + ' ' + k[2] + k[0] + '</b>！'; if (b.offsetParent) say(nm() + '有' + k[1] + k[2] + k[0]); return; } draw(i, n); out.innerHTML = '<b>' + (n + 1) + '</b>' + (i === 0 ? '　' + FN[n] : ''); }
+  st(); tmr = setInterval(st, 700);
+}); });
+$('bk').children[0].classList.add('on'); rest();
+/* 月底 */
+var MO = [[1, 31, '大月，有 31 天'], [4, 30, '小月，有 30 天'], [2, 28, '特別的月，2027 年只有 28 天']], mi = 0, dn = 0;
+function md(k) { var m = MO[mi], d = m[1] - 3 + k; return d <= m[1] ? [m[0], d] : [m[0] + 1, d - m[1]]; }
+function days(talk) {
+  var h = '', m = MO[mi], c = md(dn), s = md(0); for (var i = 0; i < 8; i++) { var x = md(i); h += '<div class="' + (x[0] !== m[0] ? 'n ' : '') + (i && i <= dn ? 'in ' : '') + (i === dn ? 'at' : '') + '">' + x[0] + ' 月<b>' + x[1] + '</b>' + (i === dn ? '🐾' : '') + '</div>'; }
+  $('dy').innerHTML = h; $('d1').disabled = dn >= 7;
+  var t = dn ? '從 ' + s[0] + ' 月 ' + s[1] + ' 日<b>再過 ' + dn + ' 天</b>，<br>是 <b>' + c[0] + ' 月 ' + c[1] + ' 日</b>。' : m[0] + ' 月是' + m[2] + '。<br>從 ' + s[0] + ' 月 ' + s[1] + ' 日出發！';
+  if (dn === 4) t += '<small>' + m[0] + ' 月只到 ' + m[1] + ' 日，下一天就換新的月！</small>'; $('dx').innerHTML = t;
+  if (talk) say($('dx').textContent);
+}
+MO.forEach(function (m, i) { btn($('mo'), m[0] + ' 月', function (b) { only('mo', b); mi = i; dn = 0; days(true); }); });
+$('d1').onclick = function () { if (dn < 7) dn++; days(true); }; $('d0').onclick = function () { dn = 0; days(true); };
+$('mo').children[0].classList.add('on'); days();
+function many(n, s) { return new Array(n + 1).join(s); }
+game('g1', [
+  { e: '🏠➜🎬', t: '甲路：先走 126 公尺，再走 147 公尺。<br>乙路：直直走 265 公尺。<br>哪條路比較近？近幾公尺？', s: '甲路先走126公尺，再走147公尺。乙路直直走265公尺。哪條路比較近？近幾公尺？', o: ['甲路近 8 公尺', '乙路近 8 公尺', '乙路近 18 公尺'], a: '乙路近 8 公尺', y: '甲路：126 + 147 = <b>273</b><br>273 − 265 = <b>8</b>，乙路近 8 公尺。', v: '甲路是126加147，等於273。273減265，等於8，乙路近8公尺。', h: '先把甲路的兩段加起來，再和乙路比一比。' },
+  { e: '🖼️', t: '<b>正方形</b>海報，每個邊都是 6 公分。<br>沿著邊繞一圈，是幾公分？', s: '正方形海報，每個邊都是6公分。沿著邊繞一圈，是幾公分？', o: ['12 公分', '24 公分', '10 公分'], a: '24 公分', y: '正方形有 <b>4 個一樣長的邊</b>。<br>6 × 4 = <b>24</b>（' + kj(6, 4) + '）', v: '正方形有4個一樣長的邊。' + kj(6, 4) + '，是24公分。', h: '正方形有幾個一樣長的邊呢？' },
+  { e: '<div style="font-size:26px;line-height:1.25">' + many(5, many(8, '💺') + '<br>') + '</div>', t: '有 5 排椅子，每排 8 張。<br>坐了 7 個人，還有幾張空椅子？', s: '有5排椅子，每排8張。坐了7個人，還有幾張空椅子？', o: ['33 張', '40 張', '47 張'], a: '33 張', y: '8 × 5 = <b>40</b>（' + kj(8, 5) + '）<br>40 − 7 = <b>33</b>，還有 33 張。', v: kj(8, 5) + '，一共40張。40減7，等於33，還有33張。', h: '先用乘法算一共有幾張椅子，再減掉有人坐的。' },
+  { e: '<div style="font-size:38px;line-height:1.3">' + many(5, '🔺') + '<br>' + many(3, '🟨') + '</div>', t: '每個邊用 1 根小棒，<b>分開</b>排出<br>5 個正三角形和 3 個正方形。一共用幾根？', s: '每個邊用1根小棒，分開排出5個正三角形和3個正方形。一共用幾根？', o: ['8 根', '15 根', '27 根'], a: '27 根', y: '三角形：3 × 5 = <b>15</b>（' + kj(3, 5) + '）<br>正方形：4 × 3 = <b>12</b>（' + kj(4, 3) + '）<br>15 + 12 = <b>27</b>', v: '三角形，' + kj(3, 5) + '。正方形，' + kj(4, 3) + '。15加12，等於27。', h: '三角形有 3 個邊，正方形有 4 個邊，分開算再加起來。' }
+]);
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

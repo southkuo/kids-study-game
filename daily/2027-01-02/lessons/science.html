@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電影裡的圖片為什麼會動？</title>
+<style>
+:root { --c: #2e9d5b; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 58px; padding: 10px 22px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.go.ok, .go.w.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; opacity: 1; }
+.go.no, .go.w.no { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 10px 0; }
+.exp { min-height: 3.2em; margin: 8px 0; font-size: clamp(21px, 5vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b, .k { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.stage svg { display: block; width: 100%; max-width: 560px; }
+.pic { min-height: 90px; font-size: 68px; line-height: 1.3; text-align: center; }
+.cnt { font-size: 17px; font-weight: 900; color: #8a7350; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 440px; height: 48px; margin: 0; accent-color: var(--c); }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 auto; font-size: 20px; font-weight: 900; }
+.row span { flex: none; width: 130px; }
+.strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; width: 100%; max-width: 560px; padding: 12px 6px; border-radius: 8px; background: repeating-linear-gradient(90deg, #fff 0 8px, #2b2b36 8px 20px) 0 3px / 100% 6px no-repeat, repeating-linear-gradient(90deg, #fff 0 8px, #2b2b36 8px 20px) 0 calc(100% - 3px) / 100% 6px no-repeat, #2b2b36; }
+.strip svg { border-radius: 4px; background: #d9f0ff; } .strip svg.on { outline: 4px solid #ffc93c; }
+.big-s { border: 8px solid #2b2b36; border-radius: 14px; background: #d9f0ff; }
+.toy { position: relative; width: 220px; height: 220px; perspective: 700px; }
+.disc { position: absolute; inset: 0; transform-style: preserve-3d; }
+.disc .f { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; border: 6px solid #c79a5b; background: #fff4dc; -webkit-backface-visibility: hidden; backface-visibility: hidden; font-size: 92px; }
+.disc .f2 { transform: rotateY(180deg); }
+.disc.slow { animation: turn 4s linear infinite; } @keyframes turn { to { transform: rotateY(360deg); } }
+.disc.fast { animation: shake .5s ease-in-out infinite alternate; } @keyframes shake { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.disc.fast .f2 { transform: none; background: transparent; } .disc.fast .f > * { opacity: .75; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.cards button { position: relative; padding: 4px; border: 0; border-radius: 14px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.cards button.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; } .cards button.no { background: #ffe1e1; }
+.cards b { position: absolute; left: 6px; top: 4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #2fb35a; color: #fff; font-size: 20px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="電影裡的小兔子會跳！可是，把電影停下來看，會看到什麼呢？按按看！">
+<h1>🎬 圖片為什麼會動？</h1>
+<div class="stage col"><svg class="big-s" viewBox="0 0 400 190" id="s1"></svg><div class="strip" id="st"></div></div>
+<div class="btns"><button class="go" id="pl">⏸ 停下來</button><button class="go w" id="nx">👉 換下一張</button></div>
+<p class="exp" id="px"></p>
+</section>
+<section class="step" data-auto="拉一拉滑桿，改變一秒鐘換幾張圖片。看看小兔子跳得順不順？">
+<h1>🎚️ 換快一點，會怎樣？</h1>
+<div class="stage col"><svg class="big-s" viewBox="0 0 400 190" id="s2"></svg></div>
+<div class="row"><span id="fl"></span><input type="range" id="fr" min="1" max="24" value="2" aria-label="一秒鐘換幾張"></div>
+<p class="exp" id="fx"></p>
+<p class="small">🎥 電影常常是一秒鐘放 24 張圖片。</p>
+</section>
+<section class="step" data-auto="這個紙盤，一面畫小鳥，一面畫鳥籠。快快轉的時候，你會看到什麼？">
+<h1>🐦 神奇的轉轉紙盤</h1>
+<div class="stage col"><div class="toy"><div class="disc" id="dc"><div class="f"><span>🐦</span></div><div class="f f2"><svg viewBox="0 0 200 200" style="width:190px"><path d="M45 160V90a55 55 0 0 1 110 0v70zM63 160V58M82 160V40M100 160V34M118 160V40M137 160V58M45 110h110" fill="none" stroke="#6b4a1e" stroke-width="5"/><rect x="36" y="158" width="128" height="12" rx="5" fill="#6b4a1e"/><circle cx="100" cy="26" r="8" fill="none" stroke="#6b4a1e" stroke-width="5"/></svg></div></div></div></div>
+<div class="btns" id="tb"></div>
+<p class="exp" id="tx"></p>
+</section>
+<section class="step" data-auto="換你當動畫師！從種子到開花，照順序點這四張圖，做一本手翻書。">
+<h1>📖 做一本手翻書</h1>
+<div class="stage col"><svg viewBox="0 0 200 150" id="bk" style="max-width:300px;border-radius:12px;background:#e6f6ff"></svg><div class="cards" id="cd"></div></div>
+<div class="btns"><button class="go" id="p4" disabled>▶ 放 4 張</button><button class="go" id="p16" disabled>▶ 放 16 張</button><button class="go w" id="ag">🔁 重排</button></div>
+<p class="exp" id="bx"></p>
+</section>
+<section class="step" data-auto="電影院裡，圖片是怎麼跑到大銀幕上的呢？打開放映機的燈，再用手擋擋看！">
+<h1>💡 光把圖片送到銀幕</h1>
+<div class="stage col"><svg viewBox="0 0 480 260" id="pj" style="border-radius:16px"></svg></div>
+<div class="btns"><button class="go" id="li">💡 開燈</button><button class="go w" id="ha">✋ 用手擋住</button></div>
+<p class="exp" id="lx"></p>
+</section>
+<section class="step" data-auto="小測驗！第一題，電影裡的兔子為什麼看起來會動？">
+<h1>✏️ 小測驗</h1>
+<div>
+<p class="big">1. 電影裡的兔子，為什麼看起來會動？</p>
+<div class="quiz" data-why="一張一張的圖片都不會動，可是換得很快，我們就覺得兔子在動。">
+<button>銀幕後面有真的兔子</button><button data-right>很多張圖片很快地換</button><button>圖片自己會跑</button>
+</div><div class="fb"></div>
+</div>
+<div class="q2">
+<p class="big">2. 做手翻書時，相鄰的兩張圖要怎麼畫，才會動得順？</p>
+<p class="center"><button class="say" data-say="做手翻書時，相鄰的兩張圖要怎麼畫，才會動得順？">🔊 聽題目</button></p>
+<div class="quiz" data-why="每一張只改變一點點，翻快一點，看起來就很順。">
+<button>兩張完全一樣</button><button>兩張完全不一樣</button><button data-right>只改變一點點</button>
+</div><div class="fb"></div>
+</div>
+</section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+function $(i) { return document.getElementById(i); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { [].forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); }); }
+function btn(host, html, f, cls) { var b = document.createElement('button'); b.className = cls || 'go w'; b.innerHTML = html; b.onclick = function () { f(b); }; host.appendChild(b); return b; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* 闖關：每一關 {e 圖, t 題目, s 念題目, o 選項, a 答案, d 完成的句子, y 為什麼, h 提示} */
+function game(id, R) {
+  var n = 0, box = $(id);
+  box.innerHTML = '<div class="cnt"></div><div class="pic"></div><div class="exp"></div><button class="say re">🔊 聽題目</button><div class="btns"></div><div class="exp ex2"></div><button class="go nx"></button>';
+  function q(c) { return box.querySelector(c); }
+  function show(talk) {
+    var r = R[n], done = false;
+    q('.cnt').textContent = '第 ' + (n + 1) + ' 關，共 ' + R.length + ' 關'; q('.pic').innerHTML = r.e; pop(q('.pic')); q('.exp').innerHTML = r.t;
+    q('.ex2').innerHTML = '<small>👆 選選看</small>'; q('.btns').innerHTML = ''; q('.nx').disabled = true; q('.nx').textContent = n < R.length - 1 ? '下一關 ➜' : '🔁 再玩一次';
+    (r.keep ? r.o : shuffle(r.o)).forEach(function (o) {
+      btn(q('.btns'), o, function (b) {
+        if (done) return;
+        if (o === r.a) { done = true; b.classList.add('ok'); q('.nx').disabled = false; if (r.d) { q('.exp').innerHTML = r.d; pop(q('.exp')); } q('.ex2').innerHTML = '🎉 ' + r.y; say('答對了！' + (r.v || q('.ex2').textContent.slice(2))); }
+        else { b.classList.add('no'); q('.ex2').innerHTML = '🤔 ' + r.h; say(r.h); }
+      });
+    });
+    if (talk) say(r.s);
+  }
+  q('.re').onclick = function () { say(R[n].s); };
+  q('.nx').onclick = function () { n = (n + 1) % R.length; show(true); };
+  show(false);
+}
+/* 小兔子：t 從 0 到 1，跳兩下 */
+function rab(t) { var x = 45 + 310 * t, y = 150 - 85 * Math.abs(Math.sin(t * Math.PI * 2)); return '<rect y="158" width="400" height="32" fill="#8fcf7a"/><circle cx="350" cy="38" r="20" fill="#ffd34d"/><path d="M200 158v-22M193 142l7 6 7-6" stroke="#3c8f46" stroke-width="5" fill="none"/><g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><ellipse cx="-8" cy="-8" rx="25" ry="17" fill="#fff" stroke="#6a5a55" stroke-width="3"/><circle cx="-33" cy="-10" r="7" fill="#fff" stroke="#6a5a55" stroke-width="3"/><ellipse cx="10" cy="-44" rx="5" ry="16" fill="#ffd9e0" stroke="#6a5a55" stroke-width="3" transform="rotate(-14 10 -44)"/><ellipse cx="21" cy="-44" rx="5" ry="16" fill="#ffd9e0" stroke="#6a5a55" stroke-width="3"/><circle cx="17" cy="-22" r="14" fill="#fff" stroke="#6a5a55" stroke-width="3"/><circle cx="22" cy="-25" r="2.6" fill="#333"/><ellipse cx="-20" cy="5" rx="11" ry="5" fill="#fff" stroke="#6a5a55" stroke-width="3"/><ellipse cx="8" cy="5" rx="8" ry="5" fill="#fff" stroke="#6a5a55" stroke-width="3"/></g>'; }
+var s1 = $('s1'), s2 = $('s2'), st = $('st'), bk = $('bk'), page = 0, h = '';
+for (var i = 0; i < 8; i++) h += '<svg viewBox="0 0 400 190">' + rab(i / 7) + '</svg>';
+st.innerHTML = h;
+var k = 0, run = true, last = 0;
+function f1() { s1.innerHTML = rab(k / 7); [].forEach.call(st.children, function (x, j) { x.classList.toggle('on', j === k); }); }
+function tell(talk) { $('pl').textContent = run ? '⏸ 停下來' : '▶ 放電影'; $('px').innerHTML = run ? '小兔子跳跳跳！' : '這是第 <b>' + (k + 1) + '</b> 張，圖片<b>不會動</b>！<small>每一張都和前一張差一點點。</small>'; if (talk) say(run ? '小兔子跳跳跳！' : '停下來看，這一張圖片不會動。每一張都和前一張差一點點。'); }
+$('pl').onclick = function () { run = !run; tell(true); };
+$('nx').onclick = function () { run = false; k = (k + 1) % 8; f1(); tell(false); say('第' + (k + 1) + '張'); };
+f1(); tell();
+var fps = 2, was = -1;
+function rate(talk) { fps = +$('fr').value; $('fl').textContent = '1 秒 ' + fps + ' 張'; var t = fps < 6 ? '一格一格的，看起來<b>卡卡的</b>。' : fps < 14 ? '換快一點，<b>比較順</b>了！' : '換得很快，大腦把圖片<b>接起來</b>，<br>小兔子動得<b>好順</b>！'; $('fx').innerHTML = t; if (talk) say('一秒鐘' + fps + '張。' + $('fx').textContent); }
+$('fr').oninput = function () { rate(false); }; $('fr').onchange = function () { rate(true); }; rate();
+/* 轉轉紙盤 */
+[['✋ 停', '', '一面是小鳥，一面是鳥籠。'], ['🐢 慢慢轉', 'slow', '慢慢轉：一下看到小鳥，<br>一下看到鳥籠。'], ['🐇 快快轉', 'fast', '快快轉：小鳥<b>跑進鳥籠裡</b>了！<small>上一張還留在眼睛和大腦裡，下一張就來了，所以兩張看起來疊在一起。</small>']].forEach(function (x, j) { btn($('tb'), x[0], function (b) { only('tb', b); $('dc').className = 'disc ' + x[1]; $('tx').innerHTML = x[2]; say($('tx').textContent); }); if (!j) { $('tb').children[0].classList.add('on'); $('tx').innerHTML = x[2]; } });
+/* 手翻書 */
+function plant(g) {
+  var top = 118 - 78 * g, s = '<rect y="118" width="200" height="32" fill="#a9744a"/><ellipse cx="100" cy="128" rx="8" ry="6" fill="#5b3417"/>';
+  if (g > 0) s += '<path d="M100 124V' + top + '" stroke="#3c9d4b" stroke-width="6" stroke-linecap="round"/>';
+  var l = Math.max(0, Math.min(1, (g - .2) / .5)), f = Math.max(0, Math.min(1, (g - .72) / .28)), m = (118 + top) / 2 + 8;
+  if (l) s += '<ellipse cx="' + (100 - 17 * l) + '" cy="' + m + '" rx="' + 17 * l + '" ry="' + 7 * l + '" fill="#58b865"/><ellipse cx="' + (100 + 17 * l) + '" cy="' + (m - 8) + '" rx="' + 17 * l + '" ry="' + 7 * l + '" fill="#58b865"/>';
+  if (f) { for (var a = 0; a < 6; a++) s += '<circle cx="' + (100 + 14 * f * Math.cos(a * Math.PI / 3)).toFixed(1) + '" cy="' + (top + 14 * f * Math.sin(a * Math.PI / 3)).toFixed(1) + '" r="' + 9 * f + '" fill="#ff8fb0"/>'; s += '<circle cx="100" cy="' + top + '" r="' + 8 * f + '" fill="#ffd34d"/>'; }
+  return s;
+}
+var G = [0, .35, .7, 1], got = 0, ptm = 0;
+function deal(talk) {
+  clearInterval(ptm); got = 0; bk.innerHTML = plant(0); $('cd').innerHTML = ''; $('p4').disabled = $('p16').disabled = true; $('bx').innerHTML = '<small>👆 從種子開始，照順序點</small>'; if (talk) say('從種子開始，照順序點');
+  [2, 0, 3, 1].forEach(function (j) { var c = btn($('cd'), '<svg viewBox="0 0 200 150">' + plant(G[j]) + '</svg>', function (b) {
+    if (b.classList.contains('ok')) return;
+    if (j === got) { got++; [].forEach.call($('cd').children, function (o) { o.classList.remove('no'); }); b.classList.add('ok'); b.insertAdjacentHTML('beforeend', '<b>' + got + '</b>'); bk.innerHTML = plant(G[j]); if (got === 4) { $('p4').disabled = $('p16').disabled = false; $('bx').innerHTML = '🎉 排好了！<br>按 ▶ 放放看，哪一個比較順？'; say('排好了！放放看，四張和十六張，哪一個比較順？'); } else say('第' + got + '張，對了！'); }
+    else { b.classList.add('no'); $('bx').innerHTML = '🤔 想一想，下一步會長成什麼樣子？'; say('想一想，下一步會長成什麼樣子？'); }
+  }, 'x'); c.setAttribute('aria-label', '圖片'); });
+}
+function flip(n) { clearInterval(ptm); var c = 0; function s() { bk.innerHTML = plant(n === 4 ? G[c] : c / 15); if (++c >= n) clearInterval(ptm); } s(); ptm = setInterval(s, n === 4 ? 600 : 150); $('bx').innerHTML = n === 4 ? '只有 4 張，花長得<b>一跳一跳的</b>。' : '中間多畫幾張，每張只差<b>一點點</b>，<br>花就長得<b>很順</b>！'; say($('bx').textContent); }
+$('p4').onclick = function () { flip(4); }; $('p16').onclick = function () { flip(16); }; $('ag').onclick = function () { deal(true); }; deal();
+/* 放映機 */
+var on = false, hand = false;
+function proj(talk) {
+  var s = '<rect width="480" height="260" fill="' + (on ? '#39365c' : '#211f38') + '"/><rect x="352" y="20" width="112" height="150" rx="4" fill="' + (on ? '#fffbe6' : '#77758c') + '" stroke="#111" stroke-width="5"/>';
+  if (on) { s += '<polygon points="92,95 355,24 355,166 92,105" fill="#fff3a8" opacity=".45"/><rect x="355" y="23" width="106" height="144" fill="#d9f0ff"/><rect x="355" y="130" width="106" height="37" fill="#8fcf7a"/><circle cx="438" cy="46" r="11" fill="#ffd34d"/><g transform="translate(410 126) scale(1.1)">' + rab(0).match(/<g [^>]*>(.*)<\/g>/)[1] + '</g>'; }
+  if (hand) { if (on) s += '<polygon points="208,92 355,62 355,142 208,112" fill="#211f38" opacity=".75"/><ellipse cx="408" cy="102" rx="40" ry="42" fill="#3b3a4a"/>'; s += '<text x="206" y="122" font-size="56" text-anchor="middle">✋</text>'; }
+  s += '<rect x="22" y="72" width="62" height="56" rx="8" fill="#8d93a8"/><circle cx="38" cy="62" r="17" fill="#6d7389"/><circle cx="68" cy="62" r="17" fill="#6d7389"/><rect x="80" y="88" width="16" height="24" fill="' + (on ? '#fff3a8' : '#555') + '"/><path d="M52 128v50M30 178h46" stroke="#8d93a8" stroke-width="7"/>';
+  if (on && !hand) s += '<path d="M350 176L262 212M350 186L332 210" stroke="#ffe38a" stroke-width="4" stroke-dasharray="7 7"/>';
+  s += '<text x="236" y="244" font-size="38" text-anchor="middle">👦</text><text x="320" y="244" font-size="38" text-anchor="middle">👧</text>';
+  $('pj').innerHTML = s; $('li').textContent = on ? '🌙 關燈' : '💡 開燈'; $('ha').textContent = hand ? '👋 手拿開' : '✋ 用手擋住';
+  $('lx').innerHTML = !on ? '燈沒開，銀幕<b>暗暗的</b>，看不到圖片。' : hand ? '手擋住了光，<br>銀幕上就出現<b>影子</b>！' : '光把圖片送到<b>銀幕</b>上，<br>再從銀幕<b>反射</b>到我們的眼睛。'; if (talk) say($('lx').textContent);
+}
+$('li').onclick = function () { on = !on; proj(true); }; $('ha').onclick = function () { hand = !hand; proj(true); }; proj();
+window.onStep = function (n) { page = n; if (n !== 3) clearInterval(ptm); };
+function loop(now) {
+  if (page === 0 && run && now - last > 180) { last = now; k = (k + 1) % 8; f1(); }
+  if (page === 1) { var f = Math.floor(now / 1000 * fps); if (f !== was) { was = f; var u = (f / fps) % 3 / 3; s2.innerHTML = rab(u); } }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>

@@ -410,5 +410,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "週末複習：電影院裡的國語",
+      "summary": "到電影院玩部首、把和被、比喻句和時間的詞語，再當短文小偵探。",
+      "file": "daily/2027-01-02/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Movie Day 看電影",
+      "summary": "點一點電影院的單字、找座位，練習喜歡的電影和 funny、funnier、funniest。",
+      "file": "daily/2027-01-02/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "週末複習：電影院闖關",
+      "summary": "調整銀幕大小、分單數雙數、數盒子的面和邊，再跨過月底數日子。",
+      "file": "daily/2027-01-02/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "電影裡的圖片為什麼會動？",
+      "summary": "拉滑桿換圖片、排一本手翻書，發現電影是很多張圖片很快地換。",
+      "file": "daily/2027-01-02/lessons/science.html"
+    }
+  ]
 }

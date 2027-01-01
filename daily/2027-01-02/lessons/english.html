@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Day 看電影</title>
+<style>
+:root { --c: #3f6fe0; --ink: #2b2112; --bg: #fffaf0; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 120px; }
+.prog { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.prog i { width: 14px; height: 14px; border-radius: 50%; background: #e0d6c3; }
+.prog i.on { background: var(--c); }
+.step { display: none; }
+.step.on { display: block; animation: stepIn .45s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(18px); } }
+h1 { margin: 6px 0 10px; font-size: clamp(26px, 6.5vw, 38px); text-align: center; color: var(--c); }
+.big { font-size: clamp(21px, 5.4vw, 29px); font-weight: 900; line-height: 1.55; text-align: center; margin: 8px 0; }
+.small { font-size: 17px; font-weight: 700; text-align: center; color: #6a5536; }
+.stage { position: relative; min-height: 240px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 16px; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 #eadfc8; overflow: hidden; }
+.say { display: inline-flex; align-items: center; gap: 6px; margin: 6px; padding: 10px 18px; border: 0; border-radius: 999px; background: #e3f2fd; box-shadow: 0 3px 0 #90caf9; font: inherit; font-size: 18px; font-weight: 900; color: #0d47a1; cursor: pointer; }
+.say:active { transform: translateY(2px); }
+.center { text-align: center; }
+.card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 12px 14px; border: 0; border-radius: 20px; background: #fff7ec; box-shadow: 0 4px 0 #f0d9b5; font: inherit; cursor: pointer; }
+.card:active { transform: translateY(3px); }
+.quiz { display: grid; gap: 10px; margin-top: 12px; }
+.quiz button { min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #d6c39a; font: inherit; font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.quiz button.right { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; }
+.quiz button.wrong { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.fb { min-height: 1.6em; margin-top: 10px; text-align: center; font-size: 20px; font-weight: 900; color: #0e6b2e; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,250,240,.96); box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+.nav button { flex: 1; min-height: 56px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+#prev { background: #fff; box-shadow: 0 4px 0 #d7c3ad; color: var(--ink); }
+#next { background: linear-gradient(180deg, #ffe38a, #ffc93c 55%, #e09a12); box-shadow: 0 4px 0 #9a6608; color: #3a2208; }
+.nav button:disabled { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+/* ===== 自訂樣式 ===== */
+.say { min-height: 50px; }
+.col { flex-direction: column; }
+.go { min-height: 58px; padding: 10px 22px; border: 0; border-radius: 999px; background: #ffc93c; box-shadow: 0 4px 0 #b57c0c; font: inherit; font-size: 21px; font-weight: 900; color: #3a2208; cursor: pointer; }
+.go:active { transform: translateY(3px); }
+.go:disabled { opacity: .4; }
+.go.w { background: #fff6e2; box-shadow: 0 4px 0 #d7c3ad, inset 0 0 0 2px #ecdcbc; }
+.go.w.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.go.ok, .go.w.ok { background: #d8f7e1; box-shadow: 0 4px 0 #2fb35a; color: #0e6b2e; opacity: 1; }
+.go.no, .go.w.no { background: #ffe1e1; box-shadow: 0 4px 0 #e5484d; color: #a0161b; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 10px 0; }
+.exp { min-height: 3.2em; margin: 8px 0; font-size: clamp(21px, 5vw, 26px); font-weight: 900; line-height: 1.55; text-align: center; }
+.exp b, .k { color: #d63a14; }
+.exp small { display: block; font-size: 19px; color: #6a5536; }
+.q2 { margin-top: 26px; padding-top: 14px; border-top: 4px dotted #ddcfb4; }
+.stage svg { display: block; width: 100%; max-width: 560px; }
+.pic { min-height: 90px; font-size: 68px; line-height: 1.3; text-align: center; }
+.cnt { font-size: 17px; font-weight: 900; color: #8a7350; }
+.pop { animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+input[type=range] { width: 100%; max-width: 440px; height: 48px; margin: 0; accent-color: var(--c); }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 auto; font-size: 20px; font-weight: 900; }
+.row span { flex: none; width: 130px; }
+.scr { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 520px; min-height: 190px; border: 8px solid #33406b; border-radius: 16px; background: linear-gradient(#fff, #eaf1ff); position: relative; overflow: hidden; }
+.scr .em { font-size: 78px; line-height: 1.25; } .scr .w { font-size: 36px; font-weight: 900; color: #2c55bd; } .scr .z { font-size: 20px; font-weight: 900; color: #6a5536; }
+.scr::before, .scr::after { content: ''; position: absolute; top: 0; bottom: 0; width: 52%; background: repeating-linear-gradient(90deg, #c8322f 0 22px, #a82523 22px 44px); animation: cl 1.6s .3s ease-in-out forwards; }
+.scr::before { left: 0; } .scr::after { right: 0; animation-name: cr; }
+@keyframes cl { to { transform: translateX(-100%); } } @keyframes cr { to { transform: translateX(100%); } }
+.sent { margin: 8px 0; font-size: clamp(25px, 6vw, 34px); font-weight: 900; line-height: 1.45; text-align: center; }
+.sent b { color: #d63a14; } .sent small { display: block; font-size: 20px; color: #6a5536; }
+.lv { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: 100%; }
+.lv button { flex: 1; max-width: 170px; min-height: 120px; padding: 8px 4px; border: 0; border-radius: 18px; background: #eef3ff; box-shadow: 0 4px 0 #b9c9f2; font: inherit; font-size: clamp(19px, 4.6vw, 27px); font-weight: 900; color: var(--ink); cursor: pointer; }
+.lv button.on { background: #ffe38a; box-shadow: 0 4px 0 #c08a12; }
+.lv i { display: block; font-style: normal; line-height: 1.2; }
+.lv button.on i { animation: lol .5s ease-in-out 4; } @keyframes lol { 50% { transform: rotate(-9deg) translateY(-5px); } }
+.seats { width: 100%; max-width: 520px; display: grid; gap: 10px; }
+.seats .sb { padding: 4px; border-radius: 8px; background: #33406b; color: #fff; text-align: center; font-size: 19px; font-weight: 900; }
+.seats button { display: flex; justify-content: center; gap: 8px; min-height: 70px; padding: 6px; border: 0; border-radius: 16px; background: #f3e3dc; font: inherit; cursor: pointer; }
+.seats button span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px 14px 8px 8px; background: #c8504b; font-size: 34px; }
+.seats button.ok { background: #d8f7e1; } .seats button.no { background: #ffd0d0; }
+.slot { min-height: 74px; width: 100%; padding: 12px; border: 3px dashed #b9c9f2; border-radius: 16px; font-size: clamp(23px, 5.6vw, 31px); font-weight: 900; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="prog"></div>
+
+  <!-- ===== 教材內容 ===== -->
+<section class="step" data-auto="Welcome to the movie theater! Tap the words." data-lang="en-US">
+<h1>🎬 Movie Day!</h1>
+<div class="stage col"><div class="scr"><div class="em" id="em"></div><div class="w" id="ew"></div><div class="z" id="ez"></div></div></div>
+<div class="btns" id="wd"></div>
+<p class="small">點一點單字，看大銀幕、聽發音，再跟著念。</p>
+</section>
+<section class="step" data-auto="What kind of movies do you like?" data-lang="en-US">
+<h1>🍿 What kind of movies?</h1>
+<p class="center"><button class="say" data-say="What kind of movies do you like?" data-lang="en-US">🔊 What kind of movies do you like?</button></p>
+<div class="stage col"><div class="pic" id="ke"></div><div class="sent" id="ks"></div></div>
+<div class="btns" id="kd"></div>
+<p class="small">about 是「關於」。movies about space 就是和太空有關的電影。</p>
+</section>
+<section class="step" data-auto="Funny, funnier, funniest! Tap the faces." data-lang="en-US">
+<h1>😂 funny → funnier → funniest</h1>
+<div class="btns" id="ad"></div>
+<div class="stage col"><div class="lv" id="lv"></div><div class="sent" id="ls"></div></div>
+<p class="exp">y 變成 <b>i</b>，再加 <b>er</b> 或 <b>est</b>！<small>兩個比：看到 than 用 -er。全部裡面最……：用 the -est。</small></p>
+</section>
+<section class="step" data-auto="Find the seats! Listen and tap the row." data-lang="en-US">
+<h1>💺 Find the seats!</h1>
+<p class="center"><button class="say" id="sq"></button></p>
+<div class="stage col"><div class="seats" id="se"></div></div>
+<p class="exp" id="sx"></p>
+<p class="center"><button class="go" id="sn"></button></p>
+</section>
+<section class="step" data-auto="Make a sentence! Tap the words in order." data-lang="en-US">
+<h1>🧩 Make a sentence</h1>
+<div class="stage col"><div class="pic" id="me"></div><p class="small" id="mz"></p><div class="slot" id="ms"></div><div class="btns" id="mw"></div></div>
+<p class="exp" id="mx"></p>
+<p class="center"><button class="go" id="mn"></button></p>
+</section>
+<section class="step" data-auto="Quiz time! You can do it!" data-lang="en-US">
+<h1>✏️ Quiz time!</h1>
+<div>
+<p class="big">1. This story is ___ than that one.</p>
+<p class="center"><button class="say" data-say="This story is, blank, than that one." data-lang="en-US">🔊 Listen</button></p>
+<div class="quiz" data-why="看到 than，就是兩個在比，silly 要變成 sillier。">
+<button>silly</button><button data-right>sillier</button><button>silliest</button>
+</div><div class="fb"></div>
+</div>
+<div class="q2">
+<p class="big">2. 聽一聽，是什麼意思？</p>
+<p class="center"><button class="say" data-say="Their seats are in the back row." data-lang="en-US">🔊 Listen</button></p>
+<div class="quiz" data-why="Their 是他們的，back row 是最後面一排。">
+<button>我們的座位在最後面一排。</button><button>他們的座位在最前面一排。</button><button data-right>他們的座位在最後面一排。</button>
+</div><div class="fb"></div>
+</div>
+</section>
+  <!-- ===== 教材內容結束 ===== -->
+</main>
+<script>
+(function () {
+function $(i) { return document.getElementById(i); }
+function pop(el) { el.classList.remove('pop'); void el.getBoundingClientRect(); el.classList.add('pop'); }
+function only(id, b) { [].forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); }); }
+function btn(host, html, f, cls) { var b = document.createElement('button'); b.className = cls || 'go w'; b.innerHTML = html; b.onclick = function () { f(b); }; host.appendChild(b); return b; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* 闖關：每一關 {e 圖, t 題目, s 念題目, o 選項, a 答案, d 完成的句子, y 為什麼, h 提示} */
+function game(id, R) {
+  var n = 0, box = $(id);
+  box.innerHTML = '<div class="cnt"></div><div class="pic"></div><div class="exp"></div><button class="say re">🔊 聽題目</button><div class="btns"></div><div class="exp ex2"></div><button class="go nx"></button>';
+  function q(c) { return box.querySelector(c); }
+  function show(talk) {
+    var r = R[n], done = false;
+    q('.cnt').textContent = '第 ' + (n + 1) + ' 關，共 ' + R.length + ' 關'; q('.pic').innerHTML = r.e; pop(q('.pic')); q('.exp').innerHTML = r.t;
+    q('.ex2').innerHTML = '<small>👆 選選看</small>'; q('.btns').innerHTML = ''; q('.nx').disabled = true; q('.nx').textContent = n < R.length - 1 ? '下一關 ➜' : '🔁 再玩一次';
+    (r.keep ? r.o : shuffle(r.o)).forEach(function (o) {
+      btn(q('.btns'), o, function (b) {
+        if (done) return;
+        if (o === r.a) { done = true; b.classList.add('ok'); q('.nx').disabled = false; if (r.d) { q('.exp').innerHTML = r.d; pop(q('.exp')); } q('.ex2').innerHTML = '🎉 ' + r.y; say('答對了！' + (r.v || q('.ex2').textContent.slice(2))); }
+        else { b.classList.add('no'); q('.ex2').innerHTML = '🤔 ' + r.h; say(r.h); }
+      });
+    });
+    if (talk) say(r.s);
+  }
+  q('.re').onclick = function () { say(R[n].s); };
+  q('.nx').onclick = function () { n = (n + 1) % R.length; show(true); };
+  show(false);
+}
+var EN = 'en-US';
+var SCREEN = '<svg viewBox="0 0 120 84" style="width:112px"><rect x="6" y="6" width="108" height="60" rx="5" fill="#bfe3ff" stroke="#33406b" stroke-width="6"/><path d="M40 66v12M80 66v12" stroke="#33406b" stroke-width="6"/></svg>';
+var W = [['movie', '電影', '🎬'], ['ticket', '票', '🎫'], ['popcorn', '爆米花', '🍿'], ['seat', '座位', '💺'], ['screen', '螢幕、銀幕', SCREEN], ['funny', '好笑的', '😂']];
+function word(w) { $('em').innerHTML = w[2]; $('ew').textContent = w[0]; $('ez').textContent = w[1]; pop($('em')); }
+W.forEach(function (w) { btn($('wd'), w[0], function (b) { only('wd', b); word(w); say(w[0], EN); }); });
+$('wd').children[0].classList.add('on'); word(W[0]);
+var K = [['🤣🤡', 'funny movies', '好笑的電影', '好笑'], ['🐶🐧', 'movies about animals', '和動物有關的電影', '動物'], ['🚀🪐', 'movies about space', '和太空有關的電影', '太空'], ['🦖🌋', 'movies about dinosaurs', '和恐龍有關的電影', '恐龍']];
+function kind(k, talk) { $('ke').textContent = k[0]; pop($('ke')); $('ks').innerHTML = 'I like <b>' + k[1] + '</b>.<small>我喜歡' + k[2] + '。</small>'; if (talk) say('I like ' + k[1] + '.', EN); }
+K.forEach(function (k) { btn($('kd'), k[0].slice(0, 2) + ' ' + k[3], function (b) { only('kd', b); kind(k, true); }); });
+$('kd').children[0].classList.add('on'); kind(K[0]);
+var A = [['funny', '😄', '😆', '🤣', '好笑'], ['silly', '🙃', '😜', '🤪', '傻氣逗趣'], ['happy', '🙂', '😊', '🥳', '開心']], ai = 0;
+function lvl(j, talk) {
+  var a = A[ai], r = a[0].slice(0, -1), noun = ai === 2 ? ['Red', 'Blue', 'Green'] : ['The red movie', 'The blue movie', 'The green movie'];
+  only('lv', $('lv').children[j]);
+  var zn = ai === 2 ? ['小紅', '小藍', '小綠'] : ['紅色電影', '藍色電影', '綠色電影'];
+  var en = [noun[0] + ' is <b>' + a[0] + '</b>.', noun[1] + ' is <b>' + r + 'ier</b> than ' + (ai === 2 ? 'Red' : 'the red one') + '.', noun[2] + ' is the <b>' + r + 'iest</b>.'][j];
+  $('ls').innerHTML = en + '<small>' + [zn[0] + '很' + a[4] + '。', zn[1] + '比' + zn[0] + '更' + a[4] + '。', zn[2] + '最' + a[4] + '。'][j] + '</small>';
+  if (talk) say(en.replace(/<[^>]+>/g, ''), EN);
+}
+function adj(i, talk) {
+  ai = i; var a = A[i], r = a[0].slice(0, -1); $('lv').innerHTML = '';
+  [a[0], r + '<span class="k">ier</span>', r + '<span class="k">iest</span>'].forEach(function (t, j) { btn($('lv'), '<i style="font-size:' + (44 + j * 16) + 'px">' + a[j + 1] + '</i>' + t, function () { lvl(j, true); }, 'x'); });
+  lvl(0, false); if (talk) say(a[0] + ', ' + r + 'ier, ' + r + 'iest.', EN);
+}
+A.forEach(function (a, i) { btn($('ad'), a[0], function (b) { only('ad', b); adj(i, true); }); });
+$('ad').children[0].classList.add('on'); adj(0);
+/* 座位 */
+var RW = ['front', 'middle', 'back'], RZ = ['最前面一排', '中間那一排', '最後面一排'];
+var SQ = [['Our', 0], ['Their', 2], ['Our', 1], ['Their', 0]], sn = 0;
+function seat(talk) {
+  var q = SQ[sn], t = q[0] + ' seats are in the ' + RW[q[1]] + ' row.', done = false;
+  $('sq').textContent = '🔊 ' + t; $('sq').onclick = function () { say(t, EN); };
+  $('se').innerHTML = '<div class="sb">🎬 SCREEN 銀幕</div>'; $('sx').innerHTML = '<small>👆 點一點正確的那一排（靠近銀幕是 front）</small>';
+  $('sn').disabled = true; $('sn').textContent = sn < SQ.length - 1 ? 'Next ➜' : '🔁 Play again';
+  RW.forEach(function (r, i) { btn($('se'), '<span></span><span></span><span></span><span></span>', function (b) {
+    if (done) return;
+    if (i === q[1]) { done = true; b.className = 'ok'; var p = q[0] === 'Our' ? ['👨', '👩', '👦', '👧'] : ['🐻', '🐰', '🐱', '🐼']; [].forEach.call(b.children, function (s, k) { s.textContent = p[k]; pop(s); }); $('sx').innerHTML = '🎉 <b>' + q[0] + '</b> seats：' + (q[0] === 'Our' ? '我們的' : '他們的') + '座位<br>在<b>' + RZ[i] + '</b>。'; $('sn').disabled = false; say('Yes! ' + t, EN); }
+    else { b.className = 'no'; $('sx').innerHTML = '🤔 這是 ' + r + ' row，' + RZ[i] + '。<br>再聽一次！'; say('Listen again. ' + t, EN); }
+  }, 'x'); });
+  if (talk) say(t, EN);
+}
+$('sn').onclick = function () { sn = (sn + 1) % SQ.length; seat(true); }; seat();
+/* 排句子 */
+var M = [['🚀🎬', 'I like movies about space.', '我喜歡和太空有關的電影。'], ['🍿🎬', 'We eat popcorn when we watch a movie.', '我們看電影的時候吃爆米花。'], ['💺💺', 'Our seats are in the back row.', '我們的座位在最後面一排。']], mn = 0;
+function make(talk) {
+  var m = M[mn], w = m[1].replace('.', '').split(' '), k = 0; $('me').textContent = m[0]; $('mz').textContent = m[2]; $('ms').textContent = ''; $('mw').innerHTML = ''; $('mx').innerHTML = '<small>第一個字的開頭是大寫喔！</small>';
+  $('mn').disabled = true; $('mn').textContent = mn < M.length - 1 ? 'Next ➜' : '🔁 Play again';
+  shuffle(w).forEach(function (x) { btn($('mw'), x, function (b) {
+    if (x === w[k]) { k++; b.disabled = true; [].forEach.call($('mw').children, function (o) { o.classList.remove('no'); }); $('ms').textContent = w.slice(0, k).join(' ') + (k === w.length ? '.' : ' …'); if (k === w.length) { $('mx').innerHTML = '🎉 <b>Great!</b>'; $('mn').disabled = false; pop($('ms')); say(m[1], EN); } else say(x, EN); }
+    else { b.classList.add('no'); $('mx').innerHTML = '🤔 還不是它，再想想下一個字。'; say('再想想看'); }
+  }); });
+  if (talk) say('Tap the words in order.', EN);
+}
+$('mn').onclick = function () { mn = (mn + 1) % M.length; make(true); }; make();
+})();
+</script>
+<nav class="nav"><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button></nav>
+<script>
+/* ===== 共用程式（不要改） ===== */
+function pickVoice(lang, want) {
+  var BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  var GOOD = ['samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'joelle', 'evan', 'nathan', 'tom', 'aaron', 'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy'];
+  var all = speechSynthesis.getVoices(), best = null, bestScore = -1;
+  for (var i = 0; i < all.length; i++) {
+    var v = all[i], l = v.lang.replace('_', '-').toLowerCase();
+    if (l.indexOf(lang.toLowerCase().slice(0, 2)) !== 0) continue;
+    if (want && v.name === want) return v;
+    if (BAD.test(v.name)) continue;
+    var n = v.name.toLowerCase(), sc = l.indexOf(lang.toLowerCase()) === 0 ? 5 : 0;
+    if (/premium/.test(n)) sc += 30;
+    if (/enhanced|neural|natural/.test(n)) sc += 20;
+    for (var g = 0; g < GOOD.length; g++) if (n.indexOf(GOOD[g]) >= 0) { sc += 15 - g * 0.5; break; }
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  return best;
+}
+function say(t, lang, rate) {
+  try {
+    speechSynthesis.cancel();
+    var P = {};
+    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) P[p[0]] = decodeURIComponent(p[1] || ''); });
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'zh-TW';
+    var en = u.lang.indexOf('en') === 0;
+    u.rate = rate || (en ? (parseFloat(P.rate) || 0.75) : 0.9);
+    var v = pickVoice(u.lang, en ? P.voice : '');
+    if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var steps = [].slice.call(document.querySelectorAll('.step')), cur = 0, prog = document.querySelector('.prog');
+steps.forEach(function () { prog.appendChild(document.createElement('i')); });
+function go(n) {
+  cur = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach(function (s, i) { s.classList.toggle('on', i === cur); });
+  [].forEach.call(prog.children, function (d, i) { d.classList.toggle('on', i <= cur); });
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').textContent = cur === steps.length - 1 ? '🎉 學完了' : '下一步 ▶';
+  window.scrollTo(0, 0);
+  var s = steps[cur];
+  if (s.dataset.auto) say(s.dataset.auto, s.dataset.lang);
+  if (window.onStep) window.onStep(cur, s);
+}
+document.getElementById('prev').onclick = function () { go(cur - 1); };
+document.getElementById('next').onclick = function () {
+  if (cur < steps.length - 1) return go(cur + 1);
+  document.querySelector('.wrap').innerHTML = '<h1 style="margin-top:40px">🎉 學完了！</h1><p class="big">Ivan勇士好棒！<br>按左上角的 ✕ 回到今日任務。</p><p class="center" style="font-size:90px">🏆</p>';
+  document.querySelector('.nav').remove();
+  say('學完了！Ivan勇士好棒！');
+};
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang); });
+[].forEach.call(document.querySelectorAll('.quiz'), function (q) {
+  q.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || q.dataset.done) return;
+    var fb = q.parentNode.querySelector('.fb'), ok = b.hasAttribute('data-right');
+    b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { q.dataset.done = 1; fb.style.color = '#0e6b2e'; fb.textContent = '🎉 答對了！' + (q.dataset.why || ''); say('答對了！' + (q.dataset.why || '')); }
+    else { fb.style.color = '#a0161b'; fb.textContent = '再想想看！'; say('再想想看'); }
+  });
+});
+go(0);
+</script>
+</body>
+</html>
