@@ -391,5 +391,31 @@
         }
       ]
     }
-  }
+  },
+  "lessons": [
+    {
+      "subject": "chinese",
+      "title": "魚字旁和鳥字旁",
+      "summary": "點一點河邊的魚和鳥，認識魚字旁、鳥字旁，再幫掉了一半的字找回部首。",
+      "file": "daily/2027-01-03/lessons/chinese.html"
+    },
+    {
+      "subject": "english",
+      "title": "Going Fishing 去釣魚",
+      "summary": "打包釣魚用具、說說想和誰去、找找青蛙在哪裡，還有 catch 和 caught。",
+      "file": "daily/2027-01-03/lessons/english.html"
+    },
+    {
+      "subject": "math",
+      "title": "分分看：用乘法想平分",
+      "summary": "一輪一輪分豆子，用乘法找答案，看看會不會剩下，再讓大家都坐上船。",
+      "file": "daily/2027-01-03/lessons/math.html"
+    },
+    {
+      "subject": "science",
+      "title": "小蝌蚪變青蛙",
+      "summary": "拉滑桿看蝌蚪長出後腿、前腿，變成青蛙，再看青蛙表演三個本領。",
+      "file": "daily/2027-01-03/lessons/science.html"
+    }
+  ]
 }
