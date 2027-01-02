@@ -1,0 +1,395 @@
+{
+  "date": "2027-01-03",
+  "theme": "河邊釣魚去",
+  "homework": {
+    "chinese": {
+      "title": "國文作業",
+      "topic": "部首：魚字旁（魚）和鳥字旁（鳥）",
+      "battle": {
+        "theme": "bamboo",
+        "ally": "kuroga",
+        "foe": {
+          "name": "鐵鼠",
+          "icon": "svg:tesso"
+        },
+        "video": "daily/videos/2027-01-03-chinese.mp4"
+      },
+      "questions": [
+        {
+          "text": "「鯉、鮭、鰻」這三個字，左邊都是「<b>魚</b>」。<br>它們大多是什麼的名字？",
+          "options": [
+            "天上飛的鳥",
+            "水裡的魚",
+            "地上的花草"
+          ],
+          "answer": "水裡的魚",
+          "explain": "左邊是「<b>魚</b>」，叫做<b>魚字旁</b>。有魚字旁的字，大多和<b>魚、水裡的動物</b>有關。<br>鯉魚、鮭魚、鰻魚，都是魚的名字。",
+          "say": "鯉魚的鯉，鮭魚的鮭，鰻魚的鰻，這三個字左邊都是魚。它們大多是什麼的名字？"
+        },
+        {
+          "text": "「鴨、鵝、鴿」這三個字，右邊都是「<b>鳥</b>」。<br>猜猜看，「<b>鸚鵡</b>」是什麼？",
+          "options": [
+            "一種魚",
+            "一種花",
+            "一種鳥"
+          ],
+          "answer": "一種鳥",
+          "explain": "「鸚」和「鵡」的右邊也都是「<b>鳥</b>」，所以可以猜到鸚鵡是<b>一種鳥</b>。<br>遇到不認識的字，先看看它的部首，就有線索！",
+          "say": "鴨子的鴨，白鵝的鵝，鴿子的鴿，右邊都是鳥。猜猜看，鸚鵡是什麼？"
+        },
+        {
+          "text": "（　）子搖搖擺擺的走到河邊，「呱呱呱」的叫。<br>（　）裡要填哪一個字？",
+          "options": [
+            "鴨",
+            "押",
+            "甲"
+          ],
+          "answer": "鴨",
+          "explain": "會「呱呱」叫的是鴨子，牠是鳥類，所以右邊要有「鳥」：<b>鴨</b>。<br>「押」是提手旁，「甲」是指甲的甲。",
+          "say": "什麼子，搖搖擺擺的走到河邊，呱呱呱的叫？"
+        },
+        {
+          "text": "一隻大白（　）在河上游來游去。<br>（　）裡要填哪一個字？",
+          "options": [
+            "餓",
+            "鵝",
+            "蛾"
+          ],
+          "answer": "鵝",
+          "explain": "在水上游的是大白<b>鵝</b>，鵝是鳥類，所以有「鳥」。<br>「餓」是食字旁，是肚子餓；「蛾」是虫字旁，是一種昆蟲。三個字都有「我」，要看另外一邊！",
+          "say": "一隻大白什麼，在河上游來游去？"
+        },
+        {
+          "text": "這條魚早上才釣到，吃起來真新（　）。<br>（　）裡要填哪一個字？",
+          "options": [
+            "洋",
+            "群",
+            "鮮"
+          ],
+          "answer": "鮮",
+          "explain": "「新鮮」的「<b>鮮</b>」，左邊是「魚」、右邊是「羊」。<br>「洋」是三點水，是海洋；「群」是一群人的群。",
+          "say": "這條魚早上才釣到，吃起來真新什麼？"
+        },
+        {
+          "text": "大海裡，（　）魚從頭頂噴出高高的水柱。<br>（　）裡要填哪一個字？",
+          "options": [
+            "鯨",
+            "涼",
+            "景"
+          ],
+          "answer": "鯨",
+          "explain": "住在海裡、會噴水柱的是<b>鯨</b>魚，左邊是「魚」。<br>「涼」是涼快，「景」是風景，它們都有「京」，可是沒有「魚」。<br>小知識：鯨魚的名字有「魚」，其實牠和我們一樣是用肺呼吸的動物喔！",
+          "say": "大海裡，什麼魚，從頭頂噴出高高的水柱？"
+        },
+        {
+          "text": "下面哪一組字，左邊<b>全部</b>都是「魚」？",
+          "options": [
+            "鯉、鴿、鮮",
+            "鮮、鯨、鯉",
+            "鴨、鵝、鯨"
+          ],
+          "answer": "鮮、鯨、鯉",
+          "explain": "一個一個看左邊：<b>鮮、鯨、鯉</b>，左邊都是「魚」。<br>「鴿、鴨、鵝」的「鳥」在右邊，它們是鳥的名字。",
+          "say": "下面哪一組字，左邊全部都是魚？"
+        },
+        {
+          "text": "讀一讀短文：<br>小安為什麼「有點想回家」？",
+          "options": [
+            "等了好久都沒釣到魚",
+            "河邊的風太冷了",
+            "他的釣竿斷掉了"
+          ],
+          "answer": "等了好久都沒釣到魚",
+          "explain": "短文說「小安<b>等了好久，一條魚也沒有釣到</b>，他有點想回家」。<br>原因就寫在前面那一句！後來他再等一下，就釣到大鯉魚了。",
+          "visual": "<div class=\"passage\">星期天，小安和爺爺到河邊釣魚。水面靜靜的，小安等了好久，一條魚也沒有釣到，他有點想回家。爺爺說：「別急，再等一下。」忽然，釣竿動了一動，小安釣到一條大鯉魚，高興得跳了起來！</div>",
+          "say": "星期天，小安和爺爺到河邊釣魚。水面靜靜的，小安等了好久，一條魚也沒有釣到，他有點想回家。爺爺說：「別急，再等一下。」忽然，釣竿動了一動，小安釣到一條大鯉魚，高興得跳了起來！小安為什麼有點想回家？"
+        }
+      ]
+    },
+    "english": {
+      "title": "英文口說作業",
+      "note": "請用完整句子回答唷！",
+      "topic": "Going fishing 去釣魚",
+      "record": false,
+      "battle": {
+        "theme": "river",
+        "ally": "kinmaru",
+        "foe": {
+          "name": "鯰大王",
+          "icon": "svg:namazu"
+        },
+        "video": "daily/videos/2027-01-03-english.mp4"
+      },
+      "items": [
+        {
+          "q": "Who would you like to go fishing with?",
+          "zh": "你想和誰一起去釣魚？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "👨 爸爸",
+                  "en": "I would like to go fishing with my dad.",
+                  "zh": "我想和爸爸一起去釣魚。"
+                },
+                {
+                  "pick": "👴 爺爺",
+                  "en": "I would like to go fishing with my grandpa.",
+                  "zh": "我想和爺爺一起去釣魚。"
+                },
+                {
+                  "pick": "🧒 朋友",
+                  "en": "I would like to go fishing with my friends.",
+                  "zh": "我想和朋友一起去釣魚。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "q": "What do you need when you go fishing?",
+          "zh": "去釣魚的時候，你需要什麼？",
+          "lines": [
+            {
+              "options": [
+                {
+                  "pick": "🎣 釣竿",
+                  "en": "I need a fishing rod.",
+                  "zh": "我需要一根釣竿。"
+                },
+                {
+                  "pick": "🪣 水桶",
+                  "en": "I need a bucket.",
+                  "zh": "我需要一個水桶。"
+                },
+                {
+                  "pick": "👒 帽子",
+                  "en": "I need a hat.",
+                  "zh": "我需要一頂帽子。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "en": "I need a fishing rod.",
+          "zh": "我需要一根釣竿。",
+          "emoji": "🎣"
+        },
+        {
+          "en": "I would like to go fishing with my grandpa.",
+          "zh": "我想和爺爺一起去釣魚。",
+          "emoji": "👴🎣"
+        }
+      ],
+      "words": [
+        {
+          "en": "river",
+          "zh": "河",
+          "emoji": "🏞️"
+        },
+        {
+          "en": "fishing rod",
+          "zh": "釣竿",
+          "emoji": "🎣"
+        },
+        {
+          "en": "bucket",
+          "zh": "水桶",
+          "emoji": "🪣"
+        },
+        {
+          "en": "boat",
+          "zh": "小船",
+          "emoji": "🚣"
+        },
+        {
+          "en": "bridge",
+          "zh": "橋",
+          "emoji": "🌉"
+        },
+        {
+          "en": "frog",
+          "zh": "青蛙",
+          "emoji": "🐸"
+        }
+      ],
+      "quizTitle": "英文作業",
+      "questions": [
+        {
+          "text": "「bucket」是什麼意思？",
+          "options": [
+            "釣竿",
+            "橋",
+            "水桶",
+            "帽子"
+          ],
+          "answer": "水桶",
+          "explain": "<b>bucket</b> 是水桶，釣到的魚可以放在裡面。<br>釣竿是 fishing rod，橋是 bridge，帽子是 hat。",
+          "say": "bucket",
+          "lang": "en"
+        },
+        {
+          "text": "聽聽看，你聽到的是哪一句？",
+          "options": [
+            "The frog is under the bridge.",
+            "The frog is next to the bridge.",
+            "The duck is next to the bridge."
+          ],
+          "answer": "The frog is next to the bridge.",
+          "explain": "你聽到的是 The <b>frog</b> is <b>next to</b> the bridge.（青蛙在橋的旁邊。）<br>next to 是「在旁邊」，under 是「在下面」；duck 是鴨子。",
+          "say": "The frog is next to the bridge.",
+          "lang": "en",
+          "visual": "<button class=\"listen\">🔊 再聽一次</button>"
+        },
+        {
+          "text": "選出正確的字：<br>Grandpa ___ a big fish yesterday.",
+          "options": [
+            "catch",
+            "caught",
+            "catching"
+          ],
+          "answer": "caught",
+          "explain": "看到 <b>yesterday</b>（昨天），就要用過去式。<br>catch（抓、釣到）的過去式很特別，是 <b>caught</b>，不是加 ed。<br>意思是「爺爺昨天釣到一條大魚」。",
+          "say": "Grandpa, blank, a big fish yesterday.",
+          "lang": "en"
+        },
+        {
+          "text": "句子重組：哪一句的順序是對的？",
+          "options": [
+            "How many fish you did catch?",
+            "How many did you catch fish?",
+            "How many fish did you catch?"
+          ],
+          "answer": "How many fish did you catch?",
+          "explain": "先問「幾條魚」<b>How many fish</b>，再接 <b>did you catch</b>。<br>意思是「你釣到幾條魚？」<br>小知識：fish 一條和很多條，通常都寫 fish，不用加 s。",
+          "lang": "en"
+        },
+        {
+          "text": "讀一讀，Leo 第一次釣到了什麼？",
+          "options": [
+            "a small fish",
+            "an old shoe",
+            "a green frog"
+          ],
+          "answer": "an old shoe",
+          "explain": "短文說 First, Leo catches <b>an old shoe</b>!（他先釣到一隻舊鞋子！）<br>後來才釣到一條小魚（a small fish），還把牠放回河裡。",
+          "lang": "en",
+          "visual": "<div class=\"passage en\">Leo and his dad go fishing on Sunday. First, Leo catches an old shoe! They both laugh. Then Leo catches a small fish. He puts it back in the river.</div>"
+        }
+      ]
+    },
+    "math": {
+      "title": "數學作業",
+      "topic": "分分看：用乘法想平分，分完會不會剩下",
+      "battle": {
+        "theme": "shrine",
+        "ally": "akaba",
+        "foe": {
+          "name": "洗豆妖",
+          "icon": "svg:azukiarai"
+        },
+        "video": "daily/videos/2027-01-03-math.mp4"
+      },
+      "questions": [
+        {
+          "text": "洗豆妖有 12 顆豆子，<b>平分</b>裝進 3 個碗。<br>每個碗有幾顆豆子？",
+          "options": [
+            "3 顆",
+            "4 顆",
+            "9 顆"
+          ],
+          "answer": "4 顆",
+          "explain": "平分就是每個碗<b>一樣多</b>。想一想：3 乘以多少是 12？<br>3 × 4 = 12（三四十二），所以每個碗有 4 顆。",
+          "visual": "<svg viewBox=\"0 0 196 68\" width=\"196\" height=\"68\"><circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"178\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"18\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"178\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/></svg>"
+        },
+        {
+          "text": "18 條小魚，每 6 條放進一個水桶，剛好放完。<br>6 × □ = 18，□ 是多少？",
+          "options": [
+            "2",
+            "3",
+            "12"
+          ],
+          "answer": "3",
+          "explain": "每桶 6 條，看看幾桶是 18 條：<br>6 × 1 = 6，6 × 2 = 12，6 × 3 = <b>18</b>（六三十八）。<br>所以 □ 是 3，要用 3 個水桶。",
+          "say": "18 條小魚，每 6 條放進一個水桶，剛好放完。6 乘以多少等於 18？"
+        },
+        {
+          "text": "28 顆豆子，<b>平分</b>給 7 隻小老鼠。<br>每隻分到幾顆？",
+          "options": [
+            "3 顆",
+            "5 顆",
+            "4 顆"
+          ],
+          "answer": "4 顆",
+          "explain": "想 7 的乘法：7 乘以多少是 28？<br>7 × 4 = 28（七四二十八），所以每隻分到 4 顆。"
+        },
+        {
+          "text": "這裡有 13 顆豆子，每 4 顆裝一袋。<br>可以裝滿幾袋？還剩幾顆？",
+          "options": [
+            "裝滿 3 袋，剩 1 顆",
+            "裝滿 4 袋，剩 1 顆",
+            "裝滿 2 袋，剩 3 顆"
+          ],
+          "answer": "裝滿 3 袋，剩 1 顆",
+          "explain": "4 × 3 = 12（四三十二），裝滿 3 袋用了 12 顆。<br>13 − 12 = 1，還剩 1 顆，不夠再裝滿一袋。",
+          "visual": "<svg viewBox=\"0 0 228 68\" width=\"228\" height=\"68\"><circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"178\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"210\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"18\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"178\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/></svg>"
+        },
+        {
+          "text": "要把豆子<b>平分</b>給 5 個人，而且<b>剛好分完</b>、沒有剩下。<br>哪一個數量可以？",
+          "options": [
+            "18 顆",
+            "20 顆",
+            "23 顆"
+          ],
+          "answer": "20 顆",
+          "explain": "5 × 4 = <b>20</b>（五四二十），20 顆每人分 4 顆，剛好分完。<br>18 顆會剩 3 顆，23 顆也會剩 3 顆。<br>小祕訣：5 的乘法，答案的個位都是 0 或 5！"
+        },
+        {
+          "text": "漁夫有 20 條魚，每 6 條裝一箱。<br>裝滿 3 箱以後，還剩幾條魚？<br><span style=\"color:#e67e22\">💡 提示：先算 3 箱裝了幾條魚（乘法），再用 20 去減。</span>",
+          "options": [
+            "2 條",
+            "3 條",
+            "14 條"
+          ],
+          "answer": "2 條",
+          "explain": "先算 3 箱：6 × 3 = 18（六三十八），裝了 18 條。<br>再算剩下：20 − 18 = <b>2</b>，還剩 2 條。"
+        },
+        {
+          "text": "小米有 14 顆草莓，媽媽又給她 10 顆。<br>全部<b>平分</b>裝進 4 個盤子，每個盤子有幾顆？<br><span style=\"color:#e67e22\">💡 提示：先算一共有幾顆草莓（加法），再想 4 乘以多少。</span>",
+          "options": [
+            "5 顆",
+            "8 顆",
+            "6 顆"
+          ],
+          "answer": "6 顆",
+          "explain": "先算一共：14 + 10 = 24 顆。<br>再平分成 4 盤：4 × 6 = 24（四六二十四），所以每盤有 <b>6</b> 顆。"
+        },
+        {
+          "text": "10 顆豆子要平分給 3 個人，會剩下 1 顆。<br><b>最少</b>再拿幾顆來，就可以剛好分完？",
+          "options": [
+            "1 顆",
+            "2 顆",
+            "3 顆"
+          ],
+          "answer": "2 顆",
+          "explain": "3 的乘法有 3、6、9、<b>12</b>……，比 10 大、又最靠近的是 12。<br>12 − 10 = 2，再拿 2 顆來，每人就剛好分到 4 顆。",
+          "visual": "<svg viewBox=\"0 0 164 68\" width=\"164\" height=\"68\"><circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"18\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"18\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"82\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"114\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/><circle cx=\"146\" cy=\"50\" r=\"12\" fill=\"#b5483a\"/></svg>"
+        },
+        {
+          "text": "17 個小朋友要坐船，每條船<b>最多</b>坐 5 個人。<br>全部的人都要坐到，<b>最少</b>要幾條船？",
+          "options": [
+            "3 條",
+            "5 條",
+            "4 條"
+          ],
+          "answer": "4 條",
+          "explain": "3 條船可以坐 5 × 3 = 15 人（五三十五），還有 17 − 15 = 2 個人沒坐到。<br>這 2 個人也要一條船，所以最少要 <b>4</b> 條船。",
+          "visual": "<div style=\"font-size:26px\">🧒🧒🧒🧒🧒🧒🧒🧒🧒🧒<br>🧒🧒🧒🧒🧒🧒🧒</div>"
+        }
+      ]
+    }
+  }
+}
